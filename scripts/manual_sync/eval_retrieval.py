@@ -1,31 +1,22 @@
-"""Measure how well docs/index/chunks.jsonl answers lookup questions (BM25, no AI, no embeddings).
+"""Evaluate BM25 retrieval and offline article lookup on fixed English and Korean questions.
 
-Questions are generated from the official articles only (seeded, so runs are comparable):
-  key       "<article title> <row description>"  -> a retrieved chunk must come from that article's
-            endpoint AND contain the row's Key.
-  endpoint  "<article title>"                     -> a retrieved chunk must belong to that article.
-
-BM25 is a deliberately plain baseline. A vector search should do at least as well on the same chunks;
-the numbers here say whether the chunks and metadata are usable, not how good a particular RAG stack is.
-
-  python eval_retrieval.py            # build questions if missing, score, print
-  python eval_retrieval.py --rebuild  # regenerate docs/index/eval_questions.json
+  python eval_retrieval.py
+  python eval_retrieval.py --index <archived-index-folder> --json
 """
 import argparse
 import collections
 import json
 import math
-import os
-import random
+from pathlib import Path
 import re
 import sys
 
-from check_coverage import TOC_ARTICLE_ID, fetch_bodies
-from om_parse import spec_rows
+from lookup import lookup, normalized_uri
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-INDEX = os.path.join(ROOT, "docs", "index")
-QUESTIONS = os.path.join(INDEX, "eval_questions.json")
+INDEX = Path(__file__).resolve().parents[2] / "docs" / "index"
+QUESTION_FILES = ("eval_questions.json", "eval_tasks_ko.json")
+KS = (1, 5, 10)
+LOOKUP_OUTCOMES = ("correct", "wrong", "ambiguous", "not_found")
 
 
 def tokens(text):
@@ -64,60 +55,164 @@ class BM25:
         return sorted(score, key=score.get, reverse=True)[:k]
 
 
-def build_questions(n_key=150, n_endpoint=100, seed=20261126):
-    rnd = random.Random(seed)
-    articles = fetch_bodies()
-    key_pool, ep_pool = [], []
-    for aid, art in sorted(articles.items()):
-        if aid == TOC_ARTICLE_ID:
-            continue
-        rows = spec_rows(art.get("body"))
-        if not rows:
-            continue
-        ep_pool.append({"article": aid, "query": art["title"]})
-        for r in rows:
-            desc = re.sub(r"\s+", " ", r["desc"])
-            if len(r["keys"]) == 1 and len(desc) >= 15 and not desc.startswith("When"):
-                key_pool.append({"article": aid, "key": r["keys"][0], "query": f"{art['title']} {desc}"})
-    rnd.shuffle(key_pool)
-    rnd.shuffle(ep_pool)
-    return {"seed": seed, "key": key_pool[:n_key], "endpoint": ep_pool[:n_endpoint]}
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--rebuild", action="store_true")
-    args = parser.parse_args()
-    if args.rebuild or not os.path.exists(QUESTIONS):
-        # build (network) before opening the file, so a failed fetch keeps the old questions
-        built = build_questions()
-        with open(QUESTIONS, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(built, f, ensure_ascii=False, indent=1)
-            f.write("\n")
-    questions = json.load(open(QUESTIONS, encoding="utf-8"))
-    chunks = [json.loads(line) for line in open(os.path.join(INDEX, "chunks.jsonl"), encoding="utf-8")]
-    # the heading trail and endpoint list are part of what a retriever can match on
+def article_locations(index):
+    locations = collections.defaultdict(list)
+    for record in index["endpoints"]:
+        for article in record["articles"]:
+            locations[article["id"]].append((record["endpoint"], article))
+    return locations
+
+
+def with_lookup_context(question, locations):
+    """Attach a URI and only unambiguous selectors supported by request example evidence."""
+    entries = locations.get(question["article"], ())
+    if len(entries) != 1:
+        return question
+    uri, article = entries[0]
+    selectors = {}
+    for key, items in article.get("variant_evidence", {}).items():
+        values = [item["value"] for item in items if "request_example" in item["sources"]]
+        if len(values) == 1:
+            selectors[key] = values[0]
+    return {**question, "uri": "/" + uri, **({"selectors": selectors} if selectors else {})}
+
+
+def load_questions(question_dir=INDEX, *, context_index=None):
+    english, tasks = (question_dir / name for name in QUESTION_FILES)
+    data = read_json(english)
+    questions = {kind: data[kind] for kind in ("endpoint", "key")}
+    if context_index is not None:
+        locations = article_locations(context_index)
+        questions = {kind: [with_lookup_context(q, locations) for q in rows] for kind, rows in questions.items()}
+    # Korean-locale official titles and Specifications are in English, so use only hand-written task_ko questions.
+    questions["task_ko"] = read_json(tasks)
+    return questions
+
+
+def load_corpus(index_dir):
+    with (index_dir / "chunks.jsonl").open(encoding="utf-8") as stream:
+        chunks = [json.loads(line) for line in stream if line.strip()]
+    endpoints = index_dir / "endpoints.json"
+    index = read_json(endpoints) if endpoints.exists() else {}
+    return chunks, index if index.get("schema_version") == 2 else None
+
+
+def lookup_question(index, question, expected):
+    if index is None or "uri" not in question:
+        return None
+    code, result = lookup(index, normalized_uri(question["uri"]), set(question.get("selectors", {}).items()))
+    candidates = [article["id"] for article in result["matches"]]
+    selected = result["selected_article_id"]
+    # URI-only discovery returns code 0 and a list. A singleton is unambiguous.
+    resolved = candidates[0] if selected is None and code == 0 and len(candidates) == 1 else selected
+    if resolved is not None:
+        outcome = "correct" if resolved in expected else "wrong"
+    else:
+        outcome = "ambiguous" if candidates else "not_found"
+    return {"outcome": outcome, "exit_code": code, "resolved_article_id": resolved, "candidates": candidates}
+
+
+def question_result(kind, question, ranked, index):
+    expected = set(question["articles"]) if "articles" in question else {question["article"]}
+    key = question.get("key")
+    first = exact = None
+    for rank, chunk in enumerate(ranked, 1):
+        sources = set(chunk["articles"])
+        if not (expected & sources) or (key is not None and f'"{key}"' not in chunk["text"]):
+            continue
+        if first is None:
+            first = rank
+        if sources <= expected and (kind == "task_ko" or len(sources) == 1):
+            exact = rank
+            break
+    miscitation = (bool(ranked and f'"{key}"' in ranked[0]["text"]
+                        and not expected.intersection(ranked[0]["articles"])) if key is not None else None)
+    return {"question": question, "rank": first, "exact_rank": exact, "miscitation_at_1": miscitation,
+            "lookup": lookup_question(index, question, expected),
+            "top": [{field: chunk[field] for field in ("id", "source", "articles", "candidate_articles",
+                                                        "file", "heading") if field in chunk} for chunk in ranked]}
+
+
+def summarize(results, lookup_available):
+    n = len(results)
+    top = [chunk for result in results for chunk in result["top"][:5]]
+    miscitations = [result["miscitation_at_1"] for result in results if result["miscitation_at_1"] is not None]
+    lookups = collections.Counter(result["lookup"]["outcome"] for result in results if result["lookup"] is not None)
+    return {
+        "n": n,
+        **{label: {str(k): sum(r[field] is not None and r[field] <= k for r in results) / n if n else None
+                   for k in KS} for label, field in (("hit", "rank"), ("exact_hit", "exact_rank"))},
+        "miscitation_at_1": sum(miscitations) / len(miscitations) if miscitations else None,
+        "mean_articles_at_5": sum(len(c["articles"]) for c in top) / len(top) if top else None,
+        "mean_candidate_articles_at_5": sum(len(c.get("candidate_articles", [])) for c in top) / len(top) if top else None,
+        "repo_example_at_5": sum(c["source"] == "repo-example" for c in top) / len(top) if top else None,
+        "lookup": {**{outcome: lookups[outcome] for outcome in LOOKUP_OUTCOMES},
+                   "n": sum(lookups.values())} if lookup_available and n else None,
+        "results": results,
+    }
+
+
+def evaluate(chunks, questions, index):
+    # Keep the baseline's query scoring, field order and Key-match rule.
     docs = [tokens(c["heading"] + " " + " ".join(c["endpoints"]) + " " + c["text"]) for c in chunks]
     bm = BM25(docs)
+    sets = {}
+    for kind, rows in questions.items():
+        results = [question_result(kind, q, [chunks[i] for i in bm.top(tokens(q["query"]), 10)], index) for q in rows]
+        sets[kind] = summarize(results, index is not None)
+    return {"chunks": len(chunks), "sets": sets}
 
-    def run(kind, ok):
-        ranks = []
-        for q in questions[kind]:
-            hit = bm.top(tokens(q["query"]), 10)
-            rank = next((i + 1 for i, ci in enumerate(hit) if ok(chunks[ci], q)), None)
-            ranks.append(rank)
-        n = len(ranks)
-        print(f"{kind:9s} n={n:4d}  hit@1 {sum(1 for r in ranks if r == 1) / n:6.1%}  "
-              f"hit@5 {sum(1 for r in ranks if r and r <= 5) / n:6.1%}  hit@10 {sum(1 for r in ranks if r) / n:6.1%}")
-        return ranks
 
-    print(f"chunks: {len(chunks)}")
-    run("endpoint", lambda c, q: q["article"] in c["articles"])
-    ranks = run("key", lambda c, q: q["article"] in c["articles"] and f'"{q["key"]}"' in c["text"])
-    miss = [q for q, r in zip(questions["key"], ranks) if not r]
+def hit_line(kind, data, metric="hit", label="hit"):
+    return (f"{kind:9s} n={data['n']:4d}  "
+            + "  ".join(f"{label}@{k} {metric_text(data[metric][str(k)], '6.1%')}" for k in KS))
+
+
+def metric_text(value, format_spec):
+    return "n/a" if value is None else format(value, format_spec)
+
+
+def display(report):
+    sets = report["sets"]
+    print(f"chunks: {report['chunks']}")
+    for kind in ("endpoint", "key"):
+        print(hit_line(kind, sets[kind]))
+    miss = [item["question"] for item in sets["key"]["results"] if item["rank"] is None]
     print("\nkey questions without a hit in the top 10 (sample):")
     for q in miss[:8]:
         print(f"  {q['article']} {q['key']:28s} {q['query'][:80]}")
+
+    print()
+    print(hit_line("task_ko", sets["task_ko"]))
+    print()
+    for kind, data in sets.items():
+        print(hit_line(kind, data, "exact_hit", "exact hit"))
+        print(f"  miscitation@1: {metric_text(data['miscitation_at_1'], '.1%')}"
+              f"  mean articles@5: {metric_text(data['mean_articles_at_5'], '.2f')}"
+              f"  mean candidates@5: {metric_text(data['mean_candidate_articles_at_5'], '.2f')}"
+              f"  repo-example@5: {metric_text(data['repo_example_at_5'], '.1%')}")
+        counts = data["lookup"]
+        print("  lookup: " + ("n/a" if counts is None else
+                              ", ".join(f"{name} {counts[name]}" for name in ("n", *LOOKUP_OUTCOMES))))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--index", type=Path, help="read retrieval chunks and lookup metadata from this folder")
+    parser.add_argument("--json", action="store_true", help="emit results and per-question evidence as JSON")
+    args = parser.parse_args(argv)
+    chunks, index = load_corpus(args.index or INDEX)
+    canonical_index = index if args.index is None else read_json(INDEX / "endpoints.json")
+    questions = load_questions(INDEX, context_index=canonical_index)
+    report = evaluate(chunks, questions, index)
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        display(report)
 
 
 if __name__ == "__main__":

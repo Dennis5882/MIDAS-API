@@ -1,15 +1,18 @@
 """Write llms.txt at the repository root: an entry point for AI agents and LLM tools.
 
-Offline: it reads docs/manual/INDEX.md (chapter map), docs/index/endpoints.json and
-docs/index/chunks.jsonl, so build_index.py calls it at the end and the figures never drift.
+Offline: it reads the chapter map, index and fixed evaluation questions. build_index.py
+calls it after writing the index.
 
   python build_llms.py
 """
 import collections
 import json
 import os
+from pathlib import Path
 import re
 import sys
+
+import eval_retrieval as retrieval
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 INDEX_MD = os.path.join(ROOT, "docs", "manual", "INDEX.md")
@@ -45,7 +48,22 @@ def design_prefixes(endpoints):
     return out
 
 
-def render(rows, index_text, endpoints, chunks):
+def benchmark_summary(index_dir, index, chunks):
+    if index.get("schema_version") != 2 or not chunks:
+        return None
+    if not all((index_dir / name).is_file() for name in retrieval.QUESTION_FILES):
+        return None
+    questions = retrieval.load_questions(index_dir, context_index=index)
+    # the official manual is English, so the entry point reports the English sets only
+    results = {kind: data for kind, data in retrieval.evaluate(chunks, questions, index)["sets"].items()
+               if kind in ("endpoint", "key")}
+    exact = ", ".join(f"`{kind}` {data['exact_hit']['5']:.1%}" for kind, data in results.items())
+    lookup = ", ".join(f"`{kind}` {data['lookup']['correct']}/{data['lookup']['n']}"
+                       for kind, data in results.items())
+    return f"Offline benchmark (BM25 exact-source hit@5) · {exact}. URI lookup · {lookup} correct."
+
+
+def render(rows, index_text, endpoints, chunks, benchmark=None):
     totals = re.search(r"공식 글 ([\d,]+)건\(en-us ([\d,]+) \+ ko 전용 ([\d,]+)\)", index_text)
     articles = totals.group(1) if totals else "?"
     documented = sum(1 for e in endpoints if e["documented"])
@@ -101,6 +119,7 @@ def render(rows, index_text, endpoints, chunks):
         "A chunk's `articles` lists its attributed source IDs. Use the corresponding official article URL for "
         "citations. `candidate_articles` records unresolved matches. Some shared text has no article-level attribution.",
         "",
+        *([benchmark, ""] if benchmark else []),
         "## Conventions in the chapters",
         "",
         "- Each endpoint section: Input URI → Active Methods → parameter table → JSON Schema / Response HEAD → "
@@ -142,12 +161,13 @@ def render(rows, index_text, endpoints, chunks):
 
 
 def main(index_dir=INDEX_DIR, out=OUT):
+    index_dir = Path(index_dir)
     rows, index_text = chapters()
-    with open(os.path.join(index_dir, "endpoints.json"), encoding="utf-8") as f:
-        endpoints = json.load(f)["endpoints"]
-    with open(os.path.join(index_dir, "chunks.jsonl"), encoding="utf-8") as f:
+    index = retrieval.read_json(index_dir / "endpoints.json")
+    endpoints = index["endpoints"]
+    with (index_dir / "chunks.jsonl").open(encoding="utf-8") as f:
         chunks = [json.loads(line) for line in f if line.strip()]
-    text = render(rows, index_text, endpoints, chunks)
+    text = render(rows, index_text, endpoints, chunks, benchmark_summary(index_dir, index, chunks))
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     print(f"llms.txt: {len(rows)} chapters, {len(endpoints)} endpoints, {len(chunks)} chunks")

@@ -1,6 +1,10 @@
-"""Parse the official article HTML: the Specifications table as rows. No AI, no network."""
+"""Shared patterns and parsing for official article HTML. No AI, no network."""
 import html
 import re
+
+SELECTORS = ("TABLE_TYPE", "CURRENT_MODE", "TEXT_TYPE", "DGNCODE")
+HTML_HEADING = re.compile(r"<h[1-6]\b[^>]*>(.*?)</h[1-6]>", re.I | re.S)
+COPY_TEXT = re.compile(r'''data-copy-text=(["'])(.*?)\1''', re.S)
 
 _NO = re.compile(r"^(?:\d+(?:\.\d+)*\.?|\(\d+\)|[ivxIVX]+\.|[a-z]\.?|\([a-z]+\))$")
 

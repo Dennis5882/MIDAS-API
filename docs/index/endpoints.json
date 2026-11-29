@@ -2243,6 +2243,7 @@
        {
         "value": "KCI-USD12",
         "sources": [
+         "request_example",
          "source_text"
         ]
        }
@@ -2527,6 +2528,7 @@
        {
         "value": "Eurocode3-2:05",
         "sources": [
+         "request_example",
          "source_text"
         ]
        }
@@ -67969,6 +67971,7 @@
        {
         "value": "beam diagrams",
         "sources": [
+         "request_example",
          "source_text"
         ]
        }
@@ -68541,30 +68544,35 @@
        {
         "value": "MVLTRC_Reactions",
         "sources": [
+         "request_example",
          "source_text"
         ]
        },
        {
         "value": "Plane-Stress/PlateStresses",
         "sources": [
+         "request_example",
          "source_text"
         ]
        },
        {
         "value": "beamdiagrams",
         "sources": [
+         "request_example",
          "source_text"
         ]
        },
        {
         "value": "reactionforces/moments",
         "sources": [
+         "request_example",
          "source_text"
         ]
        },
        {
         "value": "solidstresses",
         "sources": [
+         "request_example",
          "source_text"
         ]
        }
@@ -68716,6 +68724,7 @@
        {
         "value": "ReactionForces/Moments",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -68779,6 +68788,7 @@
        {
         "value": "SoilPressure",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -68845,6 +68855,7 @@
        {
         "value": "DeformedShape",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -68914,6 +68925,7 @@
        {
         "value": "DisplacementContour",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -68985,6 +68997,7 @@
        {
         "value": "TrussForces",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -69062,6 +69075,7 @@
        {
         "value": "BeamForces/Moments",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -69147,6 +69161,7 @@
        {
         "value": "BeamDiagrams",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -69230,6 +69245,7 @@
        {
         "value": "PlateForces/Moments",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -69324,6 +69340,7 @@
        {
         "value": "PlateCuttingLineDiagram",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -69392,6 +69409,7 @@
        {
         "value": "TrussStresses",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -69460,6 +69478,7 @@
        {
         "value": "BeamStresses",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -69542,6 +69561,7 @@
        {
         "value": "BeamStressesDiagram",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -69629,6 +69649,7 @@
        {
         "value": "BeamStresses(Equivalent)",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -69710,6 +69731,7 @@
        {
         "value": "BeamStressesDiagram(Equivalent)",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -69794,6 +69816,7 @@
        {
         "value": "BeamStresses(PSC)",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -69879,12 +69902,14 @@
        {
         "value": "BeamStresses(PSC)",
         "sources": [
+         "request_example",
          "source_text"
         ]
        },
        {
         "value": "Plane-Stress/PlateStresses",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -69976,6 +70001,7 @@
        {
         "value": "PlaneStrainStresses",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -70062,6 +70088,7 @@
        {
         "value": "AxisymmetricStresses",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -70147,6 +70174,7 @@
        {
         "value": "SolidStresses",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -70233,6 +70261,7 @@
        {
         "value": "MVLTRC_Reactions",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -70301,6 +70330,7 @@
        {
         "value": "MVLTRC_Displacements",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -70368,6 +70398,7 @@
        {
         "value": "MVLTRC_TrussForces",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -70433,6 +70464,7 @@
        {
         "value": "MVLTRC_BeamForces/Moments",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -70501,6 +70533,7 @@
        {
         "value": "MVLTRC_PlateForces/Moments",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -70569,6 +70602,7 @@
        {
         "value": "MVLTRC_BeamStresses",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -70636,6 +70670,7 @@
        {
         "value": "VibrationModeShapes",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -70699,6 +70734,7 @@
        {
         "value": "Buckling Mode Shapes",
         "sources": [
+         "request_example",
          "source_text"
         ]
        },
@@ -70766,6 +70802,7 @@
        {
         "value": "HY_STRESS",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -70849,6 +70886,7 @@
        {
         "value": "HY_TEMPERATURE",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -70923,6 +70961,7 @@
        {
         "value": "HY_DISPLACEMENTS",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -70999,6 +71038,7 @@
        {
         "value": "HY_ALLOWABLETENSILESTRESS",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -71073,6 +71113,7 @@
        {
         "value": "HY_CRACKRATIO",
         "sources": [
+         "request_example",
          "schema",
          "source_text"
         ]
@@ -71147,6 +71188,7 @@
        {
         "value": "Resultant Force Diagram",
         "sources": [
+         "request_example",
          "source_text"
         ]
        }

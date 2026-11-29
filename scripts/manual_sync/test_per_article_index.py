@@ -169,6 +169,22 @@ class PerArticleIndexTests(unittest.TestCase):
         index["endpoints"][0]["articles"][1]["variant_evidence"]["TABLE_TYPE"][0]["sources"] = ["request_example"]
         self.assertEqual(lookup.lookup(index, "POST/TABLE", {("TABLE_TYPE", "PLATEFORCEG")})[0], 3)
 
+    def test_examples_tag_only_selectors_inside_requests(self):
+        body = ('<h3>Examples</h3><div id="copy11">{&quot;Argument&quot;:'
+                '{&quot;CURRENT_MODE&quot;: &quot;BeamDiagrams&quot;}}</div>'
+                '<pre>{"Assign": {"1": {"DGNCODE": "KCI"}}}</pre>'
+                '<pre>{"Result": {"CURRENT_MODE": "ResponseOnly"}}</pre>'
+                '<p>Example text: "CURRENT_MODE": "ProseOnly"</p>'
+                '<h3>Response Examples</h3><pre>{"Argument": {"CURRENT_MODE": "OtherSection"}}</pre>')
+        _, evidence = build_index.ia.variant_metadata(body, coverage.plain_text(body))
+        self.assertEqual(evidence["CURRENT_MODE"], [
+            {"value": "BeamDiagrams", "sources": ["request_example", "source_text"]},
+            {"value": "OtherSection", "sources": ["source_text"]},
+            {"value": "ProseOnly", "sources": ["source_text"]},
+            {"value": "ResponseOnly", "sources": ["source_text"]},
+        ])
+        self.assertEqual(evidence["DGNCODE"], [{"value": "KCI", "sources": ["request_example", "source_text"]}])
+
     def test_git_bash_path_conversion_is_undone(self):
         self.assertEqual(lookup.normalized_uri("C:/Program Files/Git/post/TABLE"), "POST/TABLE")
         self.assertEqual(lookup.normalized_uri("/db/node"), "DB/NODE")

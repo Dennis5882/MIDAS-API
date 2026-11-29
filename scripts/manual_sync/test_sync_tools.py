@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 import os
+from pathlib import Path
 import re
 import sys
 import tempfile
@@ -86,18 +87,54 @@ class FillFieldsTests(unittest.TestCase):
 
 
 class EvalRetrievalTests(unittest.TestCase):
-    def test_failed_rebuild_keeps_existing_questions(self):
+    def test_metrics_distinguish_mixed_sources_and_key_miscitation(self):
+        def chunk(articles, source="om", candidate_articles=()):
+            return {"articles": articles, "text": '"K"', "source": source,
+                    "candidate_articles": candidate_articles}
+
+        question = {"article": "1", "key": "K"}
+        ranked = [chunk(["2"], "repo-example", ["1"]), chunk(["1", "2"]), chunk(["1"])]
+        result = eval_retrieval.question_result("key", question, ranked, None)
+        self.assertEqual((result["rank"], result["exact_rank"], result["miscitation_at_1"]), (2, 3, True))
+        summary = eval_retrieval.summarize([result], False)
+        self.assertEqual(summary["hit"], {"1": 0, "5": 1, "10": 1})
+        self.assertEqual(summary["miscitation_at_1"], 1)
+        self.assertAlmostEqual(summary["mean_articles_at_5"], 4 / 3)
+        self.assertAlmostEqual(summary["mean_candidate_articles_at_5"], 1 / 3)
+        self.assertAlmostEqual(summary["repo_example_at_5"], 1 / 3)
+        self.assertIsNone(summary["lookup"])
+
+        task = eval_retrieval.question_result("task_ko", {"articles": ["1", "2"]}, ranked, None)
+        self.assertEqual(task["exact_rank"], 1)
+        self.assertIsNone(task["miscitation_at_1"])
+        task = eval_retrieval.question_result("task_ko", {"articles": ["1", "2"]}, [ranked[1]], None)
+        self.assertEqual(task["exact_rank"], 1)
+
+    def test_lookup_metrics_preserve_raw_exit_codes_and_resolve_discovery(self):
+        one = dict(id="1", status="current", variants={"TABLE_TYPE": ["FORCE"]})
+        two = dict(id="2", status="current", variants={"TABLE_TYPE": ["FORCE"]})
+        index = {"endpoints": [{"endpoint": "POST/TABLE", "articles": [one, two]},
+                               {"endpoint": "DB/NODE", "articles": [one]}]}
+        cases = [("DB/NODE", {}, {"1"}, "correct", 0),
+                 ("DB/NODE", {}, {"2"}, "wrong", 0),
+                 ("POST/TABLE", {}, {"1"}, "ambiguous", 0),
+                 ("POST/TABLE", {"TABLE_TYPE": "FORCE"}, {"1"}, "ambiguous", 3),
+                 ("POST/TABLE", {"TABLE_TYPE": "OTHER"}, {"1"}, "not_found", 1)]
+        for uri, selectors, expected, outcome, exit_code in cases:
+            with self.subTest(uri=uri, selectors=selectors, expected=expected):
+                result = eval_retrieval.lookup_question(index, {"uri": uri, "selectors": selectors}, expected)
+                self.assertEqual((result["outcome"], result["exit_code"]), (outcome, exit_code))
+
+    def test_only_fixed_question_sets_are_loaded(self):
         with tempfile.TemporaryDirectory() as folder:
-            path = os.path.join(folder, "eval_questions.json")
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump([{"q": "kept"}], f)
-            with patch.object(eval_retrieval, "QUESTIONS", path), \
-                 patch.object(eval_retrieval, "build_questions", side_effect=OSError("429")), \
-                 patch.object(sys, "argv", ["eval_retrieval.py", "--rebuild"]):
-                with self.assertRaises(OSError):
-                    eval_retrieval.main()
-            with open(path, encoding="utf-8") as f:
-                self.assertEqual(json.load(f), [{"q": "kept"}])
+            index = Path(folder)
+            (index / "eval_questions.json").write_text('{"seed": 1, "endpoint": [], "key": []}', encoding="utf-8")
+            (index / "eval_tasks_ko.json").write_text('[{"article": "1", "query": "모델 열기"}]', encoding="utf-8")
+            before = {path.name: path.read_bytes() for path in index.iterdir()}
+            questions = eval_retrieval.load_questions(index)
+            self.assertEqual(set(questions), {"endpoint", "key", "task_ko"})
+            self.assertEqual(questions["task_ko"], [{"article": "1", "query": "모델 열기"}])
+            self.assertEqual({path.name: path.read_bytes() for path in index.iterdir()}, before)
 
 
 class CheckDiffTests(unittest.TestCase):
@@ -130,6 +167,22 @@ class AnchorTests(unittest.TestCase):
 
 
 class LlmsTests(unittest.TestCase):
+    def test_benchmark_summary_uses_the_given_index_and_questions(self):
+        q = {"article": "1", "query": "절점"}
+        chunks = [{"id": "1", "source": "om", "heading": "절점", "endpoints": ["DB/NODE"],
+                   "articles": ["1"], "text": '"X"'}]
+        index = {"schema_version": 2, "endpoints": [{"endpoint": "DB/NODE",
+                 "articles": [{"id": "1", "status": "current", "variants": {}}]}]}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            (path / "eval_questions.json").write_text(
+                json.dumps({"endpoint": [q], "key": [{**q, "key": "X"}]}), encoding="utf-8")
+            (path / "eval_tasks_ko.json").write_text(json.dumps([q]), encoding="utf-8")
+            summary = build_llms.benchmark_summary(path, index, chunks)
+        self.assertIn("`endpoint` 100.0%, `key` 100.0%.", summary)
+        self.assertIn("`endpoint` 1/1, `key` 1/1 correct", summary)
+        self.assertNotIn("task_ko", summary)  # llms.txt reports the English sets only
+
     def test_llms_reports_index_figures_and_chapter_map(self):
         endpoints = [dict(endpoint="DESIGN/RC/KDS-41-20-2022/DCO", documented=True,
                           doc=["26_Design_RC_KDS41202022.md#1-dco"]),

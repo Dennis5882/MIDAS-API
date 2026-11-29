@@ -9,13 +9,12 @@ from urllib.parse import unquote
 
 from check_coverage import ARTICLE_URI_RE, TOC_ARTICLE_ID, VARIANT_RE, design_catalogs, parse_toc, plain_text
 from check_fields import article_keys
+from om_parse import COPY_TEXT, HTML_HEADING, SELECTORS
+from spec_source import example_blocks, variants as payload_variants
 
-SELECTORS = ("TABLE_TYPE", "CURRENT_MODE", "TEXT_TYPE", "DGNCODE")
 STATUS_ORDER = {"current": 0, "unlinked": 1, "legacy": 2}
 LEGACY_PAIRS = Path(__file__).with_name("legacy_pairs.json")
 METHODS_RE = re.compile(r"Active Methods\s*((?:(?:GET|POST|PUT|DELETE)\b\s*,?\s*)+)")
-HTML_HEADING = re.compile(r"<h[1-6]\b[^>]*>(.*?)</h[1-6]>", re.I | re.S)
-COPY_TEXT = re.compile(r'''data-copy-text=(["'])(.*?)\1''', re.S)
 
 
 def toc_links(articles, ko_body):
@@ -63,13 +62,21 @@ def variant_metadata(body, text):
     headings = list(HTML_HEADING.finditer(body))
     for i, heading in enumerate(headings):
         label = plain_text(heading[1]).strip().casefold()
-        if not (label.startswith("request example") or label == "json schema"):
+        if not (label.startswith("request example") or label in ("examples", "json schema")):
             continue
         end = headings[i + 1].start() if i + 1 < len(headings) else len(body)
         block = body[heading.end():end]
         if label.startswith("request example"):
             for key, value in VARIANT_RE.findall(plain_text(block)):
                 evidence[key, value].add("request_example")
+            continue
+        if label == "examples":
+            # Generic headings can also contain responses and prose. Read only request payloads.
+            for _, example, _ in example_blocks(block):
+                if isinstance(example, dict):
+                    for wrapper in ("Argument", "Assign"):
+                        for key, value in payload_variants(example.get(wrapper)):
+                            evidence[key, value].add("request_example")
             continue
         encoded = [unquote(html.unescape(value)) for _, value in COPY_TEXT.findall(block)]
         visible = plain_text(block)

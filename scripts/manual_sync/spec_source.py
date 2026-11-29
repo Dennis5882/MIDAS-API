@@ -6,8 +6,7 @@ import json
 import re
 from urllib.parse import unquote
 
-from index_articles import HTML_HEADING, COPY_TEXT, SELECTORS
-from om_parse import cell_text, spec_rows
+from om_parse import COPY_TEXT, HTML_HEADING, SELECTORS, cell_text, spec_rows
 
 COPY_BLOCK = re.compile(
     r'<(?P<tag>div|pre)\b(?P<attrs>[^>]*\bid\s*=\s*["\']copy[^"\']*["\'][^>]*|'

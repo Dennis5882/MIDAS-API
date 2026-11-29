@@ -1,0 +1,378 @@
+[
+ {
+  "chapter": 1,
+  "query": "기존 파일을 읽어 올 필요 없이 빈 프로젝트에서 모델링을 시작하려면?",
+  "article": "35994078198681",
+  "uri": "/DOC/NEW"
+ },
+ {
+  "chapter": 1,
+  "query": "저장해 둔 Civil NX 모델을 파일 경로로 다시 열고 싶어요.",
+  "article": "35994112560793",
+  "uri": "/DOC/OPEN"
+ },
+ {
+  "chapter": 1,
+  "query": "지정한 시공단계의 상태를 별도 모델 파일로 저장하려면?",
+  "article": "50707525717401",
+  "uri": "/DOC/STAGAS"
+ },
+ {
+  "chapter": 1,
+  "query": "받은 MCT 텍스트 모델을 Civil NX로 불러오려면?",
+  "article": "35994365225113",
+  "uri": "/DOC/IMPORTMXT"
+ },
+ {
+  "chapter": 1,
+  "query": "지금 작업 중인 모델을 지정한 폴더에 JSON 파일로 뽑을 수 있나요?",
+  "article": "35994422273305",
+  "uri": "/DOC/EXPORT"
+ },
+ {
+  "chapter": 2,
+  "query": "모델의 힘과 길이 단위를 kN하고 m로 바꾸려면 어떻게 해?",
+  "article": "35802155483801",
+  "uri": "/DB/UNIT"
+ },
+ {
+  "chapter": 3,
+  "query": "기울어진 지점에 맞춰 절점 로컬축을 세 점 좌표로 잡으려면 어떻게 해?",
+  "article": "35807178748569",
+  "uri": "/DB/SKEW"
+ },
+ {
+  "chapter": 4,
+  "query": "H형강 단면에서 단면적을 직접 입력하려면 어디에 넣어야 해?",
+  "article": "35839753881497",
+  "uri": "/DB/SECT"
+ },
+ {
+  "chapter": 5,
+  "query": "보 양쪽 끝의 휨 방향 회전 구속을 일부만 풀어 주려면 어디에 입력해?",
+  "article": "35947184258585",
+  "uri": "/DB/FRLS"
+ },
+ {
+  "chapter": 6,
+  "query": "이미 정의한 바닥하중을 외곽 절점으로 둘러싼 영역에 양방향으로 분배하고 싶어.",
+  "article": "35953653792665",
+  "uri": "/DB/FBLA"
+ },
+ {
+  "chapter": 7,
+  "query": "PSC 거더 여러 요소를 따라가는 텐던 선형을 3차원 좌표로 어떻게 넣어?",
+  "article": "35954555962137",
+  "uri": "/DB/TDNA"
+ },
+ {
+  "chapter": 8,
+  "query": "국내 교량 모델에 이동하중용 표준 설계트럭 DB-24를 넣으려면 어디에 입력해?",
+  "article": "35958302958745",
+  "uri": "/DB/MVHL"
+ },
+ {
+  "chapter": 9,
+  "query": "응답스펙트럼 해석에 쓸 주기별 가속도 값을 직접 넣으려면 어떻게 해?",
+  "article": "35963686253593",
+  "uri": "/DB/SPFC"
+ },
+ {
+  "chapter": 10,
+  "query": "교량 시공단계에서 거더 묶음을 활성화할 때 콘크리트 재령을 같이 지정하고 싶어.",
+  "article": "35987578396697",
+  "uri": "/DB/STAG"
+ },
+ {
+  "chapter": 11,
+  "query": "같은 양만큼 내려앉는 교각 지점들을 묶어 침하량을 한 번에 주려면 어떻게 해?",
+  "article": "35988516836633",
+  "uri": "/DB/SMPT"
+ },
+ {
+  "chapter": 12,
+  "query": "Hyper-S 시공단계 해석에서 크리프랑 건조수축을 둘 다 반영하려면 어떻게 해?",
+  "article": "57053813627673",
+  "uri": "/DB/STCT-M1"
+ },
+ {
+  "chapter": 12,
+  "query": "P-Δ 해석의 반복 횟수와 수렴 허용오차는 어디서 설정해?",
+  "article": "35989163268249",
+  "uri": "/DB/PDEL"
+ },
+ {
+  "chapter": 12,
+  "query": "좌굴 모드를 구할 때 하중계수 범위를 정해서 그 안에서만 찾을 수 있어?",
+  "article": "35989190592537",
+  "uri": "/DB/BUCK"
+ },
+ {
+  "chapter": 13,
+  "query": "강재 설계용 하중조합에서 하중 케이스마다 계수를 줘서 합산하고 싶어.",
+  "article": "35990929861913",
+  "uri": "/DB/LCOM-STEEL"
+ },
+ {
+  "chapter": 14,
+  "query": "Hyper-S 푸시오버에서 보나 기둥에 전단항복이 생기면 해석을 멈추도록 하려면?",
+  "article": "56511008007705",
+  "uri": "/DB/POGD-M1"
+ },
+ {
+  "chapter": 16,
+  "query": "해석 후 모델 화면을 가로·세로 픽셀 크기를 정해서 JPG로 남기려면?",
+  "article": "35996023805337",
+  "uri": "/VIEW/CAPTURE"
+ },
+ {
+  "chapter": 16,
+  "query": "시공단계 실변위에 캠버를 포함해 변형 형상을 화면에 띄우려면?",
+  "article": "35997589496089",
+  "uri": "/VIEW/RESULTGRAPHIC",
+  "selectors": {
+   "CURRENT_MODE": "DeformedShape"
+  }
+ },
+ {
+  "chapter": 16,
+  "query": "연직 처짐 분포를 색으로 보고 범례도 같이 띄우고 싶다.",
+  "article": "35997611572505",
+  "uri": "/VIEW/RESULTGRAPHIC",
+  "selectors": {
+   "CURRENT_MODE": "DisplacementContour"
+  }
+ },
+ {
+  "chapter": 16,
+  "query": "보의 휨모멘트를 솔리드 채움으로 그려서 부재력도를 한눈에 보고 싶다.",
+  "article": "35997754209817",
+  "uri": "/VIEW/RESULTGRAPHIC",
+  "selectors": {
+   "CURRENT_MODE": "BeamDiagrams"
+  }
+ },
+ {
+  "chapter": 16,
+  "query": "슬래브에 지정한 절단선을 따라 휨모멘트도를 그리고 최댓값과 최솟값만 표시하려면?",
+  "article": "36000934415257",
+  "uri": "/VIEW/RESULTGRAPHIC",
+  "selectors": {
+   "CURRENT_MODE": "PlateCuttingLineDiagram"
+  }
+ },
+ {
+  "chapter": 16,
+  "query": "고유진동 6차 모드의 XZ 방향 형상과 값을 화면에서 같이 확인하고 싶다.",
+  "article": "36005864558617",
+  "uri": "/VIEW/RESULTGRAPHIC",
+  "selectors": {
+   "CURRENT_MODE": "VibrationModeShapes"
+  }
+ },
+ {
+  "chapter": 17,
+  "query": "케이블 장력을 역산할 때 교량 절점의 처짐에 상한과 하한을 걸려면 어떻게 해?",
+  "article": "35991960319897",
+  "uri": "/DB/ULFC"
+ },
+ {
+  "chapter": 18,
+  "query": "일부 부재만 골라 부재별 자중을 표로 확인하고 싶다.",
+  "article": "36007474964249",
+  "uri": "/POST/TABLE",
+  "selectors": {
+   "TABLE_TYPE": "ELEMENTWEIGHT"
+  }
+ },
+ {
+  "chapter": 18,
+  "query": "X방향 절점 질량이 직접 입력한 질량, 하중에서 환산한 질량, 구조 질량으로 각각 얼마나 잡혔는지 보고 싶다.",
+  "article": "36007577052441",
+  "uri": "/POST/TABLE",
+  "selectors": {
+   "TABLE_TYPE": "MASS_SUMMARY_X"
+  }
+ },
+ {
+  "chapter": 19,
+  "query": "정적하중을 걸었을 때 보 양 끝의 전단력과 휨모멘트를 표로 뽑으려면?",
+  "article": "36011262919705",
+  "uri": "/POST/TABLE",
+  "selectors": {
+   "TABLE_TYPE": "BEAMFORCE"
+  }
+ },
+ {
+  "chapter": 19,
+  "query": "한 시공단계의 첫 스텝과 마지막 스텝에서 지정한 절점의 누적 변위를 전역 좌표 기준으로 뽑고 싶다.",
+  "article": "36009638400281",
+  "uri": "/POST/TABLE",
+  "selectors": {
+   "TABLE_TYPE": "DISPLACEMENTG"
+  }
+ },
+ {
+  "chapter": 19,
+  "query": "고정하중에 대한 지점별 전역 반력과 반력 합계를 표로 받고 싶다.",
+  "articles": [
+   "36009349748249",
+   "50694365571993"
+  ],
+  "uri": "/POST/TABLE",
+  "selectors": {
+   "TABLE_TYPE": "REACTIONG"
+  },
+  "note": "두 공식 글의 일반 해석 예제 모두 고정하중에 대한 전역 절점 반력과 하중별 합계를 함께 보여 준다."
+ },
+ {
+  "chapter": 20,
+  "query": "판요소의 로컬축 기준 부재력을 절점 평균으로 표에 뽑으려면?",
+  "article": "36012451576985",
+  "uri": "/POST/TABLE",
+  "selectors": {
+   "TABLE_TYPE": "PLATEFORCEL"
+  }
+ },
+ {
+  "chapter": 20,
+  "query": "특정 시공단계에서 텐던 그룹의 긴장력 손실을 크리프·건조수축과 릴랙세이션으로 나눠 보고 싶다.",
+  "article": "36018150905881",
+  "uri": "/POST/TABLE",
+  "selectors": {
+   "TABLE_TYPE": "TNDN_LOSS_FORCE"
+  }
+ },
+ {
+  "chapter": 21,
+  "query": "X·Y 방향 응답스펙트럼 결과를 함께 고려해 층간변위비가 허용값을 넘는지 층별로 확인하려면?",
+  "article": "49511531295257",
+  "uri": "/POST/TABLE",
+  "selectors": {
+   "TABLE_TYPE": "STORY_DRIFT_COMB"
+  }
+ },
+ {
+  "chapter": 21,
+  "query": "X방향 지진에서 층의 양 끝점 평균 층간변위와 최대 층간변위를 비교해 비틀림 비정형을 확인하려면?",
+  "article": "49512900149017",
+  "uri": "/POST/TABLE",
+  "selectors": {
+   "TABLE_TYPE": "TORSIONAL_IRREGULARITY_X"
+  }
+ },
+ {
+  "chapter": 22,
+  "query": "시간이력 해석에서 보 양 끝의 최대·최소 휨모멘트가 나온 시각도 표에 같이 뽑고 싶다.",
+  "article": "36020023438361",
+  "uri": "/POST/TABLE",
+  "selectors": {
+   "TABLE_TYPE": "THISBEAMFORCE"
+  }
+ },
+ {
+  "chapter": 22,
+  "query": "수화열 해석에서 지정한 시공 스텝의 절점 온도를 경과 시간과 함께 표로 받으려면?",
+  "article": "36020983264793",
+  "uri": "/POST/TABLE",
+  "selectors": {
+   "TABLE_TYPE": "HEAT_HYDR_TEMPERATURE"
+  }
+ },
+ {
+  "chapter": 25,
+  "query": "KDS 41 30 강재 검토에서 몇 개 부재만 골라 휨계수를 직접 넣으려면?",
+  "article": "57370057195545",
+  "uri": "/DESIGN/STEEL/KDS-41-30-2022/CBFT"
+ },
+ {
+  "chapter": 25,
+  "query": "KDS 41 30 강재 검토 보고서를 부재 번호를 골라 JPG로 저장하고 싶어요.",
+  "article": "57389577645209",
+  "uri": "/DESIGN/STEEL/KDS-41-30-2022/CODE-REPORT",
+  "selectors": {
+   "CURRENT_MODE": "Graphic"
+  }
+ },
+ {
+  "chapter": 26,
+  "query": "KDS 41 20에서 특정 RC 보의 설계 보고서를 이미지로 저장하려면?",
+  "article": "57427789377433",
+  "uri": "/DESIGN/RC/KDS-41-20-2022/BD-REPORT"
+ },
+ {
+  "chapter": 26,
+  "query": "KDS 41 20 RC 보의 양 끝과 중앙에서 스터럽 간격을 따로 지정하고 싶어요.",
+  "articles": [
+   "59236057502873",
+   "57871845685401",
+   "57871862778009"
+  ],
+  "uri": "/DESIGN/RC/KDS-41-20-2022/REBB",
+  "note": "공식 글 세 건의 요청 예제에 같은 세 구간의 전단철근 간격이 있다."
+ },
+ {
+  "chapter": 27,
+  "query": "SRC 기둥 단면을 수정할 때 주근 배치와 전단철근 간격을 같이 바꿀 수 있나요?",
+  "article": "59472022302617",
+  "uri": "/DESIGN/SRC/AIK-SRC2K/MCRD"
+ },
+ {
+  "chapter": 28,
+  "query": "AASHTO LRFD RC 교량 설계에서 기둥의 최대 철근비를 지정하려면 어디서 설정하나요?",
+  "articles": [
+   "64738173921177",
+   "64738260540953"
+  ],
+  "note": "질문에서 기준 연도를 지정하지 않았다. 2024년판과 2020년판이 별도 URI로 같은 기둥 최대 철근비 설정을 제공한다."
+ },
+ {
+  "chapter": 29,
+  "query": "AASHTO LRFD 2024 PSC 보 양쪽 끝의 접합면 종류와 접합면을 가로지르는 철근 면적은 어디에 입력하나요?",
+  "articles": [
+   "57945615379609",
+   "57945592046233"
+  ],
+  "uri": "/DESIGN/PSC/AASHTO-LRFD24/INFS",
+  "note": "현행 공식 글의 요청 예제와 같은 URI 구판 글의 Specifications에서 양단의 접합면 종류와 철근 면적 항목을 확인할 수 있다."
+ },
+ {
+  "chapter": 29,
+  "query": "AASHTO LRFD 2024 PSC 보의 사용하중 주응력을 볼 때 비틀림 전단응력을 빼고 표로 받고 싶어요.",
+  "article": "58336954415385",
+  "uri": "/DESIGN/PSC/AASHTO-LRFD24/TABLE",
+  "selectors": {
+   "TABLE_TYPE": "PSC_PRINCIPAL_SVC_E"
+  }
+ },
+ {
+  "chapter": 30,
+  "query": "LRFR 2019 PSC 거더 내하력 평가에서 진단재하시험으로 구한 양단 변형률을 어떻게 입력하나요?",
+  "article": "64738334701593",
+  "uri": "/RATING/PSC/AASHTO-LRFR19/DATR"
+ },
+ {
+  "chapter": 30,
+  "query": "LRFR 2019 PSC 거더 내하력 평가에서 휨 강도 한계상태의 최소 내하율과 발생 위치를 요약표로 보고 싶어요.",
+  "article": "64738380475929",
+  "uri": "/RATING/PSC/AASHTO-LRFR19/TABLE",
+  "selectors": {
+   "TABLE_TYPE": "PSC_RATING_STR_SUM_FLEX"
+  }
+ },
+ {
+  "chapter": 31,
+  "query": "KDS 24 14 21 RC 교량에서 판 요소를 보 설계 부재로 묶고 절점 평균으로 설정하려면?",
+  "article": "64738323461145",
+  "uri": "/DESIGN/RC/KDS-24-14-21-2021/RCPL"
+ },
+ {
+  "chapter": 32,
+  "query": "KDS 24 14 21 PSC 설계에서 시공단계별로 거더 단면의 압축·인장 응력 검토값을 표로 확인하려면?",
+  "article": "64738186026905",
+  "uri": "/DESIGN/PSC/KDS-24-14-21-2021/TABLE",
+  "selectors": {
+   "TABLE_TYPE": "PSC_STRESS_CS"
+  }
+ }
+]

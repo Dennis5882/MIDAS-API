@@ -32,6 +32,8 @@ Coverage: 860 official articles, 33 chapter files, 573 endpoints indexed (573 do
 
 A chunk's `articles` lists its attributed source IDs. Use the corresponding official article URL for citations. `candidate_articles` records unresolved matches. Some shared text has no article-level attribution.
 
+Offline benchmark (BM25 exact-source hit@5) · `endpoint` 91.0%, `key` 72.7%. URI lookup · `endpoint` 74/100, `key` 91/147 correct.
+
 ## Conventions in the chapters
 
 - Each endpoint section: Input URI → Active Methods → parameter table → JSON Schema / Response HEAD → Request / Response JSON → Python example.
