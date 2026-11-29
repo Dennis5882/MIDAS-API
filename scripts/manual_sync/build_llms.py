@@ -53,13 +53,20 @@ def benchmark_summary(index_dir, index, chunks):
         return None
     if not all((index_dir / name).is_file() for name in retrieval.QUESTION_FILES):
         return None
-    questions = retrieval.load_questions(index_dir, context_index=index)
-    # the official manual is English, so the entry point reports the English sets only
-    results = {kind: data for kind, data in retrieval.evaluate(chunks, questions, index)["sets"].items()
-               if kind in ("endpoint", "key")}
-    exact = ", ".join(f"`{kind}` {data['exact_hit']['5']:.1%}" for kind, data in results.items())
-    lookup = ", ".join(f"`{kind}` {data['lookup']['correct']}/{data['lookup']['n']}"
-                       for kind, data in results.items())
+    try:
+        questions = retrieval.load_questions(index_dir, context_index=index)
+        sets = retrieval.evaluate(chunks, questions, index)["sets"]
+        # the official manual is English, so the entry point reports the English sets only
+        results = {kind: data for kind, data in sets.items()
+                   if kind in ("endpoint", "key") and data["n"] and data["lookup"]}
+        if not results:
+            return None
+        exact = ", ".join(f"`{kind}` {data['exact_hit']['5']:.1%}" for kind, data in results.items())
+        lookup = ", ".join(f"`{kind}` {data['lookup']['correct']}/{data['lookup']['n']}"
+                           for kind, data in results.items())
+    except Exception as error:  # a bad evaluation file must not stop the index build
+        print(f"llms.txt: benchmark skipped ({type(error).__name__}: {error})", file=sys.stderr)
+        return None
     return f"Offline benchmark (BM25 exact-source hit@5) · {exact}. URI lookup · {lookup} correct."
 
 

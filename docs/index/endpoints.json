@@ -40770,8 +40770,7 @@
      "updated_at": "2026-08-06T04:56:08Z",
      "variants": {
       "DGNCODE": [
-       "KDS 41 20 : 2022",
-       "KDS 41 20 : 2022 "
+       "KDS 41 20 : 2022"
       ]
      },
      "variant_evidence": {
@@ -40779,13 +40778,8 @@
        {
         "value": "KDS 41 20 : 2022",
         "sources": [
-         "schema"
-        ]
-       },
-       {
-        "value": "KDS 41 20 : 2022 ",
-        "sources": [
          "request_example",
+         "schema",
          "source_text"
         ]
        }
@@ -50295,8 +50289,7 @@
      "updated_at": "2026-09-29T09:07:44Z",
      "variants": {
       "DGNCODE": [
-       "KDS 41 30 : 2022",
-       "KDS 41 30 : 2022 "
+       "KDS 41 30 : 2022"
       ]
      },
      "variant_evidence": {
@@ -50304,13 +50297,8 @@
        {
         "value": "KDS 41 30 : 2022",
         "sources": [
-         "schema"
-        ]
-       },
-       {
-        "value": "KDS 41 30 : 2022 ",
-        "sources": [
          "request_example",
+         "schema",
          "source_text"
         ]
        }
@@ -50857,8 +50845,7 @@
      "updated_at": "2026-06-29T00:43:02Z",
      "variants": {
       "DGNCODE": [
-       "KDS 41 30 : 2022",
-       "KDS 41 30 : 2022 "
+       "KDS 41 30 : 2022"
       ]
      },
      "variant_evidence": {
@@ -50866,13 +50853,8 @@
        {
         "value": "KDS 41 30 : 2022",
         "sources": [
-         "schema"
-        ]
-       },
-       {
-        "value": "KDS 41 30 : 2022 ",
-        "sources": [
          "request_example",
+         "schema",
          "source_text"
         ]
        }
@@ -53782,20 +53764,13 @@
      "updated_at": "2026-07-30T06:53:11Z",
      "variants": {
       "DGNCODE": [
-       "KDS 41 20 : 2022",
-       "KDS 41 20 : 2022 "
+       "KDS 41 20 : 2022"
       ]
      },
      "variant_evidence": {
       "DGNCODE": [
        {
         "value": "KDS 41 20 : 2022",
-        "sources": [
-         "schema"
-        ]
-       },
-       {
-        "value": "KDS 41 20 : 2022 ",
         "sources": [
          "request_example",
          "schema",
@@ -53994,23 +53969,14 @@
      "variants": {
       "DGNCODE": [
        "KDS 41 20 : 2022",
-       "KDS 41 20 : 2022 ",
        "KDS 41 30 : 2022",
-       "KDS 41 30 : 2022 ",
-       "KDS 41 SRC : 2022",
-       "KDS 41 SRC : 2022 "
+       "KDS 41 SRC : 2022"
       ]
      },
      "variant_evidence": {
       "DGNCODE": [
        {
         "value": "KDS 41 20 : 2022",
-        "sources": [
-         "schema"
-        ]
-       },
-       {
-        "value": "KDS 41 20 : 2022 ",
         "sources": [
          "request_example",
          "schema",
@@ -54024,19 +53990,7 @@
         ]
        },
        {
-        "value": "KDS 41 30 : 2022 ",
-        "sources": [
-         "schema"
-        ]
-       },
-       {
         "value": "KDS 41 SRC : 2022",
-        "sources": [
-         "schema"
-        ]
-       },
-       {
-        "value": "KDS 41 SRC : 2022 ",
         "sources": [
          "schema"
         ]
@@ -54239,20 +54193,13 @@
      "updated_at": "2026-07-30T07:03:51Z",
      "variants": {
       "DGNCODE": [
-       "KDS 41 SRC : 2022",
-       "KDS 41 SRC : 2022 "
+       "KDS 41 SRC : 2022"
       ]
      },
      "variant_evidence": {
       "DGNCODE": [
        {
         "value": "KDS 41 SRC : 2022",
-        "sources": [
-         "schema"
-        ]
-       },
-       {
-        "value": "KDS 41 SRC : 2022 ",
         "sources": [
          "request_example",
          "schema",
@@ -54385,20 +54332,13 @@
      "updated_at": "2026-07-30T06:58:24Z",
      "variants": {
       "DGNCODE": [
-       "KDS 41 30 : 2022",
-       "KDS 41 30 : 2022 "
+       "KDS 41 30 : 2022"
       ]
      },
      "variant_evidence": {
       "DGNCODE": [
        {
         "value": "KDS 41 30 : 2022",
-        "sources": [
-         "schema"
-        ]
-       },
-       {
-        "value": "KDS 41 30 : 2022 ",
         "sources": [
          "request_example",
          "schema",

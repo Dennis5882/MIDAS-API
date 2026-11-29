@@ -185,6 +185,28 @@ class PerArticleIndexTests(unittest.TestCase):
         ])
         self.assertEqual(evidence["DGNCODE"], [{"value": "KCI", "sources": ["request_example", "source_text"]}])
 
+    def test_selector_values_are_trimmed_and_empty_values_dropped(self):
+        body = ('<h3>Examples</h3><pre>{"Assign": {"1": {"DGNCODE": "KDS 41 20 : 2022 "}, '
+                '"2": {"TABLE_TYPE": "  "}}}</pre>')
+        variants, _ = build_index.ia.variant_metadata(body, coverage.plain_text(body))
+        self.assertEqual(variants, {"DGNCODE": ["KDS 41 20 : 2022"]})
+        article = dict(id="1", status="current", methods=[], keys=[], locations=[],
+                       variants=variants, variant_evidence={})
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            (path / "endpoints.json").write_text(json.dumps(
+                {"endpoints": [dict(endpoint="DESIGN/RC/DRC", articles=[article])]}), encoding="utf-8")
+            (path / "chunks.jsonl").write_text("", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = lookup.main(["/design/rc/drc", "--dgncode", "KDS 41 20 : 2022 ", "--json"],
+                                   index_dir=path)
+        self.assertEqual(code, 0)
+
+    def test_spec_source_normalises_selector_values_like_the_index(self):
+        from spec_source import variants
+        payload = {"Assign": {"1": {"DGNCODE": "KDS 41 20 : 2022 ", "TABLE_TYPE": " "}}}
+        self.assertEqual(variants(payload), {("DGNCODE", "KDS 41 20 : 2022")})
+
     def test_git_bash_path_conversion_is_undone(self):
         self.assertEqual(lookup.normalized_uri("C:/Program Files/Git/post/TABLE"), "POST/TABLE")
         self.assertEqual(lookup.normalized_uri("/db/node"), "DB/NODE")

@@ -139,8 +139,10 @@ def main(argv=None, *, index_dir=INDEX):
     parser.add_argument("--article-id", type=article_id, help="numeric Zendesk article ID")
     parser.add_argument("--json", action="store_true", help="emit machine-readable results")
     args = parser.parse_args(argv)
-    selectors = {(key, value) for key in SELECTORS if (value := getattr(args, key.lower())) is not None}
-    if any(not value.strip() for _, value in selectors):
+    # the index stores selector values with whitespace collapsed, so normalise the input the same way
+    selectors = {(key, " ".join(value.split())) for key in SELECTORS
+                 if (value := getattr(args, key.lower())) is not None}
+    if any(not value for _, value in selectors):
         parser.error("selector values must be non-empty")
     index = json.loads((index_dir / "endpoints.json").read_text(encoding="utf-8"))
     code, result = lookup(index, args.uri, selectors, args.article_id)

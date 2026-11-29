@@ -45,8 +45,9 @@ def objects(value, path=()):
 
 
 def variants(value):
-    return {(key, obj[key]) for _, obj in objects(value) for key in SELECTORS
-            if isinstance(obj.get(key), str)}
+    # same whitespace normalisation as the index (index_articles.variant_metadata)
+    return {(key, text) for _, obj in objects(value) for key in SELECTORS
+            if isinstance(obj.get(key), str) and (text := " ".join(obj[key].split()))}
 
 
 def example_blocks(block):

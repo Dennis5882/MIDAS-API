@@ -57,8 +57,15 @@ def schema_selectors(node):
 
 def variant_metadata(body, text):
     evidence = defaultdict(set)
+
+    def add(key, value, source):
+        # official text often carries a trailing space ("KDS 41 20 : 2022 "); empty values select nothing
+        value = " ".join(value.split())
+        if value:
+            evidence[key, value].add(source)
+
     for key, value in VARIANT_RE.findall(text):
-        evidence[key, value].add("source_text")
+        add(key, value, "source_text")
     headings = list(HTML_HEADING.finditer(body))
     for i, heading in enumerate(headings):
         label = plain_text(heading[1]).strip().casefold()
@@ -68,7 +75,7 @@ def variant_metadata(body, text):
         block = body[heading.end():end]
         if label.startswith("request example"):
             for key, value in VARIANT_RE.findall(plain_text(block)):
-                evidence[key, value].add("request_example")
+                add(key, value, "request_example")
             continue
         if label == "examples":
             # Generic headings can also contain responses and prose. Read only request payloads.
@@ -76,7 +83,7 @@ def variant_metadata(body, text):
                 if isinstance(example, dict):
                     for wrapper in ("Argument", "Assign"):
                         for key, value in payload_variants(example.get(wrapper)):
-                            evidence[key, value].add("request_example")
+                            add(key, value, "request_example")
             continue
         encoded = [unquote(html.unescape(value)) for _, value in COPY_TEXT.findall(block)]
         visible = plain_text(block)
@@ -86,7 +93,7 @@ def variant_metadata(body, text):
             except ValueError:
                 continue
             for key, value in schema_selectors(schema):
-                evidence[key, value].add("schema")
+                add(key, value, "schema")
     variants = defaultdict(list)
     for (key, value), sources in sorted(evidence.items()):
         if value.casefold() != "string":

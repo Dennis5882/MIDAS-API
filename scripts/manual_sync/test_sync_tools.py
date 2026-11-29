@@ -183,6 +183,27 @@ class LlmsTests(unittest.TestCase):
         self.assertIn("`endpoint` 1/1, `key` 1/1 correct", summary)
         self.assertNotIn("task_ko", summary)  # llms.txt reports the English sets only
 
+    def test_benchmark_summary_survives_empty_or_malformed_question_sets(self):
+        q = {"article": "1", "query": "절점"}
+        chunks = [{"id": "1", "source": "om", "heading": "절점", "endpoints": ["DB/NODE"],
+                   "articles": ["1"], "text": '"X"'}]
+        index = {"schema_version": 2, "endpoints": [{"endpoint": "DB/NODE",
+                 "articles": [{"id": "1", "status": "current", "variants": {}}]}]}
+        cases = [({"endpoint": [q], "key": []}, [q], "`endpoint` 100.0%. URI lookup · `endpoint` 1/1 correct."),
+                 ({"endpoint": [], "key": []}, [q], None),
+                 ({"endpoint": [q], "key": []}, [{"article": "1", "querry": "typo"}], None)]
+        for fixed, tasks, expected in cases:
+            with self.subTest(fixed=fixed, tasks=tasks), tempfile.TemporaryDirectory() as folder:
+                path = Path(folder)
+                (path / "eval_questions.json").write_text(json.dumps(fixed), encoding="utf-8")
+                (path / "eval_tasks_ko.json").write_text(json.dumps(tasks), encoding="utf-8")
+                with contextlib.redirect_stderr(io.StringIO()):
+                    summary = build_llms.benchmark_summary(path, index, chunks)
+                if expected is None:
+                    self.assertIsNone(summary)
+                else:
+                    self.assertTrue(summary.endswith(expected), summary)
+
     def test_llms_reports_index_figures_and_chapter_map(self):
         endpoints = [dict(endpoint="DESIGN/RC/KDS-41-20-2022/DCO", documented=True,
                           doc=["26_Design_RC_KDS41202022.md#1-dco"]),

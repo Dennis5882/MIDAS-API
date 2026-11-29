@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 import sys
+from urllib.parse import unquote
 
 REPO_ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 TARGET_DIRS = [
@@ -76,9 +77,11 @@ def heading_anchors(path, _cache={}):
 def tracked_markdown():
     """Markdown files in git (local-only folders are not checked); every .md on disk without git."""
     try:
-        out = subprocess.run(["git", "ls-files", "*.md"], cwd=REPO_ROOT, capture_output=True,
-                             text=True, check=True).stdout.split()
-        return [os.path.join(REPO_ROOT, p) for p in out]
+        out = subprocess.run(["git", "ls-files", "-z", "*.md"], cwd=REPO_ROOT, capture_output=True,
+                             text=True, encoding="utf-8", check=True).stdout.split("\0")
+        # a file moved or deleted in the working tree is still listed until the change is staged
+        paths = [os.path.join(REPO_ROOT, p) for p in out if p]
+        return [p for p in paths if os.path.isfile(p)]
     except (OSError, subprocess.CalledProcessError):
         return glob.glob(os.path.join(REPO_ROOT, "**", "*.md"), recursive=True)
 
@@ -88,10 +91,13 @@ def broken_links():
     given, the heading too. validate_file() only sees links inside one file."""
     bad = []
     for path in tracked_markdown():
-        for target in re.findall(r"\]\(([^)\s]+)\)", open(path, encoding="utf-8").read()):
+        with open(path, encoding="utf-8") as f:
+            # links inside code blocks and inline code are examples, not links
+            text = re.sub(r"`[^`\n]*`", "", re.sub(r"```.*?```|~~~.*?~~~", "", f.read(), flags=re.S))
+        for target in re.findall(r"\]\(([^)\s]+)\)", text):
             if re.match(r"[a-z]+:", target) or target.startswith("#"):
                 continue
-            file_part, _, anchor = target.partition("#")
+            file_part, _, anchor = unquote(target).partition("#")
             dest = os.path.normpath(os.path.join(os.path.dirname(path), file_part))
             if not os.path.exists(dest):
                 bad.append((os.path.relpath(path, REPO_ROOT), target, "missing file"))
