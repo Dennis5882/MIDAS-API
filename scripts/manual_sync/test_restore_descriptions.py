@@ -166,6 +166,21 @@ class RestoreSafetyTests(unittest.TestCase):
             self.assertEqual(source.read_bytes(), b"unchanged\r\n")
             self.assertTrue(report.read_text(encoding="utf-8").startswith("Previous descriptions\n"))
 
+    def test_dry_run_without_report_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "docs/manual/13_test.md"
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b"unchanged\r\n")
+            default = root / "work_orders/report.md"
+            with patch.object(rd, "ROOT", root), patch.object(rd, "DEFAULT_REPORT", default), \
+                 patch.object(rd, "analyze", return_value=([], {source: ("unchanged\n", "new\n", True)})), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                rd.main(["--file", source.name, "--dry-run"], articles={})
+            self.assertEqual(source.read_bytes(), b"unchanged\r\n")
+            self.assertFalse(default.exists())
+            self.assertFalse(default.parent.exists())
+
     def test_duplicate_key_needs_unique_number(self):
         rows = {"a": [spec(no="1"), spec(no="2")]}
         self.assertEqual(rd.pair(["NAME"], "2", {"a"}, rows)[1][0][1]["no"], "2")

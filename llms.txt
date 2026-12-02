@@ -26,7 +26,7 @@ Coverage: 870 official articles, 33 chapter files, 578 endpoints indexed (578 do
 
 | `source` of a chunk | Count | Meaning |
 | --- | ---: | --- |
-| `om` | 1,608 | Official manual content organised per endpoint. Parameter descriptions are the official text (some separate tables in chapters 09, 10 and 27 still carry older translations). May include `⚠️` notes. |
+| `om` | 1,608 | Official manual content organised per endpoint. Parameter descriptions are the official text; a few tables not yet restored may still carry older Korean translations. May include `⚠️` notes. |
 | `om-verbatim` | 126 | "OM 원문 추가 필드" blocks: official Specifications rows copied verbatim. |
 | `repo-example` | 770 | Python examples written by this repository. **Not official; do not cite as evidence.** |
 

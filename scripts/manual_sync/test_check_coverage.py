@@ -121,6 +121,15 @@ class CoverageTests(unittest.TestCase):
                                                {uri: {source["file"]}}, source["text"])
         self.assertEqual([finding["key"] for finding in findings], ["901"])
 
+    def test_new_article_on_an_existing_uri_is_reported_until_linked(self):
+        articles = {"900": {"body": official("DB/SWIND", "TABLE_TYPE", "X"), "title": "New code"},
+                    "901": {"body": official("DB/SWIND", "TABLE_TYPE", "Y"), "title": "Linked code"},
+                    "902": {"body": official("POST/TABLE", "TABLE_TYPE", "Z"), "title": "Shared"}}
+        sections = {"DB/SWIND": {"06_test.md"}, "POST/TABLE": {"19_test.md"}}
+        docs_text = "## /db/SWIND\n[Linked](https://support.midasuser.com/hc/en-us/articles/901)\n"
+        found = coverage.check_unlinked(articles, sections, docs_text)
+        self.assertEqual(found, [{"key": "900", "title": "New code", "uris": ["DB/SWIND"]}])
+
     def test_legacy_design_force_alias_is_specific_to_its_table_type(self):
         design = "DESIGN/RC/KDS-41-20-2022/TABLE"
         legacy = section("## Beam Forces", design, '"TABLE_TYPE": "BEAMDESIGNFORCES"')

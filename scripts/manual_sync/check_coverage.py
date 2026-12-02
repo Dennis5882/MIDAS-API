@@ -167,6 +167,27 @@ def check_articles(articles, sections, docs_text):
     return missing
 
 
+def check_unlinked(articles, sections, docs_text):
+    """Articles whose own (non-shared) URI has a section, but which no document links or maps.
+
+    check_articles() counts such an article as documented through its URI. That misses a new
+    article that only adds a variant to an existing URI (e.g. a new code for /db/SWIND), and the
+    index then has no document location for it. check_fields.py still compares its keys.
+    """
+    with open(ARTICLE_MAP_PATH, encoding="utf-8") as f:
+        mapped = set(re.findall(r'"article_id":\s*"(\d+)"', f.read()))
+    linked = set(re.findall(r"/articles/(\d+)", docs_text))
+    found = []
+    for aid, article in sorted(articles.items()):
+        if aid == TOC_ARTICLE_ID or aid in mapped or aid in linked:
+            continue
+        uris = sorted({u.upper() for u in ARTICLE_URI_RE.findall(plain_text(article.get("body")))})
+        covered = [u for u in uris if u in sections and not shared_uri(u)]
+        if covered:
+            found.append({"key": aid, "title": article["title"], "uris": covered})
+    return found
+
+
 def check_toc(articles, sections, catalogs=None):
     toc = parse_toc(articles[TOC_ARTICLE_ID]["body"])
     catalog_rows = [(ep, ids, aid) for aid, rows in (catalogs or {}).items()
@@ -226,6 +247,7 @@ def main():
     toc_count, toc_only, docs_only, mismatch = check_toc(articles, sections, catalogs)
     findings = {
         "article_without_section": check_articles(articles, sections, docs_text),
+        "article_unlinked": check_unlinked(articles, sections, docs_text),
         "toc_only": toc_only,
         "docs_only": docs_only,
         "toc_uri_mismatch": mismatch,
@@ -245,7 +267,8 @@ def main():
         by_article = [i for i in items if name == "toc_only" and i.get("catalogs")
                       and i["articles"] and set(i["articles"]) <= reported_articles]
         new = [i for i in items if i["key"] not in known and i not in by_article]
-        active_exceptions = set(known) & articles.keys() if name == "article_without_section" else set(known)
+        per_article = name in ("article_without_section", "article_unlinked")
+        active_exceptions = set(known) & articles.keys() if per_article else set(known)
         stale = sorted(active_exceptions - {i["key"] for i in items})
         unreviewed += len(new)
         print(f"\n[{name}] total {len(items)}, reviewed {sum(i['key'] in known for i in items)}, NEW {len(new)}")

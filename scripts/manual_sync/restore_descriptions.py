@@ -430,7 +430,9 @@ def main(argv=None, articles=None):
     language = parser.add_mutually_exclusive_group()
     language.add_argument("--korean-only", action="store_true", help="process only rows with Hangul descriptions")
     language.add_argument("--english", action="store_true", help="process only rows without Hangul descriptions")
-    parser.add_argument("--report", type=Path, default=DEFAULT_REPORT, help="append-only Markdown report path")
+    parser.add_argument("--report", type=Path, default=None,
+                        help="append-only Markdown report path (default: the work-order report when applying; "
+                             "a dry run writes a report only when this is given)")
     args = parser.parse_args(argv)
     docs = ROOT / "docs/manual"
     files = sorted(docs.glob("[0-9]*.md"))
@@ -438,17 +440,19 @@ def main(argv=None, articles=None):
         files = [p for p in files if p.name == args.file]
         if not files:
             parser.error("--file must name an existing numbered docs/manual chapter")
-    report = args.report.resolve()
-    if report == Path(__file__).resolve() or report.is_relative_to(ROOT / "docs") or report in files:
+    # a dry run is read-only unless a report path is asked for explicitly
+    report = None if args.dry_run and args.report is None else (args.report or DEFAULT_REPORT).resolve()
+    if report and (report == Path(__file__).resolve() or report.is_relative_to(ROOT / "docs") or report in files):
         parser.error("--report must not overwrite source documents")
     if articles is None:
         articles = fetch_bodies()  # once per run; finish fetching before any writes
     records, outputs = analyze(articles, files, english_only=args.english,
                                korean_only=args.korean_only or not (args.dry_run or args.english))
-    report.parent.mkdir(parents=True, exist_ok=True)
-    separator = "\n---\n\n" if report.exists() and report.stat().st_size else ""
-    with report.open("a", encoding="utf-8", newline="\n") as stream:
-        stream.write(separator + make_report(records, args.dry_run))
+    if report:
+        report.parent.mkdir(parents=True, exist_ok=True)
+        separator = "\n---\n\n" if report.exists() and report.stat().st_size else ""
+        with report.open("a", encoding="utf-8", newline="\n") as stream:
+            stream.write(separator + make_report(records, args.dry_run))
     if not args.dry_run:
         for path, (before, after, crlf) in outputs.items():
             if before != after:
@@ -457,7 +461,7 @@ def main(argv=None, articles=None):
     print(dict(collections.Counter(r["status"] for r in records)))
     english = collections.Counter(r["status"] for r in records if not r["korean"])
     print(f"English changes: {english['변경']} + held source changes: {english[HOLD_STATUSES[1]]}")
-    print(f"report: {report}")
+    print(f"report: {report}" if report else "report: not written (dry run; pass --report to save one)")
     return records
 
 

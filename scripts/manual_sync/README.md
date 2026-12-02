@@ -85,7 +85,8 @@ python -X utf8 restore_descriptions.py --file 02_DB_Project_Structure.md --dry-r
 ```
 
 `restore_descriptions.py --dry-run`은 따옴표로 묶인 Key가 있는 6열 파라미터 표를 대조하고
-결과를 보고서에 덧붙입니다. 차이가 보이면 공식 글을 확인해 원문 변경과 기존 편집을 구분합니다.
+결과를 화면에 요약합니다. 보고서는 `--report`를 지정했을 때만 그 파일에 덧붙입니다(적용 실행은
+`--report`가 없으면 기본 작업 보고서에 기록). 차이가 보이면 공식 글을 확인해 원문 변경과 기존 편집을 구분합니다.
 정기 점검에서 확인할 수치는 영어 행의 `변경` + `보류 — 원문 변경`입니다.
 등록된 행의 공식 설명이나 필수 값이 [description_holds.json](description_holds.json)에 기록된 값과
 달라지면 `보류 — 원문 변경`으로 표시됩니다. 보류 목록에는 범위·단위와 필수 조건을 보존한 사유도 있습니다.

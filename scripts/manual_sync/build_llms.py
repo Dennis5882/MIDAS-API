@@ -119,7 +119,7 @@ def render(rows, index_text, endpoints, chunks, benchmark=None):
         "",
         "| `source` of a chunk | Count | Meaning |",
         "| --- | ---: | --- |",
-        f"| `om` | {sources['om']:,} | Official manual content organised per endpoint. Parameter descriptions are the official text (some separate tables in chapters 09, 10 and 27 still carry older translations). May include `⚠️` notes. |",
+        f"| `om` | {sources['om']:,} | Official manual content organised per endpoint. Parameter descriptions are the official text; a few tables not yet restored may still carry older Korean translations. May include `⚠️` notes. |",
         f"| `om-verbatim` | {sources['om-verbatim']:,} | \"OM 원문 추가 필드\" blocks: official Specifications rows copied verbatim. |",
         f"| `repo-example` | {sources['repo-example']:,} | Python examples written by this repository. **Not official; do not cite as evidence.** |",
         "",

@@ -6267,15 +6267,15 @@
      "status": "current",
      "locations": [
       {
-       "ref": "22_POST_TH_HY_Pushover.md#그룹-e-수화열-해석-결과-그래프-db-dbhhnd",
-       "kind": "section",
+       "ref": "22_POST_TH_HY_Pushover.md#e-1-heat-of-hydration-result-graph--dbhhnd",
+       "kind": "supplement",
        "chunk_ids": [
         "22_POST_TH_HY_Pushover:그룹-e-수화열-해석-결과-그래프-db-dbhhnd:0"
        ]
       }
      ],
      "doc": [
-      "22_POST_TH_HY_Pushover.md#그룹-e-수화열-해석-결과-그래프-db-dbhhnd"
+      "22_POST_TH_HY_Pushover.md#e-1-heat-of-hydration-result-graph--dbhhnd"
      ]
     }
    ],
@@ -6288,7 +6288,7 @@
     "TYPE"
    ],
    "doc": [
-    "22_POST_TH_HY_Pushover.md#그룹-e-수화열-해석-결과-그래프-db-dbhhnd"
+    "22_POST_TH_HY_Pushover.md#e-1-heat-of-hydration-result-graph--dbhhnd"
    ],
    "key_count": 6,
    "documented": true,

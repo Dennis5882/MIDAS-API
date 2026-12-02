@@ -2695,6 +2695,7 @@ requests.delete(f"{BASE_URL}/db/THRS/3", headers=HEADERS)
 ### E-1. Heat of Hydration Result Graph – `db/HHND`
 
 > **기능:** 수화열 해석 결과 그래프로 추출할 대상(절점 또는 요소)과 응력 성분을 정의합니다.
+> **원문:** [Heat of Hydaration Result Graph ↗](https://support.midasuser.com/hc/en-us/articles/35992577650841)
 >
 > ⚠️ 2026-11-26 확인 (article id `35992577650841`, en-us·ko 본문 동일):
 > 공식 아티클 제목과 예제 이름은 "Heat of **Hydaration** Result Graph"로 되어 있으며(Hydration의
