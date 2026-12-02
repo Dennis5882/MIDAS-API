@@ -6,6 +6,7 @@
 
 교량 프리스트레스트 콘크리트(PSC) 설계 설정, 설계 수행, 결과 표 및 Excel 보고서를 다룹니다.
 공통 URI 접두사는 `{base url}/DESIGN/PSC/AASHTO-LRFD24/<CODE>`입니다.
+기준 선택에는 `{base url}/DESIGN/PSC/DSPSC`를 사용합니다([32장](./32_Design_PSC_KDS241421.md)과 같은 URI이며 `DGNCODE` 값으로 기준을 구분합니다).
 고유 URI **19개**를 다룹니다. 결과 표는 `TABLE_TYPE`으로 구분하며, 전체 목록은 **29개 절**입니다.
 영문 엔드포인트 글 30건과 이전 한국어 글 10건의 표와 Schema를 출처별로 제공합니다. 별도의 재료 부속 글 두 건은 `MATD` 절에 포함했습니다.
 
@@ -54,8 +55,11 @@
 ### Input URI
 
 ```
-{base url}/DESIGN/PSC/AASHTO-LRFD24/DSPSC
+{base url}/DESIGN/PSC/DSPSC
 ```
+
+> ⚠️ 2026-11-30 공식 개정으로 Input URI와 글 제목에서 `AASHTO-LRFD24` 접두사가 빠지고
+> `DESIGN/PSC/DSPSC`로 바뀌었습니다. 공식 하위 목차의 Design Code 행도 같은 URI를 가리킵니다.
 
 ### Active Methods
 
@@ -156,7 +160,7 @@ import requests
 
 BASE_URL = "https://moa-engineers.midasit.com:443/civil"
 HEADERS = {"MAPI-Key": "<발급된 키>", "Content-Type": "application/json"}
-URI = f"{BASE_URL}/DESIGN/PSC/AASHTO-LRFD24/DSPSC"
+URI = f"{BASE_URL}/DESIGN/PSC/DSPSC"
 
 payload = json.loads(r'''
 {
@@ -179,6 +183,9 @@ print(response.json())
 **원문 Active Methods** `POST` · `GET` · `PUT` · `DELETE`
 
 > ⚠️ 메서드는 영문 글에서 GET · PUT · DELETE, 이 글에서 POST · GET · PUT · DELETE입니다. 영문 Schema의 Assign은 ID "1"을 쓰고 이 글은 숫자로 된 ID를 허용하는 패턴을 제시합니다.
+>
+> ⚠️ 이 이전 한국어 글은 2026-12-02 확인 시점에도 Input URI를 개정 전 경로(`AASHTO-LRFD24` 접두사가 붙은
+> DSPSC)로 적고 있습니다. 영문 글은 2026-11-30부터 `DESIGN/PSC/DSPSC`입니다.
 
 **Keyed Object Entry**
 

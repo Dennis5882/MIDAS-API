@@ -1,27 +1,27 @@
 # MIDAS NX Open API — JSON Manual Index
 
 > **출처:** [MIDAS API Online Manual](https://support.midasuser.com/hc/ko/articles/33016922742937-MIDAS-API-Online-Manual)  
-> **최초 생성:** 2024.05.28 · **공식 목차 최종 갱신:** 2026.11.26 · **이 파일 동기화:** 2026-11-27\
+> **최초 생성:** 2024.05.28 · **공식 목차 최종 갱신:** 2026.11.30 · **이 파일 동기화:** 2026-12-02\
 > **대상 제품:** MIDAS Civil NX · MIDAS Gen NX
 
 ---
 
 ## 목차 구조
 
-공식 글 860건(en-us 790 + ko 전용 70)을 기준으로 관리하는 참조 챕터는 33개입니다.
+공식 글 870건(en-us 800 + ko 전용 70)을 기준으로 관리하는 참조 챕터는 33개입니다.
 
 | 파일 | 섹션 | 설명 |
 |------|------|------|
 | [01_DOC.md](./01_DOC.md) | DOC | 문서 생성·열기·저장·닫기·해석 실행 (11개) |
 | [02_DB_Project_Structure.md](./02_DB_Project_Structure.md) | DB – Project / Structure | 프로젝트 정보·단위·구조타입·그룹·층 데이터 (15개) |
 | [03_DB_Node_Element.md](./03_DB_Node_Element.md) | DB – Node / Element | 노드·요소·로컬축·도메인 (6개) |
-| [04_DB_Properties.md](./04_DB_Properties.md) | DB – Properties | 재료·단면·두께·힌지·섬유단면 (34개) |
+| [04_DB_Properties.md](./04_DB_Properties.md) | DB – Properties | 재료·단면·두께·힌지·섬유단면 (35개) |
 | [05_DB_Boundary.md](./05_DB_Boundary.md) | DB – Boundary | 지지·스프링·링크·해제·내진장치 (24개) |
 | [06_DB_Static_Loads.md](./06_DB_Static_Loads.md) | DB – Static Loads | 정적하중케이스·자중·보하중·바닥하중·풍하중·지진하중 (21개) |
 | [07_DB_Temperature_Prestress.md](./07_DB_Temperature_Prestress.md) | DB – Temperature / Prestress | 온도·텐던·PS 하중 (12개) |
-| [08_DB_Moving_Loads.md](./08_DB_Moving_Loads.md) | DB – Moving Loads | 이동하중 (교량 전용, 28개) |
+| [08_DB_Moving_Loads.md](./08_DB_Moving_Loads.md) | DB – Moving Loads | 이동하중 (교량 전용, 31개) |
 | [09_DB_Dynamic_Loads.md](./09_DB_Dynamic_Loads.md) | DB – Dynamic Loads | 응답스펙트럼·시간이력 (12개) |
-| [10_DB_Construction_Stage.md](./10_DB_Construction_Stage.md) | DB – Construction Stage / Hydration | 시공단계·수화열 (14개) |
+| [10_DB_Construction_Stage.md](./10_DB_Construction_Stage.md) | DB – Construction Stage / Hydration | 시공단계·수화열 (15개) |
 | [11_DB_Settlement_Misc_Loads.md](./11_DB_Settlement_Misc_Loads.md) | DB – Settlement / Misc Loads | 침하·파도·비선형 초기하중·격자 해석 하중 등 (10개) |
 | [12_DB_Analysis_Control.md](./12_DB_Analysis_Control.md) | DB – Analysis Control | 해석 제어 데이터 (21개) |
 | [13_DB_Load_Combinations.md](./13_DB_Load_Combinations.md) | DB – Load Combinations / Results | 하중조합·결과 설정 (8개) |
@@ -31,7 +31,7 @@
 | [16_2_VIEW_ResultGraphic.md](./16_2_VIEW_ResultGraphic.md) | VIEW – Result Graphic | 결과 모드별 표시 요청 (28개) |
 | [17_DB_Bridge.md](./17_DB_Bridge.md) | DB – Bridge Specialization | 거더·캠버·케이블 결과 설정 (5개) |
 | [18_POST_PreProcess.md](./18_POST_PreProcess.md) | POST – Pre-Process Tables | 중량·질량·하중·재료·단면·층 요약 (~10개) |
-| [19_POST_AnalysisResult_1.md](./19_POST_AnalysisResult_1.md) | POST – Analysis Result Tables Part 1 | 반력·변위·트러스·케이블·보 결과 (13개) |
+| [19_POST_AnalysisResult_1.md](./19_POST_AnalysisResult_1.md) | POST – Analysis Result Tables Part 1 | 반력·변위·트러스·케이블·보 결과 (14개) |
 | [20_POST_AnalysisResult_2.md](./20_POST_AnalysisResult_2.md) | POST – Analysis Result Tables Part 2 | 판·평면·축대칭·솔리드·링크·모드·텐던·시공단계·벽체·합력·Lack of Fit 등 (49개) |
 | [21_POST_StoryTables.md](./21_POST_StoryTables.md) | POST – Analysis Story Tables | 층변위·층전단·층비틀림·불규칙 검토 (17개) |
 | [22_POST_TH_HY_Pushover.md](./22_POST_TH_HY_Pushover.md) | POST – TH / HY / Pushover Result Tables | 시간이력·수화열·푸시오버 결과 (43개) |
@@ -155,7 +155,7 @@ MIDAS NX 파일에 저장되는 데이터. MCT/MGT 기능과 동일한 역할.
 | 9 | `/db/TMAT` | Time Dependent Material Link |
 | 10 | `/db/EPMT` | Plastic Material |
 | 11 | `/db/EPMT-M1` | Plastic Material (Hyper-S) |
-| 12 | `/db/SECT` | Section Properties (Common / DB·User / Value / SRC / PSC / Tapered 등) |
+| 12 | `/db/SECT` | Section Properties (Common / DB·User / Value / SRC / PSC / Tapered / Castellated 등) |
 | 13 | `/db/THIK` | Thickness (Value / Stiffened DB·User·Value) |
 | 14 | `/db/TSGR` | Tapered Group |
 | 15 | `/db/SECF` | Section Manager – Stiffness |
@@ -178,6 +178,7 @@ MIDAS NX 파일에 저장되는 데이터. MCT/MGT 기능과 동일한 역할.
 | 32 | `/db/MATD` | Modify Concrete Materials |
 | 33 | `/db/SECV` | Virtual Section for Design |
 | 34 | `DESIGN/SECT` | Section for Design |
+| 35 | `/db/CSGR` | Castellated Section Group |
 
 ### Boundary
 
@@ -231,8 +232,8 @@ MIDAS NX 파일에 저장되는 데이터. MCT/MGT 기능과 동일한 역할.
 | 17 | `/db/EPST` | Static Earth Pressure |
 | 18 | `/db/EPSE` | Seismic Earth Pressure |
 | 19 | `/db/POSL` | Parameter of Seismic Loads |
-| 20 | `/db/SWIND` | Static Wind Load (KDS 41-12:2022 / User Type) |
-| 21 | `/db/SSEIS` | Static Seismic Load (KDS 41-17-00:2019 / User Type) |
+| 20 | `/db/SWIND` | Static Wind Load (KDS 41-12:2022 / DPT 1311-50:2007 / User Type) |
+| 21 | `/db/SSEIS` | Static Seismic Load (KDS 41-17-00:2019 / DPT 1301/1302-61:2018 / User Type) |
 
 ### Temperature Loads
 
@@ -288,6 +289,9 @@ MIDAS NX 파일에 저장되는 데이터. MCT/MGT 기능과 동일한 역할.
 | 26 | `/db/IMPF` | Additional Impact Factor |
 | 27 | `/db/DYFG` | Railway Dynamic Factor |
 | 28 | `/db/DYNF` | Railway Dynamic Factor by Element |
+| 29 | `/db/MLTT` | Lane Support – All Forces/Moments – Element |
+| 30 | `/db/MLTT-ELNK` | Lane Support – All Forces/Moments – Elastic Link |
+| 31 | `/db/MLTT-NLNK` | Lane Support – All Forces/Moments – General Link |
 
 ### Dynamic Loads
 
@@ -316,6 +320,7 @@ MIDAS NX 파일에 저장되는 데이터. MCT/MGT 기능과 동일한 역할.
 | 4 | `/db/STBK` | Set-Back Loads for Nonlinear Construction Stage |
 | 5 | `/db/CMCS` | Camber for Construction Stage |
 | 6 | `/db/CRPC` | Creep Coefficient for Construction Stage |
+| 7 | `/db/SLER` | Slab Long-Term Elastic Modulus Ratio for Construction Stage |
 
 ### Heat of Hydration Loads
 

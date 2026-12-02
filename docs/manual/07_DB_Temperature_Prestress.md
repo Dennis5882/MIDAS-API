@@ -757,7 +757,9 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `bRELAX
 
 ### 요청 바디 구조
 
-**2D Spline 타입 (Element 기준):**
+공식 요청 예제 8종 중 4종입니다(나머지 2D/3D Round, 2D Spline Straight·Curve는 공식 글 참조).
+
+**Beam Tendon - 2D Spline Type (Element):**
 
 ```json
 {
@@ -765,14 +767,17 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `bRELAX
     "1": {
       "NAME": "2D/Spline/Element",
       "TDN_PROP": 1,
-      "ELEM": [1101, 1102, 1103, 1104, 1105],
-      "BELENG": 0,
-      "ELENG": 0,
+      "ELEM": [1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110, 1111, 1112, 1113, 1114, 1115, 1116, 1117, 1118, 1119, 1120, 1121, 1122, 1123, 1124, 1125, 1126, 1127, 1128, 1129, 1130],
+      "BELENG": 0.3,
+      "ELENG": 0.3,
       "CURVE": "SPLINE",
       "INPUT": "2D",
       "TDN_GRUP": 1,
-      "LENG_OPT": "AUTO2",
-      "bTP": false,
+      "LENG_OPT": "USER",
+      "bTP": true,
+      "CNT": 1,
+      "DeBondBLEN": 0,
+      "DeBondELEN": 0,
       "SHAPE": "ELEMENT",
       "INS_PT": "END-I",
       "INS_ELEM": 1101,
@@ -781,21 +786,37 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `bRELAX
       "bPJ": true,
       "OFF_YZ": [0, 0],
       "PROFY": [
-        {"PT": [0, -0.5], "bFIX": true, "R": 0},
-        {"PT": [15, -0.3], "bFIX": false, "R": 0},
-        {"PT": [30, -0.5], "bFIX": true, "R": 0}
+        {
+          "PT": [0, -0.5],
+          "bFIX": true,
+          "R": 1.2
+        },
+        {
+          "PT": [30, -0.5],
+          "bFIX": true,
+          "R": 1.2
+        }
       ],
       "PROFZ": [
-        {"PT": [0, -0.6], "bFIX": true, "R": 0, "bBOTZ": false},
-        {"PT": [15, -0.3], "bFIX": false, "R": 0, "bBOTZ": false},
-        {"PT": [30, -0.6], "bFIX": true, "R": 0, "bBOTZ": false}
+        {
+          "PT": [0, -0.6],
+          "bFIX": true,
+          "R": 1.3,
+          "bBOTZ": false
+        },
+        {
+          "PT": [30, -0.6],
+          "bFIX": true,
+          "R": 1.3,
+          "bBOTZ": false
+        }
       ]
     }
   }
 }
 ```
 
-**3D Spline 타입 (Element 기준):**
+**Beam Tendon - 3D Spline Type (Element):**
 
 ```json
 {
@@ -803,7 +824,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `bRELAX
     "3": {
       "NAME": "3D/Spline/Element",
       "TDN_PROP": 1,
-      "ELEM": [1301, 1302, 1303, 1304, 1305],
+      "ELEM": [1301, 1302, 1303, 1304, 1305, 1306, 1307, 1308, 1309, 1310, 1311, 1312, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1322, 1323, 1324, 1325, 1326, 1327, 1328, 1329, 1330],
       "BELENG": 0,
       "ELENG": 0,
       "CURVE": "SPLINE",
@@ -824,9 +845,434 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `bRELAX
       "bPJ": true,
       "OFF_YZ": [-0.5, 0],
       "PROF": [
-        {"PT": [0, 0, -0.6], "bFIX": true, "R": [1.2, 1.2]},
-        {"PT": [30, 0, -0.6], "bFIX": false, "R": [0, 0]}
+        {
+          "PT": [0, 0, -0.6],
+          "bFIX": true,
+          "R": [1.2, 1.2]
+        },
+        {
+          "PT": [30, 0, -0.6],
+          "bFIX": false,
+          "R": [0, 0]
+        }
       ]
+    }
+  }
+}
+```
+
+**Plate Tendon - 2D Spline Type (Node, CIVIL NX HYPER-S):**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "NAME": "2D/Spline/Node/Plate",
+      "TDN_PROP": 1,
+      "TDN_TYPE": "PLATE",
+      "NODE": [6, 7, 8, 9, 10],
+      "BELENG": 0.3,
+      "ELENG": 0.3,
+      "CURVE": "SPLINE",
+      "INPUT": "2D",
+      "TDN_GRUP": 1,
+      "LENG_OPT": "USER",
+      "bTP": true,
+      "CNT": 1,
+      "DeBondBLEN": 0,
+      "DeBondELEN": 0,
+      "SHAPE": "NODE",
+      "INS_PT": "FIRST",
+      "AXIS_IJ": "FIRST-LAST",
+      "XAR_ANGLE": 0,
+      "bPJ": true,
+      "OFF_YZ": [0, 0],
+      "PROFY": [
+        {
+          "PT": [0, -0.5],
+          "bFIX": true,
+          "R": 1.2
+        },
+        {
+          "PT": [30, -0.5],
+          "bFIX": true,
+          "R": 1.2
+        }
+      ],
+      "PROFZ": [
+        {
+          "PT": [0, -0.6],
+          "bFIX": true,
+          "R": 1.3
+        },
+        {
+          "PT": [30, -0.6],
+          "bFIX": true,
+          "R": 1.3
+        }
+      ],
+      "STRT_GRUP": "All",
+      "ORDER": "X"
+    }
+  }
+}
+```
+
+**Plate Tendon - 2D Spline Type (Straight, CIVIL NX HYPER-S):**
+
+```json
+{
+  "Assign": {
+    "9": {
+      "NAME": "2D/Spline/Straight/Plate",
+      "TDN_PROP": 1,
+      "TDN_TYPE": "PLATE",
+      "NODE": [6, 7, 8, 9, 10],
+      "BELENG": 0,
+      "ELENG": 0,
+      "CURVE": "SPLINE",
+      "INPUT": "2D",
+      "TDN_GRUP": 1,
+      "LENG_OPT": "USER",
+      "BLEN": 0,
+      "ELEN": 0,
+      "bTP": false,
+      "DeBondBLEN": 0,
+      "DeBondELEN": 0,
+      "SHAPE": "STRAIGHT",
+      "IP": [0, 0, 0],
+      "AXIS": "X",
+      "VEC": [0, 0],
+      "XAR_ANGLE": 0,
+      "bPJ": true,
+      "GR_AXIS": "Y",
+      "GR_ANGLE": 0,
+      "PROFY": [
+        {
+          "PT": [0, 59.5],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [0.9996, 59.5244],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [1.9968, 59.5975],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [2.9893, 59.7191],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [3.9747, 59.889],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [4.9506, 60.1067],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [5.9147, 60.3718],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [6.8648, 60.6836],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [7.7985, 61.0413],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [8.7137, 61.4441],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [9.6081, 61.891],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [10.4797, 62.3811],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [11.3263, 62.913],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [12.146, 63.4857],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [12.9369, 64.0976],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [13.6969, 64.7473],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [14.4243, 65.4333],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [15.1175, 66.154],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [15.7746, 66.9076],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [16.3943, 67.6924],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [16.9749, 68.5064],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [17.5151, 69.3478],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [18.0137, 70.2145],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [18.4695, 71.1045],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [18.8812, 72.0157],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [19.2481, 72.9459],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [19.5692, 73.8928],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [19.8437, 74.8543],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [20.071, 75.828],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [20.2505, 76.8117],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [20.3819, 77.8029],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [20.4486, 78.5499],
+          "bFIX": false,
+          "R": 0
+        }
+      ],
+      "PROFZ": [
+        {
+          "PT": [0, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [0.9996, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [1.9968, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [2.9893, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [3.9747, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [4.9506, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [5.9147, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [6.8648, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [7.7985, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [8.7137, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [9.6081, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [10.4797, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [11.3263, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [12.146, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [12.9369, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [13.6969, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [14.4243, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [15.1175, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [15.7746, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [16.3943, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [16.9749, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [17.5151, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [18.0137, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [18.4695, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [18.8812, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [19.2481, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [19.5692, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [19.8437, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [20.071, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [20.2505, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [20.3819, -0.6],
+          "bFIX": false,
+          "R": 0
+        },
+        {
+          "PT": [20.4486, -0.6],
+          "bFIX": false,
+          "R": 0
+        }
+      ],
+      "STRT_GRUP": "All",
+      "ORDER": "X"
     }
   }
 }
@@ -834,139 +1280,113 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `bRELAX
 
 ### 파라미터
 
-| No. | Description | Key | Value Type | Default | Required |
-|-----|-------------|-----|-----------|---------|----------|
-| 1 | Tendon Name | `"NAME"` | String | - | Required |
-| 2 | Tendon Group No. | `"TDN_GRUP"` | Integer | 0 | Optional |
-| 3 | Tendon Property No. | `"TDN_PROP"` | Integer | - | Required |
-| 4 | Assigned Elements No. | `"ELEM"` | Array \[Integer\] | - | Required |
-| 5 | Input Type · 2D: `"2D"` · 3D: `"3D"` | `"INPUT"` | String | - | Required |
-| 6 | Curve Type · Spline: `"SPLINE"` · Round: `"ROUND"` | `"CURVE"` | String | - | Required |
-| 7 | Straight Length of Tendon - Begin · Only for Spline Type | `"BELENG"` | Number | 0 | Optional |
-| 8 | Straight Length of Tendon - End · Only for Spline Type | `"ELENG"` | Number | 0 | Optional |
-| 9 | Typical Tendon | `"bTP"` | Boolean | `false` | Optional |
-| 10 | No. of Tendons · Required if "bTP" = true | `"CNT"` | Number | - | Optional |
-| 11 | Transfer Length Option · User defined Length: "USER" · Auto Calculation: "AUTO1" · Auto Calculation: "AUTO2" | `"LENG_OPT"` | String | - | **Required** |
-| 12 | Transfer Length - Begin | `"BLEN"` | Number | 0 | Optional |
-| 13 | Transfer Length - End | `"ELEN"` | Number | 0 | Optional |
-| 14 | Debonded Length - Begin · Only for Pre-tensioning | `"DeBondBLEN"` | Number | 0 | Optional |
-| 15 | Debonded Length - End · Only for Pre-tensioning | `"DeBondELEN"` | Number | 0 | Optional |
-| 16 | Reference Axis · Element Type: "ELEMENT" · Straight Type: "STRAIGHT" · Curve Type: "CURVE" | `"SHAPE"` | String | - | **Required** |
+> **2026-11-30 공식 개정:** CIVIL NX HYPER-S의 Plate 텐던(`TDN_TYPE` = `"PLATE"`, `SHAPE` = `"NODE"`)
+> 지원이 추가되면서 Specifications 표가 다시 쓰였습니다. 아래 표는 공식 표를 그대로 옮긴 것이며, 조건 행
+> (**When …**)도 공식 표기입니다. 이전 판에서 원문 오류로 주석했던 `RADIUS` 타입, CURVE 블록의 `bPJ` 누락,
+> 번호 중복, `OPT` 타입·기본값은 이번 개정에서 모두 정정되어 해당 주석을 정리했습니다.
 
-**SHAPE = "ELEMENT" 일 때 추가 파라미터:**
-
-| No. | Description | Key | Value Type | Default | Required |
-|-----|-------------|-----|-----------|---------|----------|
-| 17 | [When Reference Axis, "SHAPE" is "ELEMENT"] Profile Insertion Point Type · End-I: "END-I" · End-J: "END-J" | `"INS_PT"` | String | - | **Required** |
-| 18 | Profile Insertion Point Element No. | `"INS_ELEM"` | Integer | - | Required |
-| 19 | [When Reference Axis, "SHAPE" is "ELEMENT"] x Axis Direction Type · Direction for I to J: "I-J" · Direction for J to I: "J-I" | `"AXIS_IJ"` | String | `"I-J"` | Optional |
-| 20 | x Axis Rotation Angle | `"XAR_ANGLE"` | Number | 0 | Optional |
-| 21 | Projection | `"bPJ"` | Boolean | `false` | Optional |
-| 22 | [When Reference Axis, "SHAPE" is "ELEMENT"] Offset (y, z) · [y, z] | `"OFF_YZ"` | Array \[Number, 2\] | [0, 0] | Optional |
-
-**SHAPE = "STRAIGHT" 일 때 추가 파라미터:**
-
-| No. | Description | Key | Value Type | Default | Required |
-|-----|-------------|-----|-----------|---------|----------|
-| 17 | Insertion Point \[x, y, z\] | `"IP"` | Array \[Number, 3\] | [0, 0, 0] | Optional |
-| 18 | [When Reference Axis, "SHAPE" is "STRAIGHT"] x Axis Direction Type · x direction: "X" · y direction: "Y" · Vector direction: "VECTOR" | `"AXIS"` | String | `"X"` | Optional |
-| 19 | [When Reference Axis, "SHAPE" is "STRAIGHT"] Vector · [x, y] | `"VEC"` | Array \[Number, 2\] | [0, 0] | Optional |
-| 20 | x Axis Rotation Angle | `"XAR_ANGLE"` | Number | 0 | Optional |
-| 21 | Projection | `"bPJ"` | Boolean | `false` | Optional |
-| 22 | Grad. Rot. Angle Type · `"X"` · `"Y"` | `"GR_AXIS"` | String | `"Y"` | Optional |
-| 23 | Grad. Rot. Angle | `"GR_ANGLE"` | Number | 0 | Optional |
-
-**SHAPE = "CURVE" 일 때 추가 파라미터:**
-
-| No. | Description | Key | Value Type | Default | Required |
-|-----|-------------|-----|-----------|---------|----------|
-| 17 | Insertion Point \[x, y, z\] | `"IP"` | Array \[Number, 3\] | [0, 0, 0] | Optional |
-| 18 | [When Reference Axis, "SHAPE" is "CURVE"] Radius Center(X, Y) · [x, y] | `"RC"` | Array \[Number, 2\] | 0 | Optional |
-| 19 | Offset | `"OFFSET"` | Number | 0 | Optional |
-| 20 | Direction · CW: `"CW"` · CCW: `"CCW"` | `"DIR"` | String | `"CW"` | Optional |
-| 20 | x Axis Rotation Angle | `"XAR_ANGLE"` | Number | 0 | Optional |
-| 21 | Projection | `"bPJ"` | Boolean | `false` | Optional |
-| 22 | Grad. Rot. Angle Type · `"X"` · `"Y"` | `"GR_AXIS"` | String | `"Y"` | Optional |
-| 23 | Grad. Rot. Angle | `"GR_ANGLE"` | Number | 0 | Optional |
-
-> ⚠️ **2026-09-06 정기 점검 보강:** `bPJ`(Projection) 행이 이 CURVE 블록에서만 누락돼 있어
-> 추가했다 — 원문 JSON Schema(`"bPJ": {"description": "IsProjection?", "type": "boolean"}`),
-> CURVE 예제 4종 전부(`"bPJ": true`), 그리고 원문 Specifications 표 모두에 존재한다(같은 필드가
-> ELEMENT·STRAIGHT 블록에는 이미 있었다). 20번이 `DIR`·`XAR_ANGLE` 두 행에 중복 부여된 것은
-> 원문 번호 오류를 그대로 옮긴 것이다(원문 표기 유지 — 되돌리지 말 것).
->
-> 공식 표와 영문·한국어 원문을 함께 대조해 다음 표기를 유지합니다.
-> - `OPT` 기본값(문서 `"NONE"`, 공식 표 `0`) — 표의 수치 기본값, 문자열 Schema와 요청 예제를 교차 확인함. 예제로 생략 기본값을 확정할 수 없음.
-> - `OPT` 타입(문서 `String`, 공식 표 `Number`) — 공식 글 35954555962137 요청 예제 「2D Round Type (Element)」의 `Assign.2.PROFY.OPT`가 `"LEFT"`(string)를 사용함.
-
-**프로파일 좌표 (INPUT=2D, CURVE="SPLINE"):**
-
-| No. | Description | Key | Value Type | Default | Required |
-|-----|-------------|-----|-----------|---------|----------|
-| 24 | Profile in x-y plane | `"PROFY"` | Array \[Object\] | - | Required |
-| (1) | Coordinates \[x, y\] | `"PT"` | Array \[Number, 2\] | - | Required |
-| (2) | Fix Option | `"bFIX"` | Boolean | `false` | Optional |
-| (3) | Radius (degree) | `"R"` | Number | 0 | Optional |
-| 25 | Profile in x-z plane | `"PROFZ"` | Array \[Object\] | - | Required |
-| (1) | Coordinates \[x, y\] | `"PT"` | Array \[Number, 2\] | - | Required |
-| (2) | Fix Option | `"bFIX"` | Boolean | `false` | Optional |
-| (3) | Radius (degree) | `"R"` | Number | 0 | Optional |
-| (4) | BOT Option (ELEMENT 타입 전용) | `"bBOTZ"` | Boolean | `false` | Optional |
-
-**프로파일 좌표 (INPUT=2D, CURVE="ROUND"):**
-
-> ⚠️ 2025-08-25 확인: 기존 문서는 Spline 타입 프로파일 구조(`bFIX`/`R`)만 다루고 Round 타입 구조가
-> 누락되어 있었다(원문 [Tendon Profile](https://support.midasuser.com/hc/en-us/articles/35954555962137)
-> 재대조로 발견). Round 타입은 `bFIX`/`R` 대신 `RADIUS`·`OPT`·`ANGLE`·`HEIGHT`·`RADIUS2`를 쓴다.
-> 원문 Specifications 표는 `RADIUS`의 Value Type을 "Boolean"으로 표기했으나, 예제(`RADIUS": 0, 20` 등
-> 숫자값)와 모순되므로 CLAUDE.md 원칙(예제 우선)에 따라 Number로 기재한다.
->
-> 원문 JSON Schema도 `PROFY`·`PROFZ`·`PROF`
-> 세 분기 모두 `"RADIUS": {"type": "number"}`로 일치한다.
->
-> ✅ **2026-09-28 공식 반영 확인.** 원문 Specifications 표의
-> `PROFY`·`PROFZ`·`PROF` 세 `RADIUS` 행이 모두 `Number`(기본값 `0`)로 정정됐다 — 위 표는 이
-> 상태를 그대로 반영한다.
-
-| No. | Description | Key | Value Type | Default | Required |
-|-----|-------------|-----|-----------|---------|----------|
-| 24 | Profile in x-y plane | `"PROFY"` | Array \[Object\] | - | Required |
-| (1) | Coordinates \[x, y\] | `"PT"` | Array \[Number, 2\] | - | Required |
-| (2) | Radius (length) | `"RADIUS"` | Number | 0 | Optional |
-| (3) | Add Option · None: `"NONE"` · Left: `"LEFT"` · Right: `"RIGHT"` | `"OPT"` | String | `"NONE"` | Optional |
-| (4) | Angle (`OPT`="LEFT"/"RIGHT" 일 때) | `"ANGLE"` | Number | 0 | Optional |
-| (5) | Height (`OPT`="LEFT"/"RIGHT" 일 때) | `"HEIGHT"` | Number | 0 | Optional |
-| (6) | Radius – length (`OPT`="LEFT"/"RIGHT" 일 때) | `"RADIUS2"` | Number | 0 | Optional |
-| 25 | Profile in x-z plane | `"PROFZ"` | Array \[Object\] | - | Required |
-| (1) | Coordinates \[x, y\] | `"PT"` | Array \[Number, 2\] | - | Required |
-| (2) | Radius (length) | `"RADIUS"` | Number | 0 | Optional |
-| (3) | Add Option · None: `"NONE"` · Left: `"LEFT"` · Right: `"RIGHT"` | `"OPT"` | String | `"NONE"` | Optional |
-| (4) | BOT Option (ELEMENT 타입 전용) | `"bBOTZ"` | Boolean | `false` | Optional |
-| (5) | Angle (`OPT`="LEFT"/"RIGHT" 일 때) | `"ANGLE"` | Number | 0 | Optional |
-| (6) | Height (`OPT`="LEFT"/"RIGHT" 일 때) | `"HEIGHT"` | Number | 0 | Optional |
-| (7) | Radius – length (`OPT`="LEFT"/"RIGHT" 일 때) | `"RADIUS2"` | Number | 0 | Optional |
-
-**프로파일 좌표 (INPUT=3D, CURVE="SPLINE"):**
-
-| No. | Description | Key | Value Type | Default | Required |
-|-----|-------------|-----|-----------|---------|----------|
-| 24 | 3D Profile | `"PROF"` | Array \[Object\] | - | Required |
-| (1) | Coordinates \[x, y, z\] | `"PT"` | Array \[Number, 3\] | - | Required |
-| (2) | Fix Option | `"bFIX"` | Boolean | `false` | Optional |
-| (3) | Radius – degree \[Ry, Rz\] | `"R"` | Array \[Number, 2\] | 0 | Optional |
-
-**프로파일 좌표 (INPUT=3D, CURVE="ROUND"):**
-
-| No. | Description | Key | Value Type | Default | Required |
-|-----|-------------|-----|-----------|---------|----------|
-| 24 | 3D Profile | `"PROF"` | Array \[Object\] | - | Required |
-| (1) | Coordinates \[x, y, z\] | `"PT"` | Array \[Number, 3\] | - | Required |
-| (2) | Fix Option | `"bFIX"` | Boolean | `false` | Optional |
-| (3) | Radius (length) | `"RADIUS"` | Number | 0 | Optional |
-
-> ✅ **2026-09-28 공식 반영 확인.** 원문 표가 이 행을 "Array"로 오표기했던 것이 `Number`(기본값 `0`)로 정정됐다 — 위 표는 이 상태를 그대로 반영한다. JSON Schema는
-> 애초부터 세 분기(2D x-y `PROFY` / 2D x-z `PROFZ` / 3D `PROF`) 모두 `"type": "number"`로
-> 일관됐었다.
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Keyed object (dictionary). Each property name is an ID string (e.g., "1"). | `"Assign"` | object | - | **Required** |
+| 1 | Tendon Name | `"NAME"` | string | - | **Required** |
+| 2 | Tendon Group Key | `"TDN_GRUP"` | integer | 0 | Optional |
+| 3 | Tendon Property Key | `"TDN_PROP"` | integer | - | **Required** |
+| 4 | Tendon Type · Beam: "BEAM" · Plate/Virtual Beam: "PLATE" WHEN Product = CIVIL NX HYPER-S | `"TDN_TYPE"` | string (enum) | "BEAM" | Optional |
+| 5 | Assigned Elements WHEN TDN_TYPE = "BEAM" | `"ELEM"` | array [integer] | - | Conditional |
+|  | **When TDN_TYPE = "PLATE"** |  |  |  |  |
+| 6 | Structure Group | `"STRT_GRUP"` | string | "All" | Optional |
+| 7 | Nodes Range: 2 or more different nodes | `"NODE"` | array [integer] | - | Conditional |
+| 8 | Order Reference · X-Dir.: "X" · Y-Dir.: "Y" | `"ORDER"` | string (enum) | "X" | Optional |
+| 9 | Input Type · 2D: "2D" · 3D: "3D" | `"INPUT"` | string (enum) | - | **Required** |
+| 10 | Curve Type · Spline: "SPLINE" · Round: "ROUND" | `"CURVE"` | string (enum) | - | **Required** |
+|  | **When CURVE = "SPLINE"** |  |  |  |  |
+| 11 | Straight Length of Tendon - Begin | `"BELENG"` | number | 0.0 | Optional |
+| 12 | Straight Length of Tendon - End | `"ELENG"` | number | 0.0 | Optional |
+| 13 | Typical Tendon | `"bTP"` | boolean | false | Optional |
+| 14 | No. of Tendons WHEN bTP = true | `"CNT"` | number | - | Optional |
+| 15 | Transfer Length Option · User defined Length: "USER" · Auto Calculation: "AUTO1" WHEN Tendon Property Type is not Internal (Pre-Tension) · Auto Calculation: "AUTO2" WHEN Tendon Property Type = Internal (Pre-Tension) | `"LENG_OPT"` | string (enum) | - | **Required** |
+|  | **When LENG_OPT = "USER"** |  |  |  |  |
+| 16 | Transfer Length - Begin | `"BLEN"` | number | 0.0 | Optional |
+| 17 | Transfer Length - End | `"ELEN"` | number | 0.0 | Optional |
+|  | **When TDN_TYPE = "BEAM" & Tendon Property Type = Internal (Pre-Tension)** |  |  |  |  |
+| 18 | Debonded Length - Begin | `"DeBondBLEN"` | number | 0.0 | Optional |
+| 19 | Debonded Length - End | `"DeBondELEN"` | number | 0.0 | Optional |
+| 20 | Reference Axis · Straight Type: "STRAIGHT" · Curve Type: "CURVE" · Element Type: "ELEMENT" WHEN TDN_TYPE = "BEAM" · Node Type: "NODE" WHEN TDN_TYPE = "PLATE" | `"SHAPE"` | string (enum) | - | **Required** |
+|  | **When INPUT = "2D" & CURVE = "SPLINE"** |  |  |  |  |
+| 21 | Profile in x-y plane | `"PROFY"` | array [object] | - | Conditional |
+| (1) | └ Coordinates | `"PT"` | array [number] | - | **Required** |
+| (2) | └ Fix Option | `"bFIX"` | boolean | false | Optional |
+| (3) | └ Radius (degree) | `"R"` | number | 0.0 | Optional |
+| 22 | Profile in x-z plane | `"PROFZ"` | array [object] | - | Conditional |
+| (1) | └ Coordinates | `"PT"` | array [number] | - | **Required** |
+| (2) | └ Fix Option | `"bFIX"` | boolean | false | Optional |
+| (3) | └ Radius (degree) | `"R"` | number | 0.0 | Optional |
+| (4) | └ BOT Option WHEN SHAPE = "ELEMENT" | `"bBOTZ"` | boolean | false | Optional |
+|  | **When INPUT = "2D" & CURVE = "ROUND"** |  |  |  |  |
+| 23 | Profile in x-y plane | `"PROFY"` | array [object] | - | Conditional |
+| (1) | └ Coordinates | `"PT"` | array [number] | - | **Required** |
+| (2) | └ Radius (length) | `"RADIUS"` | number | 0.0 | Optional |
+| (3) | └ Add Option · "NONE" · "LEFT" · "RIGHT" | `"OPT"` | string (enum) | "NONE" | Optional |
+|  | **When OPT = "LEFT"** |  |  |  |  |
+| (4) | └ Angle | `"ANGLE"` | number | 0.0 | Optional |
+| (5) | └ Height | `"HEIGHT"` | number | 0.0 | Optional |
+| (6) | └ RADIUS2 | `"RADIUS2"` | number | 0.0 | Optional |
+|  | **When OPT = "RIGHT"** |  |  |  |  |
+| (7) | └ Angle | `"ANGLE"` | number | 0.0 | Optional |
+| (8) | └ Height | `"HEIGHT"` | number | 0.0 | Optional |
+| (9) | └ RADIUS2 | `"RADIUS2"` | number | 0.0 | Optional |
+| 24 | Profile in x-z plane | `"PROFZ"` | array [object] | - | Conditional |
+| (1) | └ Coordinates | `"PT"` | array [number] | - | **Required** |
+| (2) | └ Radius (length) | `"RADIUS"` | number | 0.0 | Optional |
+| (3) | └ Add Option · "NONE" · "LEFT" · "RIGHT" | `"OPT"` | string (enum) | "NONE" | Optional |
+| (4) | └ BOT Option WHEN SHAPE = "ELEMENT" | `"bBOTZ"` | boolean | false | Optional |
+|  | **When OPT = "LEFT"** |  |  |  |  |
+| (5) | └ Angle | `"ANGLE"` | number | 0.0 | Optional |
+| (6) | └ Height | `"HEIGHT"` | number | 0.0 | Optional |
+| (7) | └ RADIUS2 | `"RADIUS2"` | number | 0.0 | Optional |
+|  | **When OPT = "RIGHT"** |  |  |  |  |
+| (8) | └ Angle | `"ANGLE"` | number | 0.0 | Optional |
+| (9) | └ Height | `"HEIGHT"` | number | 0.0 | Optional |
+| (10) | └ RADIUS2 | `"RADIUS2"` | number | 0.0 | Optional |
+|  | **When INPUT = "3D" & CURVE = "SPLINE"** |  |  |  |  |
+| 25 | 3D Profile | `"PROF"` | array [object] | - | Conditional |
+| (1) | └ Coordinates | `"PT"` | array [number] | - | **Required** |
+| (2) | └ Fix Option | `"bFIX"` | boolean | - | **Required** |
+| (3) | └ Radius (degree) | `"R"` | array [number] | [0.0,0.0] | Optional |
+|  | **When INPUT = "3D" & CURVE = "ROUND"** |  |  |  |  |
+| 26 | 3D Profile | `"PROF"` | array [object] | - | Conditional |
+| (1) | └ Coordinates | `"PT"` | array [number] | - | **Required** |
+| (2) | └ Radius (length) | `"RADIUS"` | number | 0 | Optional |
+|  | **When SHAPE = "STRAIGHT"** |  |  |  |  |
+| 27 | Profile Insertion Point | `"IP"` | array [number] | [0.0,0.0,0.0] | Optional |
+| 28 | x Axis Direction Type · x direction: "X" · y direction: "Y" · Vector direction: "VECTOR" | `"AXIS"` | string (enum) | "X" | Optional |
+| 29 | Vector | `"VEC"` | array [number] | [0.0,0.0] | Optional |
+| 30 | x Axis Rot. Angle | `"XAR_ANGLE"` | number | 0.0 | Optional |
+| 31 | Projection | `"bPJ"` | boolean | false | Optional |
+| 32 | Grad. Rot. Angle Type · x axis: "X" · y axis: "Y" | `"GR_AXIS"` | string (enum) | - | Optional |
+| 33 | Grad. Rot. Angle | `"GR_ANGLE"` | number | 0.0 | Optional |
+|  | **When SHAPE = "CURVE"** |  |  |  |  |
+| 34 | Profile Insertion Point | `"IP"` | array [number] | [0.0,0.0,0.0] | Optional |
+| 35 | Radius Center(X, Y) | `"RC"` | array [number] | [0.0,0.0] | Optional |
+| 36 | Offset | `"OFFSET"` | number | 0.0 | Optional |
+| 37 | Direction · Clockwise: "CW" · Counter-Clockwise: "CCW" | `"DIR"` | string (enum) | "CW" | Optional |
+| 38 | x Axis Rot. Angle | `"XAR_ANGLE"` | number | 0.0 | Optional |
+| 39 | Projection | `"bPJ"` | boolean | false | Optional |
+| 40 | Grad. Rot. Angle Type · x axis: "X" · y axis: "Y" | `"GR_AXIS"` | string (enum) | - | Optional |
+| 41 | Grad. Rot. Angle | `"GR_ANGLE"` | number | 0.0 | Optional |
+|  | **When TDN_TYPE = "BEAM" & SHAPE = "ELEMENT"** |  |  |  |  |
+| 42 | Profile Insertion Point Type · End-I: "END-I" · End-J: "END-J" | `"INS_PT"` | string (enum) | - | Optional |
+| 43 | Profile Insertion Point Element | `"INS_ELEM"` | integer | - | Optional |
+| 44 | x Axis Direction · Direction for I to J: "I-J" · Direction for J to I: "J-I" | `"AXIS_IJ"` | string (enum) | - | Optional |
+| 45 | x Axis Rot. Angle | `"XAR_ANGLE"` | number | 0.0 | Optional |
+| 46 | Projection | `"bPJ"` | boolean | false | Optional |
+| 47 | Offset (y, z) | `"OFF_YZ"` | array [number] | [0.0,0.0] | Optional |
+|  | **When TDN_TYPE = "PLATE" & SHAPE = "NODE"** |  |  |  |  |
+| 48 | Profile Insertion Point Type · First: "FIRST" · Last: "LAST" | `"INS_PT"` | string (enum) | - | Optional |
+| 49 | x Axis Direction · Direction for First Node to Last Node: "FIRST-LAST" · Direction for Last Node to First Node: "LAST-FIRST" | `"AXIS_IJ"` | string (enum) | - | Optional |
+| 50 | x Axis Rot. Angle | `"XAR_ANGLE"` | number | 0.0 | Optional |
+| 51 | Projection | `"bPJ"` | boolean | false | Optional |
+| 52 | Offset (y, z) | `"OFF_YZ"` | array [number] | [0.0,0.0] | Optional |
 
 ### Python 예제
 

@@ -119,6 +119,7 @@
 | 11 | [Beam Stress (Equivalent)](#11-beam-stress-equivalent) | `BEAMSTRESSDETAIL` |
 | 12 | [Beam Stress (PSC)](#12-beam-stress-psc) | `BEAMSTRESSPSC` / `BEAMSTRESS7DOFPSC` |
 | 13 | [Concurrent Joint Force](#13-concurrent-joint-force) | `CONCURRENT_JOINT_FORCE` |
+| 14 | [Castellated Beam Force](#14-castellated-beam-force) | `CASTELLATEDBEAMFORCE` |
 
 ---
 
@@ -1734,6 +1735,145 @@ payload = {
 resp = requests.post(f"{BASE_URL}/post/TABLE", json=payload, headers=HEADERS)
 table = resp.json().get("Concurrent Joint Forces", {})
 print(f"동시 절점력 {len(table.get('DATA', []))}행")
+```
+
+---
+
+## 14. Castellated Beam Force
+
+> **기능:** 캐스텔레이티드(Castellated) 보 요소의 전단력(Shear-z)·모멘트(Moment-y)를 부재 위치(I단,
+> 웨브 개구부, J단)별로 추출합니다. (2026-11-30 공식 신설,
+> [Castellated Beam Force - Analysis Result Table ↗](https://support.midasuser.com/hc/en-us/articles/64860454342425))
+
+### `TABLE_TYPE`
+
+| 값 | 설명 |
+| --- | --- |
+| `"CASTELLATEDBEAMFORCE"` | Castellated Beam - Beam Force |
+
+> 이 테이블은 공식 스키마에 `ADDITIONAL`이 없고, `PARTS` 값(`"Part i"`/`"Part n"`/`"Part j"`)과
+> `NODE_ELEMS` 기본값(All castellated elements)이 다른 보 테이블과 다르므로, 위 공통 표 대신 아래
+> 공식 Specifications 표를 그대로 옮깁니다. 단면 그룹은 [`/db/CSGR`](./04_DB_Properties.md#35-dbcsgr)
+> 로 정의합니다.
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Request object. Its fields are listed in the table below. | `"Argument"` | object | - | **Required** |
+| 1 | Table Name | `"TABLE_NAME"` | string | "empty" | Optional |
+| 2 | Result Table Type · Castellated Beam - Beam Force: "CASTELLATEDBEAMFORCE" | `"TABLE_TYPE"` | string (enum) | - | **Required** |
+| 3 | Result Table Save Path | `"EXPORT_PATH"` | string | - | Optional |
+| 4 | Response Unit Setting | `"UNIT"` | object | Model unit | Optional |
+| (1) | └ Force Match: case-insensitive · kgf: "KGF" · tonf: "TONF" · N: "N" · kN: "KN" · lbf: "LBF" · kips: "KIPS" | `"FORCE"` | string (enum) | - | Optional |
+| (2) | └ Length Match: case-insensitive · mm: "MM" · cm: "CM" · m: "M" · in: "IN" · ft: "FT" | `"DIST"` | string (enum) | - | Optional |
+| (3) | └ Heat Match: case-insensitive · cal: "CAL" · kcal: "KCAL" · J: "J" · Btu: "BTU" · kJ: "KJ" | `"HEAT"` | string (enum) | - | Optional |
+| (4) | └ Temperature Match: case-insensitive · Celsius: "C" · Fahrenheit: "F" | `"TEMP"` | string (enum) | - | Optional |
+| 5 | Response Number Format | `"STYLES"` | object | - | Optional |
+| (1) | └ Number Format Match: case-insensitive · Default: "Default" · Fixed: "Fixed" · Scientific: "Scientific" · General: "General" | `"FORMAT"` | string (enum) | - | Optional |
+| (2) | └ Digit Place | `"PLACE"` | integer | - | Optional |
+| 6 | Components of Result Table Match: case-insensitive, spaces ignored · Castellated Section Group: "Section Group" · Element: "Elem" · Load: "Load" · Construction Stage: "Stage" WHEN OPT_CS = true · Step: "Step" WHEN OPT_CS = true, or nonlinear, pushover or time history results exist · Part (I, n/m, J): "Part" · Distance from the member i-end: "Distance" · Shear-z: "Shear-z" · Moment-y: "Moment-y" | `"COMPONENTS"` | array [string] | All | Optional |
+| 7 | Element No. Input | `"NODE_ELEMS"` | object | All castellated elements | Optional |
+| (1) | └ Specify Each ID WHEN TO and STRUCTURE_GROUP_NAME are not sent | `"KEYS"` | array [integer] | - | Optional |
+| (2) | └ Specify ID Range Pattern: \<first\>to\<last\> (e.g. "1to5") WHEN KEYS and STRUCTURE_GROUP_NAME are not sent | `"TO"` | string | - | Optional |
+| (3) | └ Specify Structure Group Name WHEN KEYS and TO are not sent | `"STRUCTURE_GROUP_NAME"` | string | - | Optional |
+| 8 | Load Name & Type Match: case-insensitive, spaces ignored · Static Load Case: "\<Name\>(ST)" WHEN OPT_CS is not true · Construction Stage Load Case: "\<Name\>(CS)" WHEN OPT_CS = true · Response Spectrum Load Case: "\<Name\>(RS)" · Time History Load Case (All): "\<Name\>(TH:all)" · Time History Load Case (Max): "\<Name\>(TH:max)" · Time History Load Case (Min): "\<Name\>(TH:min)" · Moving Load Case (All): "\<Name\>(MV:all)" · Moving Load Case (Max): "\<Name\>(MV:max)" · Moving Load Case (Min): "\<Name\>(MV:min)" · Settlement Load Case (All): "\<Name\>(SM:all)" · Settlement Load Case (Max): "\<Name\>(SM:max)" · Settlement Load Case (Min): "\<Name\>(SM:min)" · Load Combination: "\<Name\>(CB)" WHEN OPT_CS is not true · Load Combination (All): "\<Name\>(CB:all)" WHEN OPT_CS is not true · Load Combination (Max): "\<Name\>(CB:max)" WHEN OPT_CS is not true · Load Combination (Min): "\<Name\>(CB:min)" WHEN OPT_CS is not true · Envelope (All): "\<Name\>(EN:all)" WHEN OPT_CS is not true · Envelope (Max): "\<Name\>(EN:max)" WHEN OPT_CS is not true · Envelope (Min): "\<Name\>(EN:min)" WHEN OPT_CS is not true · "\<Name\>(CBS)" WHEN OPT_CS is not true · "\<Name\>(CBC)" WHEN OPT_CS is not true · "\<Name\>(CBR)" WHEN OPT_CS is not true · "\<Name\>(CBF)" WHEN OPT_CS is not true · "\<Name\>(CBA)" WHEN OPT_CS is not true · "\<Name\>(CBSC)" WHEN OPT_CS is not true · "\<Name\>(CBCFS)" WHEN OPT_CS is not true · "\<Name\>(CBSM)" WHEN OPT_CS is not true · "\<Name\>(CBLN)" WHEN OPT_CS is not true · "\<Name\>(BF)" · "\<Name\>(ES)" WHEN OPT_CS is not true · "\<Name\>(NES)" WHEN OPT_CS is not true · "\<Name\>(GI)" · "\<Name\>(GI:all)" · "\<Name\>(GI:max)" · "\<Name\>(GI:min)" | `"LOAD_CASE_NAMES"` | array [string] | All | Optional |
+| 9 | Part Match: case-insensitive, spaces ignored · Member I-End: "Part i" · Web Openings: "Part n" · Member J-End: "Part j" | `"PARTS"` | array [string] | All | Optional |
+| 10 | Activation - Construction Stage Step · First construction stage (construction stage results): true · Final stage (results after construction): false | `"OPT_CS"` | boolean (enum) | Current stage | Optional |
+| 11 | Stage Step Name Pattern: \<Stage Name\>:\<Step Name\> (e.g. "CS3:001(first)", "Min/Max:max") Match: case-insensitive, spaces ignored WHEN OPT_CS = true | `"STAGE_STEP"` | array [string] | All | Optional |
+
+### Response HEAD
+
+`["Index", "Section Group", "Elem", "Load", "Part", "Distance", "Shear-z", "Moment-y"]`
+
+### Request / Response JSON
+
+**POST Request Body — Elements, Load Cases and Parts**
+
+```json
+{
+  "Argument": {
+    "TABLE_TYPE": "CASTELLATEDBEAMFORCE",
+    "NODE_ELEMS": { "KEYS": [3] },
+    "LOAD_CASE_NAMES": ["DEAD(ST)", "HLOAD(ST)"],
+    "PARTS": ["Part i", "Part j"]
+  }
+}
+```
+
+**POST Response Body — Elements, Load Cases and Parts**
+
+```json
+{
+  "empty": {
+    "FORCE": "KN",
+    "DIST": "M",
+    "HEAD": ["Index", "Section Group", "Elem", "Load", "Part", "Distance", "Shear-z", "Moment-y"],
+    "DATA": [
+      ["1", "-", "3", "DEAD", "I", "0.00", "-14.00", "-5.60"],
+      ["2", "-", "3", "DEAD", "J", "2.80", "14.00", "-5.60"],
+      ["3", "-", "3", "HLOAD", "I", "0.00", "59.57", "83.40"],
+      ["4", "-", "3", "HLOAD", "J", "2.80", "59.57", "-83.40"]
+    ]
+  }
+}
+```
+
+**POST Request Body — All Castellated Elements and Groups**
+
+```json
+{
+  "Argument": {
+    "TABLE_TYPE": "CASTELLATEDBEAMFORCE",
+    "LOAD_CASE_NAMES": ["DEAD(ST)"],
+    "PARTS": ["Part i", "Part j"]
+  }
+}
+```
+
+**POST Request Body — Selected Columns**
+
+```json
+{
+  "Argument": {
+    "TABLE_TYPE": "CASTELLATEDBEAMFORCE",
+    "LOAD_CASE_NAMES": ["DEAD(ST)"],
+    "PARTS": ["Part i"],
+    "COMPONENTS": ["Elem", "Load", "Part", "Moment-y"]
+  }
+}
+```
+
+**POST Request Body — Construction Stage Step**
+
+```json
+{
+  "Argument": {
+    "TABLE_TYPE": "CASTELLATEDBEAMFORCE",
+    "OPT_CS": true,
+    "NODE_ELEMS": { "KEYS": [3] },
+    "STAGE_STEP": ["CS3: 001 (last)"]
+  }
+}
+```
+
+### Python Example
+
+```python
+import requests
+
+BASE_URL = "https://moa-engineers.midasit.com:443/civil"
+HEADERS = {"MAPI-Key": "YOUR_API_KEY", "Content-Type": "application/json"}
+
+payload = {
+    "Argument": {
+        "TABLE_TYPE": "CASTELLATEDBEAMFORCE",
+        "NODE_ELEMS": {"KEYS": [3]},
+        "LOAD_CASE_NAMES": ["DEAD(ST)", "HLOAD(ST)"],
+        "PARTS": ["Part i", "Part j"],
+    }
+}
+resp = requests.post(f"{BASE_URL}/post/TABLE", headers=HEADERS, json=payload)
+table = resp.json().get("empty", {})
+print(f"캐스텔레이티드 보 부재력 {len(table.get('DATA', []))}행")
 ```
 
 ---

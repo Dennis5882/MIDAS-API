@@ -2,7 +2,7 @@
 
 > **Source**: [MIDAS API Online Manual](https://support.midasuser.com/hc/ko/articles/33016922742937-MIDAS-API-Online-Manual)  
 > **Sync date**: 2026-07-12  
-> **Endpoints covered**: `/db/MATL`, `/db/MATL-M1`, `/db/IMFM`, `/db/IMFM-M1`, `/db/TDMF`, `/db/TDMT`, `/db/TDME`, `/db/EDMP`, `/db/TMAT`, `/db/EPMT`, `/db/EPMT-M1`, `/db/SECT`, `/db/THIK`, `/db/TSGR`, `/db/SECF`, `/db/RPSC`, `/db/STRPSSM`, `/db/PSSF`, `/db/VBEM`, `/db/VSEC`, `/db/EWSF`, `/db/IEHC`, `/db/IEHG`, `/db/IEHG-BEAM-M1`, `/db/IEHG-TRUSS-M1`, `/db/IEHG-GL-M1`, `/db/IEHG-PSS-M1`, `/db/FIMP`, `/db/FIBR`, `/db/GRDP`, `/db/ESSF`, `/db/MATD`, `/db/SECV`, `DESIGN/SECT`
+> **Endpoints covered**: `/db/MATL`, `/db/MATL-M1`, `/db/IMFM`, `/db/IMFM-M1`, `/db/TDMF`, `/db/TDMT`, `/db/TDME`, `/db/EDMP`, `/db/TMAT`, `/db/EPMT`, `/db/EPMT-M1`, `/db/SECT`, `/db/THIK`, `/db/TSGR`, `/db/SECF`, `/db/RPSC`, `/db/STRPSSM`, `/db/PSSF`, `/db/VBEM`, `/db/VSEC`, `/db/EWSF`, `/db/IEHC`, `/db/IEHG`, `/db/IEHG-BEAM-M1`, `/db/IEHG-TRUSS-M1`, `/db/IEHG-GL-M1`, `/db/IEHG-PSS-M1`, `/db/FIMP`, `/db/FIBR`, `/db/GRDP`, `/db/ESSF`, `/db/MATD`, `/db/SECV`, `DESIGN/SECT`, `/db/CSGR`
 
 ---
 
@@ -44,6 +44,7 @@
 | 32 | [`/db/MATD`](#32-dbmatd) | Modify Concrete Materials | GET, PUT |
 | 33 | [`/db/SECV`](#33-dbsecv) | Virtual Section for Design | POST, GET, PUT, DELETE |
 | 34 | [`DESIGN/SECT`](#34-designsect) | Section for Design | POST, GET, PUT, DELETE |
+| 35 | [`/db/CSGR`](#35-dbcsgr) | Castellated Section Group | GET, POST, PUT, DELETE |
 
 ---
 
@@ -1251,6 +1252,7 @@ result = midas_api("GET", "/db/EPMT-M1")
 | `"TAPERED"` | 변단면 (테이퍼) |
 | `"COMPOSITE"` | 강-콘크리트 합성 단면 (PSC 또는 Steel) |
 | `"SOD"` | 강거더 (Steel Girder) |
+| `"CASTELLATED"` | 캐스텔레이티드 / 셀룰러 보 단면 (Castellated/Cellular) |
 
 ### JSON Schema (공통)
 
@@ -1509,6 +1511,238 @@ Tapered 단면은 `"SECT_BEFORE"` (I-end)와 함께 `"SECT_AFTER"` (J-end)를 �
         "HORZ_OFFSET_OPT": 0, "VERT_OFFSET_OPT": 0,
         "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false,
         "SHAPE": "SOD_BOX"
+      }
+    }
+  }
+}
+```
+
+---
+
+### 12-G. SECT — Castellated / Cellular (`"SECTTYPE": "CASTELLATED"`)
+
+- **Source**: [Section Properties - Castellated ↗](https://support.midasuser.com/hc/en-us/articles/64860337835417)
+
+캐스텔레이티드(Castellated)·셀룰러(Cellular) 개구부가 있는 H형강 보 단면입니다. `SECT_BEFORE`에 원 단면을,
+`CASTELLATED`에 개구부 형상을 지정합니다. 조건 행(**When …**)은 공식 표 표기를 그대로 옮긴 것입니다.
+(2026-11-30 공식 신설)
+
+#### Specifications — Castellated
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Keyed object (dictionary). Each property name is a Section ID (e.g., "1"). | `"Assign"` | object | - | **Required** |
+| 1 | Section Type · Castellated/Cellular: "CASTELLATED" | `"SECTTYPE"` | string (enum) | - | **Required** |
+| 2 | Name | `"SECT_NAME"` | string | - | **Required** |
+| 3 | Section Data | `"SECT_BEFORE"` | object | - | **Required** |
+| (1) | └ Section Shape · H-Section: "H" | `"SHAPE"` | string (enum) | "H" | Optional |
+| (2) | └ User / DB · User: 2 · DB: 1 | `"DATATYPE"` | integer (enum) | - | **Required** |
+| (3) | └ Top | `"SECT_I"` | object | - | **Required** |
+|  | **When DATATYPE = 1** |  |  |  |  |
+| a | 　└ DB | `"DB_NAME"` | string | - | Conditional |
+| b | 　└ Sect. Name | `"SECT_NAME"` | string | - | Conditional |
+| c | 　└ H, B, tw, tf, r1 WHEN DATATYPE = 2 | `"vSIZE"` | array [number] | - | Conditional |
+|  | **When CASTELLATED.SAME_TOP_BOT = false** |  |  |  |  |
+| (4) | └ Bottom | `"SECT_J"` | object | - | Conditional |
+| a | 　└ Sect. Name WHEN DATATYPE = 1 | `"SECT_NAME"` | string | - | Conditional |
+| b | 　└ H', B', tw', tf', r1' WHEN DATATYPE = 2 | `"vSIZE"` | array [number] | - | Conditional |
+| (5) | └ Offset · Left-Top: "LT" · Center-Top: "CT" · Right-Top: "RT" · Left-Center: "LC" · Center-Center: "CC" · Right-Center: "RC" · Left-Bottom: "LB" · Center-Bottom: "CB" · Right-Bottom: "RB" | `"OFFSET_PT"` | string (enum) | "CC" | Optional |
+| (6) | └ Center Location · Centroid: 0 · Center of Section: 1 | `"OFFSET_CENTER"` | integer (enum) | 0 | Optional |
+| (7) | └ User Offset Reference · Centroid: 0 · Extreme Fiber(s): 1 | `"USER_OFFSET_REF"` | integer (enum) | 0 | Optional |
+| (8) | └ Horizontal Offset · to Extreme Fiber: 0 · User: 1 | `"HORZ_OFFSET_OPT"` | integer (enum) | 0 | Optional |
+| (9) | └ Horizontal Offset Value WHEN HORZ_OFFSET_OPT = 1 | `"USERDEF_OFFSET_YI"` | number | 0 | Optional |
+| (10) | └ Vertical Offset · to Extreme Fiber: 0 · User: 1 | `"VERT_OFFSET_OPT"` | integer (enum) | 0 | Optional |
+| (11) | └ Vertical Offset Value WHEN VERT_OFFSET_OPT = 1 | `"USERDEF_OFFSET_ZI"` | number | 0 | Optional |
+| (12) | └ Consider Shear Deformation. | `"USE_SHEAR_DEFORM"` | boolean | false | Optional |
+| 4 | Castellated/Cellular | `"CASTELLATED"` | object | - | **Required** |
+| (1) | └ Opening Type · Castellated: "CASTELLATED" · Cellular: "CELLULAR" | `"OPENING_TYPE"` | string (enum) | "CASTELLATED" | Optional |
+| (2) | └ Top and Bottom sections are identical | `"SAME_TOP_BOT"` | boolean | true | Optional |
+| (3) | └ Spacing (S) Range: \>= 1.1 × opening width (w or D) Range: \< 2 × w for Castellated, \<= 2 × D for Cellular | `"SPACING"` | number | - | **Required** |
+|  | **When OPENING_TYPE = "CASTELLATED"** |  |  |  |  |
+| (4) | └ Width (w) | `"WIDTH"` | number | - | Conditional |
+| (5) | └ Height (h) | `"HEIGHT"` | number | - | Conditional |
+| (6) | └ Diameter (D) WHEN OPENING_TYPE = "CELLULAR" | `"DIAMETER"` | number | - | Conditional |
+| (7) | └ First Offset (e1) WHEN USE_DEFAULT_OFFSET = false | `"FIRST_OFFSET"` | number | - | Conditional |
+| (8) | └ Use Default (=e) | `"USE_DEFAULT_OFFSET"` | boolean | true | Optional |
+
+#### Request Examples — Castellated
+
+**Castellated - User Section**
+
+```json
+{
+  "Assign": {
+    "10": {
+      "SECTTYPE": "CASTELLATED",
+      "SECT_NAME": "CB-U400",
+      "SECT_BEFORE": {
+        "SHAPE": "H",
+        "DATATYPE": 2,
+        "SECT_I": {
+          "vSIZE": [0.4, 0.2, 0.008, 0.013, 0.016]
+        },
+        "OFFSET_PT": "CC"
+      },
+      "CASTELLATED": {
+        "OPENING_TYPE": "CASTELLATED",
+        "SAME_TOP_BOT": true,
+        "SPACING": 0.4485,
+        "WIDTH": 0.3315,
+        "HEIGHT": 0.39,
+        "USE_DEFAULT_OFFSET": true
+      }
+    }
+  }
+}
+```
+
+**Cellular - DB Section and First Offset**
+
+```json
+{
+  "Assign": {
+    "11": {
+      "SECTTYPE": "CASTELLATED",
+      "SECT_NAME": "CL-H300",
+      "SECT_BEFORE": {
+        "SHAPE": "H",
+        "DATATYPE": 1,
+        "SECT_I": {
+          "DB_NAME": "KS21",
+          "SECT_NAME": "H 300x150x6.5/9"
+        },
+        "OFFSET_PT": "CC"
+      },
+      "CASTELLATED": {
+        "OPENING_TYPE": "CELLULAR",
+        "SAME_TOP_BOT": true,
+        "SPACING": 0.39,
+        "DIAMETER": 0.3,
+        "FIRST_OFFSET": 0.1,
+        "USE_DEFAULT_OFFSET": false
+      }
+    }
+  }
+}
+```
+
+**Castellated - Different Top and Bottom Sections**
+
+```json
+{
+  "Assign": {
+    "12": {
+      "SECTTYPE": "CASTELLATED",
+      "SECT_NAME": "CB-ASYM",
+      "SECT_BEFORE": {
+        "SHAPE": "H",
+        "DATATYPE": 2,
+        "SECT_I": {
+          "vSIZE": [0.4, 0.2, 0.008, 0.013, 0.016]
+        },
+        "SECT_J": {
+          "vSIZE": [0.4, 0.25, 0.009, 0.016, 0.016]
+        },
+        "OFFSET_PT": "CC"
+      },
+      "CASTELLATED": {
+        "OPENING_TYPE": "CASTELLATED",
+        "SAME_TOP_BOT": false,
+        "SPACING": 0.4485,
+        "WIDTH": 0.3315,
+        "HEIGHT": 0.39
+      }
+    }
+  }
+}
+```
+
+#### Response Examples — Castellated
+
+**Castellated - User Section**
+
+```json
+{
+  "SECT": {
+    "10": {
+      "SECTTYPE": "CASTELLATED",
+      "SECT_NAME": "CB-U400",
+      "SECT_BEFORE": {
+        "SHAPE": "H",
+        "DATATYPE": 2,
+        "SECT_I": {
+          "vSIZE": [0.4, 0.2, 0.008, 0.013, 0.016]
+        },
+        "OFFSET_PT": "CC"
+      },
+      "CASTELLATED": {
+        "OPENING_TYPE": "CASTELLATED",
+        "SAME_TOP_BOT": true,
+        "SPACING": 0.4485,
+        "WIDTH": 0.3315,
+        "HEIGHT": 0.39,
+        "USE_DEFAULT_OFFSET": true
+      }
+    }
+  }
+}
+```
+
+**Cellular - DB Section and First Offset**
+
+```json
+{
+  "SECT": {
+    "11": {
+      "SECTTYPE": "CASTELLATED",
+      "SECT_NAME": "CL-H300",
+      "SECT_BEFORE": {
+        "SHAPE": "H",
+        "DATATYPE": 1,
+        "SECT_I": {
+          "DB_NAME": "KS21",
+          "SECT_NAME": "H 300x150x6.5/9"
+        },
+        "OFFSET_PT": "CC"
+      },
+      "CASTELLATED": {
+        "OPENING_TYPE": "CELLULAR",
+        "SAME_TOP_BOT": true,
+        "SPACING": 0.39,
+        "DIAMETER": 0.3,
+        "FIRST_OFFSET": 0.1,
+        "USE_DEFAULT_OFFSET": false
+      }
+    }
+  }
+}
+```
+
+**Castellated - Different Top and Bottom Sections**
+
+```json
+{
+  "SECT": {
+    "12": {
+      "SECTTYPE": "CASTELLATED",
+      "SECT_NAME": "CB-ASYM",
+      "SECT_BEFORE": {
+        "SHAPE": "H",
+        "DATATYPE": 2,
+        "SECT_I": {
+          "vSIZE": [0.4, 0.2, 0.008, 0.013, 0.016]
+        },
+        "SECT_J": {
+          "vSIZE": [0.4, 0.25, 0.009, 0.016, 0.016]
+        },
+        "OFFSET_PT": "CC"
+      },
+      "CASTELLATED": {
+        "OPENING_TYPE": "CASTELLATED",
+        "SAME_TOP_BOT": false,
+        "SPACING": 0.4485,
+        "WIDTH": 0.3315,
+        "HEIGHT": 0.39
       }
     }
   }
@@ -3822,6 +4056,72 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `articl
 
 <!-- /om-fields -->
 
+
+---
+
+## 35. `/db/CSGR`
+
+> **Castellated Section Group** — 캐스텔레이티드(Castellated) 단면 그룹을 정의합니다. 그룹 이름과
+> 소속 요소 번호 목록을 지정합니다. (2026-11-30 공식 신설)
+
+- **URL**: `{base url}/db/CSGR`
+- **Methods**: `GET`, `POST`, `PUT`, `DELETE`
+- **Source**: [Castellated Section Group ↗](https://support.midasuser.com/hc/en-us/articles/64860399526553)
+
+### JSON Schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "NAME": { "type": "string", "minLength": 1, "maxLength": 30 },
+    "ELEMLIST": { "type": "array", "minItems": 1, "items": { "type": "integer" } }
+  },
+  "required": ["NAME", "ELEMLIST"]
+}
+```
+
+### Specifications
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Keyed object (dictionary). Each property name is an ID string (e.g., "1"). | `"Assign"` | object | - | **Required** |
+| 1 | Group Name | `"NAME"` | string | - | **Required** |
+| 2 | Element List | `"ELEMLIST"` | array [integer] | - | **Required** |
+
+### Request Body
+
+```json
+{
+  "Assign": {
+    "4": { "NAME": "CB4", "ELEMLIST": [10, 8] }
+  }
+}
+```
+
+### Response Body (GET)
+
+```json
+{
+  "CSGR": {
+    "4": { "NAME": "CB4", "ELEMLIST": [10, 8] }
+  }
+}
+```
+
+### Python 예제
+
+```python
+csgr_data = {
+    "Assign": {
+        "4": {
+            "NAME": "CB4",
+            "ELEMLIST": [10, 8]
+        }
+    }
+}
+midas_api("POST", "/db/CSGR", csgr_data)
+```
 
 ---
 

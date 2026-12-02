@@ -1982,6 +1982,649 @@ midas_api("DELETE", "/db/SWIND", {"Assign": {"1": {}}})
 }
 ```
 
+### ADDITIONAL — `WIND_CODE = "DPT.1311-50:2007"` 변형 (2026-11-30 공식 반영)
+
+> 태국 DPT.1311-50:2007 기준 정적 풍하중입니다. `PARAMETERS.INPUT_METHOD`로 Simplified Method(0)와
+> General Method(1)를 고르며, 조건 행(**When …**)은 공식 표 표기를 그대로 옮긴 것입니다.
+
+- **Source**: [Static Wind Load - DPT(1311-50:2007) ↗](https://support.midasuser.com/hc/en-us/articles/64860426152729)
+
+#### Specifications — DPT.1311-50:2007
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Keyed object (dictionary). Each property name is an ID string (e.g., "1"). | `"Assign"` | object | - | **Required** |
+| 1 | Wind Load Code · DPT.1311-50:2007: "DPT.1311-50:2007" | `"WIND_CODE"` | string (enum) | - | **Required** |
+| 2 | Description | `"DESC"` | string | - | Optional |
+| 3 | Wind Load Parameters | `"PARAMETERS"` | object | - | **Required** |
+| (1) | └ Application Method · Simplified Method: 0 · General Method: 1 | `"INPUT_METHOD"` | integer (enum) | - | **Required** |
+| (2) | └ Wind Zone · Zone 1: 0 · Zone 2: 1 · Zone 3: 2 · Zone 4A: 3 · Zone 4B: 4 | `"WIND_ZONE"` | integer (enum) | - | **Required** |
+| (3) | └ Basic Wind Speed Range: \> 0 Unit: m/sec (fixed — not converted by the model unit system) | `"WIND_SPEED"` | number | - | **Required** |
+| (4) | └ Terrain Category · A: 0 · B: 1 · C: 2 WHEN INPUT_METHOD = 1 | `"EXP_CATEGORY"` | integer (enum) | - | **Required** |
+| (5) | └ Importance Factor | `"IMPORTANCE_FACTOR"` | number | - | **Required** |
+| (6) | └ Topographic Effects | `"TOPOGRAPHIC_EFFECT"` | object | - | **Required** |
+| a | 　└ Include Topographic Effects | `"OPT_USE"` | boolean | - | **Required** |
+|  | **When OPT_USE = true** |  |  |  |  |
+| b | 　└ Hill Shape · 2D Ridge or Valley: 0 · 2D Escarpment: 1 · 3D Axisym. Hill: 2 | `"HILL_SHAPE"` | integer (enum) | - | Conditional |
+| c | 　└ Building Location · Upwind: 0 · Downwind: 1 | `"BUILDING_LOCATION"` | integer (enum) | - | Conditional |
+| d | 　└ Hill Height | `"HILL_HEIGHT"` | number | - | Conditional |
+| e | 　└ Hill Length | `"HILL_LENGTH"` | number | - | Conditional |
+| f | 　└ Crest-Building Distance | `"BUILDING_DISTANCE"` | number | - | Conditional |
+| (7) | └ Gust Factors and Pressure Coefficient | `"GUST_FACTORS"` | object | - | **Required** |
+| a | 　└ X-Dir. | `"GUST_FACTOR_X"` | number | - | **Required** |
+| b | 　└ Y-Dir. | `"GUST_FACTOR_Y"` | number | - | **Required** |
+|  | **When INPUT_METHOD = 1** |  |  |  |  |
+| (8) | └ Additional Parameters | `"ADDITIONAL_PARAMETERS"` | object | - | Conditional |
+| a | 　└ Across Wind | `"ACROSS_WIND"` | boolean | - | **Required** |
+| b | 　└ Torsional Wind | `"TORSIONAL_WIND"` | boolean | - | **Required** |
+|  | **When ACROSS_WIND = true** |  |  |  |  |
+| c | 　└ Parameters of Wind Vibration | `"VIBRATION_PARAMS"` | object | - | Conditional |
+| (a) | 　　└ 1st Natural Frequency | `"NATURAL_FREQUENCY"` | object | - | **Required** |
+| ⅰ | 　　　└ Along Wind Range: \>= 0 Unit: Hz | `"ALONG_WIND"` | number | - | Conditional |
+| ⅱ | 　　　└ Cross Wind Range: \>= 0 Unit: Hz | `"CROSS_WIND"` | number | - | Conditional |
+| (b) | 　　└ Damping Ratio | `"DAMPING_RATIO"` | object | - | **Required** |
+| ⅰ | 　　　└ Along Wind Range: \>= 0 | `"ALONG_WIND"` | number | - | Conditional |
+| ⅱ | 　　　└ Cross Wind Range: \>= 0 | `"CROSS_WIND"` | number | - | Conditional |
+|  | **When TORSIONAL_WIND = true** |  |  |  |  |
+| d | 　└ Parameters of Wind Vibration | `"VIBRATION_PARAMS"` | object | - | Conditional |
+| (a) | 　　└ 1st Natural Frequency | `"NATURAL_FREQUENCY"` | object | - | **Required** |
+| ⅰ | 　　　└ Torsional Wind Range: \>= 0 Unit: Hz | `"TORSIONAL_WIND"` | number | - | Conditional |
+| (b) | 　　└ Damping Ratio | `"DAMPING_RATIO"` | object | - | **Required** |
+| ⅰ | 　　　└ Torsional Wind Range: \>= 0 | `"TORSIONAL_WIND"` | number | - | Conditional |
+|  | **When INPUT_METHOD = 0** |  |  |  |  |
+| (9) | └ Wind Eccentricity | `"WIND_ECCENTRICITY"` | object | - | Conditional |
+| a | 　└ X-Dir. (Wx) · Positive: "POS" · Negative: "NEG" · None: "NONE" | `"X_DIR"` | string (enum) | - | **Required** |
+| b | 　└ Y-Dir. (Wy) · Positive: "POS" · Negative: "NEG" · None: "NONE" | `"Y_DIR"` | string (enum) | - | **Required** |
+| 4 | Scale Factor X-Dir. | `"SCALE_FACTOR_X"` | number | - | **Required** |
+| 5 | Scale Factor Y-Dir. | `"SCALE_FACTOR_Y"` | number | - | **Required** |
+| 6 | Additional Wind Loads Range: 1 or more items | `"ADDITIONAL_LOAD"` | array [object] | - | Optional |
+| (1) | └ Story | `"STORY_NAME"` | string | - | **Required** |
+|  | **When PARAMETERS.INPUT_METHOD = 0** |  |  |  |  |
+| (2) | └ Add.-X | `"ALONG_X"` | number | - | **Required** |
+| (3) | └ Add.-Y | `"ALONG_Y"` | number | - | **Required** |
+| (4) | └ Add.-RZ | `"TORSIONAL_RZ"` | number | - | Conditional |
+|  | **When PARAMETERS.INPUT_METHOD = 1** |  |  |  |  |
+| (5) | └ Along Add.-X | `"ALONG_X"` | number | - | **Required** |
+| (6) | └ Along Add.-Y | `"ALONG_Y"` | number | - | **Required** |
+|  | **When PARAMETERS.ADDITIONAL_PARAMETERS.ACROSS_WIND = true** |  |  |  |  |
+| (7) | └ Across Add.-X | `"ACROSS_X"` | number | - | Conditional |
+| (8) | └ Across Add.-Y | `"ACROSS_Y"` | number | - | Conditional |
+|  | **When PARAMETERS.ADDITIONAL_PARAMETERS.TORSIONAL_WIND = true** |  |  |  |  |
+| (9) | └ Torsional Add.-RZ(X) | `"TORSIONAL_RZ_X"` | number | - | Conditional |
+| (10) | └ Torsional Add.-RZ(Y) | `"TORSIONAL_RZ_Y"` | number | - | Conditional |
+
+#### Request Examples — DPT.1311-50:2007
+
+**Simplified Method**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "WIND_CODE": "DPT.1311-50:2007",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "PARAMETERS": {
+        "INPUT_METHOD": 0,
+        "WIND_ZONE": 2,
+        "WIND_SPEED": 29,
+        "EXP_CATEGORY": 0,
+        "IMPORTANCE_FACTOR": 1,
+        "TOPOGRAPHIC_EFFECT": {
+          "OPT_USE": false
+        },
+        "GUST_FACTORS": {
+          "GUST_FACTOR_X": 2.5,
+          "GUST_FACTOR_Y": 2.5
+        },
+        "WIND_ECCENTRICITY": {
+          "X_DIR": "NONE",
+          "Y_DIR": "NONE"
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "Roof",
+          "ALONG_X": 0,
+          "ALONG_Y": 0,
+          "TORSIONAL_RZ": 0
+        }
+      ]
+    }
+  }
+}
+```
+
+**Simplified Method - Topographic Effects**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "WIND_CODE": "DPT.1311-50:2007",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "PARAMETERS": {
+        "INPUT_METHOD": 0,
+        "WIND_ZONE": 2,
+        "WIND_SPEED": 29,
+        "EXP_CATEGORY": 0,
+        "IMPORTANCE_FACTOR": 1,
+        "TOPOGRAPHIC_EFFECT": {
+          "OPT_USE": true,
+          "HILL_SHAPE": 0,
+          "BUILDING_LOCATION": 0,
+          "HILL_HEIGHT": 0,
+          "HILL_LENGTH": 0,
+          "BUILDING_DISTANCE": 0
+        },
+        "GUST_FACTORS": {
+          "GUST_FACTOR_X": 2.5,
+          "GUST_FACTOR_Y": 2.5
+        },
+        "WIND_ECCENTRICITY": {
+          "X_DIR": "NONE",
+          "Y_DIR": "NONE"
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "Roof",
+          "ALONG_X": 0,
+          "ALONG_Y": 0,
+          "TORSIONAL_RZ": 0
+        }
+      ]
+    }
+  }
+}
+```
+
+**General Method**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "WIND_CODE": "DPT.1311-50:2007",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "PARAMETERS": {
+        "INPUT_METHOD": 1,
+        "WIND_ZONE": 2,
+        "WIND_SPEED": 29,
+        "EXP_CATEGORY": 2,
+        "IMPORTANCE_FACTOR": 1,
+        "TOPOGRAPHIC_EFFECT": {
+          "OPT_USE": false
+        },
+        "GUST_FACTORS": {
+          "GUST_FACTOR_X": 2.5,
+          "GUST_FACTOR_Y": 2.5
+        },
+        "ADDITIONAL_PARAMETERS": {
+          "ACROSS_WIND": false,
+          "TORSIONAL_WIND": false
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "Roof",
+          "ALONG_X": 0,
+          "ALONG_Y": 0
+        }
+      ]
+    }
+  }
+}
+```
+
+**General Method - Across Wind**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "WIND_CODE": "DPT.1311-50:2007",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "PARAMETERS": {
+        "INPUT_METHOD": 1,
+        "WIND_ZONE": 2,
+        "WIND_SPEED": 29,
+        "EXP_CATEGORY": 2,
+        "IMPORTANCE_FACTOR": 1,
+        "TOPOGRAPHIC_EFFECT": {
+          "OPT_USE": false
+        },
+        "GUST_FACTORS": {
+          "GUST_FACTOR_X": 2.5,
+          "GUST_FACTOR_Y": 2.5
+        },
+        "ADDITIONAL_PARAMETERS": {
+          "ACROSS_WIND": true,
+          "TORSIONAL_WIND": false,
+          "VIBRATION_PARAMS": {
+            "NATURAL_FREQUENCY": {
+              "ALONG_WIND": 0,
+              "CROSS_WIND": 0
+            },
+            "DAMPING_RATIO": {
+              "ALONG_WIND": 0,
+              "CROSS_WIND": 0
+            }
+          }
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "Roof",
+          "ALONG_X": 0,
+          "ALONG_Y": 0,
+          "ACROSS_X": 0,
+          "ACROSS_Y": 0
+        }
+      ]
+    }
+  }
+}
+```
+
+**General Method - Torsional Wind**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "WIND_CODE": "DPT.1311-50:2007",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "PARAMETERS": {
+        "INPUT_METHOD": 1,
+        "WIND_ZONE": 2,
+        "WIND_SPEED": 29,
+        "EXP_CATEGORY": 2,
+        "IMPORTANCE_FACTOR": 1,
+        "TOPOGRAPHIC_EFFECT": {
+          "OPT_USE": false
+        },
+        "GUST_FACTORS": {
+          "GUST_FACTOR_X": 2.5,
+          "GUST_FACTOR_Y": 2.5
+        },
+        "ADDITIONAL_PARAMETERS": {
+          "ACROSS_WIND": false,
+          "TORSIONAL_WIND": true,
+          "VIBRATION_PARAMS": {
+            "NATURAL_FREQUENCY": {
+              "TORSIONAL_WIND": 0
+            },
+            "DAMPING_RATIO": {
+              "TORSIONAL_WIND": 0
+            }
+          }
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "Roof",
+          "ALONG_X": 0,
+          "ALONG_Y": 0,
+          "TORSIONAL_RZ_X": 0,
+          "TORSIONAL_RZ_Y": 0
+        }
+      ]
+    }
+  }
+}
+```
+
+**General Method - Across Wind, Torsional Wind and Topographic Effects**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "WIND_CODE": "DPT.1311-50:2007",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "PARAMETERS": {
+        "INPUT_METHOD": 1,
+        "WIND_ZONE": 2,
+        "WIND_SPEED": 29,
+        "EXP_CATEGORY": 2,
+        "IMPORTANCE_FACTOR": 1,
+        "TOPOGRAPHIC_EFFECT": {
+          "OPT_USE": true,
+          "HILL_SHAPE": 0,
+          "BUILDING_LOCATION": 0,
+          "HILL_HEIGHT": 0,
+          "HILL_LENGTH": 0,
+          "BUILDING_DISTANCE": 0
+        },
+        "GUST_FACTORS": {
+          "GUST_FACTOR_X": 2.5,
+          "GUST_FACTOR_Y": 2.5
+        },
+        "ADDITIONAL_PARAMETERS": {
+          "ACROSS_WIND": true,
+          "TORSIONAL_WIND": true,
+          "VIBRATION_PARAMS": {
+            "NATURAL_FREQUENCY": {
+              "ALONG_WIND": 0,
+              "CROSS_WIND": 0,
+              "TORSIONAL_WIND": 0
+            },
+            "DAMPING_RATIO": {
+              "ALONG_WIND": 0,
+              "CROSS_WIND": 0,
+              "TORSIONAL_WIND": 0
+            }
+          }
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "Roof",
+          "ALONG_X": 0,
+          "ALONG_Y": 0,
+          "ACROSS_X": 0,
+          "ACROSS_Y": 0,
+          "TORSIONAL_RZ_X": 0,
+          "TORSIONAL_RZ_Y": 0
+        }
+      ]
+    }
+  }
+}
+```
+
+#### Response Examples — DPT.1311-50:2007
+
+**Simplified Method**
+
+```json
+{
+  "SWIND": {
+    "1": {
+      "WIND_CODE": "DPT.1311-50:2007",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "PARAMETERS": {
+        "INPUT_METHOD": 0,
+        "WIND_ZONE": 2,
+        "WIND_SPEED": 29,
+        "EXP_CATEGORY": 0,
+        "IMPORTANCE_FACTOR": 1,
+        "TOPOGRAPHIC_EFFECT": {
+          "OPT_USE": false
+        },
+        "GUST_FACTORS": {
+          "GUST_FACTOR_X": 2.5,
+          "GUST_FACTOR_Y": 2.5
+        },
+        "WIND_ECCENTRICITY": {
+          "X_DIR": "NONE",
+          "Y_DIR": "NONE"
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "Roof",
+          "ALONG_X": 0,
+          "ALONG_Y": 0,
+          "TORSIONAL_RZ": 0
+        }
+      ]
+    }
+  }
+}
+```
+
+**Simplified Method - Topographic Effects**
+
+```json
+{
+  "SWIND": {
+    "1": {
+      "WIND_CODE": "DPT.1311-50:2007",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "PARAMETERS": {
+        "INPUT_METHOD": 0,
+        "WIND_ZONE": 2,
+        "WIND_SPEED": 29,
+        "EXP_CATEGORY": 0,
+        "IMPORTANCE_FACTOR": 1,
+        "TOPOGRAPHIC_EFFECT": {
+          "OPT_USE": true,
+          "HILL_SHAPE": 0,
+          "BUILDING_LOCATION": 0,
+          "HILL_HEIGHT": 0,
+          "HILL_LENGTH": 0,
+          "BUILDING_DISTANCE": 0
+        },
+        "GUST_FACTORS": {
+          "GUST_FACTOR_X": 2.5,
+          "GUST_FACTOR_Y": 2.5
+        },
+        "WIND_ECCENTRICITY": {
+          "X_DIR": "NONE",
+          "Y_DIR": "NONE"
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "Roof",
+          "ALONG_X": 0,
+          "ALONG_Y": 0,
+          "TORSIONAL_RZ": 0
+        }
+      ]
+    }
+  }
+}
+```
+
+**General Method**
+
+```json
+{
+  "SWIND": {
+    "1": {
+      "WIND_CODE": "DPT.1311-50:2007",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "PARAMETERS": {
+        "INPUT_METHOD": 1,
+        "WIND_ZONE": 2,
+        "WIND_SPEED": 29,
+        "EXP_CATEGORY": 2,
+        "IMPORTANCE_FACTOR": 1,
+        "TOPOGRAPHIC_EFFECT": {
+          "OPT_USE": false
+        },
+        "GUST_FACTORS": {
+          "GUST_FACTOR_X": 2.5,
+          "GUST_FACTOR_Y": 2.5
+        },
+        "ADDITIONAL_PARAMETERS": {
+          "ACROSS_WIND": false,
+          "TORSIONAL_WIND": false
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "Roof",
+          "ALONG_X": 0,
+          "ALONG_Y": 0
+        }
+      ]
+    }
+  }
+}
+```
+
+**General Method - Across Wind**
+
+```json
+{
+  "SWIND": {
+    "1": {
+      "WIND_CODE": "DPT.1311-50:2007",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "PARAMETERS": {
+        "INPUT_METHOD": 1,
+        "WIND_ZONE": 2,
+        "WIND_SPEED": 29,
+        "EXP_CATEGORY": 2,
+        "IMPORTANCE_FACTOR": 1,
+        "TOPOGRAPHIC_EFFECT": {
+          "OPT_USE": false
+        },
+        "GUST_FACTORS": {
+          "GUST_FACTOR_X": 2.5,
+          "GUST_FACTOR_Y": 2.5
+        },
+        "ADDITIONAL_PARAMETERS": {
+          "ACROSS_WIND": true,
+          "TORSIONAL_WIND": false,
+          "VIBRATION_PARAMS": {
+            "NATURAL_FREQUENCY": {
+              "ALONG_WIND": 0,
+              "CROSS_WIND": 0
+            },
+            "DAMPING_RATIO": {
+              "ALONG_WIND": 0,
+              "CROSS_WIND": 0
+            }
+          }
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "Roof",
+          "ALONG_X": 0,
+          "ALONG_Y": 0,
+          "ACROSS_X": 0,
+          "ACROSS_Y": 0
+        }
+      ]
+    }
+  }
+}
+```
+
+**General Method - Torsional Wind**
+
+```json
+{
+  "SWIND": {
+    "1": {
+      "WIND_CODE": "DPT.1311-50:2007",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "PARAMETERS": {
+        "INPUT_METHOD": 1,
+        "WIND_ZONE": 2,
+        "WIND_SPEED": 29,
+        "EXP_CATEGORY": 2,
+        "IMPORTANCE_FACTOR": 1,
+        "TOPOGRAPHIC_EFFECT": {
+          "OPT_USE": false
+        },
+        "GUST_FACTORS": {
+          "GUST_FACTOR_X": 2.5,
+          "GUST_FACTOR_Y": 2.5
+        },
+        "ADDITIONAL_PARAMETERS": {
+          "ACROSS_WIND": false,
+          "TORSIONAL_WIND": true,
+          "VIBRATION_PARAMS": {
+            "NATURAL_FREQUENCY": {
+              "TORSIONAL_WIND": 0
+            },
+            "DAMPING_RATIO": {
+              "TORSIONAL_WIND": 0
+            }
+          }
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "Roof",
+          "ALONG_X": 0,
+          "ALONG_Y": 0,
+          "TORSIONAL_RZ_X": 0,
+          "TORSIONAL_RZ_Y": 0
+        }
+      ]
+    }
+  }
+}
+```
+
+**General Method - Across Wind, Torsional Wind and Topographic Effects**
+
+```json
+{
+  "SWIND": {
+    "1": {
+      "WIND_CODE": "DPT.1311-50:2007",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "PARAMETERS": {
+        "INPUT_METHOD": 1,
+        "WIND_ZONE": 2,
+        "WIND_SPEED": 29,
+        "EXP_CATEGORY": 2,
+        "IMPORTANCE_FACTOR": 1,
+        "TOPOGRAPHIC_EFFECT": {
+          "OPT_USE": true,
+          "HILL_SHAPE": 0,
+          "BUILDING_LOCATION": 0,
+          "HILL_HEIGHT": 0,
+          "HILL_LENGTH": 0,
+          "BUILDING_DISTANCE": 0
+        },
+        "GUST_FACTORS": {
+          "GUST_FACTOR_X": 2.5,
+          "GUST_FACTOR_Y": 2.5
+        },
+        "ADDITIONAL_PARAMETERS": {
+          "ACROSS_WIND": true,
+          "TORSIONAL_WIND": true,
+          "VIBRATION_PARAMS": {
+            "NATURAL_FREQUENCY": {
+              "ALONG_WIND": 0,
+              "CROSS_WIND": 0,
+              "TORSIONAL_WIND": 0
+            },
+            "DAMPING_RATIO": {
+              "ALONG_WIND": 0,
+              "CROSS_WIND": 0,
+              "TORSIONAL_WIND": 0
+            }
+          }
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "Roof",
+          "ALONG_X": 0,
+          "ALONG_Y": 0,
+          "ACROSS_X": 0,
+          "ACROSS_Y": 0,
+          "TORSIONAL_RZ_X": 0,
+          "TORSIONAL_RZ_Y": 0
+        }
+      ]
+    }
+  }
+}
+```
+
 <!-- om-fields:58908673370521 -->
 **OM 원문 추가 필드 — Static Wind Load - KDS(41-12:2022) ([58908673370521](https://support.midasuser.com/hc/en-us/articles/58908673370521))**
 
@@ -2180,6 +2823,605 @@ midas_api("DELETE", "/db/SSEIS", {"Assign": {"2": {}}})
         "ALONG_Y": 28.25,
         "TORSIONAL_RZ": 12.75
       }
+    }
+  }
+}
+```
+
+### ADDITIONAL — `SEIS_CODE = "DPT.1301/1302-61:2018"` 변형 (2026-11-30 공식 반영)
+
+> 태국 DPT.1301/1302-61:2018 기준 정적 지진하중입니다. `PARAMETERS.REGION`으로 Bangkok(0)과
+> Region except Bangkok(1)을 고르며, 조건 행(**When …**)은 공식 표 표기를 그대로 옮긴 것입니다.
+
+- **Source**: [Static Seismic Load - DPT(1301/1302-61:2018) ↗](https://support.midasuser.com/hc/en-us/articles/64860474605081)
+
+#### Specifications — DPT.1301/1302-61:2018
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Keyed object (dictionary). Each property name is a Static Load Case ID (e.g., "1"). | `"Assign"` | object | - | **Required** |
+| 1 | Seismic Load Code · DPT.1301/1302-61:2018: "DPT.1301/1302-61:2018" | `"SEIS_CODE"` | string (enum) | - | **Required** |
+| 2 | Description | `"DESC"` | string | "" | Optional |
+| 3 | Scale Factor X-Dir. | `"SCALE_FACTOR_X"` | number | - | **Required** |
+| 4 | Scale Factor Y-Dir. | `"SCALE_FACTOR_Y"` | number | - | **Required** |
+| 5 | Accidental Eccentricity X-Dir. · Positive: 0 · Negative: 1 · None: 2 | `"ACCIDENT_ECCEN_X"` | integer (enum) | 0 | Optional |
+| 6 | Accidental Eccentricity Y-Dir. · Positive: 0 · Negative: 1 · None: 2 | `"ACCIDENT_ECCEN_Y"` | integer (enum) | 0 | Optional |
+| 7 | Seismic Load Parameters | `"PARAMETERS"` | object | - | **Required** |
+| (1) | └ Region · Bangkok: 0 · Region except Bangkok: 1 | `"REGION"` | integer (enum) | - | **Required** |
+| (2) | └ Seismic Zone · Zone 1: 0 · Zone 2: 1 · Zone 3: 2 · Zone 4: 3 · Zone 5: 4 · Zone 6: 5 · Zone 7: 6 · Zone 8: 7 · Zone 9: 8 · Zone 10: 9 WHEN REGION = 0 | `"SEIS_ZONE"` | integer (enum) | - | Conditional |
+|  | **When REGION = 1** |  |  |  |  |
+| (3) | └ Design Spectral Acceleration | `"DESIGN_SPECTRAL_ACCELERATION"` | object | - | Conditional |
+| a | 　└ Site Class · Sa: 0 · Sb: 1 · Sc: 2 · Sd: 3 · Se: 4 | `"SITE_CLASS"` | integer (enum) | - | **Required** |
+| b | 　└ by Code | `"BY_CODE"` | boolean | - | **Required** |
+| c | 　└ Ss Unit: g | `"SS"` | number | - | **Required** |
+| d | 　└ S1 Unit: g | `"S1"` | number | - | **Required** |
+|  | **When BY_CODE = false** |  |  |  |  |
+| e | 　└ Fa | `"FA"` | number | - | Conditional |
+| f | 　└ Fv | `"FV"` | number | - | Conditional |
+| g | 　└ Sds Unit: g | `"SDS"` | number | - | Conditional |
+| h | 　└ Sd1 Unit: g | `"SD1"` | number | - | Conditional |
+| (4) | └ Category | `"CATEGORY"` | object | - | **Required** |
+| a | 　└ Risk Category · I: 0 · II: 1 · III: 2 · IV: 3 | `"RISK_CATEGORY"` | integer (enum) | - | **Required** |
+| b | 　└ Importance | `"IMPORTANCE_FACTOR"` | number | - | **Required** |
+| (5) | └ Structural Parameters | `"STRUCTURAL_PARAMETERS"` | object | - | **Required** |
+| a | 　└ Period · Analytical Period: 0 · Approximate Period: 1 | `"PERIOD_METHOD"` | integer (enum) | - | **Required** |
+|  | **When PERIOD_METHOD = 0** |  |  |  |  |
+| b | 　└ Analytical Period - Major Unit: sec | `"PERIOD_ANALYSIS_MAJOR"` | number | - | Conditional |
+| c | 　└ Analytical Period - Ortho. Unit: sec | `"PERIOD_ANALYSIS_ORTHO"` | number | - | Conditional |
+| d | 　└ Approximate Period - Major Unit: sec | `"PERIOD_APPR_MAJOR"` | number | - | **Required** |
+| e | 　└ Approximate Period - Ortho. Unit: sec | `"PERIOD_APPR_ORTHO"` | number | - | **Required** |
+| f | 　└ Response Mod. Factor - Major | `"RESPONSE_MOD_FACTOR_MAJOR"` | number | - | **Required** |
+| g | 　└ Response Mod. Factor - Ortho. | `"RESPONSE_MOD_FACTOR_ORTHO"` | number | - | **Required** |
+| h | 　└ Damping Ratio | `"DAMPING"` | number | - | **Required** |
+| 8 | Additional Seismic Loads | `"ADDITIONAL_LOAD"` | array [object] | - | Optional |
+| (1) | └ Story | `"STORY_NAME"` | string | - | **Required** |
+| (2) | └ Add.-X | `"ALONG_X"` | number | - | **Required** |
+| (3) | └ Add.-Y | `"ALONG_Y"` | number | - | **Required** |
+| (4) | └ Add.-RZ | `"TORSIONAL_RZ"` | number | - | **Required** |
+
+#### Request Examples — DPT.1301/1302-61:2018
+
+**Bangkok - Analytical Period**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "SEIS_CODE": "DPT.1301/1302-61:2018",
+      "DESC": "DPT 2018 example",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "ACCIDENT_ECCEN_X": 0,
+      "ACCIDENT_ECCEN_Y": 0,
+      "PARAMETERS": {
+        "REGION": 0,
+        "SEIS_ZONE": 0,
+        "CATEGORY": {
+          "RISK_CATEGORY": 1,
+          "IMPORTANCE_FACTOR": 1
+        },
+        "STRUCTURAL_PARAMETERS": {
+          "PERIOD_METHOD": 0,
+          "PERIOD_APPR_MAJOR": 1,
+          "PERIOD_APPR_ORTHO": 0.9,
+          "RESPONSE_MOD_FACTOR_MAJOR": 3,
+          "RESPONSE_MOD_FACTOR_ORTHO": 3,
+          "DAMPING": 0.025,
+          "PERIOD_ANALYSIS_MAJOR": 1.2,
+          "PERIOD_ANALYSIS_ORTHO": 1.1
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "RF",
+          "ALONG_X": 10,
+          "ALONG_Y": 5,
+          "TORSIONAL_RZ": 1
+        }
+      ]
+    }
+  }
+}
+```
+
+**Bangkok - Approximate Period**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "SEIS_CODE": "DPT.1301/1302-61:2018",
+      "DESC": "DPT 2018 example",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "ACCIDENT_ECCEN_X": 0,
+      "ACCIDENT_ECCEN_Y": 0,
+      "PARAMETERS": {
+        "REGION": 0,
+        "SEIS_ZONE": 0,
+        "CATEGORY": {
+          "RISK_CATEGORY": 1,
+          "IMPORTANCE_FACTOR": 1
+        },
+        "STRUCTURAL_PARAMETERS": {
+          "PERIOD_METHOD": 1,
+          "PERIOD_APPR_MAJOR": 1,
+          "PERIOD_APPR_ORTHO": 0.9,
+          "RESPONSE_MOD_FACTOR_MAJOR": 3,
+          "RESPONSE_MOD_FACTOR_ORTHO": 3,
+          "DAMPING": 0.025
+        }
+      }
+    }
+  }
+}
+```
+
+**Region except Bangkok - by Code - Analytical Period**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "SEIS_CODE": "DPT.1301/1302-61:2018",
+      "DESC": "DPT 2018 example",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "ACCIDENT_ECCEN_X": 0,
+      "ACCIDENT_ECCEN_Y": 0,
+      "PARAMETERS": {
+        "REGION": 1,
+        "DESIGN_SPECTRAL_ACCELERATION": {
+          "SITE_CLASS": 3,
+          "BY_CODE": true,
+          "SS": 0.75,
+          "S1": 0.3
+        },
+        "CATEGORY": {
+          "RISK_CATEGORY": 1,
+          "IMPORTANCE_FACTOR": 1
+        },
+        "STRUCTURAL_PARAMETERS": {
+          "PERIOD_METHOD": 0,
+          "PERIOD_APPR_MAJOR": 1,
+          "PERIOD_APPR_ORTHO": 0.9,
+          "RESPONSE_MOD_FACTOR_MAJOR": 3,
+          "RESPONSE_MOD_FACTOR_ORTHO": 3,
+          "DAMPING": 0.025,
+          "PERIOD_ANALYSIS_MAJOR": 1.2,
+          "PERIOD_ANALYSIS_ORTHO": 1.1
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "RF",
+          "ALONG_X": 10,
+          "ALONG_Y": 5,
+          "TORSIONAL_RZ": 1
+        }
+      ]
+    }
+  }
+}
+```
+
+**Region except Bangkok - by Code - Approximate Period**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "SEIS_CODE": "DPT.1301/1302-61:2018",
+      "DESC": "DPT 2018 example",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "ACCIDENT_ECCEN_X": 0,
+      "ACCIDENT_ECCEN_Y": 0,
+      "PARAMETERS": {
+        "REGION": 1,
+        "DESIGN_SPECTRAL_ACCELERATION": {
+          "SITE_CLASS": 3,
+          "BY_CODE": true,
+          "SS": 0.75,
+          "S1": 0.3
+        },
+        "CATEGORY": {
+          "RISK_CATEGORY": 1,
+          "IMPORTANCE_FACTOR": 1
+        },
+        "STRUCTURAL_PARAMETERS": {
+          "PERIOD_METHOD": 1,
+          "PERIOD_APPR_MAJOR": 1,
+          "PERIOD_APPR_ORTHO": 0.9,
+          "RESPONSE_MOD_FACTOR_MAJOR": 3,
+          "RESPONSE_MOD_FACTOR_ORTHO": 3,
+          "DAMPING": 0.025
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "RF",
+          "ALONG_X": 10,
+          "ALONG_Y": 5,
+          "TORSIONAL_RZ": 1
+        }
+      ]
+    }
+  }
+}
+```
+
+**Region except Bangkok - User Coefficients - Analytical Period**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "SEIS_CODE": "DPT.1301/1302-61:2018",
+      "DESC": "DPT 2018 example",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "ACCIDENT_ECCEN_X": 0,
+      "ACCIDENT_ECCEN_Y": 0,
+      "PARAMETERS": {
+        "REGION": 1,
+        "DESIGN_SPECTRAL_ACCELERATION": {
+          "SITE_CLASS": 3,
+          "BY_CODE": false,
+          "SS": 0.75,
+          "S1": 0.3,
+          "FA": 1.2,
+          "FV": 1.8,
+          "SDS": 0.9,
+          "SD1": 0.45
+        },
+        "CATEGORY": {
+          "RISK_CATEGORY": 1,
+          "IMPORTANCE_FACTOR": 1
+        },
+        "STRUCTURAL_PARAMETERS": {
+          "PERIOD_METHOD": 0,
+          "PERIOD_APPR_MAJOR": 1,
+          "PERIOD_APPR_ORTHO": 0.9,
+          "RESPONSE_MOD_FACTOR_MAJOR": 3,
+          "RESPONSE_MOD_FACTOR_ORTHO": 3,
+          "DAMPING": 0.025,
+          "PERIOD_ANALYSIS_MAJOR": 1.2,
+          "PERIOD_ANALYSIS_ORTHO": 1.1
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "RF",
+          "ALONG_X": 10,
+          "ALONG_Y": 5,
+          "TORSIONAL_RZ": 1
+        }
+      ]
+    }
+  }
+}
+```
+
+**Region except Bangkok - User Coefficients - Approximate Period**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "SEIS_CODE": "DPT.1301/1302-61:2018",
+      "DESC": "DPT 2018 example",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "ACCIDENT_ECCEN_X": 0,
+      "ACCIDENT_ECCEN_Y": 0,
+      "PARAMETERS": {
+        "REGION": 1,
+        "DESIGN_SPECTRAL_ACCELERATION": {
+          "SITE_CLASS": 3,
+          "BY_CODE": false,
+          "SS": 0.75,
+          "S1": 0.3,
+          "FA": 1.2,
+          "FV": 1.8,
+          "SDS": 0.9,
+          "SD1": 0.45
+        },
+        "CATEGORY": {
+          "RISK_CATEGORY": 1,
+          "IMPORTANCE_FACTOR": 1
+        },
+        "STRUCTURAL_PARAMETERS": {
+          "PERIOD_METHOD": 1,
+          "PERIOD_APPR_MAJOR": 1,
+          "PERIOD_APPR_ORTHO": 0.9,
+          "RESPONSE_MOD_FACTOR_MAJOR": 3,
+          "RESPONSE_MOD_FACTOR_ORTHO": 3,
+          "DAMPING": 0.025
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "RF",
+          "ALONG_X": 10,
+          "ALONG_Y": 5,
+          "TORSIONAL_RZ": 1
+        }
+      ]
+    }
+  }
+}
+```
+
+#### Response Examples — DPT.1301/1302-61:2018
+
+**Bangkok - Analytical Period**
+
+```json
+{
+  "SSEIS": {
+    "1": {
+      "SEIS_CODE": "DPT.1301/1302-61:2018",
+      "DESC": "DPT 2018 example",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "ACCIDENT_ECCEN_X": 0,
+      "ACCIDENT_ECCEN_Y": 0,
+      "PARAMETERS": {
+        "REGION": 0,
+        "SEIS_ZONE": 0,
+        "CATEGORY": {
+          "RISK_CATEGORY": 1,
+          "IMPORTANCE_FACTOR": 1
+        },
+        "STRUCTURAL_PARAMETERS": {
+          "PERIOD_METHOD": 0,
+          "PERIOD_APPR_MAJOR": 1,
+          "PERIOD_APPR_ORTHO": 0.9,
+          "RESPONSE_MOD_FACTOR_MAJOR": 3,
+          "RESPONSE_MOD_FACTOR_ORTHO": 3,
+          "DAMPING": 0.025,
+          "PERIOD_ANALYSIS_MAJOR": 1.2,
+          "PERIOD_ANALYSIS_ORTHO": 1.1
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "RF",
+          "ALONG_X": 10,
+          "ALONG_Y": 5,
+          "TORSIONAL_RZ": 1
+        }
+      ]
+    }
+  }
+}
+```
+
+**Bangkok - Approximate Period**
+
+```json
+{
+  "SSEIS": {
+    "1": {
+      "SEIS_CODE": "DPT.1301/1302-61:2018",
+      "DESC": "DPT 2018 example",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "ACCIDENT_ECCEN_X": 0,
+      "ACCIDENT_ECCEN_Y": 0,
+      "PARAMETERS": {
+        "REGION": 0,
+        "SEIS_ZONE": 0,
+        "CATEGORY": {
+          "RISK_CATEGORY": 1,
+          "IMPORTANCE_FACTOR": 1
+        },
+        "STRUCTURAL_PARAMETERS": {
+          "PERIOD_METHOD": 1,
+          "PERIOD_APPR_MAJOR": 1,
+          "PERIOD_APPR_ORTHO": 0.9,
+          "RESPONSE_MOD_FACTOR_MAJOR": 3,
+          "RESPONSE_MOD_FACTOR_ORTHO": 3,
+          "DAMPING": 0.025
+        }
+      }
+    }
+  }
+}
+```
+
+**Region except Bangkok - by Code - Analytical Period**
+
+```json
+{
+  "SSEIS": {
+    "1": {
+      "SEIS_CODE": "DPT.1301/1302-61:2018",
+      "DESC": "DPT 2018 example",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "ACCIDENT_ECCEN_X": 0,
+      "ACCIDENT_ECCEN_Y": 0,
+      "PARAMETERS": {
+        "REGION": 1,
+        "DESIGN_SPECTRAL_ACCELERATION": {
+          "SITE_CLASS": 3,
+          "BY_CODE": true,
+          "SS": 0.75,
+          "S1": 0.3
+        },
+        "CATEGORY": {
+          "RISK_CATEGORY": 1,
+          "IMPORTANCE_FACTOR": 1
+        },
+        "STRUCTURAL_PARAMETERS": {
+          "PERIOD_METHOD": 0,
+          "PERIOD_APPR_MAJOR": 1,
+          "PERIOD_APPR_ORTHO": 0.9,
+          "RESPONSE_MOD_FACTOR_MAJOR": 3,
+          "RESPONSE_MOD_FACTOR_ORTHO": 3,
+          "DAMPING": 0.025,
+          "PERIOD_ANALYSIS_MAJOR": 1.2,
+          "PERIOD_ANALYSIS_ORTHO": 1.1
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "RF",
+          "ALONG_X": 10,
+          "ALONG_Y": 5,
+          "TORSIONAL_RZ": 1
+        }
+      ]
+    }
+  }
+}
+```
+
+**Region except Bangkok - by Code - Approximate Period**
+
+```json
+{
+  "SSEIS": {
+    "1": {
+      "SEIS_CODE": "DPT.1301/1302-61:2018",
+      "DESC": "DPT 2018 example",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "ACCIDENT_ECCEN_X": 0,
+      "ACCIDENT_ECCEN_Y": 0,
+      "PARAMETERS": {
+        "REGION": 1,
+        "DESIGN_SPECTRAL_ACCELERATION": {
+          "SITE_CLASS": 3,
+          "BY_CODE": true,
+          "SS": 0.75,
+          "S1": 0.3
+        },
+        "CATEGORY": {
+          "RISK_CATEGORY": 1,
+          "IMPORTANCE_FACTOR": 1
+        },
+        "STRUCTURAL_PARAMETERS": {
+          "PERIOD_METHOD": 1,
+          "PERIOD_APPR_MAJOR": 1,
+          "PERIOD_APPR_ORTHO": 0.9,
+          "RESPONSE_MOD_FACTOR_MAJOR": 3,
+          "RESPONSE_MOD_FACTOR_ORTHO": 3,
+          "DAMPING": 0.025
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "RF",
+          "ALONG_X": 10,
+          "ALONG_Y": 5,
+          "TORSIONAL_RZ": 1
+        }
+      ]
+    }
+  }
+}
+```
+
+**Region except Bangkok - User Coefficients - Analytical Period**
+
+```json
+{
+  "SSEIS": {
+    "1": {
+      "SEIS_CODE": "DPT.1301/1302-61:2018",
+      "DESC": "DPT 2018 example",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "ACCIDENT_ECCEN_X": 0,
+      "ACCIDENT_ECCEN_Y": 0,
+      "PARAMETERS": {
+        "REGION": 1,
+        "DESIGN_SPECTRAL_ACCELERATION": {
+          "SITE_CLASS": 3,
+          "BY_CODE": false,
+          "SS": 0.75,
+          "S1": 0.3,
+          "FA": 1.2,
+          "FV": 1.8,
+          "SDS": 0.9,
+          "SD1": 0.45
+        },
+        "CATEGORY": {
+          "RISK_CATEGORY": 1,
+          "IMPORTANCE_FACTOR": 1
+        },
+        "STRUCTURAL_PARAMETERS": {
+          "PERIOD_METHOD": 0,
+          "PERIOD_APPR_MAJOR": 1,
+          "PERIOD_APPR_ORTHO": 0.9,
+          "RESPONSE_MOD_FACTOR_MAJOR": 3,
+          "RESPONSE_MOD_FACTOR_ORTHO": 3,
+          "DAMPING": 0.025,
+          "PERIOD_ANALYSIS_MAJOR": 1.2,
+          "PERIOD_ANALYSIS_ORTHO": 1.1
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "RF",
+          "ALONG_X": 10,
+          "ALONG_Y": 5,
+          "TORSIONAL_RZ": 1
+        }
+      ]
+    }
+  }
+}
+```
+
+**Region except Bangkok - User Coefficients - Approximate Period**
+
+```json
+{
+  "SSEIS": {
+    "1": {
+      "SEIS_CODE": "DPT.1301/1302-61:2018",
+      "DESC": "DPT 2018 example",
+      "SCALE_FACTOR_X": 1,
+      "SCALE_FACTOR_Y": 1,
+      "ACCIDENT_ECCEN_X": 0,
+      "ACCIDENT_ECCEN_Y": 0,
+      "PARAMETERS": {
+        "REGION": 1,
+        "DESIGN_SPECTRAL_ACCELERATION": {
+          "SITE_CLASS": 3,
+          "BY_CODE": false,
+          "SS": 0.75,
+          "S1": 0.3,
+          "FA": 1.2,
+          "FV": 1.8,
+          "SDS": 0.9,
+          "SD1": 0.45
+        },
+        "CATEGORY": {
+          "RISK_CATEGORY": 1,
+          "IMPORTANCE_FACTOR": 1
+        },
+        "STRUCTURAL_PARAMETERS": {
+          "PERIOD_METHOD": 1,
+          "PERIOD_APPR_MAJOR": 1,
+          "PERIOD_APPR_ORTHO": 0.9,
+          "RESPONSE_MOD_FACTOR_MAJOR": 3,
+          "RESPONSE_MOD_FACTOR_ORTHO": 3,
+          "DAMPING": 0.025
+        }
+      },
+      "ADDITIONAL_LOAD": [
+        {
+          "STORY_NAME": "RF",
+          "ALONG_X": 10,
+          "ALONG_Y": 5,
+          "TORSIONAL_RZ": 1
+        }
+      ]
     }
   }
 }

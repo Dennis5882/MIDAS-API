@@ -2088,6 +2088,118 @@ print(f"거스트영향계수 Gx = {result['GUST_FACTOR_X']:.4f}")
 print(f"거스트영향계수 Gy = {result['GUST_FACTOR_Y']:.4f}")
 ```
 
+### ADDITIONAL — `WIND_CODE = "DPT.1311-50:2007"` 변형 (2026-11-30 공식 반영)
+
+> 태국 DPT.1311-50:2007 기준 돌풍계수 계산입니다. `INPUT_METHOD`는 General Method(1)만 있고,
+> 구조물 정보(`STRUCTURE_INFORMATION`)를 함께 보냅니다. 조건 행(**When …**)은 공식 표 표기를 그대로
+> 옮긴 것입니다.
+
+- **Source**: [Gust Factor Calculator - DPT(1311-50:2007) ↗](https://support.midasuser.com/hc/en-us/articles/64860450729113)
+
+#### Specifications — DPT.1311-50:2007
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Request object. Its fields are listed in the table below. | `"Argument"` | object | - | **Required** |
+| 1 | Wind Load Code · DPT.1311-50:2007: "DPT.1311-50:2007" | `"WIND_CODE"` | string (enum) | - | **Required** |
+| 2 | Wind Load Parameters | `"PARAMETERS"` | object | - | **Required** |
+| (1) | └ Application Method · General Method: 1 | `"INPUT_METHOD"` | integer (enum) | - | **Required** |
+| (2) | └ Wind Zone · Zone 1: 0 · Zone 2: 1 · Zone 3: 2 · Zone 4A: 3 · Zone 4B: 4 | `"WIND_ZONE"` | integer (enum) | - | **Required** |
+| (3) | └ Basic Wind Speed Range: \> 0 Unit: m/sec | `"WIND_SPEED"` | number | - | **Required** |
+| (4) | └ Terrain Category · A: 0 · B: 1 · C: 2 | `"EXP_CATEGORY"` | integer (enum) | - | **Required** |
+| (5) | └ Roof Height above Ground Range: \> 0 Unit: m | `"ROOF_HEIGHT"` | number | - | **Required** |
+| (6) | └ Topographic Effects | `"TOPOGRAPHIC_EFFECT"` | object | - | **Required** |
+| a | 　└ Include Topographic Effects | `"OPT_USE"` | boolean | - | **Required** |
+|  | **When OPT_USE = true** |  |  |  |  |
+| b | 　└ Hill Shape · 2D Ridge or Valley: 0 · 2D Escarpment: 1 · 3D Axisym. Hill: 2 | `"HILL_SHAPE"` | integer (enum) | - | Conditional |
+| c | 　└ Building Location · Upwind: 0 · Downwind: 1 | `"BUILDING_LOCATION"` | integer (enum) | - | Conditional |
+| d | 　└ Hill Height Range: \>= 0 Unit: m | `"HILL_HEIGHT"` | number | - | Conditional |
+| e | 　└ Hill Length Range: \> 0 Unit: m | `"HILL_LENGTH"` | number | - | Conditional |
+| f | 　└ Crest-Building Distance Range: \>= 0 Unit: m | `"BUILDING_DISTANCE"` | number | - | Conditional |
+| 3 | Structure Information | `"STRUCTURE_INFORMATION"` | object | - | **Required** |
+| (1) | └ Breadth normal to Y-Dir Range: \> 0 Unit: m | `"BREADTH_NORMAL_TO_Y_DIR"` | number | - | **Required** |
+| (2) | └ Breadth normal to X-Dir Range: \> 0 Unit: m | `"BREADTH_NORMAL_TO_X_DIR"` | number | - | **Required** |
+| (3) | └ Natural Frequency - X-Direction Range: \> 0 Unit: Hz | `"NATURAL_FREQUENCY_X"` | number | - | **Required** |
+| (4) | └ Natural Frequency - Y-Direction Range: \> 0 Unit: Hz | `"NATURAL_FREQUENCY_Y"` | number | - | **Required** |
+| (5) | └ Damping Ratio - X-Direction Range: \> 0 | `"DAMPING_RATIO_X"` | number | - | **Required** |
+| (6) | └ Damping Ratio - Y-Direction Range: \> 0 | `"DAMPING_RATIO_Y"` | number | - | **Required** |
+
+#### Request Examples — DPT.1311-50:2007
+
+**General Method**
+
+```json
+{
+  "Argument": {
+    "WIND_CODE": "DPT.1311-50:2007",
+    "PARAMETERS": {
+      "INPUT_METHOD": 1,
+      "WIND_ZONE": 2,
+      "WIND_SPEED": 29,
+      "EXP_CATEGORY": 0,
+      "ROOF_HEIGHT": 50,
+      "TOPOGRAPHIC_EFFECT": {
+        "OPT_USE": false
+      }
+    },
+    "STRUCTURE_INFORMATION": {
+      "BREADTH_NORMAL_TO_Y_DIR": 36,
+      "BREADTH_NORMAL_TO_X_DIR": 29.1,
+      "NATURAL_FREQUENCY_X": 0.42,
+      "NATURAL_FREQUENCY_Y": 0.48,
+      "DAMPING_RATIO_X": 0.03,
+      "DAMPING_RATIO_Y": 0.03
+    }
+  }
+}
+```
+
+**General Method - Topographic Effects**
+
+```json
+{
+  "Argument": {
+    "WIND_CODE": "DPT.1311-50:2007",
+    "PARAMETERS": {
+      "INPUT_METHOD": 1,
+      "WIND_ZONE": 2,
+      "WIND_SPEED": 29,
+      "EXP_CATEGORY": 0,
+      "ROOF_HEIGHT": 50,
+      "TOPOGRAPHIC_EFFECT": {
+        "OPT_USE": true,
+        "HILL_SHAPE": 0,
+        "BUILDING_LOCATION": 0,
+        "HILL_HEIGHT": 12,
+        "HILL_LENGTH": 80,
+        "BUILDING_DISTANCE": 20
+      }
+    },
+    "STRUCTURE_INFORMATION": {
+      "BREADTH_NORMAL_TO_Y_DIR": 36,
+      "BREADTH_NORMAL_TO_X_DIR": 29.1,
+      "NATURAL_FREQUENCY_X": 0.42,
+      "NATURAL_FREQUENCY_Y": 0.48,
+      "DAMPING_RATIO_X": 0.03,
+      "DAMPING_RATIO_Y": 0.03
+    }
+  }
+}
+```
+
+#### Response Examples — DPT.1311-50:2007
+
+**Gust Factors**
+
+```json
+{
+  "OPE_GUSTFACTOR_RESPONSE": {
+    "GUST_FACTOR_X": 2.5,
+    "GUST_FACTOR_Y": 2.5
+  }
+}
+```
+
 ---
 
 ## 15. `/ope/LCOM-GEN` — Load Combination (General) – KDS:2022 / AIK-SRC2K

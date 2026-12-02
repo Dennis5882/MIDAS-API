@@ -2128,6 +2128,70 @@
    "legacy_keys": []
   },
   {
+   "endpoint": "DB/CSGR",
+   "methods": [
+    "DELETE",
+    "GET",
+    "POST",
+    "PUT"
+   ],
+   "jp_only": false,
+   "toc_name": "DB/CSGR",
+   "articles": [
+    {
+     "id": "64860399526553",
+     "locale": "en-us",
+     "title": "Castellated Section Group",
+     "url": "https://support.midasuser.com/hc/en-us/articles/64860399526553-Castellated-Section-Group",
+     "updated_at": "2026-11-30T05:20:25Z",
+     "variants": {},
+     "variant_evidence": {},
+     "methods": [
+      "DELETE",
+      "GET",
+      "POST",
+      "PUT"
+     ],
+     "keys": [
+      "ELEMLIST",
+      "NAME"
+     ],
+     "toc_linked": true,
+     "toc_links": [
+      {
+       "catalog_id": "33016922742937",
+       "uri": "DB/CSGR"
+      }
+     ],
+     "status": "current",
+     "locations": [
+      {
+       "ref": "04_DB_Properties.md#35-dbcsgr",
+       "kind": "section",
+       "chunk_ids": [
+        "04_DB_Properties:35-dbcsgr:0"
+       ]
+      }
+     ],
+     "doc": [
+      "04_DB_Properties.md#35-dbcsgr"
+     ]
+    }
+   ],
+   "keys": [
+    "ELEMLIST",
+    "NAME"
+   ],
+   "doc": [
+    "04_DB_Properties.md#35-dbcsgr"
+   ],
+   "key_count": 2,
+   "documented": true,
+   "summary_basis": "non_legacy",
+   "legacy_methods": [],
+   "legacy_keys": []
+  },
+  {
    "endpoint": "DB/CUTL",
    "methods": [
     "DELETE",
@@ -9864,6 +9928,198 @@
    "legacy_keys": []
   },
   {
+   "endpoint": "DB/MLTT",
+   "methods": [
+    "DELETE",
+    "GET",
+    "POST",
+    "PUT"
+   ],
+   "jp_only": false,
+   "toc_name": "DB/MLTT",
+   "articles": [
+    {
+     "id": "64860263518361",
+     "locale": "en-us",
+     "title": "Lane Support - All Forces/Moments - Element",
+     "url": "https://support.midasuser.com/hc/en-us/articles/64860263518361-Lane-Support-All-Forces-Moments-Element",
+     "updated_at": "2026-11-30T05:19:59Z",
+     "variants": {},
+     "variant_evidence": {},
+     "methods": [
+      "DELETE",
+      "GET",
+      "POST",
+      "PUT"
+     ],
+     "keys": [
+      "RF",
+      "TYPE"
+     ],
+     "toc_linked": true,
+     "toc_links": [
+      {
+       "catalog_id": "33016922742937",
+       "uri": "DB/MLTT"
+      }
+     ],
+     "status": "current",
+     "locations": [
+      {
+       "ref": "08_DB_Moving_Loads.md#29-dbmltt--lane-support--all-forcesmoments--element",
+       "kind": "section",
+       "chunk_ids": [
+        "08_DB_Moving_Loads:29-dbmltt--lane-support--all-forcesmoments--element:0"
+       ]
+      }
+     ],
+     "doc": [
+      "08_DB_Moving_Loads.md#29-dbmltt--lane-support--all-forcesmoments--element"
+     ]
+    }
+   ],
+   "keys": [
+    "RF",
+    "TYPE"
+   ],
+   "doc": [
+    "08_DB_Moving_Loads.md#29-dbmltt--lane-support--all-forcesmoments--element"
+   ],
+   "key_count": 2,
+   "documented": true,
+   "summary_basis": "non_legacy",
+   "legacy_methods": [],
+   "legacy_keys": []
+  },
+  {
+   "endpoint": "DB/MLTT-ELNK",
+   "methods": [
+    "DELETE",
+    "GET",
+    "POST",
+    "PUT"
+   ],
+   "jp_only": false,
+   "toc_name": "DB/MLTT-ELNK",
+   "articles": [
+    {
+     "id": "64860301094553",
+     "locale": "en-us",
+     "title": "Lane Support - All Forces/Moments - Elastic Link",
+     "url": "https://support.midasuser.com/hc/en-us/articles/64860301094553-Lane-Support-All-Forces-Moments-Elastic-Link",
+     "updated_at": "2026-11-30T05:20:02Z",
+     "variants": {},
+     "variant_evidence": {},
+     "methods": [
+      "DELETE",
+      "GET",
+      "POST",
+      "PUT"
+     ],
+     "keys": [
+      "RF",
+      "TYPE"
+     ],
+     "toc_linked": true,
+     "toc_links": [
+      {
+       "catalog_id": "33016922742937",
+       "uri": "DB/MLTT-ELNK"
+      }
+     ],
+     "status": "current",
+     "locations": [
+      {
+       "ref": "08_DB_Moving_Loads.md#30-dbmltt-elnk--lane-support--all-forcesmoments--elastic-link",
+       "kind": "section",
+       "chunk_ids": [
+        "08_DB_Moving_Loads:30-dbmltt-elnk--lane-support--all-forcesmoments--elastic-link:0"
+       ]
+      }
+     ],
+     "doc": [
+      "08_DB_Moving_Loads.md#30-dbmltt-elnk--lane-support--all-forcesmoments--elastic-link"
+     ]
+    }
+   ],
+   "keys": [
+    "RF",
+    "TYPE"
+   ],
+   "doc": [
+    "08_DB_Moving_Loads.md#30-dbmltt-elnk--lane-support--all-forcesmoments--elastic-link"
+   ],
+   "key_count": 2,
+   "documented": true,
+   "summary_basis": "non_legacy",
+   "legacy_methods": [],
+   "legacy_keys": []
+  },
+  {
+   "endpoint": "DB/MLTT-NLNK",
+   "methods": [
+    "DELETE",
+    "GET",
+    "POST",
+    "PUT"
+   ],
+   "jp_only": false,
+   "toc_name": "DB/MLTT-NLNK",
+   "articles": [
+    {
+     "id": "64860304634009",
+     "locale": "en-us",
+     "title": "Lane Support - All Forces/Moments - General Link",
+     "url": "https://support.midasuser.com/hc/en-us/articles/64860304634009-Lane-Support-All-Forces-Moments-General-Link",
+     "updated_at": "2026-11-30T05:20:05Z",
+     "variants": {},
+     "variant_evidence": {},
+     "methods": [
+      "DELETE",
+      "GET",
+      "POST",
+      "PUT"
+     ],
+     "keys": [
+      "RF",
+      "TYPE"
+     ],
+     "toc_linked": true,
+     "toc_links": [
+      {
+       "catalog_id": "33016922742937",
+       "uri": "DB/MLTT-NLNK"
+      }
+     ],
+     "status": "current",
+     "locations": [
+      {
+       "ref": "08_DB_Moving_Loads.md#31-dbmltt-nlnk--lane-support--all-forcesmoments--general-link",
+       "kind": "section",
+       "chunk_ids": [
+        "08_DB_Moving_Loads:31-dbmltt-nlnk--lane-support--all-forcesmoments--general-link:0"
+       ]
+      }
+     ],
+     "doc": [
+      "08_DB_Moving_Loads.md#31-dbmltt-nlnk--lane-support--all-forcesmoments--general-link"
+     ]
+    }
+   ],
+   "keys": [
+    "RF",
+    "TYPE"
+   ],
+   "doc": [
+    "08_DB_Moving_Loads.md#31-dbmltt-nlnk--lane-support--all-forcesmoments--general-link"
+   ],
+   "key_count": 2,
+   "documented": true,
+   "summary_basis": "non_legacy",
+   "legacy_methods": [],
+   "legacy_keys": []
+  },
+  {
    "endpoint": "DB/MVCD",
    "methods": [
     "DELETE",
@@ -14625,7 +14881,7 @@
      "locale": "en-us",
      "title": "Pushover Analysis Control Data",
      "url": "https://support.midasuser.com/hc/en-us/articles/35992664632601-Pushover-Analysis-Control-Data",
-     "updated_at": "2026-07-02T06:17:53Z",
+     "updated_at": "2026-11-30T05:19:29Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -14840,7 +15096,7 @@
      "locale": "en-us",
      "title": "Pushover Global Control",
      "url": "https://support.midasuser.com/hc/en-us/articles/56511008007705-Pushover-Global-Control",
-     "updated_at": "2026-05-07T01:20:09Z",
+     "updated_at": "2026-11-30T05:19:34Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -14923,7 +15179,8 @@
         "14_DB_Pushover:2-dbpogd-m1--pushover-global-control-hyper-s:4",
         "14_DB_Pushover:2-dbpogd-m1--pushover-global-control-hyper-s:5",
         "14_DB_Pushover:2-dbpogd-m1--pushover-global-control-hyper-s:6",
-        "14_DB_Pushover:2-dbpogd-m1--pushover-global-control-hyper-s:7"
+        "14_DB_Pushover:2-dbpogd-m1--pushover-global-control-hyper-s:7",
+        "14_DB_Pushover:2-dbpogd-m1--pushover-global-control-hyper-s:8"
        ]
       }
      ],
@@ -19182,6 +19439,70 @@
      "doc": [
       "04_DB_Properties.md#12-dbsect"
      ]
+    },
+    {
+     "id": "64860337835417",
+     "locale": "en-us",
+     "title": "Section Properties - Castellated",
+     "url": "https://support.midasuser.com/hc/en-us/articles/64860337835417-Section-Properties-Castellated",
+     "updated_at": "2026-11-30T05:20:21Z",
+     "variants": {},
+     "variant_evidence": {},
+     "methods": [
+      "DELETE",
+      "GET",
+      "POST",
+      "PUT"
+     ],
+     "keys": [
+      "CASTELLATED",
+      "DATATYPE",
+      "DB_NAME",
+      "DIAMETER",
+      "FIRST_OFFSET",
+      "HEIGHT",
+      "HORZ_OFFSET_OPT",
+      "OFFSET_CENTER",
+      "OFFSET_PT",
+      "OPENING_TYPE",
+      "SAME_TOP_BOT",
+      "SECTTYPE",
+      "SECT_BEFORE",
+      "SECT_I",
+      "SECT_J",
+      "SECT_NAME",
+      "SHAPE",
+      "SPACING",
+      "USERDEF_OFFSET_YI",
+      "USERDEF_OFFSET_ZI",
+      "USER_OFFSET_REF",
+      "USE_DEFAULT_OFFSET",
+      "USE_SHEAR_DEFORM",
+      "VERT_OFFSET_OPT",
+      "WIDTH",
+      "vSIZE"
+     ],
+     "toc_linked": true,
+     "toc_links": [
+      {
+       "catalog_id": "33016922742937",
+       "uri": "DB/SECT"
+      }
+     ],
+     "status": "current",
+     "locations": [
+      {
+       "ref": "04_DB_Properties.md#12-g-sect--castellated--cellular-secttype-castellated",
+       "kind": "supplement",
+       "chunk_ids": [
+        "04_DB_Properties:12-dbsect:8",
+        "04_DB_Properties:12-dbsect:9"
+       ]
+      }
+     ],
+     "doc": [
+      "04_DB_Properties.md#12-g-sect--castellated--cellular-secttype-castellated"
+     ]
     }
    ],
    "keys": [
@@ -19194,6 +19515,7 @@
     "A_NET",
     "BUILT_FLAG",
     "CALC_OPT",
+    "CASTELLATED",
     "CB",
     "CC",
     "CELL_SHAPE",
@@ -19217,8 +19539,11 @@
     "DECK_PART",
     "DECK_POS",
     "DESIGN",
+    "DIAMETER",
     "EACHSTIFFNOS",
+    "FIRST_OFFSET",
     "FORM_TYPE",
+    "HEIGHT",
     "HORZ_OFFSET_OPT",
     "INNER_POLYGON",
     "IP",
@@ -19244,6 +19569,7 @@
     "NUM",
     "OFFSET_CENTER",
     "OFFSET_PT",
+    "OPENING_TYPE",
     "OUTER_POLYGON",
     "PERIIN",
     "PERIOUT",
@@ -19262,6 +19588,7 @@
     "RY_EFF",
     "RZZ",
     "RZ_EFF",
+    "SAME_TOP_BOT",
     "SECT",
     "SECTTYPE",
     "SECT_AFTER",
@@ -19303,6 +19630,7 @@
     "USE_AUTO_QY",
     "USE_AUTO_SHEAR_CHK_POS",
     "USE_CALC",
+    "USE_DEFAULT_OFFSET",
     "USE_MULTI_ELAST",
     "USE_SHEAR_DEFORM",
     "USE_SMALL_HOLE",
@@ -19323,6 +19651,7 @@
     "WARPING_CHK_POS_J",
     "WEB_THICK",
     "WEB_THICK_SHEAR",
+    "WIDTH",
     "WY_EFF",
     "WZ_EFF",
     "X",
@@ -19350,9 +19679,10 @@
     "04_DB_Properties.md#12-c-sect--src-secttype-src",
     "04_DB_Properties.md#12-d-sect--psc-secttype-psc",
     "04_DB_Properties.md#12-e-sect--tapered-secttype-tapered",
-    "04_DB_Properties.md#12-f-sect--composite--steel-girder"
+    "04_DB_Properties.md#12-f-sect--composite--steel-girder",
+    "04_DB_Properties.md#12-g-sect--castellated--cellular-secttype-castellated"
    ],
-   "key_count": 157,
+   "key_count": 165,
    "documented": true,
    "summary_basis": "non_legacy",
    "legacy_methods": [],
@@ -20008,6 +20338,72 @@
     "08_DB_Moving_Loads.md#9-dbslanop--traffic-surface-lanes--moving-load-optimization"
    ],
    "key_count": 22,
+   "documented": true,
+   "summary_basis": "non_legacy",
+   "legacy_methods": [],
+   "legacy_keys": []
+  },
+  {
+   "endpoint": "DB/SLER",
+   "methods": [
+    "DELETE",
+    "GET",
+    "POST",
+    "PUT"
+   ],
+   "jp_only": false,
+   "toc_name": "DB/SLER",
+   "articles": [
+    {
+     "id": "64860357625113",
+     "locale": "en-us",
+     "title": "Slab Long-Term Elastic Modulus Ratio for Construction Stage",
+     "url": "https://support.midasuser.com/hc/en-us/articles/64860357625113-Slab-Long-Term-Elastic-Modulus-Ratio-for-Construction-Stage",
+     "updated_at": "2026-11-30T05:20:10Z",
+     "variants": {},
+     "variant_evidence": {},
+     "methods": [
+      "DELETE",
+      "GET",
+      "POST",
+      "PUT"
+     ],
+     "keys": [
+      "GROUP_NAME",
+      "ITEMS",
+      "RATIO"
+     ],
+     "toc_linked": true,
+     "toc_links": [
+      {
+       "catalog_id": "33016922742937",
+       "uri": "DB/SLER"
+      }
+     ],
+     "status": "current",
+     "locations": [
+      {
+       "ref": "10_DB_Construction_Stage.md#15-dbsler--slab-long-term-elastic-modulus-ratio-for-construction-stage",
+       "kind": "section",
+       "chunk_ids": [
+        "10_DB_Construction_Stage:15-dbsler--slab-long-term-elastic-modulus-ratio-for-construction-stage:0"
+       ]
+      }
+     ],
+     "doc": [
+      "10_DB_Construction_Stage.md#15-dbsler--slab-long-term-elastic-modulus-ratio-for-construction-stage"
+     ]
+    }
+   ],
+   "keys": [
+    "GROUP_NAME",
+    "ITEMS",
+    "RATIO"
+   ],
+   "doc": [
+    "10_DB_Construction_Stage.md#15-dbsler--slab-long-term-elastic-modulus-ratio-for-construction-stage"
+   ],
+   "key_count": 3,
    "documented": true,
    "summary_basis": "non_legacy",
    "legacy_methods": [],
@@ -22197,6 +22593,81 @@
      "doc": [
       "06_DB_Static_Loads.md#additional--seis_code--user-type-변형-2026-08-07-공식-반영"
      ]
+    },
+    {
+     "id": "64860474605081",
+     "locale": "en-us",
+     "title": "Static Seismic Load - DPT(1301/1302-61:2018)",
+     "url": "https://support.midasuser.com/hc/en-us/articles/64860474605081-Static-Seismic-Load-DPT-1301-1302-61-2018",
+     "updated_at": "2026-11-30T05:20:38Z",
+     "variants": {},
+     "variant_evidence": {},
+     "methods": [
+      "DELETE",
+      "GET",
+      "POST",
+      "PUT"
+     ],
+     "keys": [
+      "ACCIDENT_ECCEN_X",
+      "ACCIDENT_ECCEN_Y",
+      "ADDITIONAL_LOAD",
+      "ALONG_X",
+      "ALONG_Y",
+      "BY_CODE",
+      "CATEGORY",
+      "DAMPING",
+      "DESC",
+      "DESIGN_SPECTRAL_ACCELERATION",
+      "FA",
+      "FV",
+      "IMPORTANCE_FACTOR",
+      "PARAMETERS",
+      "PERIOD_ANALYSIS_MAJOR",
+      "PERIOD_ANALYSIS_ORTHO",
+      "PERIOD_APPR_MAJOR",
+      "PERIOD_APPR_ORTHO",
+      "PERIOD_METHOD",
+      "REGION",
+      "RESPONSE_MOD_FACTOR_MAJOR",
+      "RESPONSE_MOD_FACTOR_ORTHO",
+      "RISK_CATEGORY",
+      "S1",
+      "SCALE_FACTOR_X",
+      "SCALE_FACTOR_Y",
+      "SD1",
+      "SDS",
+      "SEIS_CODE",
+      "SEIS_ZONE",
+      "SITE_CLASS",
+      "SS",
+      "STORY_NAME",
+      "STRUCTURAL_PARAMETERS",
+      "TORSIONAL_RZ"
+     ],
+     "toc_linked": true,
+     "toc_links": [
+      {
+       "catalog_id": "33016922742937",
+       "uri": "DB/SSEIS"
+      }
+     ],
+     "status": "current",
+     "locations": [
+      {
+       "ref": "06_DB_Static_Loads.md#additional--seis_code--dpt13011302-612018-변형-2026-11-30-공식-반영",
+       "kind": "supplement",
+       "chunk_ids": [
+        "06_DB_Static_Loads:21-dbsseis--static-seismic-load:3",
+        "06_DB_Static_Loads:21-dbsseis--static-seismic-load:4",
+        "06_DB_Static_Loads:21-dbsseis--static-seismic-load:5",
+        "06_DB_Static_Loads:21-dbsseis--static-seismic-load:6"
+       ]
+      }
+     ],
+     "doc": [
+      "06_DB_Static_Loads.md#additional--seis_code--dpt13011302-612018-변형-2026-11-30-공식-반영"
+     ]
     }
    ],
    "keys": [
@@ -22207,7 +22678,11 @@
     "ADDITIONAL_LOAD",
     "ALONG_X",
     "ALONG_Y",
+    "BY_CODE",
+    "CATEGORY",
+    "DAMPING",
     "DESC",
+    "DESIGN_SPECTRAL_ACCELERATION",
     "EPA",
     "FA",
     "FORCE_X",
@@ -22217,13 +22692,22 @@
     "INHERENT_TORSION",
     "NHERENT_TORSION",
     "PARAMETERS",
+    "PERIOD_ANALYSIS_MAJOR",
+    "PERIOD_ANALYSIS_ORTHO",
     "PERIOD_ANALYSIS_X",
     "PERIOD_ANALYSIS_Y",
+    "PERIOD_APPR_MAJOR",
+    "PERIOD_APPR_ORTHO",
     "PERIOD_APPR_X",
     "PERIOD_APPR_Y",
     "PERIOD_METHOD",
+    "REGION",
+    "RESPONSE_MOD_FACTOR_MAJOR",
+    "RESPONSE_MOD_FACTOR_ORTHO",
     "RESPONSE_MOD_FACTOR_X",
     "RESPONSE_MOD_FACTOR_Y",
+    "RISK_CATEGORY",
+    "S1",
     "SCALE_FACTOR_X",
     "SCALE_FACTOR_Y",
     "SD1",
@@ -22233,14 +22717,17 @@
     "SEIS_USE_GROUP",
     "SEIS_ZONE",
     "SITE_CLASS",
+    "SS",
     "STORY_NAME",
+    "STRUCTURAL_PARAMETERS",
     "TORSIONAL_RZ"
    ],
    "doc": [
     "06_DB_Static_Loads.md#21-dbsseis--static-seismic-load",
-    "06_DB_Static_Loads.md#additional--seis_code--user-type-변형-2026-08-07-공식-반영"
+    "06_DB_Static_Loads.md#additional--seis_code--user-type-변형-2026-08-07-공식-반영",
+    "06_DB_Static_Loads.md#additional--seis_code--dpt13011302-612018-변형-2026-11-30-공식-반영"
    ],
-   "key_count": 35,
+   "key_count": 50,
    "documented": true,
    "summary_basis": "non_legacy",
    "legacy_methods": [],
@@ -23385,7 +23872,12 @@
   },
   {
    "endpoint": "DB/SWIND",
-   "methods": [],
+   "methods": [
+    "DELETE",
+    "GET",
+    "POST",
+    "PUT"
+   ],
    "jp_only": false,
    "toc_name": "DB/SWIND",
    "articles": [
@@ -23525,6 +24017,87 @@
      "doc": [
       "06_DB_Static_Loads.md#additional--wind_code--user-type-변형-2026-08-07-공식-반영"
      ]
+    },
+    {
+     "id": "64860426152729",
+     "locale": "en-us",
+     "title": "Static Wind Load - DPT(1311-50:2007)",
+     "url": "https://support.midasuser.com/hc/en-us/articles/64860426152729-Static-Wind-Load-DPT-1311-50-2007",
+     "updated_at": "2026-11-30T05:20:32Z",
+     "variants": {},
+     "variant_evidence": {},
+     "methods": [
+      "DELETE",
+      "GET",
+      "POST",
+      "PUT"
+     ],
+     "keys": [
+      "ACROSS_WIND",
+      "ACROSS_X",
+      "ACROSS_Y",
+      "ADDITIONAL_LOAD",
+      "ADDITIONAL_PARAMETERS",
+      "ALONG_WIND",
+      "ALONG_X",
+      "ALONG_Y",
+      "BUILDING_DISTANCE",
+      "BUILDING_LOCATION",
+      "CROSS_WIND",
+      "DAMPING_RATIO",
+      "DESC",
+      "EXP_CATEGORY",
+      "GUST_FACTORS",
+      "GUST_FACTOR_X",
+      "GUST_FACTOR_Y",
+      "HILL_HEIGHT",
+      "HILL_LENGTH",
+      "HILL_SHAPE",
+      "IMPORTANCE_FACTOR",
+      "INPUT_METHOD",
+      "NATURAL_FREQUENCY",
+      "OPT_USE",
+      "PARAMETERS",
+      "SCALE_FACTOR_X",
+      "SCALE_FACTOR_Y",
+      "STORY_NAME",
+      "TOPOGRAPHIC_EFFECT",
+      "TORSIONAL_RZ",
+      "TORSIONAL_RZ_X",
+      "TORSIONAL_RZ_Y",
+      "TORSIONAL_WIND",
+      "VIBRATION_PARAMS",
+      "WIND_CODE",
+      "WIND_ECCENTRICITY",
+      "WIND_SPEED",
+      "WIND_ZONE",
+      "X_DIR",
+      "Y_DIR"
+     ],
+     "toc_linked": true,
+     "toc_links": [
+      {
+       "catalog_id": "33016922742937",
+       "uri": "DB/SWIND"
+      }
+     ],
+     "status": "current",
+     "locations": [
+      {
+       "ref": "06_DB_Static_Loads.md#additional--wind_code--dpt1311-502007-변형-2026-11-30-공식-반영",
+       "kind": "supplement",
+       "chunk_ids": [
+        "06_DB_Static_Loads:20-dbswind--static-wind-load:4",
+        "06_DB_Static_Loads:20-dbswind--static-wind-load:5",
+        "06_DB_Static_Loads:20-dbswind--static-wind-load:6",
+        "06_DB_Static_Loads:20-dbswind--static-wind-load:7",
+        "06_DB_Static_Loads:20-dbswind--static-wind-load:8"
+       ]
+      }
+     ],
+     "doc": [
+      "06_DB_Static_Loads.md#additional--wind_code--dpt1311-502007-변형-2026-11-30-공식-반영"
+     ]
     }
    ],
    "keys": [
@@ -23533,12 +24106,18 @@
     "ACROSS_X",
     "ACROSS_Y",
     "ADDITIONAL_LOAD",
+    "ADDITIONAL_PARAMETERS",
+    "ALONG_WIND",
     "ALONG_X",
     "ALONG_Y",
     "BL_X",
     "BL_Y",
+    "BUILDING_DISTANCE",
+    "BUILDING_LOCATION",
     "BUILDING_TYPE",
     "CE",
+    "CROSS_WIND",
+    "DAMPING_RATIO",
     "DB",
     "DESC",
     "DIRECTION_FACTOR_X",
@@ -23546,8 +24125,12 @@
     "DM",
     "EXP_CATEGORY",
     "FORCE_COEF",
+    "GUST_FACTORS",
     "GUST_FACTOR_X",
     "GUST_FACTOR_Y",
+    "HILL_HEIGHT",
+    "HILL_LENGTH",
+    "HILL_SHAPE",
     "IMPORTANCE_FACTOR",
     "INPUT_METHOD",
     "KZT",
@@ -23557,6 +24140,7 @@
     "MX",
     "MY",
     "N",
+    "NATURAL_FREQUENCY",
     "NO_T",
     "NO_X",
     "NO_Y",
@@ -23578,22 +24162,26 @@
     "VIBRATION_MODE",
     "VIBRATION_PARAMS",
     "WIND_CODE",
+    "WIND_ECCENTRICITY",
     "WIND_ECCEN_X",
     "WIND_ECCEN_Y",
     "WIND_RESPONSE",
     "WIND_SPEED",
+    "WIND_ZONE",
+    "X_DIR",
+    "Y_DIR",
     "ZF"
    ],
    "doc": [
     "06_DB_Static_Loads.md#20-dbswind--static-wind-load",
-    "06_DB_Static_Loads.md#additional--wind_code--user-type-변형-2026-08-07-공식-반영"
+    "06_DB_Static_Loads.md#additional--wind_code--user-type-변형-2026-08-07-공식-반영",
+    "06_DB_Static_Loads.md#additional--wind_code--dpt1311-502007-변형-2026-11-30-공식-반영"
    ],
-   "key_count": 55,
+   "key_count": 70,
    "documented": true,
    "summary_basis": "non_legacy",
    "legacy_methods": [],
-   "legacy_keys": [],
-   "methods_status": "not_listed"
+   "legacy_keys": []
   },
   {
    "endpoint": "DB/TDCS",
@@ -24146,7 +24734,7 @@
      "locale": "en-us",
      "title": "Tendon Profile",
      "url": "https://support.midasuser.com/hc/en-us/articles/35954555962137-Tendon-Profile",
-     "updated_at": "2026-09-28T02:12:44Z",
+     "updated_at": "2026-11-30T05:19:24Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -24178,9 +24766,11 @@
       "IP",
       "LENG_OPT",
       "NAME",
+      "NODE",
       "OFFSET",
       "OFF_YZ",
       "OPT",
+      "ORDER",
       "PROF",
       "PROFY",
       "PROFZ",
@@ -24190,9 +24780,10 @@
       "RADIUS2",
       "RC",
       "SHAPE",
-      "TDNA",
+      "STRT_GRUP",
       "TDN_GRUP",
       "TDN_PROP",
+      "TDN_TYPE",
       "VEC",
       "XAR_ANGLE",
       "bBOTZ",
@@ -24216,7 +24807,9 @@
         "07_DB_Temperature_Prestress:7-dbtdna--tendon-profile:0",
         "07_DB_Temperature_Prestress:7-dbtdna--tendon-profile:1",
         "07_DB_Temperature_Prestress:7-dbtdna--tendon-profile:2",
-        "07_DB_Temperature_Prestress:7-dbtdna--tendon-profile:3"
+        "07_DB_Temperature_Prestress:7-dbtdna--tendon-profile:3",
+        "07_DB_Temperature_Prestress:7-dbtdna--tendon-profile:4",
+        "07_DB_Temperature_Prestress:7-dbtdna--tendon-profile:5"
        ]
       }
      ],
@@ -24248,9 +24841,11 @@
     "IP",
     "LENG_OPT",
     "NAME",
+    "NODE",
     "OFFSET",
     "OFF_YZ",
     "OPT",
+    "ORDER",
     "PROF",
     "PROFY",
     "PROFZ",
@@ -24260,9 +24855,10 @@
     "RADIUS2",
     "RC",
     "SHAPE",
-    "TDNA",
+    "STRT_GRUP",
     "TDN_GRUP",
     "TDN_PROP",
+    "TDN_TYPE",
     "VEC",
     "XAR_ANGLE",
     "bBOTZ",
@@ -24273,7 +24869,7 @@
    "doc": [
     "07_DB_Temperature_Prestress.md#7-dbtdna--tendon-profile"
    ],
-   "key_count": 43,
+   "key_count": 46,
    "documented": true,
    "summary_basis": "non_legacy",
    "legacy_methods": [],
@@ -24682,7 +25278,7 @@
      "locale": "en-us",
      "title": "Time History Global Control",
      "url": "https://support.midasuser.com/hc/en-us/articles/35963819140505-Time-History-Global-Control",
-     "updated_at": "2025-11-04T00:19:07Z",
+     "updated_at": "2026-11-30T05:19:37Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -24802,7 +25398,7 @@
      "locale": "en-us",
      "title": "Time History Global Control",
      "url": "https://support.midasuser.com/hc/en-us/articles/56510942223513-Time-History-Global-Control",
-     "updated_at": "2026-05-07T01:20:09Z",
+     "updated_at": "2026-11-30T05:19:43Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -25171,7 +25767,7 @@
      "locale": "en-us",
      "title": "Time History Load Cases",
      "url": "https://support.midasuser.com/hc/en-us/articles/35963903917593-Time-History-Load-Cases",
-     "updated_at": "2025-08-20T03:31:48Z",
+     "updated_at": "2026-11-30T05:19:48Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -25359,7 +25955,7 @@
      "locale": "en-us",
      "title": "Time History Load Cases",
      "url": "https://support.midasuser.com/hc/en-us/articles/56538335819673-Time-History-Load-Cases",
-     "updated_at": "2026-05-15T08:31:56Z",
+     "updated_at": "2026-11-30T05:19:56Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -27435,63 +28031,12 @@
    "methods": [
     "DELETE",
     "GET",
+    "POST",
     "PUT"
    ],
    "jp_only": false,
-   "toc_name": "DESIGN/PSC/AASHTO-LRFD24/DSPSC",
+   "toc_name": null,
    "articles": [
-    {
-     "id": "57945465173145",
-     "locale": "en-us",
-     "title": "DESIGN/PSC/AASHTO-LRFD24/DSPSC : Design Code",
-     "url": "https://support.midasuser.com/hc/en-us/articles/57945465173145-DESIGN-PSC-AASHTO-LRFD24-DSPSC-Design-Code",
-     "updated_at": "2026-11-26T07:11:18Z",
-     "variants": {
-      "DGNCODE": [
-       "AASHTO-LRFD24"
-      ]
-     },
-     "variant_evidence": {
-      "DGNCODE": [
-       {
-        "value": "AASHTO-LRFD24",
-        "sources": [
-         "request_example",
-         "schema",
-         "source_text"
-        ]
-       }
-      ]
-     },
-     "methods": [
-      "DELETE",
-      "GET",
-      "PUT"
-     ],
-     "keys": [
-      "DGNCODE"
-     ],
-     "toc_linked": true,
-     "toc_links": [
-      {
-       "catalog_id": "64738410396953",
-       "uri": "DESIGN/PSC/AASHTO-LRFD24/DSPSC"
-      }
-     ],
-     "status": "current",
-     "locations": [
-      {
-       "ref": "29_Design_PSC_AASHTO_LRFD24.md#0-dspsc--design-code",
-       "kind": "section",
-       "chunk_ids": [
-        "29_Design_PSC_AASHTO_LRFD24:0-dspsc--design-code:0"
-       ]
-      }
-     ],
-     "doc": [
-      "29_Design_PSC_AASHTO_LRFD24.md#0-dspsc--design-code"
-     ]
-    },
     {
      "id": "57945478412697",
      "locale": "ko",
@@ -27524,11 +28069,7 @@
      ],
      "toc_linked": false,
      "toc_links": [],
-     "status": "legacy",
-     "legacy_of": [
-      "57945465173145"
-     ],
-     "legacy_reason": "An updated, TOC-linked article at this URI contains the same selectors.",
+     "status": "unlinked",
      "locations": [
       {
        "ref": "29_Design_PSC_AASHTO_LRFD24.md#이전-한국어-원문",
@@ -27547,15 +28088,12 @@
     "DGNCODE"
    ],
    "doc": [
-    "29_Design_PSC_AASHTO_LRFD24.md#0-dspsc--design-code",
     "29_Design_PSC_AASHTO_LRFD24.md#이전-한국어-원문"
    ],
    "key_count": 1,
    "documented": true,
    "summary_basis": "non_legacy",
-   "legacy_methods": [
-    "POST"
-   ],
+   "legacy_methods": [],
    "legacy_keys": []
   },
   {
@@ -29993,6 +30531,58 @@
    "toc_name": "DESIGN/PSC/DSPSC",
    "articles": [
     {
+     "id": "57945465173145",
+     "locale": "en-us",
+     "title": "DESIGN/PSC/DSPSC : Design Code",
+     "url": "https://support.midasuser.com/hc/en-us/articles/57945465173145-DESIGN-PSC-DSPSC-Design-Code",
+     "updated_at": "2026-11-30T07:07:06Z",
+     "variants": {
+      "DGNCODE": [
+       "AASHTO-LRFD24"
+      ]
+     },
+     "variant_evidence": {
+      "DGNCODE": [
+       {
+        "value": "AASHTO-LRFD24",
+        "sources": [
+         "request_example",
+         "schema",
+         "source_text"
+        ]
+       }
+      ]
+     },
+     "methods": [
+      "DELETE",
+      "GET",
+      "PUT"
+     ],
+     "keys": [
+      "DGNCODE"
+     ],
+     "toc_linked": true,
+     "toc_links": [
+      {
+       "catalog_id": "64738410396953",
+       "uri": "DESIGN/PSC/DSPSC"
+      }
+     ],
+     "status": "current",
+     "locations": [
+      {
+       "ref": "29_Design_PSC_AASHTO_LRFD24.md#0-dspsc--design-code",
+       "kind": "section",
+       "chunk_ids": [
+        "29_Design_PSC_AASHTO_LRFD24:0-dspsc--design-code:0"
+       ]
+      }
+     ],
+     "doc": [
+      "29_Design_PSC_AASHTO_LRFD24.md#0-dspsc--design-code"
+     ]
+    },
+    {
      "id": "64738155393433",
      "locale": "ko",
      "title": "DESIGN/PSC/DSPSC : Design Code (KDS 24 14 21 : 2021)",
@@ -30049,6 +30639,7 @@
     "DGNCODE"
    ],
    "doc": [
+    "29_Design_PSC_AASHTO_LRFD24.md#0-dspsc--design-code",
     "32_Design_PSC_KDS241421.md#0-dspsc--design-code-kds-24-14-21--2021"
    ],
    "key_count": 1,
@@ -33744,7 +34335,7 @@
      "locale": "en-us",
      "title": "DESIGN/RC/AASHTO-LRFD20/CMFT : Moment Factor (Cm)",
      "url": "https://support.midasuser.com/hc/en-us/articles/64738216948121-DESIGN-RC-AASHTO-LRFD20-CMFT-Moment-Factor-Cm",
-     "updated_at": "2026-11-26T07:12:35Z",
+     "updated_at": "2026-12-02T05:32:57Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -33960,7 +34551,7 @@
      "locale": "en-us",
      "title": "DESIGN/RC/AASHTO-LRFD20/FMAG : Moment Magnifier (B1/Delta_b, B2/Delta_s)",
      "url": "https://support.midasuser.com/hc/en-us/articles/64738226311193-DESIGN-RC-AASHTO-LRFD20-FMAG-Moment-Magnifier-B1-Delta-b-B2-Delta-s",
-     "updated_at": "2026-11-26T07:12:36Z",
+     "updated_at": "2026-12-02T05:33:02Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -34160,7 +34751,7 @@
      "locale": "en-us",
      "title": "DESIGN/RC/AASHTO-LRFD20/LENG : Unbraced Length (L, Lb)",
      "url": "https://support.midasuser.com/hc/en-us/articles/64738216197273-DESIGN-RC-AASHTO-LRFD20-LENG-Unbraced-Length-L-Lb",
-     "updated_at": "2026-11-26T07:12:33Z",
+     "updated_at": "2026-12-02T05:33:07Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -37859,7 +38450,7 @@
      "locale": "en-us",
      "title": "DESIGN/RC/AASHTO-LRFD24/CMFT : Moment Factor (Cm)",
      "url": "https://support.midasuser.com/hc/en-us/articles/64738202837273-DESIGN-RC-AASHTO-LRFD24-CMFT-Moment-Factor-Cm",
-     "updated_at": "2026-11-26T07:11:49Z",
+     "updated_at": "2026-12-02T05:32:59Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -38075,7 +38666,7 @@
      "locale": "en-us",
      "title": "DESIGN/RC/AASHTO-LRFD24/FMAG : Moment Magnifier (B1/Delta_b, B2/Delta_s)",
      "url": "https://support.midasuser.com/hc/en-us/articles/64738194020505-DESIGN-RC-AASHTO-LRFD24-FMAG-Moment-Magnifier-B1-Delta-b-B2-Delta-s",
-     "updated_at": "2026-11-26T07:11:50Z",
+     "updated_at": "2026-12-02T05:33:04Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -38275,7 +38866,7 @@
      "locale": "en-us",
      "title": "DESIGN/RC/AASHTO-LRFD24/LENG : Unbraced Length (L, Lb)",
      "url": "https://support.midasuser.com/hc/en-us/articles/64738180983961-DESIGN-RC-AASHTO-LRFD24-LENG-Unbraced-Length-L-Lb",
-     "updated_at": "2026-11-26T07:11:47Z",
+     "updated_at": "2026-12-02T05:33:09Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -41001,7 +41592,7 @@
      "locale": "ko",
      "title": "DESIGN/RC/KDS-24-14-21-2021/CMFT : Moment Factor (Cm)",
      "url": "https://support.midasuser.com/hc/ko/articles/64738323971737-DESIGN-RC-KDS-24-14-21-2021-CMFT-Moment-Factor-Cm",
-     "updated_at": "2026-11-26T07:13:16Z",
+     "updated_at": "2026-12-02T05:33:00Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -41208,7 +41799,7 @@
      "locale": "ko",
      "title": "DESIGN/RC/KDS-24-14-21-2021/FMAG : Moment Magnifier (B1/Delta_b, B2/Delta_s)",
      "url": "https://support.midasuser.com/hc/ko/articles/64738301246745-DESIGN-RC-KDS-24-14-21-2021-FMAG-Moment-Magnifier-B1-Delta-b-B2-Delta-s",
-     "updated_at": "2026-11-26T07:13:17Z",
+     "updated_at": "2026-12-02T05:33:05Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -41472,7 +42063,7 @@
      "locale": "ko",
      "title": "DESIGN/RC/KDS-24-14-21-2021/LENG : Unbraced Length (L, Lb)",
      "url": "https://support.midasuser.com/hc/ko/articles/64738331110681-DESIGN-RC-KDS-24-14-21-2021-LENG-Unbraced-Length-L-Lb",
-     "updated_at": "2026-11-26T07:13:18Z",
+     "updated_at": "2026-12-02T05:33:09Z",
      "variants": {},
      "variant_evidence": {},
      "methods": [
@@ -53712,37 +54303,110 @@
      "doc": [
       "15_OPE.md#14-opegustfactor--gust-factor-calculator"
      ]
+    },
+    {
+     "id": "64860450729113",
+     "locale": "en-us",
+     "title": "Gust Factor Calculator - DPT(1311-50:2007)",
+     "url": "https://support.midasuser.com/hc/en-us/articles/64860450729113-Gust-Factor-Calculator-DPT-1311-50-2007",
+     "updated_at": "2026-11-30T05:20:42Z",
+     "variants": {},
+     "variant_evidence": {},
+     "methods": [
+      "POST"
+     ],
+     "keys": [
+      "BREADTH_NORMAL_TO_X_DIR",
+      "BREADTH_NORMAL_TO_Y_DIR",
+      "BUILDING_DISTANCE",
+      "BUILDING_LOCATION",
+      "DAMPING_RATIO_X",
+      "DAMPING_RATIO_Y",
+      "EXP_CATEGORY",
+      "HILL_HEIGHT",
+      "HILL_LENGTH",
+      "HILL_SHAPE",
+      "INPUT_METHOD",
+      "NATURAL_FREQUENCY_X",
+      "NATURAL_FREQUENCY_Y",
+      "OPT_USE",
+      "PARAMETERS",
+      "ROOF_HEIGHT",
+      "STRUCTURE_INFORMATION",
+      "TOPOGRAPHIC_EFFECT",
+      "WIND_CODE",
+      "WIND_SPEED",
+      "WIND_ZONE"
+     ],
+     "toc_linked": true,
+     "toc_links": [
+      {
+       "catalog_id": "33016922742937",
+       "uri": "OPE/GUSTFACTOR"
+      }
+     ],
+     "status": "current",
+     "locations": [
+      {
+       "ref": "15_OPE.md#additional--wind_code--dpt1311-502007-변형-2026-11-30-공식-반영",
+       "kind": "supplement",
+       "chunk_ids": [
+        "15_OPE:14-opegustfactor--gust-factor-calculator:4",
+        "15_OPE:14-opegustfactor--gust-factor-calculator:5"
+       ]
+      }
+     ],
+     "doc": [
+      "15_OPE.md#additional--wind_code--dpt1311-502007-변형-2026-11-30-공식-반영"
+     ]
     }
    ],
    "keys": [
     "BASIC_WIND_SPEED",
+    "BREADTH_NORMAL_TO_X_DIR",
+    "BREADTH_NORMAL_TO_Y_DIR",
     "BREADTH_X",
     "BREADTH_Y",
+    "BUILDING_DISTANCE",
+    "BUILDING_LOCATION",
     "DAMPING",
+    "DAMPING_RATIO_X",
+    "DAMPING_RATIO_Y",
     "DIRECTION_FACTOR_X",
     "DIRECTION_FACTOR_Y",
     "EXP_CATEGORY",
     "FLEXIBLE_PARAM",
     "FREQUENCY_X",
     "FREQUENCY_Y",
+    "HILL_HEIGHT",
+    "HILL_LENGTH",
+    "HILL_SHAPE",
     "IMPORTANCE_FACTOR",
+    "INPUT_METHOD",
     "KZT",
     "MX",
     "MY",
+    "NATURAL_FREQUENCY_X",
+    "NATURAL_FREQUENCY_Y",
     "OPT_USE",
+    "PARAMETERS",
     "RIGID_PARAM",
     "ROOF_HEIGHT",
     "STORY_HEIGHT_MAX",
+    "STRUCTURE_INFORMATION",
     "STRUCTURE_TYPE",
     "TOPOGRAPHIC_EFFECT",
     "TOTAL_MASS",
     "VIBRATION",
-    "WIND_CODE"
+    "WIND_CODE",
+    "WIND_SPEED",
+    "WIND_ZONE"
    ],
    "doc": [
-    "15_OPE.md#14-opegustfactor--gust-factor-calculator"
+    "15_OPE.md#14-opegustfactor--gust-factor-calculator",
+    "15_OPE.md#additional--wind_code--dpt1311-502007-변형-2026-11-30-공식-반영"
    ],
-   "key_count": 23,
+   "key_count": 39,
    "documented": true,
    "summary_basis": "non_legacy",
    "legacy_methods": [],
@@ -63637,6 +64301,72 @@
      "doc": [
       "19_POST_AnalysisResult_1.md#13-concurrent-joint-force"
      ]
+    },
+    {
+     "id": "64860454342425",
+     "locale": "en-us",
+     "title": "Castellated Beam Force - Analysis Result Table",
+     "url": "https://support.midasuser.com/hc/en-us/articles/64860454342425-Castellated-Beam-Force-Analysis-Result-Table",
+     "updated_at": "2026-11-30T05:20:47Z",
+     "variants": {
+      "TABLE_TYPE": [
+       "CASTELLATEDBEAMFORCE"
+      ]
+     },
+     "variant_evidence": {
+      "TABLE_TYPE": [
+       {
+        "value": "CASTELLATEDBEAMFORCE",
+        "sources": [
+         "request_example",
+         "schema",
+         "source_text"
+        ]
+       }
+      ]
+     },
+     "methods": [
+      "POST"
+     ],
+     "keys": [
+      "COMPONENTS",
+      "DIST",
+      "EXPORT_PATH",
+      "FORCE",
+      "FORMAT",
+      "HEAT",
+      "KEYS",
+      "LOAD_CASE_NAMES",
+      "NODE_ELEMS",
+      "OPT_CS",
+      "PARTS",
+      "PLACE",
+      "STAGE_STEP",
+      "STRUCTURE_GROUP_NAME",
+      "STYLES",
+      "TABLE_NAME",
+      "TABLE_TYPE",
+      "TEMP",
+      "TO",
+      "UNIT"
+     ],
+     "toc_linked": false,
+     "toc_links": [],
+     "status": "unlinked",
+     "locations": [
+      {
+       "ref": "19_POST_AnalysisResult_1.md#14-castellated-beam-force",
+       "kind": "section",
+       "chunk_ids": [
+        "19_POST_AnalysisResult_1:14-castellated-beam-force:0",
+        "19_POST_AnalysisResult_1:14-castellated-beam-force:1",
+        "19_POST_AnalysisResult_1:14-castellated-beam-force:2"
+       ]
+      }
+     ],
+     "doc": [
+      "19_POST_AnalysisResult_1.md#14-castellated-beam-force"
+     ]
     }
    ],
    "keys": [
@@ -63854,7 +64584,8 @@
     "18_POST_PreProcess.md#9-story-load-summary-table",
     "18_POST_PreProcess.md#10-story-weight-table",
     "21_POST_StoryTables.md#17-weight-irregularity-check",
-    "19_POST_AnalysisResult_1.md#13-concurrent-joint-force"
+    "19_POST_AnalysisResult_1.md#13-concurrent-joint-force",
+    "19_POST_AnalysisResult_1.md#14-castellated-beam-force"
    ],
    "key_count": 92,
    "documented": true,

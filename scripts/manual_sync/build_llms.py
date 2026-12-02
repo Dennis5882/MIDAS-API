@@ -96,7 +96,7 @@ def render(rows, index_text, endpoints, chunks, benchmark=None):
         "",
         "   ```sh",
         "   python -X utf8 scripts/manual_sync/lookup.py /post/TABLE --table-type BEAMFORCE --json",
-        "   python -X utf8 scripts/manual_sync/lookup.py DESIGN/PSC/AASHTO-LRFD24/DSPSC",
+        "   python -X utf8 scripts/manual_sync/lookup.py DESIGN/PSC/DSPSC --dgncode AASHTO-LRFD24",
         "   python -X utf8 scripts/manual_sync/lookup.py /design/steel/KDS-41-30-2022/DREULT --article-id 57390686440345",
         "   ```",
         "",

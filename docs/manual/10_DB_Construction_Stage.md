@@ -35,6 +35,7 @@
 | 12 | [/db/HAHS](#12-dbhahs--assign-heat-source) | 열원 지정 |
 | 13 | [/db/HPCE](#13-dbhpce--pipe-cooling) | 파이프 쿨링 |
 | 14 | [/db/HSTG](#14-dbhstg--define-construction-stage-for-hydration) | 수화열 시공단계 정의 |
+| 15 | [/db/SLER](#15-dbsler--slab-long-term-elastic-modulus-ratio-for-construction-stage) | 시공단계 슬래브 장기 탄성계수비 |
 
 ---
 
@@ -1519,6 +1520,91 @@ print("HSTG POST:", resp.status_code)
 # ── 전체 조회 ────────────────────────────────────────────────────────────────
 resp = requests.get(f"{BASE_URL}/db/HSTG", headers=HEADERS)
 print("HSTG GET:", resp.status_code)
+```
+
+---
+
+## 15. /db/SLER – Slab Long-Term Elastic Modulus Ratio for Construction Stage
+
+시공단계별 슬래브 장기 탄성계수비를 경계 그룹(Boundary Group) 단위로 정의합니다. (2026-11-30 공식 신설)
+
+**Source:** [Slab Long-Term Elastic Modulus Ratio for Construction Stage ↗](https://support.midasuser.com/hc/en-us/articles/64860357625113)
+
+### 15-1. HTTP 메서드 및 URL
+
+| 메서드 | URL |
+| --- | --- |
+| `POST` | `{base_url}/db/SLER` |
+| `GET` | `{base_url}/db/SLER` |
+| `PUT` | `{base_url}/db/SLER` |
+| `DELETE` | `{base_url}/db/SLER` |
+
+### 15-2. 파라미터
+
+> Assign의 키(ID)는 합성 단면(composite section) 번호입니다.
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Keyed object (dictionary). Each property name is the number of a composite section as a string (e.g., "1"). | `"Assign"` | object | - | **Required** |
+| 1 | Slab Long-Term Elastic Modulus Ratio(CS) Range: 1 or more items | `"ITEMS"` | array [object] | - | **Required** |
+| (1) | └ Boundary Group Name | `"GROUP_NAME"` | string | - | Optional |
+| (2) | └ Ratio Range: \> 0 | `"RATIO"` | number | - | **Required** |
+
+### 15-3. Request Body 예시
+
+```json
+{
+  "Assign": {
+    "1": {
+      "ITEMS": [
+        { "GROUP_NAME": "Slab ERatio_Short_Term", "RATIO": 1 },
+        { "GROUP_NAME": "Slab ERatio_Creep_1", "RATIO": 0.35 }
+      ]
+    }
+  }
+}
+```
+
+**GET Response**
+
+```json
+{
+  "SLER": {
+    "1": {
+      "ITEMS": [
+        { "GROUP_NAME": "Slab ERatio_Short_Term", "RATIO": 1 },
+        { "GROUP_NAME": "Slab ERatio_Creep_1", "RATIO": 0.35 }
+      ]
+    }
+  }
+}
+```
+
+### 15-4. Python 예제 코드
+
+```python
+import requests
+
+BASE_URL = "https://moa-engineers.midasit.com:443/civil"
+HEADERS = {
+    "Content-Type": "application/json",
+    "MAPI-Key": "YOUR_API_KEY"
+}
+
+# ── 합성 단면 1번: 경계 그룹별 슬래브 장기 탄성계수비 ─────────────────────────
+payload = {
+    "Assign": {
+        "1": {
+            "ITEMS": [
+                {"GROUP_NAME": "Slab ERatio_Short_Term", "RATIO": 1},
+                {"GROUP_NAME": "Slab ERatio_Creep_1",    "RATIO": 0.35}
+            ]
+        }
+    }
+}
+
+resp = requests.post(f"{BASE_URL}/db/SLER", json=payload, headers=HEADERS)
+print("SLER POST:", resp.status_code)
 ```
 
 ---

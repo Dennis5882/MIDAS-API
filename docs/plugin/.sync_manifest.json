@@ -1,10 +1,10 @@
 {
- "article_count": 78,
+ "article_count": 80,
  "articles": {
   "35639730101529": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/35639730101529-Plug-in-Online-Manual",
    "title": "Plug-in Online Manual",
-   "updated_at": "2026-11-16T05:56:01Z"
+   "updated_at": "2026-12-01T00:50:40Z"
   },
   "35639906272025": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/35639906272025-Easy-Capture-Generator",
@@ -384,12 +384,22 @@
   "63531591309465": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/63531591309465-Ground-Snow-Load-Map",
    "title": "Ground Snow Load Map",
-   "updated_at": "2026-11-16T06:40:39Z"
+   "updated_at": "2026-12-01T00:45:03Z"
   },
   "63531619915801": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/63531619915801-Basic-Wind-Speed-Map",
    "title": "Basic Wind Speed Map",
-   "updated_at": "2026-11-18T00:40:50Z"
+   "updated_at": "2026-12-01T00:42:10Z"
+  },
+  "64742694160153": {
+   "html_url": "https://support.midasuser.com/hc/ko/articles/64742694160153-Wind-Exposure",
+   "title": "Wind Exposure",
+   "updated_at": "2026-12-01T00:47:26Z"
+  },
+  "64859092578201": {
+   "html_url": "https://support.midasuser.com/hc/ko/articles/64859092578201-Section-Designer-for-MIDAS-CIVIL-NX",
+   "title": "Section Designer for MIDAS CIVIL NX",
+   "updated_at": "2026-11-30T02:13:21Z"
   }
  },
  "section_id": "plugin"

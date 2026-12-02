@@ -31,8 +31,8 @@
 
 | 섹션 이름(`--section`) | Zendesk 대상 | 추적 방식 | 로컬 문서 |
 | --- | --- | --- | --- |
-| `manual` | JSON Manual 섹션(860개 아티클 = en-us 790 + ko 전용 70, `section_id=30087500371097`) | 섹션 목록 API를 en-us·ko 두 로케일로 읽어 합침 (`common.LISTING_LOCALES`) | `docs/manual/*.md` |
-| `plugin` | Plug-in 섹션(`section_id=35681419399961`) | ⚠️ 섹션 목록 API가 랜딩 페이지 1건만 반환하므로, `common.py`의 `PLUGIN_ARTICLE_IDS`(78개 고정 목록)를 1건씩 개별 조회 | `docs/plugin/**/*.md` |
+| `manual` | JSON Manual 섹션(870개 아티클 = en-us 800 + ko 전용 70, `section_id=30087500371097`) | 섹션 목록 API를 en-us·ko 두 로케일로 읽어 합침 (`common.LISTING_LOCALES`) | `docs/manual/*.md` |
+| `plugin` | Plug-in 섹션(`section_id=35681419399961`) | ⚠️ 섹션 목록 API가 랜딩 페이지 1건만 반환하므로, `common.py`의 `PLUGIN_ARTICLE_IDS`(80개 고정 목록)를 1건씩 개별 조회 | `docs/plugin/**/*.md` |
 
 ```bash
 cd scripts/manual_sync

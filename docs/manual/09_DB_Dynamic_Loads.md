@@ -1110,7 +1110,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `bAUTO`
 | 1 | 기하 비선형 타입 (0=None, 1=Large Disp, 2=P-Delta) | `GNT` | Integer | - | Required |
 | 2 | 초기 하중 유형 (0=비선형 정적 해석, 1=정적/시공단계 결과 가져오기) | `ILT` | Integer | 0 | Required |
 | 3 | 초기 하중 목록 | `aILL` | Array[Object] | Empty | Optional |
-| (1) | 정적 하중 케이스명 | `SLC` | String | - | Required |
+| (1) | Static Load Case Name WHEN Construction stage load case (LCT: 18) · "Dead Load" · "Summation" · "Tendon Primary" · "Tendon Secondary" · "Erection Load" + number (e.g., "Erection Load 1") | `SLC` | String | - | Required |
 | (2) | 스케일 계수 | `SF` | Real | - | Required |
 | (3) | 하중 케이스 타입 (1=Static, 18=Construction) | `LCT` | Integer | - | Required |
 | 4 | NL 초기 하중 무시 요소 옵션 | `IEPI` | Boolean | true | Optional |
@@ -1250,9 +1250,9 @@ Hyper-S 비선형 시간이력 전역 제어를 정의합니다.
 | 1 | 기하 비선형 타입 (0=None, 1=Large Disp, 2=P-Delta) | `GEO_NONL_TYPE` | Integer(enum) | - | Required |
 | 2 | 초기 하중 유형 (0=비선형 정적 해석, 0=정적/시공단계 결과 가져오기) | `INIT_LOAD_TYPE` | Integer(enum) | - | Required |
 | 3 | 초기 하중 목록 | `INIT_LOAD_LIST` | Array[Object] | - | Optional |
-| (1) | 하중 케이스명 | `LC_NAME` | String | - | Required |
+| (1) | Static Load Case Name WHEN Construction stage load case (LC_TYPE: "CS") · "Dead Load" · "Summation" · "Tendon Primary" · "Tendon Secondary" · "Erection Load" + number (e.g., "Erection Load 1") | `LC_NAME` | String | - | Required |
 | (2) | 스케일 계수 | `SF` | Number | - | Required |
-| (3) | 하중 케이스 타입 | `LC_TYPE` | String | - | Required |
+| (3) | Load Case Type · Static Load Case: "ST" · Construction Stage Load Case: "CS" | `LC_TYPE` | String | - | Required |
 | 4 | 초기 하중 케이스 증분 스텝 | `INCREMENT_STEP` | Object | - | Optional |
 | 5 | 반복 파라미터 | `ITER_PARAM` | Object | - | Required |
 | 6 | NL 해석 초기 하중 요소 무시 여부 | `IGNORE_ELEM` | Boolean | false | Optional |
@@ -1543,7 +1543,7 @@ COMMON 추가 파라미터:
 | 후속 하중 옵션 사용 여부 | `bSUBSEQ` | Boolean | Optional |
 | 후속 하중 타입 (0=하중케이스, 1=초기요소력) | `SUBSEQ` | Integer | Optional |
 | 하중 케이스 타입 (`"ST"` / `"CS"` / `"TH"`) | `LCTYPE` | String | Optional |
-| 하중 케이스명 | `CASE` | String | Optional |
+| Load Case Name WHEN Construction stage load case (LCTYPE: "CS") · "Dead Load" · "Summation" · "Tendon Primary" · "Tendon Secondary" · "Erection Load" + number (e.g., "Erection Load 1") | `CASE` | String | Optional |
 
 **INIT 방법 사용 시 파라미터**
 
@@ -1947,7 +1947,7 @@ Hyper-S 비선형 시간이력 하중 케이스를 정의합니다.
 | (1) | 후속 하중 사용 | `OPT_USE` | Boolean | false | Optional |
 | (2) | 후속 하중 타입 (0=하중케이스, 1=초기요소력, 2=기하강성초기력) | `SUBSEQ_LOAD` | Integer(enum) | - | Required |
 | (3) | 하중 케이스 타입 (`"ST"` / `"CS"` / `"TH"`) | `LCTYPE` | String(enum) | - | Required |
-| (4) | 하중 케이스명 | `CASE` | String | - | Required |
+| (4) | Load Case Name WHEN Construction stage load case (LCTYPE: "CS") · "Dead Load" · "Summation" · "Tendon Primary" · "Tendon Secondary" · "Erection Load" + number (e.g., "Erection Load 1") | `CASE` | String | - | Required |
 | 12 | 최종 스텝 가속도 유지 | `KEEP_ACC` | Boolean | false | Optional |
 | 13 | 감쇠 설정 | `DAMPING` | Object | - | Required |
 | (1) | 감쇠 방법 (0=Direct Modal, 1=M&S Proportional, 2=Strain Energy, 3=Element M&S — Modal+Element(3) 조합은 거부됨) | `DAMPING_METHOD` | Integer(enum) | - | Required |

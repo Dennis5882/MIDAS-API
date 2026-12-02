@@ -156,8 +156,8 @@
 | 1 | Geometric Nonlinearity Type · None: "NONE" · Large Displacements: "LARGE_DISP" | `"GEOMNONLINEAR_TYPE"` | String | `"NONE"` | Optional |
 | 2 | Initial Load · Perform Nonlinear Static Analysis: "PERFORM_ANAL" · Import Static/Construction Stage Analysis: "IMPORT_RESULT" | `"INITLOADMETHOD"` | String | `"PERFORM_ANAL"` | Optional |
 | 3 | Initial Load Case List · Insert the data as an object | `"INITLOAD"` | Array [Object] | — | Optional |
-| — | [Initial Load] Load Case Name | `"LC_NAME"` | String | — | **Required** |
-| — | [Initial Load] Load Case Type | `"LC_TYPE"` | String | — | **Required** |
+| — | [Initial Load] Load Case Name WHEN Construction stage load case (LC_TYPE: "CS") · "Dead Load" · "Summation" · "Tendon Primary" · "Tendon Secondary" · "Erection Load" + number (e.g., "Erection Load 1") | `"LC_NAME"` | String | — | **Required** |
+| — | [Initial Load] Load Case Type · Static Load Case: "ST" · Construction Stage Load Case: "CS" | `"LC_TYPE"` | String | — | **Required** |
 | — | [Initial Load] Scale Factor | `"SF"` | Number | — | **Required** |
 | 4 | Consider Ignore Elements for NL. Analysis Initial Load · When Initial Load is Perform Nonlinear Static Analysis | `"bCONSIGNOREELEM"` | Boolean | `false` | Optional |
 | 5 | Nonlinear Analysis Option | `"NONL_OPT"` | Object | — | **Required** |
@@ -979,7 +979,7 @@ print("GET:", resp.json())
 | 1 | 기하비선형 유형 (None: 0 / Large Displacements: 1 / P-Delta: 2). GEO_NONL_TYPE이 1 또는 2이면 INIT_LOAD_TYPE은 반드시 0이어야 함 | `GEO_NONL_TYPE` | integer (enum) | - | **Required** |
 | 2 | 초기하중 유형 (비선형 정적해석 수행: 0 / 정적·시공단계 해석 결과 가져오기: 1) | `INIT_LOAD_TYPE` | integer (enum) | - | **Required** |
 | 3 | 초기하중 하중케이스 목록 (INIT_LOAD_TYPE=1일 때 IGNORE_ELEM 지정 불가) | `INIT_LOAD_LIST` | array [object] | - | Optional |
-| 3-1 | └ 하중케이스 이름 (길이 ≥1) | `INIT_LOAD_LIST[].LC_NAME` | string | - | 필수 (배열 사용 시) |
+| 3-1 | └ Load Case Name WHEN Construction stage load case (LC_TYPE: "STAGE") · "Dead Load" · "Summation" · "Tendon Primary" · "Tendon Secondary" · "Erection Load" + number (e.g., "Erection Load 1") | `INIT_LOAD_LIST[].LC_NAME` | string | - | 필수 (배열 사용 시) |
 | 3-2 | └ 하중케이스 타입 (Static: STATIC / Stage: STAGE) | `INIT_LOAD_LIST[].LC_TYPE` | string (enum) | - | 필수 (배열 사용 시) |
 | 3-3 | └ 배율(Scale Factor), 0 불가 | `INIT_LOAD_LIST[].SF` | number | - | 필수 (배열 사용 시) |
 | 4 | 초기하중 산정 시 요소 무시 옵션 (Ignore Elements for Initial Load). INIT_LOAD_TYPE=1이면 제공 불가 | `IGNORE_ELEM` | boolean | - | Optional |

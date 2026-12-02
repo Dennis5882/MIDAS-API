@@ -41,6 +41,9 @@
 | 26 | [/db/IMPF](#26-dbimpf--additional-impact-factor) | Additional Impact Factor |
 | 27 | [/db/DYFG](#27-dbdyfg--railway-dynamic-factor) | Railway Dynamic Factor |
 | 28 | [/db/DYNF](#28-dbdynf--railway-dynamic-factor-by-element) | Railway Dynamic Factor by Element |
+| 29 | [/db/MLTT](#29-dbmltt--lane-support--all-forcesmoments--element) | Lane Support – All Forces/Moments – Element |
+| 30 | [/db/MLTT-ELNK](#30-dbmltt-elnk--lane-support--all-forcesmoments--elastic-link) | Lane Support – All Forces/Moments – Elastic Link |
+| 31 | [/db/MLTT-NLNK](#31-dbmltt-nlnk--lane-support--all-forcesmoments--general-link) | Lane Support – All Forces/Moments – General Link |
 
 ---
 
@@ -3286,6 +3289,218 @@ result = mv_post("DYNF", {
         "INPUT_TYPE": 1,
         "DYN_FACTOR": 1.3,
     },
+})
+print(result)
+```
+
+---
+
+## 29. /db/MLTT – Lane Support – All Forces/Moments – Element
+
+> 모든 부재력/모멘트에 대한 차선 지지 요소(Truss·Beam·Plate)를 지정합니다. `"Assign"`의 키가
+> 요소 ID입니다. (2026-11-30 공식 신설)
+
+**Input URI:** `{base url}/db/MLTT`
+
+**Active Methods:** `GET`, `POST`, `PUT`, `DELETE`
+
+**Source:** [Lane Support - All Forces/Moments - Element ↗](https://support.midasuser.com/hc/en-us/articles/64860263518361)
+
+> 공식 요청 예제는 Moving Load Code가 AASHTO LRFD 또는 New Zealand인 경우(`RF` 없음)와
+> PENNDOT인 경우(`RF` 포함)로 나뉩니다.
+
+### Parameters
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Keyed object (dictionary). Each property name is an ID string (e.g., "1"). | `"Assign"` | object | - | **Required** |
+| 1 | Element Type Range: Type of the element whose ID is the Assign key · Truss: "TRUSS" · Beam: "BEAM" · Plate: "PLATE" | `"TYPE"` | string (enum) | - | **Required** |
+| 2 | Reduction Factor · 90%: 0 · 100%: 1 WHEN Moving Load Code = PENNDOT | `"RF"` | integer (enum) | - | Optional |
+
+### Request Body
+
+**Moving Load Code: AASHTO LRFD or New Zealand**
+
+```json
+{
+  "Assign": {
+    "101": { "TYPE": "BEAM" },
+    "102": { "TYPE": "BEAM" },
+    "201": { "TYPE": "PLATE" }
+  }
+}
+```
+
+**Moving Load Code: PENNDOT**
+
+```json
+{
+  "Assign": {
+    "101": { "TYPE": "BEAM", "RF": 0 },
+    "102": { "TYPE": "BEAM", "RF": 1 },
+    "201": { "TYPE": "PLATE", "RF": 0 }
+  }
+}
+```
+
+### Response Body (GET)
+
+```json
+{
+  "MLTT": {
+    "101": { "TYPE": "BEAM" },
+    "102": { "TYPE": "BEAM" },
+    "201": { "TYPE": "PLATE" }
+  }
+}
+```
+
+### Python 예제
+
+```python
+# 요소 101, 102(Beam), 201(Plate)를 차선 지지 요소로 지정 (AASHTO LRFD)
+result = mv_post("MLTT", {
+    "101": {"TYPE": "BEAM"},
+    "102": {"TYPE": "BEAM"},
+    "201": {"TYPE": "PLATE"},
+})
+print(result)
+```
+
+---
+
+## 30. /db/MLTT-ELNK – Lane Support – All Forces/Moments – Elastic Link
+
+> 모든 부재력/모멘트에 대한 차선 지지 Elastic Link를 지정합니다. `"Assign"`의 키가 Elastic Link
+> ID입니다. (2026-11-30 공식 신설)
+
+**Input URI:** `{base url}/db/MLTT-ELNK`
+
+**Active Methods:** `GET`, `POST`, `PUT`, `DELETE`
+
+**Source:** [Lane Support - All Forces/Moments - Elastic Link ↗](https://support.midasuser.com/hc/en-us/articles/64860301094553)
+
+> GET 응답의 최상위 키는 URI와 달리 `"MLTT_ELNK"`(밑줄)입니다(공식 Response 예제).
+
+### Parameters
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Keyed object (dictionary). Each property name is an ID string (e.g., "1"). | `"Assign"` | object | - | **Required** |
+| 1 | Target Type · "ELASTIC LINK" | `"TYPE"` | string (enum) | - | Optional |
+| 2 | Reduction Factor · 90%: 0 · 100%: 1 WHEN Moving Load Code = PENNDOT | `"RF"` | integer (enum) | - | Optional |
+
+### Request Body
+
+**Moving Load Code: AASHTO LRFD or New Zealand**
+
+```json
+{
+  "Assign": {
+    "1": { "TYPE": "ELASTIC LINK" },
+    "2": { "TYPE": "ELASTIC LINK" }
+  }
+}
+```
+
+**Moving Load Code: PENNDOT**
+
+```json
+{
+  "Assign": {
+    "1": { "TYPE": "ELASTIC LINK", "RF": 0 },
+    "2": { "TYPE": "ELASTIC LINK", "RF": 1 }
+  }
+}
+```
+
+### Response Body (GET)
+
+```json
+{
+  "MLTT_ELNK": {
+    "1": { "TYPE": "ELASTIC LINK" },
+    "2": { "TYPE": "ELASTIC LINK" }
+  }
+}
+```
+
+### Python 예제
+
+```python
+# Elastic Link 1, 2를 차선 지지 링크로 지정 (PENNDOT, 감소계수 지정)
+result = mv_post("MLTT-ELNK", {
+    "1": {"TYPE": "ELASTIC LINK", "RF": 0},
+    "2": {"TYPE": "ELASTIC LINK", "RF": 1},
+})
+print(result)
+```
+
+---
+
+## 31. /db/MLTT-NLNK – Lane Support – All Forces/Moments – General Link
+
+> 모든 부재력/모멘트에 대한 차선 지지 General Link를 지정합니다. `"Assign"`의 키가 General Link
+> ID입니다. (2026-11-30 공식 신설)
+
+**Input URI:** `{base url}/db/MLTT-NLNK`
+
+**Active Methods:** `GET`, `POST`, `PUT`, `DELETE`
+
+**Source:** [Lane Support - All Forces/Moments - General Link ↗](https://support.midasuser.com/hc/en-us/articles/64860304634009)
+
+### Parameters
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Keyed object (dictionary). Each property name is an ID string (e.g., "1"). | `"Assign"` | object | - | **Required** |
+| 1 | Target Type · "GENERAL LINK" | `"TYPE"` | string (enum) | - | Optional |
+| 2 | Reduction Factor · 90%: 0 · 100%: 1 WHEN Moving Load Code = PENNDOT | `"RF"` | integer (enum) | - | Optional |
+
+### Request Body
+
+**Moving Load Code: AASHTO LRFD or New Zealand**
+
+```json
+{
+  "Assign": {
+    "1": { "TYPE": "GENERAL LINK" },
+    "2": { "TYPE": "GENERAL LINK" }
+  }
+}
+```
+
+**Moving Load Code: PENNDOT**
+
+```json
+{
+  "Assign": {
+    "1": { "TYPE": "GENERAL LINK", "RF": 0 },
+    "2": { "TYPE": "GENERAL LINK", "RF": 1 }
+  }
+}
+```
+
+### Response Body (GET)
+
+> GET 응답의 최상위 키는 URI와 달리 `"MLTT_NLNK"`(밑줄)입니다(공식 Response 예제).
+
+```json
+{
+  "MLTT_NLNK": {
+    "1": { "TYPE": "GENERAL LINK" },
+    "2": { "TYPE": "GENERAL LINK" }
+  }
+}
+```
+
+### Python 예제
+
+```python
+# General Link 1, 2를 차선 지지 링크로 지정 (AASHTO LRFD)
+result = mv_post("MLTT-NLNK", {
+    "1": {"TYPE": "GENERAL LINK"},
+    "2": {"TYPE": "GENERAL LINK"},
 })
 print(result)
 ```

@@ -1,10 +1,10 @@
 {
- "article_count": 860,
+ "article_count": 870,
  "articles": {
   "33016922742937": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/33016922742937-MIDAS-API-Online-Manual",
    "title": "MIDAS API Online Manual",
-   "updated_at": "2026-11-26T07:14:31Z"
+   "updated_at": "2026-11-30T05:22:00Z"
   },
   "35409287717657": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/35409287717657-Main-Control-Data",
@@ -549,7 +549,7 @@
   "35954555962137": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/35954555962137-Tendon-Profile",
    "title": "Tendon Profile",
-   "updated_at": "2026-09-28T02:12:44Z"
+   "updated_at": "2026-11-30T05:19:24Z"
   },
   "35954649371545": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/35954649371545-Tendon-Location-for-Composite-Section",
@@ -799,12 +799,12 @@
   "35963819140505": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/35963819140505-Time-History-Global-Control",
    "title": "Time History Global Control",
-   "updated_at": "2025-11-04T00:19:07Z"
+   "updated_at": "2026-11-30T05:19:37Z"
   },
   "35963903917593": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/35963903917593-Time-History-Load-Cases",
    "title": "Time History Load Cases",
-   "updated_at": "2025-08-20T03:31:48Z"
+   "updated_at": "2026-11-30T05:19:48Z"
   },
   "35964507702937": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/35964507702937-Time-History-Functions",
@@ -1089,7 +1089,7 @@
   "35992664632601": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/35992664632601-Pushover-Analysis-Control-Data",
    "title": "Pushover Analysis Control Data",
-   "updated_at": "2026-07-02T06:17:53Z"
+   "updated_at": "2026-11-30T05:19:29Z"
   },
   "35992797619097": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/35992797619097-Ignore-Elements-for-Pushover-Intial-Load",
@@ -2289,12 +2289,12 @@
   "56510942223513": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/56510942223513-Time-History-Global-Control",
    "title": "Time History Global Control",
-   "updated_at": "2026-05-07T01:20:09Z"
+   "updated_at": "2026-11-30T05:19:43Z"
   },
   "56511008007705": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/56511008007705-Pushover-Global-Control",
    "title": "Pushover Global Control",
-   "updated_at": "2026-05-07T01:20:09Z"
+   "updated_at": "2026-11-30T05:19:34Z"
   },
   "56511025581337": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/56511025581337-Plastic-Material",
@@ -2309,7 +2309,7 @@
   "56538335819673": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/56538335819673-Time-History-Load-Cases",
    "title": "Time History Load Cases",
-   "updated_at": "2026-05-15T08:31:56Z"
+   "updated_at": "2026-11-30T05:19:56Z"
   },
   "56823620531865": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/56823620531865-Steel-Design-Result",
@@ -2947,9 +2947,9 @@
    "updated_at": "2026-05-13T05:51:31Z"
   },
   "57945465173145": {
-   "html_url": "https://support.midasuser.com/hc/en-us/articles/57945465173145-DESIGN-PSC-AASHTO-LRFD24-DSPSC-Design-Code",
-   "title": "DESIGN/PSC/AASHTO-LRFD24/DSPSC : Design Code",
-   "updated_at": "2026-11-26T07:11:18Z"
+   "html_url": "https://support.midasuser.com/hc/en-us/articles/57945465173145-DESIGN-PSC-DSPSC-Design-Code",
+   "title": "DESIGN/PSC/DSPSC : Design Code",
+   "updated_at": "2026-11-30T07:07:06Z"
   },
   "57945475575321": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/57945475575321-DESIGN-PSC-AASHTO-LRFD24-DPSC-Design-Code-Option",
@@ -3524,7 +3524,7 @@
   "64738180983961": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/64738180983961-DESIGN-RC-AASHTO-LRFD24-LENG-Unbraced-Length-L-Lb",
    "title": "DESIGN/RC/AASHTO-LRFD24/LENG : Unbraced Length (L, Lb)",
-   "updated_at": "2026-11-26T07:11:47Z"
+   "updated_at": "2026-12-02T05:33:09Z"
   },
   "64738184902809": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/64738184902809-DESIGN-PSC-KDS-24-14-21-2021-PESC-Exposure-Class",
@@ -3589,7 +3589,7 @@
   "64738194020505": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/64738194020505-DESIGN-RC-AASHTO-LRFD24-FMAG-Moment-Magnifier-B1-Delta-b-B2-Delta-s",
    "title": "DESIGN/RC/AASHTO-LRFD24/FMAG : Moment Magnifier (B1/Delta_b, B2/Delta_s)",
-   "updated_at": "2026-11-26T07:11:50Z"
+   "updated_at": "2026-12-02T05:33:04Z"
   },
   "64738195017113": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/64738195017113-DESIGN-RC-AASHTO-LRFD24-RMFR-Response-Modification-Factor-R",
@@ -3629,7 +3629,7 @@
   "64738202837273": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/64738202837273-DESIGN-RC-AASHTO-LRFD24-CMFT-Moment-Factor-Cm",
    "title": "DESIGN/RC/AASHTO-LRFD24/CMFT : Moment Factor (Cm)",
-   "updated_at": "2026-11-26T07:11:49Z"
+   "updated_at": "2026-12-02T05:32:59Z"
   },
   "64738203377305": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/64738203377305-DESIGN-RC-AASHTO-LRFD24-SRDF-Strength-Reduction-Factors",
@@ -3699,12 +3699,12 @@
   "64738216197273": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/64738216197273-DESIGN-RC-AASHTO-LRFD20-LENG-Unbraced-Length-L-Lb",
    "title": "DESIGN/RC/AASHTO-LRFD20/LENG : Unbraced Length (L, Lb)",
-   "updated_at": "2026-11-26T07:12:33Z"
+   "updated_at": "2026-12-02T05:33:07Z"
   },
   "64738216948121": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/64738216948121-DESIGN-RC-AASHTO-LRFD20-CMFT-Moment-Factor-Cm",
    "title": "DESIGN/RC/AASHTO-LRFD20/CMFT : Moment Factor (Cm)",
-   "updated_at": "2026-11-26T07:12:35Z"
+   "updated_at": "2026-12-02T05:32:57Z"
   },
   "64738222854937": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/64738222854937-DESIGN-RC-AASHTO-LRFD24-BC-TABLE-Beam-Checking-Table",
@@ -3714,7 +3714,7 @@
   "64738226311193": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/64738226311193-DESIGN-RC-AASHTO-LRFD20-FMAG-Moment-Magnifier-B1-Delta-b-B2-Delta-s",
    "title": "DESIGN/RC/AASHTO-LRFD20/FMAG : Moment Magnifier (B1/Delta_b, B2/Delta_s)",
-   "updated_at": "2026-11-26T07:12:36Z"
+   "updated_at": "2026-12-02T05:33:02Z"
   },
   "64738227830297": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/64738227830297-DESIGN-RC-AASHTO-LRFD24-CD-REPORT-Column-Design-Report",
@@ -4024,7 +4024,7 @@
   "64738301246745": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/64738301246745-DESIGN-RC-KDS-24-14-21-2021-FMAG-Moment-Magnifier-B1-Delta-b-B2-Delta-s",
    "title": "DESIGN/RC/KDS-24-14-21-2021/FMAG : Moment Magnifier (B1/Delta_b, B2/Delta_s)",
-   "updated_at": "2026-11-26T07:13:17Z"
+   "updated_at": "2026-12-02T05:33:05Z"
   },
   "64738301388313": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/64738301388313-DESIGN-RC-KDS-24-14-21-2021-SLTC-Short-Long-term-Load-Case",
@@ -4099,7 +4099,7 @@
   "64738323971737": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/64738323971737-DESIGN-RC-KDS-24-14-21-2021-CMFT-Moment-Factor-Cm",
    "title": "DESIGN/RC/KDS-24-14-21-2021/CMFT : Moment Factor (Cm)",
-   "updated_at": "2026-11-26T07:13:16Z"
+   "updated_at": "2026-12-02T05:33:00Z"
   },
   "64738324659225": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/64738324659225-DESIGN-RC-KDS-24-14-21-2021-REBT-Column-General-Section-Rebar",
@@ -4124,7 +4124,7 @@
   "64738331110681": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/64738331110681-DESIGN-RC-KDS-24-14-21-2021-LENG-Unbraced-Length-L-Lb",
    "title": "DESIGN/RC/KDS-24-14-21-2021/LENG : Unbraced Length (L, Lb)",
-   "updated_at": "2026-11-26T07:13:18Z"
+   "updated_at": "2026-12-02T05:33:09Z"
   },
   "64738331596057": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/64738331596057-DESIGN-RC-KDS-24-14-21-2021-PERFORM-DESIGN-Perform-Design",
@@ -4264,7 +4264,7 @@
   "64738410396953": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/64738410396953-AASHTO-LRFD24",
    "title": "AASHTO-LRFD24",
-   "updated_at": "2026-11-26T07:13:47Z"
+   "updated_at": "2026-11-30T07:07:10Z"
   },
   "64738411036185": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/64738411036185-AASHTO-LRFD20",
@@ -4300,6 +4300,56 @@
    "html_url": "https://support.midasuser.com/hc/en-us/articles/64738538376345-RATING-PSC-AASHTO-LRFR19-TABLE-Flexural-Strength-Rating-Detail",
    "title": "RATING/PSC/AASHTO-LRFR19/TABLE : Flexural Strength Rating Detail",
    "updated_at": "2026-11-26T07:13:41Z"
+  },
+  "64860263518361": {
+   "html_url": "https://support.midasuser.com/hc/en-us/articles/64860263518361-Lane-Support-All-Forces-Moments-Element",
+   "title": "Lane Support - All Forces/Moments - Element",
+   "updated_at": "2026-11-30T05:19:59Z"
+  },
+  "64860301094553": {
+   "html_url": "https://support.midasuser.com/hc/en-us/articles/64860301094553-Lane-Support-All-Forces-Moments-Elastic-Link",
+   "title": "Lane Support - All Forces/Moments - Elastic Link",
+   "updated_at": "2026-11-30T05:20:02Z"
+  },
+  "64860304634009": {
+   "html_url": "https://support.midasuser.com/hc/en-us/articles/64860304634009-Lane-Support-All-Forces-Moments-General-Link",
+   "title": "Lane Support - All Forces/Moments - General Link",
+   "updated_at": "2026-11-30T05:20:05Z"
+  },
+  "64860337835417": {
+   "html_url": "https://support.midasuser.com/hc/en-us/articles/64860337835417-Section-Properties-Castellated",
+   "title": "Section Properties - Castellated",
+   "updated_at": "2026-11-30T05:20:21Z"
+  },
+  "64860357625113": {
+   "html_url": "https://support.midasuser.com/hc/en-us/articles/64860357625113-Slab-Long-Term-Elastic-Modulus-Ratio-for-Construction-Stage",
+   "title": "Slab Long-Term Elastic Modulus Ratio for Construction Stage",
+   "updated_at": "2026-11-30T05:20:10Z"
+  },
+  "64860399526553": {
+   "html_url": "https://support.midasuser.com/hc/en-us/articles/64860399526553-Castellated-Section-Group",
+   "title": "Castellated Section Group",
+   "updated_at": "2026-11-30T05:20:25Z"
+  },
+  "64860426152729": {
+   "html_url": "https://support.midasuser.com/hc/en-us/articles/64860426152729-Static-Wind-Load-DPT-1311-50-2007",
+   "title": "Static Wind Load - DPT(1311-50:2007)",
+   "updated_at": "2026-11-30T05:20:32Z"
+  },
+  "64860450729113": {
+   "html_url": "https://support.midasuser.com/hc/en-us/articles/64860450729113-Gust-Factor-Calculator-DPT-1311-50-2007",
+   "title": "Gust Factor Calculator - DPT(1311-50:2007)",
+   "updated_at": "2026-11-30T05:20:42Z"
+  },
+  "64860454342425": {
+   "html_url": "https://support.midasuser.com/hc/en-us/articles/64860454342425-Castellated-Beam-Force-Analysis-Result-Table",
+   "title": "Castellated Beam Force - Analysis Result Table",
+   "updated_at": "2026-11-30T05:20:47Z"
+  },
+  "64860474605081": {
+   "html_url": "https://support.midasuser.com/hc/en-us/articles/64860474605081-Static-Seismic-Load-DPT-1301-1302-61-2018",
+   "title": "Static Seismic Load - DPT(1301/1302-61:2018)",
+   "updated_at": "2026-11-30T05:20:38Z"
   }
  },
  "section_id": "30087500371097"
