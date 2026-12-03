@@ -130,6 +130,19 @@ class CoverageTests(unittest.TestCase):
         found = coverage.check_unlinked(articles, sections, docs_text)
         self.assertEqual(found, [{"key": "900", "title": "New code", "uris": ["DB/SWIND"]}])
 
+    def test_reviewed_legacy_article_is_skipped_while_its_current_one_is_linked(self):
+        articles = {"900": {"body": official("DB/ESSF"), "title": "Older copy"},
+                    "901": {"body": official("DB/ESSF"), "title": "Current"}}
+        sections = {"DB/ESSF": {"04_test.md"}}
+        with tempfile.TemporaryDirectory() as folder:
+            pairs = Path(folder) / "legacy_pairs.json"
+            pairs.write_text(json.dumps([{"legacy": "900", "current": "901", "reason": "same"}]), encoding="utf-8")
+            with patch.object(coverage, "LEGACY_PAIRS_PATH", str(pairs)):
+                linked = "[Current](https://support.midasuser.com/hc/en-us/articles/901)"
+                self.assertEqual(coverage.check_unlinked(articles, sections, linked), [])
+                self.assertEqual([f["key"] for f in coverage.check_unlinked(articles, sections, "")],
+                                 ["900", "901"])
+
     def test_legacy_design_force_alias_is_specific_to_its_table_type(self):
         design = "DESIGN/RC/KDS-41-20-2022/TABLE"
         legacy = section("## Beam Forces", design, '"TABLE_TYPE": "BEAMDESIGNFORCES"')

@@ -32,6 +32,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _DOCS = os.path.join(_HERE, "..", "..", "docs", "manual")
 EXCEPTIONS_PATH = os.path.join(_HERE, "coverage_exceptions.json")
 ARTICLE_MAP_PATH = os.path.join(_HERE, "article_map.json")
+LEGACY_PAIRS_PATH = os.path.join(_HERE, "legacy_pairs.json")
 
 _PATH = r"(?:db|doc|ope|view|post|design|rating)/[A-Za-z0-9_\-/]*[A-Za-z0-9_]"
 # Not preceded by a letter or '.', so "midasuser.com/..." fragments are not endpoints.
@@ -173,13 +174,18 @@ def check_unlinked(articles, sections, docs_text):
     check_articles() counts such an article as documented through its URI. That misses a new
     article that only adds a variant to an existing URI (e.g. a new code for /db/SWIND), and the
     index then has no document location for it. check_fields.py still compares its keys.
+    A reviewed legacy article (legacy_pairs.json) is skipped while its current article is
+    linked or mapped.
     """
     with open(ARTICLE_MAP_PATH, encoding="utf-8") as f:
         mapped = set(re.findall(r'"article_id":\s*"(\d+)"', f.read()))
+    with open(LEGACY_PAIRS_PATH, encoding="utf-8") as f:
+        legacy = {pair["legacy"]: pair["current"] for pair in json.load(f)}
     linked = set(re.findall(r"/articles/(\d+)", docs_text))
+    known = mapped | linked
     found = []
     for aid, article in sorted(articles.items()):
-        if aid == TOC_ARTICLE_ID or aid in mapped or aid in linked:
+        if aid == TOC_ARTICLE_ID or aid in known or legacy.get(aid) in known:
             continue
         uris = sorted({u.upper() for u in ARTICLE_URI_RE.findall(plain_text(article.get("body")))})
         covered = [u for u in uris if u in sections and not shared_uri(u)]
