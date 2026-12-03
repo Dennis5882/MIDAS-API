@@ -929,6 +929,240 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `LANE_I
 }
 ```
 
+### Request Body – Taiwan (CNS)
+
+- **Source**: [Vehicles - Taiwan ↗](https://support.midasuser.com/hc/en-us/articles/35958804436633)
+
+Taiwan(`MVLD_CODE: 4`)은 `VEH_DEFAULT`를 씁니다. 표준 차량은 `STANDARD_CODE: "CNS"`와 차량 이름으로,
+사용자 정의 차량은 `USER_LOAD_TYPE`과 `VEH_DEFAULT`·`LOAD_ITEMS`로 정의합니다.
+
+**Vehicle - Standard**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "MVLD_CODE": 4,
+      "VEHICLE_LOAD_NAME": "TW_HS20-44(MS18)",
+      "VEHICLE_LOAD_NUM": 1,
+      "VEHICLE_TYPE_NAME": "HS20-44(MS18)",
+      "STANDARD_CODE": "CNS",
+      "VEH_DEFAULT": {
+        "DYN_LOAD_ALLOWANCE": 0,
+        "CENT_F": false
+      }
+    },
+    "2": {
+      "MVLD_CODE": 4,
+      "VEHICLE_LOAD_NAME": "TW_HS15-44(MS13.5)",
+      "VEHICLE_LOAD_NUM": 1,
+      "VEHICLE_TYPE_NAME": "HS15-44(MS13.5)",
+      "STANDARD_CODE": "CNS",
+      "VEH_DEFAULT": {
+        "DYN_LOAD_ALLOWANCE": 0,
+        "CENT_F": false
+      }
+    },
+    "3": {
+      "MVLD_CODE": 4,
+      "VEHICLE_LOAD_NAME": "TW_H20-44(M18)",
+      "VEHICLE_LOAD_NUM": 1,
+      "VEHICLE_TYPE_NAME": "H20-44(M18)",
+      "STANDARD_CODE": "CNS",
+      "VEH_DEFAULT": {
+        "DYN_LOAD_ALLOWANCE": 0,
+        "CENT_F": false
+      }
+    },
+    "4": {
+      "MVLD_CODE": 4,
+      "VEHICLE_LOAD_NAME": "TW_H15-44(M13.5)",
+      "VEHICLE_LOAD_NUM": 1,
+      "VEHICLE_TYPE_NAME": "H15-44(M13.5)",
+      "STANDARD_CODE": "CNS",
+      "VEH_DEFAULT": {
+        "DYN_LOAD_ALLOWANCE": 0,
+        "CENT_F": false
+      }
+    },
+    "5": {
+      "MVLD_CODE": 4,
+      "VEHICLE_LOAD_NAME": "TW_H10-44(M9)",
+      "VEHICLE_LOAD_NUM": 1,
+      "VEHICLE_TYPE_NAME": "H10-44(M9)",
+      "STANDARD_CODE": "CNS",
+      "VEH_DEFAULT": {
+        "DYN_LOAD_ALLOWANCE": 0,
+        "CENT_F": false
+      }
+    },
+    "6": {
+      "MVLD_CODE": 4,
+      "VEHICLE_LOAD_NAME": "TW_HS-20-44(MS18)",
+      "VEHICLE_LOAD_NUM": 1,
+      "VEHICLE_TYPE_NAME": "HS-20-44(MS18)",
+      "STANDARD_CODE": "CNS",
+      "VEH_DEFAULT": {
+        "DYN_LOAD_ALLOWANCE": 0,
+        "CENT_F": false
+      }
+    },
+    "7": {
+      "MVLD_CODE": 4,
+      "VEHICLE_LOAD_NAME": "TW_HS-15-44(MS13.5)",
+      "VEHICLE_LOAD_NUM": 1,
+      "VEHICLE_TYPE_NAME": "HS-15-44(MS13.5)",
+      "STANDARD_CODE": "CNS",
+      "VEH_DEFAULT": {
+        "DYN_LOAD_ALLOWANCE": 0,
+        "CENT_F": false
+      }
+    },
+    "8": {
+      "MVLD_CODE": 4,
+      "VEHICLE_LOAD_NAME": "TW_H-20-44(M18)",
+      "VEHICLE_LOAD_NUM": 1,
+      "VEHICLE_TYPE_NAME": "H-20-44(M18)",
+      "STANDARD_CODE": "CNS",
+      "VEH_DEFAULT": {
+        "DYN_LOAD_ALLOWANCE": 0,
+        "CENT_F": false
+      }
+    },
+    "9": {
+      "MVLD_CODE": 4,
+      "VEHICLE_LOAD_NAME": "TW_H-15-44(M13.5)",
+      "VEHICLE_LOAD_NUM": 1,
+      "VEHICLE_TYPE_NAME": "H-15-44(M13.5)",
+      "STANDARD_CODE": "CNS",
+      "VEH_DEFAULT": {
+        "DYN_LOAD_ALLOWANCE": 0,
+        "CENT_F": false
+      }
+    },
+    "10": {
+      "MVLD_CODE": 4,
+      "VEHICLE_LOAD_NAME": "TW_H-10-44(M9)",
+      "VEHICLE_LOAD_NUM": 1,
+      "VEHICLE_TYPE_NAME": "H-10-44(M9)",
+      "STANDARD_CODE": "CNS",
+      "VEH_DEFAULT": {
+        "DYN_LOAD_ALLOWANCE": 0,
+        "CENT_F": false
+      }
+    },
+    "11": {
+      "MVLD_CODE": 4,
+      "VEHICLE_LOAD_NAME": "TW_C-AML",
+      "VEHICLE_LOAD_NUM": 1,
+      "VEHICLE_TYPE_NAME": "C-AML",
+      "STANDARD_CODE": "CNS",
+      "VEH_DEFAULT": {
+        "DYN_LOAD_ALLOWANCE": 0,
+        "CENT_F": false
+      }
+    }
+  }
+}
+```
+
+**Vehicle - User Defined**
+
+```json
+{
+  "Assign": {
+    "12": {
+      "MVLD_CODE": 4,
+      "VEHICLE_LOAD_NAME": "UD_Truck",
+      "VEHICLE_LOAD_NUM": 2,
+      "USER_LOAD_TYPE": "Truck/Lane",
+      "VEH_DEFAULT": {
+        "UNIFORM_LOAD": 12,
+        "PL": 160,
+        "PLM": 180,
+        "PLV": 200
+      },
+      "LOAD_ITEMS": [
+        {
+          "POINT_LOAD": 120,
+          "POINT_DIST": 3
+        },
+        {
+          "POINT_LOAD": 140,
+          "POINT_DIST": 0
+        }
+      ]
+    },
+    "13": {
+      "MVLD_CODE": 4,
+      "VEHICLE_LOAD_NAME": "UD_Train",
+      "VEHICLE_LOAD_NUM": 2,
+      "USER_LOAD_TYPE": "TrainLoad",
+      "VEH_DEFAULT": {
+        "W1": 20,
+        "W2": 30,
+        "D1": 3.5,
+        "D2": 7
+      },
+      "LOAD_ITEMS": [
+        {
+          "POINT_LOAD": 120,
+          "POINT_DIST": 3
+        },
+        {
+          "POINT_LOAD": 140,
+          "POINT_DIST": 5
+        },
+        {
+          "POINT_LOAD": 160,
+          "POINT_DIST": 0
+        }
+      ]
+    }
+  }
+}
+```
+
+#### Specifications — Taiwan
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Function Name · Taiwan: 4 | `"MVLD_CODE"` | Integer | - | **Required** |
+| 2 | Vehicular Load Name | `"VEHICLE_LOAD_NAME"` | String | - | **Required** |
+| 3 | Vehicular Load Number · Standard: 1 · User Defined: 2 | `"VEHICLE_LOAD_NUM"` | Integer | - | **Required** |
+| 4 | Vehicular Type Name ¹⁾ | `"VEHICLE_TYPE_NAME"` | String | - | **Required** |
+| 5 | Standard Code ¹⁾ | `"STANDARD_CODE"` | String | - | **Required** |
+| 6 | User Defined Load Type · Truck/Lane: "Truck/Lane" · Train: "Train Load" ²⁾ | `"USER_LOAD_TYPE"` | String | - | **Required** |
+|  | **For User Defined Vehicle - Truck/Lane** |  |  |  |  |
+| 7 | Vehicle | `"VEH_DEFAULT"` | Object | - | **Required** |
+| (1) | └ Uniform Distribution Load | `"UNIFORM_LOAD"` | Number | 0 | Optional |
+| (2) | └ Axle Load for Member Force | `"PL"` | Number | 0 | Optional |
+| (3) | └ Axle Load for Moment | `"PLM"` | Number | 0 | Optional |
+| (4) | └ Axle Load for Shear force | `"PLV"` | Number | 0 | Optional |
+| (5) | └ Add Centrifugal Force | `"CENT_F"` | Boolean | false | Optional |
+| 8 | Axle Load · Insert the data as an object | `"LOAD_ITEMS"` | Array [Object] | - | Optional |
+| (1) | └ Load | `"POINT_LOAD"` | Number | - | **Required** |
+| (2) | └ Spacing | `"POINT_DIST"` | Number | - | **Required** |
+|  | **For User Defined Vehicle - Train** |  |  |  |  |
+| 7 | Vehicle | `"VEH_DEFAULT"` | Object | - | **Required** |
+| (1) | └ Distribution Load - dW1 | `"W1"` | Number | 0 | Optional |
+| (2) | └ Spacing - dD1 | `"D1"` | Number | 0 | Optional |
+| (3) | └ Distribution Load - dW2 | `"W2"` | Number | 0 | Optional |
+| (4) | └ Spacing - dD2 | `"D2"` | Number | 0 | Optional |
+| 8 | Axle Load · Insert the data as an object | `"LOAD_ITEMS"` | Array [Object] | - | Optional |
+| (1) | └ Load | `"POINT_LOAD"` | Number | - | **Required** |
+| (2) | └ Spacing | `"POINT_DIST"` | Number | - | **Required** |
+
+#### ¹⁾ Standard Code & Vehicle Type Name — Taiwan
+
+| No. | Standard Code | Vehicle Type Name |
+| --- | --- | --- |
+| 1 | Taiwan · `"CNS"` | `"HS20-44(MS18)"` · `"HS15-44(MS13.5)"` · `"H20-44(M18)"` · `"H15-44(M13.5)"` · `"H10-44(M9)"` · `"HS-20-44(MS18)"` · `"HS-15-44(MS13.5)"` · `"H-20-44(M18)"` · `"H-15-44(M13.5)"` · `"H-10-44(M9)"` · `"C-AML"` |
+
+> ²⁾ ⚠️ 공식 Specifications 표는 Train 값을 `"Train Load"`(공백 포함)로 적었지만, 공식 Request Examples의
+> 「Vehicle - User Defined」는 `"USER_LOAD_TYPE": "TrainLoad"`(공백 없음)를 씁니다(en-us·ko 본문 동일,
+> 2026-12-03 확인). 표는 원문 표기를 그대로 두고, 예제 우선 원칙에 따라 요청에는 `"TrainLoad"`를 참고하십시오.
+
 ### Parameters – 공통
 
 | No. | Description | Key | Value Type | Default | Required |
@@ -942,7 +1176,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `LANE_I
 | 7 | Default Parameters | `"VEH_DEFAULT"` | Object | – | Required |
 | 8 | Load Items (사용자 정의 축하중 배열) | `"LOAD_ITEMS"` | Array[Object] | – | Optional |
 
-> ¹⁾ STANDARD_CODE 주요 값: `"AASHTO-STD"`, `"AASHTO-LRFD"`, `"KS-RB"`, `"KS2005"`, `"KSCE-LSD15"`, `"BS"`, `"EUROCODE"`, `"CANADA"`, `"AUSTRALIA"`, `"CHINA"`, `"INDIA"`, `"TAIWAN"`, `"POLAND"`, `"RUSSIA"`, `"SOUTH_AFRICA"`
+> ¹⁾ STANDARD_CODE 주요 값: `"AASHTO-STD"`, `"AASHTO-LRFD"`, `"KS-RB"`, `"KS2005"`, `"KSCE-LSD15"`, `"BS"`, `"EUROCODE"`, `"CANADA"`, `"AUSTRALIA"`, `"CHINA"`, `"INDIA"`, `"CNS"`(Taiwan), `"POLAND"`, `"RUSSIA"`, `"SOUTH_AFRICA"`
 
 ### Parameters – VEH_DEFAULT (공통 필드)
 

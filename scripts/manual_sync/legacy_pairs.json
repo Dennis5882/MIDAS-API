@@ -6,5 +6,8 @@
   {"legacy": "57945623305113", "current": "57945623457561", "reason": "Reviewed older virtual beam structure member information (INFS-VBEAM)."},
   {"legacy": "57946914266905", "current": "57946907749017", "reason": "Reviewed older PSC rebar definition (RPSC)."},
   {"legacy": "57946974912921", "current": "57946987740569", "reason": "Reviewed older effective section (SECF)."},
-  {"legacy": "57947082529945", "current": "57947090728857", "reason": "Reviewed older PSC analysis settings (PSC-ANAL)."}
+  {"legacy": "57947082529945", "current": "57947090728857", "reason": "Reviewed older PSC analysis settings (PSC-ANAL)."},
+  {"legacy": "49510398353945", "current": "44613910309401", "reason": "Reviewed duplicate of the element stiffness scale factor article (ESSF); same body."},
+  {"legacy": "57871845685401", "current": "59236057502873", "reason": "Reviewed older beam rebar article (REBB, en-us); same keys, older row numbering."},
+  {"legacy": "57871862778009", "current": "59236057502873", "reason": "Reviewed older beam rebar article (REBB, ko); same keys, older row numbering."}
 ]

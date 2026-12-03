@@ -3976,7 +3976,11 @@
      ],
      "toc_linked": false,
      "toc_links": [],
-     "status": "unlinked",
+     "status": "legacy",
+     "legacy_of": [
+      "44613910309401"
+     ],
+     "legacy_reason": "Reviewed duplicate of the element stiffness scale factor article (ESSF); same body.",
      "locations": [],
      "doc": []
     }
@@ -11235,7 +11239,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:5"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:7"
        ]
       }
      ],
@@ -11335,7 +11339,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:11"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:13"
        ]
       }
      ],
@@ -11455,7 +11459,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:12"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:14"
        ]
       }
      ],
@@ -11524,7 +11528,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:6"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:8"
        ]
       }
      ],
@@ -11597,7 +11601,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:9"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:11"
        ]
       }
      ],
@@ -11678,7 +11682,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:13"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:15"
        ]
       }
      ],
@@ -11752,7 +11756,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:7"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:9"
        ]
       }
      ],
@@ -11952,7 +11956,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:8"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:10"
        ]
       }
      ],
@@ -12043,7 +12047,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:14"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:16"
        ]
       }
      ],
@@ -12097,9 +12101,17 @@
       }
      ],
      "status": "current",
-     "locations": [],
-     "doc": [],
-     "doc_candidates": [
+     "locations": [
+      {
+       "ref": "08_DB_Moving_Loads.md#10-dbmvhl--vehicles",
+       "kind": "section",
+       "chunk_ids": [
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:1",
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:2"
+       ]
+      }
+     ],
+     "doc": [
       "08_DB_Moving_Loads.md#10-dbmvhl--vehicles"
      ]
     }
@@ -18410,8 +18422,22 @@
       }
      ],
      "status": "current",
-     "locations": [],
-     "doc": []
+     "locations": [
+      {
+       "ref": "04_DB_Properties.md#12-h-sect--combined-secttype-combined",
+       "kind": "supplement",
+       "chunk_ids": [
+        "04_DB_Properties:12-dbsect:10",
+        "04_DB_Properties:12-dbsect:11",
+        "04_DB_Properties:12-dbsect:12",
+        "04_DB_Properties:12-dbsect:13",
+        "04_DB_Properties:12-dbsect:14"
+       ]
+      }
+     ],
+     "doc": [
+      "04_DB_Properties.md#12-h-sect--combined-secttype-combined"
+     ]
     },
     {
      "id": "35851688190105",
@@ -19677,6 +19703,7 @@
     "04_DB_Properties.md#12-a-sect--dbuser-secttype-dbuser",
     "04_DB_Properties.md#12-b-sect--value-secttype-value",
     "04_DB_Properties.md#12-c-sect--src-secttype-src",
+    "04_DB_Properties.md#12-h-sect--combined-secttype-combined",
     "04_DB_Properties.md#12-d-sect--psc-secttype-psc",
     "04_DB_Properties.md#12-e-sect--tapered-secttype-tapered",
     "04_DB_Properties.md#12-f-sect--composite--steel-girder",
@@ -46941,7 +46968,11 @@
      ],
      "toc_linked": false,
      "toc_links": [],
-     "status": "unlinked",
+     "status": "legacy",
+     "legacy_of": [
+      "59236057502873"
+     ],
+     "legacy_reason": "Reviewed older beam rebar article (REBB, en-us); same keys, older row numbering.",
      "locations": [],
      "doc": []
     },
@@ -46994,7 +47025,11 @@
      ],
      "toc_linked": false,
      "toc_links": [],
-     "status": "unlinked",
+     "status": "legacy",
+     "legacy_of": [
+      "59236057502873"
+     ],
+     "legacy_reason": "Reviewed older beam rebar article (REBB, ko); same keys, older row numbering.",
      "locations": [],
      "doc": []
     }

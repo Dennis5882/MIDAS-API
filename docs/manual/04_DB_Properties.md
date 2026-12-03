@@ -1749,6 +1749,250 @@ Tapered 단면은 `"SECT_BEFORE"` (I-end)와 함께 `"SECT_AFTER"` (J-end)를 �
 }
 ```
 
+---
+
+### 12-H. SECT — Combined (`"SECTTYPE": "COMBINED"`)
+
+- **Source**: [Section Properties - Combined ↗](https://support.midasuser.com/hc/en-us/articles/35851350827801)
+
+두 단면을 조합한 단면입니다. `SECT_I`(Section Data 1)와 `SECT_J`(Section Data 2)에 각 단면을 지정하고,
+`DATATYPE`으로 DB 단면(1)과 사용자 치수(2)를 구분합니다. 공통 키(`SECTTYPE`·`SECT_NAME`·Offset 등)는
+[공통 Specifications](#공통-specifications-모든-secttype-공통)를 따릅니다.
+
+#### Specifications — Combined
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Common · Refer to Common Page | - | - | - | - |
+| 2 | Section Data | `"SECT_BEFORE"` | Object | - | **Required** |
+| (1) | └ Data Type · DB: 1 · User: 2 | `"DATATYPE"` | Integer | - | **Required** |
+|  | **DB Section ²⁾** |  |  |  |  |
+| (2) | └ Section Data 1 | `"SECT_I"` | Object | - | **Required** |
+| i. | 　└ DB Name | `"DB_NAME"` | String | - | **Required** |
+| ii. | 　└ Section Name of DB | `"SECT_NAME"` | String | - | **Required** |
+| iii. | 　└ Dimension of Section ¹⁾ | `"vSIZE"` | Array [Number] | - | **Required** |
+| (3) | └ Section Data 2 | `"SECT_J"` | Object | - | **Required** |
+| i. | 　└ Section Name of DB | `"SECT_NAME"` | String | - | **Required** |
+| ii. | 　└ Dimension of Section ¹⁾ | `"vSIZE"` | Array [Number] | - | **Required** |
+|  | **User Section** |  |  |  |  |
+| (2) | └ Section Data 1 | `"SECT_I"` | Object | - | **Required** |
+| i. | 　└ Dimension of Section ¹⁾ | `"vSIZE"` | Array [Number] | - | **Required** |
+| (3) | └ Section Data 2 | `"SECT_J"` | Object | - | **Required** |
+| i. | 　└ Dimension of Section ¹⁾ | `"vSIZE"` | Array [Number] | - | **Required** |
+
+#### ¹⁾ Dimension Table for Combined Sections
+
+| Index / Shape | Data 1 [0] | Data 1 [1] | Data 1 [2] | Data 1 [3] | Data 1 [4] | Data 2 [0] | Data 2 [1] | Data 2 [2] | Data 2 [3] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `2H` | H' | B' | tw' | tf' | - | H | B | tw | tf |
+| `HC1` | H' | B' | tw' | tf' | - | H | B | tw | tf |
+| `HC2` | H' | B' | tw' | tf' | - | H | B | tw | tf |
+| `HT` | H' | B' | tw' | tf' | - | H | B | tw | tf |
+| `2T1` | H' | B' | tw' | tf' | C | H | B | tw | tf |
+| `2T2` | H' | B' | tw' | tf' | C | H | B | tw | tf |
+| `H2T` | H' | B' | tw' | tf' | - | H | B | tw | tf |
+| `WOH` | H' | B' | tw' | tf' | C | H | B | tw | tf |
+| `2CW1` | H | B | tw | tf | - | BS | ts | - | - |
+| `2CW2` | H | B | tw | tf | - | BS | ts | - | - |
+| `1CW1` | H | B | tw | tf | - | BS | ts | - | - |
+| `1CW2` | H | B | tw | tf | - | BS | ts | - | - |
+| `4L` | H | B | tw | tf | - | C | - | - | - |
+| `HP` | H | B | tw1 | tf | - | C | tw2 | - | - |
+
+#### ²⁾ Available Data according to the Section Shape for DB
+
+| Index / Shape | Data 1 `"DB_NAME"` | Data 1 `"SECT_NAME"` | Data 1 `"vSIZE"` | Data 2 `"SECT_NAME"` | Data 2 `"vSIZE"` |
+| --- | --- | --- | --- | --- | --- |
+| `2H` | O | O | - | O | - |
+| `HC1` | O | O | - | O | - |
+| `HC2` | O | O | - | O | - |
+| `HT` | O | O | - | O | - |
+| `2T1` | O | O | O | O | - |
+| `2T2` | O | O | O | O | - |
+| `H2T` | O | O | - | O | - |
+| `WOH` | O | O | O | O | - |
+| `2CW1` | O | O | - | - | O |
+| `2CW2` | O | O | - | - | O |
+| `1CW1` | O | O | - | - | O |
+| `1CW2` | O | O | - | - | O |
+| `4L` | O | O | - | - | O |
+| `HP` | O | O | - | - | O |
+
+#### Request Examples — Combined
+
+공식 예제 28개(형상 14종 × DB/User)를 그대로 옮겼습니다.
+
+**2H Combined Shape_DB**
+
+```json
+{"Assign": {"301": {"SECTTYPE": "COMBINED", "SECT_NAME": "2HCombinedShape_DB", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "2H", "DATATYPE": 1, "SECT_I": {"DB_NAME": "KS21", "SECT_NAME": "H100x50x5/7"}, "SECT_J": {"SECT_NAME": "H100x50x5/7"}}}}}
+```
+
+**2H Combined Shape_User**
+
+```json
+{"Assign": {"302": {"SECTTYPE": "COMBINED", "SECT_NAME": "2HCombinedShape_User", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "2H", "DATATYPE": 2, "SECT_I": {"vSIZE": [0.1, 0.05, 0.005, 0.007, 0]}, "SECT_J": {"vSIZE": [0.1, 0.05, 0.005, 0.007]}}}}}
+```
+
+**H-C Combined Shape_DB**
+
+```json
+{"Assign": {"303": {"SECTTYPE": "COMBINED", "SECT_NAME": "H-CCombinedShape_DB", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "HC1", "DATATYPE": 1, "SECT_I": {"DB_NAME": "KS21", "SECT_NAME": "H100x50x5/7"}, "SECT_J": {"SECT_NAME": "C75x40x5/7"}}}}}
+```
+
+**H-C Combined Shape_User**
+
+```json
+{"Assign": {"304": {"SECTTYPE": "COMBINED", "SECT_NAME": "H-CCombinedShape_User", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "HC1", "DATATYPE": 2, "SECT_I": {"vSIZE": [0.1, 0.05, 0.005, 0.007, 0]}, "SECT_J": {"vSIZE": [0.075, 0.04, 0.005, 0.007]}}}}}
+```
+
+**H-C Combined Shape2_DB**
+
+```json
+{"Assign": {"305": {"SECTTYPE": "COMBINED", "SECT_NAME": "H-CCombinedShape2_DB", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "HC2", "DATATYPE": 1, "SECT_I": {"DB_NAME": "KS21", "SECT_NAME": "H100x50x5/7"}, "SECT_J": {"SECT_NAME": "C100x50x5/7.5"}}}}}
+```
+
+**H-C Combined Shape2_User**
+
+```json
+{"Assign": {"306": {"SECTTYPE": "COMBINED", "SECT_NAME": "H-CCombinedShape2_User", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "HC2", "DATATYPE": 2, "SECT_I": {"vSIZE": [0.1, 0.05, 0.005, 0.007, 0]}, "SECT_J": {"vSIZE": [0.1, 0.05, 0.005, 0.0075]}}}}}
+```
+
+**H-T Combined Shape_DB**
+
+```json
+{"Assign": {"307": {"SECTTYPE": "COMBINED", "SECT_NAME": "H-TCombinedShape_DB", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "HT", "DATATYPE": 1, "SECT_I": {"DB_NAME": "KS21", "SECT_NAME": "T50x100x6/8"}, "SECT_J": {"SECT_NAME": "H100x50x5/7"}}}}}
+```
+
+**H-T Combined Shape_User**
+
+```json
+{"Assign": {"308": {"SECTTYPE": "COMBINED", "SECT_NAME": "H-TCombinedShape_User", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "HT", "DATATYPE": 2, "SECT_I": {"vSIZE": [0.05, 0.1, 0.006, 0.008, 0]}, "SECT_J": {"vSIZE": [0.1, 0.05, 0.005, 0.007]}}}}}
+```
+
+**2T(Web Opened H)_DB**
+
+```json
+{"Assign": {"309": {"SECTTYPE": "COMBINED", "SECT_NAME": "2T(WebOpenedH)_DB", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "2T1", "DATATYPE": 1, "SECT_I": {"DB_NAME": "KS21", "SECT_NAME": "T50x100x6/8", "vSIZE": [0, 0, 0, 0, 0.08]}, "SECT_J": {"SECT_NAME": "T62.5x125x6.5/9"}}}}}
+```
+
+**2T(Web Opened H)_User**
+
+```json
+{"Assign": {"310": {"SECTTYPE": "COMBINED", "SECT_NAME": "2T(WebOpenedH)_User", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "2T1", "DATATYPE": 2, "SECT_I": {"vSIZE": [0.05, 0.1, 0.006, 0.008, 0.1]}, "SECT_J": {"vSIZE": [0.0625, 0.125, 0.0065, 0.009]}}}}}
+```
+
+**2T(Web Opened H)2_DB**
+
+```json
+{"Assign": {"311": {"SECTTYPE": "COMBINED", "SECT_NAME": "2T(WebOpenedH)2_DB", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "2T2", "DATATYPE": 1, "SECT_I": {"DB_NAME": "KS21", "SECT_NAME": "T50x100x6/8", "vSIZE": [0, 0, 0, 0, 0.05]}, "SECT_J": {"SECT_NAME": "T62.5x60x6/8"}}}}}
+```
+
+**2T(Web Opened H)2_User**
+
+```json
+{"Assign": {"312": {"SECTTYPE": "COMBINED", "SECT_NAME": "2T(WebOpenedH)2_User", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "2T2", "DATATYPE": 2, "SECT_I": {"vSIZE": [0.05, 0.1, 0.006, 0.008, 0.05]}, "SECT_J": {"vSIZE": [0.0625, 0.06, 0.006, 0.008]}}}}}
+```
+
+**H-Shape with 2T or Web_DB**
+
+```json
+{"Assign": {"313": {"SECTTYPE": "COMBINED", "SECT_NAME": "H-Shapewith2TorWeb_DB", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "H2T", "DATATYPE": 1, "SECT_I": {"DB_NAME": "KS21", "SECT_NAME": "H125x60x6/8"}, "SECT_J": {"SECT_NAME": "T62.5x60x6/8"}}}}}
+```
+
+**H-Shape with 2T or Web_User**
+
+```json
+{"Assign": {"314": {"SECTTYPE": "COMBINED", "SECT_NAME": "H-Shapewith2TorWeb_User", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "H2T", "DATATYPE": 2, "SECT_I": {"vSIZE": [0.125, 0.06, 0.006, 0.008, 0]}, "SECT_J": {"vSIZE": [0.0625, 0.06, 0.006, 0.008]}}}}}
+```
+
+**Web Opend H with Stiff_DB**
+
+```json
+{"Assign": {"315": {"SECTTYPE": "COMBINED", "SECT_NAME": "WebOpendHwithStiff_DB", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "WOH", "DATATYPE": 1, "SECT_I": {"DB_NAME": "KS21", "SECT_NAME": "H125x60x6/8", "vSIZE": [0, 0, 0, 0, 0.05]}, "SECT_J": {"SECT_NAME": "H150x75x5/7"}}}}}
+```
+
+**Web Opend H with Stiff_User**
+
+```json
+{"Assign": {"316": {"SECTTYPE": "COMBINED", "SECT_NAME": "WebOpendHwithStiff_User", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "WOH", "DATATYPE": 2, "SECT_I": {"vSIZE": [0.125, 0.06, 0.006, 0.008, 0.05]}, "SECT_J": {"vSIZE": [0.15, 0.075, 0.005, 0.007]}}}}}
+```
+
+**2C with Web Plate1_DB**
+
+```json
+{"Assign": {"317": {"SECTTYPE": "COMBINED", "SECT_NAME": "2CwithWebPlate1_DB", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "2CW1", "DATATYPE": 1, "SECT_I": {"DB_NAME": "KS21", "SECT_NAME": "C75x40x5/7"}, "SECT_J": {"SECT_NAME": "", "vSIZE": [0.02, 0.002]}}}}}
+```
+
+**2C with Web Plate1_User**
+
+```json
+{"Assign": {"318": {"SECTTYPE": "COMBINED", "SECT_NAME": "2CwithWebPlate1_User", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "2CW1", "DATATYPE": 2, "SECT_I": {"vSIZE": [0.075, 0.04, 0.005, 0.007, 0]}, "SECT_J": {"vSIZE": [0.02, 0.005, 0, 0]}}}}}
+```
+
+**2C with Web Plate2_DB**
+
+```json
+{"Assign": {"319": {"SECTTYPE": "COMBINED", "SECT_NAME": "2CwithWebPlate2_DB", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "2CW2", "DATATYPE": 1, "SECT_I": {"DB_NAME": "KS21", "SECT_NAME": "C75x40x5/7"}, "SECT_J": {"SECT_NAME": "", "vSIZE": [0.09, 0.009]}}}}}
+```
+
+**2C with Web Plate2_User**
+
+```json
+{"Assign": {"320": {"SECTTYPE": "COMBINED", "SECT_NAME": "2CwithWebPlate2_User", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "2CW2", "DATATYPE": 2, "SECT_I": {"vSIZE": [0.075, 0.04, 0.005, 0.007, 0]}, "SECT_J": {"vSIZE": [0.09, 0.005, 0, 0]}}}}}
+```
+
+**C with Web Plate1_DB**
+
+```json
+{"Assign": {"321": {"SECTTYPE": "COMBINED", "SECT_NAME": "CwithWebPlate1_DB", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "1CW1", "DATATYPE": 1, "SECT_I": {"DB_NAME": "KS21", "SECT_NAME": "C75x40x5/7"}, "SECT_J": {"SECT_NAME": "", "vSIZE": [0.1, 0.01]}}}}}
+```
+
+**C with Web Plate1_User**
+
+```json
+{"Assign": {"322": {"SECTTYPE": "COMBINED", "SECT_NAME": "CwithWebPlate1_User", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "1CW1", "DATATYPE": 2, "SECT_I": {"vSIZE": [0.075, 0.04, 0.005, 0.007, 0]}, "SECT_J": {"vSIZE": [0.1, 0.02, 0, 0]}}}}}
+```
+
+**C with Web Plate2_DB**
+
+```json
+{"Assign": {"323": {"SECTTYPE": "COMBINED", "SECT_NAME": "CwithWebPlate2_DB", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "1CW2", "DATATYPE": 1, "SECT_I": {"DB_NAME": "KS21", "SECT_NAME": "C75x40x5/7"}, "SECT_J": {"SECT_NAME": "", "vSIZE": [0.08, 0.008]}}}}}
+```
+
+**C with Web Plate2_User**
+
+> ⚠️ 공식 예제 원문은 최상위 키가 `"Assign"`이 아니라 `"SECT"`로 적혀 있습니다(나머지 27개 예제는
+> 모두 `"Assign"`). 원문 그대로 옮기며, 요청 시에는 다른 예제처럼 `"Assign"`을 쓰는 것으로 보입니다.
+
+```json
+{"SECT": {"324": {"SECTTYPE": "COMBINED", "SECT_NAME": "CwithWebPlate2_User", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "1CW2", "DATATYPE": 2, "SECT_I": {"vSIZE": [0.075, 0.04, 0.005, 0.007, 0]}, "SECT_J": {"vSIZE": [0.08, 0.008, 0, 0]}}}}}
+```
+
+**4-Angle_DB**
+
+```json
+{"Assign": {"325": {"SECTTYPE": "COMBINED", "SECT_NAME": "4-Angle_DB", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "4L", "DATATYPE": 1, "SECT_I": {"DB_NAME": "KS21", "SECT_NAME": "L25x3"}, "SECT_J": {"SECT_NAME": "", "vSIZE": [0.01]}}}}}
+```
+
+**4-Angle_User**
+
+```json
+{"Assign": {"326": {"SECTTYPE": "COMBINED", "SECT_NAME": "4-Angle_User", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "4L", "DATATYPE": 2, "SECT_I": {"vSIZE": [0.025, 0.026, 0.003, 0.003, 0]}, "SECT_J": {"vSIZE": [0.01, 0, 0, 0]}}}}}
+```
+
+**H-shape with Plate_DB**
+
+```json
+{"Assign": {"327": {"SECTTYPE": "COMBINED", "SECT_NAME": "H-shapewithPlate_DB", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "HP", "DATATYPE": 1, "SECT_I": {"DB_NAME": "KS21", "SECT_NAME": "H100x50x5/7"}, "SECT_J": {"SECT_NAME": "", "vSIZE": [0.03, 0.002]}}}}}
+```
+
+**H-shape with Plate_User**
+
+```json
+{"Assign": {"328": {"SECTTYPE": "COMBINED", "SECT_NAME": "H-shapewithPlate_User", "SECT_BEFORE": {"OFFSET_PT": "CC", "OFFSET_CENTER": 0, "USER_OFFSET_REF": 0, "HORZ_OFFSET_OPT": 0, "USERDEF_OFFSET_YI": 0, "VERT_OFFSET_OPT": 0, "USERDEF_OFFSET_ZI": 0, "USE_SHEAR_DEFORM": true, "USE_WARPING_EFFECT": false, "SHAPE": "HP", "DATATYPE": 2, "SECT_I": {"vSIZE": [0.1, 0.05, 0.005, 0.007, 0]}, "SECT_J": {"vSIZE": [0.03, 0.002, 0, 0]}}}}}
+```
+
 ### Python 예제 (SECT 전체)
 
 ```python
