@@ -31779,6 +31779,378 @@
    "legacy_keys": []
   },
   {
+   "endpoint": "DESIGN/PSC/KDS-24-14-21-2021/RPSC",
+   "methods": [
+    "DELETE",
+    "GET",
+    "POST",
+    "PUT"
+   ],
+   "jp_only": false,
+   "toc_name": "DESIGN/PSC/KDS-24-14-21-2021/RPSC",
+   "articles": [
+    {
+     "id": "64991952532249",
+     "locale": "ko",
+     "title": "DESIGN/PSC/KDS-24-14-21-2021/RPSC : Longitudinal Rebar - Reinforcements",
+     "url": "https://support.midasuser.com/hc/ko/articles/64991952532249-DESIGN-PSC-KDS-24-14-21-2021-RPSC-Longitudinal-Rebar-Reinforcements",
+     "updated_at": "2026-12-03T06:45:08Z",
+     "variants": {},
+     "variant_evidence": {},
+     "methods": [
+      "DELETE",
+      "GET",
+      "POST",
+      "PUT"
+     ],
+     "keys": [
+      "DR_AW",
+      "DR_PITCH",
+      "DR_THETA",
+      "IJ",
+      "LBAR_INC_FC",
+      "LBAR_THICK",
+      "MBARS",
+      "MBAR_ITEMS",
+      "NAME",
+      "NUM",
+      "OPT_CRACKED",
+      "OPT_DR",
+      "OPT_LBAR_FLG",
+      "OPT_MBAR_J",
+      "OPT_SBAR_J",
+      "OPT_SBW",
+      "OPT_SR",
+      "OPT_TR",
+      "PART",
+      "REF_Y",
+      "REF_Z",
+      "SBAR_ITEMS",
+      "SBW_ANGLE",
+      "SBW_AP",
+      "SBW_FACTOR",
+      "SBW_PITCH",
+      "SBW_PS",
+      "SPACING",
+      "SR_AW",
+      "SR_PITCH",
+      "TR_ALT",
+      "TR_AWT",
+      "TR_PITCH",
+      "Y",
+      "Z"
+     ],
+     "toc_linked": true,
+     "toc_links": [
+      {
+       "catalog_id": "64738439500697",
+       "uri": "DESIGN/PSC/KDS-24-14-21-2021/RPSC"
+      }
+     ],
+     "status": "current",
+     "locations": [
+      {
+       "ref": "32_Design_PSC_KDS241421.md#33-rpsc--longitudinal-rebar---reinforcements",
+       "kind": "section",
+       "chunk_ids": [
+        "32_Design_PSC_KDS241421:33-rpsc--longitudinal-rebar---reinforcements:0",
+        "32_Design_PSC_KDS241421:33-rpsc--longitudinal-rebar---reinforcements:1",
+        "32_Design_PSC_KDS241421:33-rpsc--longitudinal-rebar---reinforcements:2",
+        "32_Design_PSC_KDS241421:33-rpsc--longitudinal-rebar---reinforcements:3",
+        "32_Design_PSC_KDS241421:33-rpsc--longitudinal-rebar---reinforcements:4"
+       ]
+      }
+     ],
+     "doc": [
+      "32_Design_PSC_KDS241421.md#33-rpsc--longitudinal-rebar---reinforcements"
+     ]
+    }
+   ],
+   "keys": [
+    "DR_AW",
+    "DR_PITCH",
+    "DR_THETA",
+    "IJ",
+    "LBAR_INC_FC",
+    "LBAR_THICK",
+    "MBARS",
+    "MBAR_ITEMS",
+    "NAME",
+    "NUM",
+    "OPT_CRACKED",
+    "OPT_DR",
+    "OPT_LBAR_FLG",
+    "OPT_MBAR_J",
+    "OPT_SBAR_J",
+    "OPT_SBW",
+    "OPT_SR",
+    "OPT_TR",
+    "PART",
+    "REF_Y",
+    "REF_Z",
+    "SBAR_ITEMS",
+    "SBW_ANGLE",
+    "SBW_AP",
+    "SBW_FACTOR",
+    "SBW_PITCH",
+    "SBW_PS",
+    "SPACING",
+    "SR_AW",
+    "SR_PITCH",
+    "TR_ALT",
+    "TR_AWT",
+    "TR_PITCH",
+    "Y",
+    "Z"
+   ],
+   "doc": [
+    "32_Design_PSC_KDS241421.md#33-rpsc--longitudinal-rebar---reinforcements"
+   ],
+   "key_count": 35,
+   "documented": true,
+   "summary_basis": "non_legacy",
+   "legacy_methods": [],
+   "legacy_keys": []
+  },
+  {
+   "endpoint": "DESIGN/PSC/KDS-24-14-21-2021/RPSC-VBEAM",
+   "methods": [
+    "DELETE",
+    "GET",
+    "POST",
+    "PUT"
+   ],
+   "jp_only": false,
+   "toc_name": "DESIGN/PSC/KDS-24-14-21-2021/RPSC-VBEAM",
+   "articles": [
+    {
+     "id": "64991927617689",
+     "locale": "ko",
+     "title": "DESIGN/PSC/KDS-24-14-21-2021/RPSC-VBEAM : Longitudinal Rebar - Reinforcements - Virtual Beam",
+     "url": "https://support.midasuser.com/hc/ko/articles/64991927617689-DESIGN-PSC-KDS-24-14-21-2021-RPSC-VBEAM-Longitudinal-Rebar-Reinforcements-Virtual-Beam",
+     "updated_at": "2026-12-03T06:45:10Z",
+     "variants": {},
+     "variant_evidence": {},
+     "methods": [
+      "DELETE",
+      "GET",
+      "POST",
+      "PUT"
+     ],
+     "keys": [
+      "DR_AW",
+      "DR_PITCH",
+      "DR_THETA",
+      "IJ",
+      "LBAR_INC_FC",
+      "LBAR_THICK",
+      "MBARS",
+      "MBAR_ITEMS",
+      "NAME",
+      "NUM",
+      "OPT_CRACKED",
+      "OPT_DR",
+      "OPT_LBAR_FLG",
+      "OPT_MBAR_J",
+      "OPT_SBAR_J",
+      "OPT_SBW",
+      "OPT_SR",
+      "OPT_TR",
+      "PART",
+      "REF_Y",
+      "REF_Z",
+      "SBAR_ITEMS",
+      "SBW_ANGLE",
+      "SBW_AP",
+      "SBW_FACTOR",
+      "SBW_PITCH",
+      "SBW_PS",
+      "SPACING",
+      "SR_AW",
+      "SR_PITCH",
+      "TR_ALT",
+      "TR_AWT",
+      "TR_PITCH",
+      "Y",
+      "Z"
+     ],
+     "toc_linked": true,
+     "toc_links": [
+      {
+       "catalog_id": "64738439500697",
+       "uri": "DESIGN/PSC/KDS-24-14-21-2021/RPSC-VBEAM"
+      }
+     ],
+     "status": "current",
+     "locations": [
+      {
+       "ref": "32_Design_PSC_KDS241421.md#36-rpsc-vbeam--longitudinal-rebar---reinforcements---virtual-beam",
+       "kind": "section",
+       "chunk_ids": [
+        "32_Design_PSC_KDS241421:36-rpsc-vbeam--longitudinal-rebar---reinforcements---virtual-beam:0",
+        "32_Design_PSC_KDS241421:36-rpsc-vbeam--longitudinal-rebar---reinforcements---virtual-beam:1",
+        "32_Design_PSC_KDS241421:36-rpsc-vbeam--longitudinal-rebar---reinforcements---virtual-beam:2",
+        "32_Design_PSC_KDS241421:36-rpsc-vbeam--longitudinal-rebar---reinforcements---virtual-beam:3",
+        "32_Design_PSC_KDS241421:36-rpsc-vbeam--longitudinal-rebar---reinforcements---virtual-beam:4"
+       ]
+      }
+     ],
+     "doc": [
+      "32_Design_PSC_KDS241421.md#36-rpsc-vbeam--longitudinal-rebar---reinforcements---virtual-beam"
+     ]
+    }
+   ],
+   "keys": [
+    "DR_AW",
+    "DR_PITCH",
+    "DR_THETA",
+    "IJ",
+    "LBAR_INC_FC",
+    "LBAR_THICK",
+    "MBARS",
+    "MBAR_ITEMS",
+    "NAME",
+    "NUM",
+    "OPT_CRACKED",
+    "OPT_DR",
+    "OPT_LBAR_FLG",
+    "OPT_MBAR_J",
+    "OPT_SBAR_J",
+    "OPT_SBW",
+    "OPT_SR",
+    "OPT_TR",
+    "PART",
+    "REF_Y",
+    "REF_Z",
+    "SBAR_ITEMS",
+    "SBW_ANGLE",
+    "SBW_AP",
+    "SBW_FACTOR",
+    "SBW_PITCH",
+    "SBW_PS",
+    "SPACING",
+    "SR_AW",
+    "SR_PITCH",
+    "TR_ALT",
+    "TR_AWT",
+    "TR_PITCH",
+    "Y",
+    "Z"
+   ],
+   "doc": [
+    "32_Design_PSC_KDS241421.md#36-rpsc-vbeam--longitudinal-rebar---reinforcements---virtual-beam"
+   ],
+   "key_count": 35,
+   "documented": true,
+   "summary_basis": "non_legacy",
+   "legacy_methods": [],
+   "legacy_keys": []
+  },
+  {
+   "endpoint": "DESIGN/PSC/KDS-24-14-21-2021/SECF",
+   "methods": [
+    "DELETE",
+    "GET",
+    "POST",
+    "PUT"
+   ],
+   "jp_only": false,
+   "toc_name": "DESIGN/PSC/KDS-24-14-21-2021/SECF",
+   "articles": [
+    {
+     "id": "64991952706969",
+     "locale": "ko",
+     "title": "DESIGN/PSC/KDS-24-14-21-2021/SECF : Longitudinal Rebar - Stiffness",
+     "url": "https://support.midasuser.com/hc/ko/articles/64991952706969-DESIGN-PSC-KDS-24-14-21-2021-SECF-Longitudinal-Rebar-Stiffness",
+     "updated_at": "2026-12-03T06:45:10Z",
+     "variants": {},
+     "variant_evidence": {},
+     "methods": [
+      "DELETE",
+      "GET",
+      "POST",
+      "PUT"
+     ],
+     "keys": [
+      "AREA_SF",
+      "ASY_SF",
+      "ASZ_SF",
+      "GROUP_NAME",
+      "ID",
+      "IPART",
+      "ITEMS",
+      "IXX_SF",
+      "IYY_SF",
+      "IZZ_SF",
+      "J1",
+      "J2",
+      "J3",
+      "J4",
+      "J5",
+      "J6",
+      "J7",
+      "J8",
+      "WGT_SF",
+      "W_SF",
+      "bDiffIJ"
+     ],
+     "toc_linked": true,
+     "toc_links": [
+      {
+       "catalog_id": "64738439500697",
+       "uri": "DESIGN/PSC/KDS-24-14-21-2021/SECF"
+      }
+     ],
+     "status": "current",
+     "locations": [
+      {
+       "ref": "32_Design_PSC_KDS241421.md#34-secf--longitudinal-rebar---stiffness",
+       "kind": "section",
+       "chunk_ids": [
+        "32_Design_PSC_KDS241421:34-secf--longitudinal-rebar---stiffness:0",
+        "32_Design_PSC_KDS241421:34-secf--longitudinal-rebar---stiffness:1",
+        "32_Design_PSC_KDS241421:34-secf--longitudinal-rebar---stiffness:2"
+       ]
+      }
+     ],
+     "doc": [
+      "32_Design_PSC_KDS241421.md#34-secf--longitudinal-rebar---stiffness"
+     ]
+    }
+   ],
+   "keys": [
+    "AREA_SF",
+    "ASY_SF",
+    "ASZ_SF",
+    "GROUP_NAME",
+    "ID",
+    "IPART",
+    "ITEMS",
+    "IXX_SF",
+    "IYY_SF",
+    "IZZ_SF",
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "J5",
+    "J6",
+    "J7",
+    "J8",
+    "WGT_SF",
+    "W_SF",
+    "bDiffIJ"
+   ],
+   "doc": [
+    "32_Design_PSC_KDS241421.md#34-secf--longitudinal-rebar---stiffness"
+   ],
+   "key_count": 21,
+   "documented": true,
+   "summary_basis": "non_legacy",
+   "legacy_methods": [],
+   "legacy_keys": []
+  },
+  {
    "endpoint": "DESIGN/PSC/KDS-24-14-21-2021/SLCT",
    "methods": [
     "DELETE",
@@ -31835,6 +32207,82 @@
     "32_Design_PSC_KDS241421.md#6-slct--serviceability-load-combination-type"
    ],
    "key_count": 2,
+   "documented": true,
+   "summary_basis": "non_legacy",
+   "legacy_methods": [],
+   "legacy_keys": []
+  },
+  {
+   "endpoint": "DESIGN/PSC/KDS-24-14-21-2021/STRPSSM",
+   "methods": [
+    "DELETE",
+    "GET",
+    "POST",
+    "PUT"
+   ],
+   "jp_only": false,
+   "toc_name": "DESIGN/PSC/KDS-24-14-21-2021/STRPSSM",
+   "articles": [
+    {
+     "id": "64991927794713",
+     "locale": "ko",
+     "title": "DESIGN/PSC/KDS-24-14-21-2021/STRPSSM : Longitudinal Rebar - Stress Points",
+     "url": "https://support.midasuser.com/hc/ko/articles/64991927794713-DESIGN-PSC-KDS-24-14-21-2021-STRPSSM-Longitudinal-Rebar-Stress-Points",
+     "updated_at": "2026-12-03T06:45:12Z",
+     "variants": {},
+     "variant_evidence": {},
+     "methods": [
+      "DELETE",
+      "GET",
+      "POST",
+      "PUT"
+     ],
+     "keys": [
+      "OPT_SAME_J",
+      "POINT1",
+      "POINT2",
+      "POINT_SIZE_1",
+      "POINT_SIZE_2",
+      "Y",
+      "Z"
+     ],
+     "toc_linked": true,
+     "toc_links": [
+      {
+       "catalog_id": "64738439500697",
+       "uri": "DESIGN/PSC/KDS-24-14-21-2021/STRPSSM"
+      }
+     ],
+     "status": "current",
+     "locations": [
+      {
+       "ref": "32_Design_PSC_KDS241421.md#35-strpssm--longitudinal-rebar---stress-points",
+       "kind": "section",
+       "chunk_ids": [
+        "32_Design_PSC_KDS241421:35-strpssm--longitudinal-rebar---stress-points:0",
+        "32_Design_PSC_KDS241421:35-strpssm--longitudinal-rebar---stress-points:1",
+        "32_Design_PSC_KDS241421:35-strpssm--longitudinal-rebar---stress-points:2"
+       ]
+      }
+     ],
+     "doc": [
+      "32_Design_PSC_KDS241421.md#35-strpssm--longitudinal-rebar---stress-points"
+     ]
+    }
+   ],
+   "keys": [
+    "OPT_SAME_J",
+    "POINT1",
+    "POINT2",
+    "POINT_SIZE_1",
+    "POINT_SIZE_2",
+    "Y",
+    "Z"
+   ],
+   "doc": [
+    "32_Design_PSC_KDS241421.md#35-strpssm--longitudinal-rebar---stress-points"
+   ],
+   "key_count": 7,
    "documented": true,
    "summary_basis": "non_legacy",
    "legacy_methods": [],
@@ -55641,7 +56089,7 @@
     "POST"
    ],
    "jp_only": false,
-   "toc_name": "OPE/STORPROP",
+   "toc_name": "OPE/STORYPROP",
    "articles": [
     {
      "id": "49514773501721",
@@ -55675,7 +56123,7 @@
      "toc_links": [
       {
        "catalog_id": "33016922742937",
-       "uri": "OPE/STORPROP"
+       "uri": "OPE/STORYPROP"
       }
      ],
      "status": "current",

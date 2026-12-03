@@ -1,14 +1,14 @@
 # MIDAS NX Open API — JSON Manual Index
 
 > **출처:** [MIDAS API Online Manual](https://support.midasuser.com/hc/ko/articles/33016922742937-MIDAS-API-Online-Manual)  
-> **최초 생성:** 2024.05.28 · **공식 목차 최종 갱신:** 2026.11.30 · **이 파일 동기화:** 2026-12-02\
+> **최초 생성:** 2024.05.28 · **공식 목차 최종 갱신:** 2026.12.03 · **이 파일 동기화:** 2026-12-03\
 > **대상 제품:** MIDAS Civil NX · MIDAS Gen NX
 
 ---
 
 ## 목차 구조
 
-공식 글 870건(en-us 800 + ko 전용 70)을 기준으로 관리하는 참조 챕터는 33개입니다.
+공식 글 874건(en-us 800 + ko 전용 74)을 기준으로 관리하는 참조 챕터는 33개입니다.
 
 | 파일 | 섹션 | 설명 |
 |------|------|------|
@@ -44,7 +44,7 @@
 | [29_Design_PSC_AASHTO_LRFD24.md](./29_Design_PSC_AASHTO_LRFD24.md) | Design Code – PSC AASHTO-LRFD24 | 교량 PSC 설계·결과 표·Excel 보고서 (URI 19개, 29절) |
 | [30_Rating_PSC_AASHTO_LRFR19.md](./30_Rating_PSC_AASHTO_LRFR19.md) | Rating – PSC AASHTO-LRFR19 | PSC 교량 내하력 평가·결과 표·보고서 (URI 23개, 34절) |
 | [31_Design_RC_KDS241421.md](./31_Design_RC_KDS241421.md) | Design Code – RC KDS 24 14 21:2021 | 교량 RC 설계 설정·실행 (URI 19개, 19절) |
-| [32_Design_PSC_KDS241421.md](./32_Design_PSC_KDS241421.md) | Design Code – PSC KDS 24 14 21:2021 | 교량 PSC 설계 설정·실행·결과 표 (URI 16개, 33절) |
+| [32_Design_PSC_KDS241421.md](./32_Design_PSC_KDS241421.md) | Design Code – PSC KDS 24 14 21:2021 | 교량 PSC 설계 설정·실행·결과 표 (URI 20개, 37절) |
 
 ---
 

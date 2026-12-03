@@ -5,14 +5,14 @@
 > **공식 하위 목차** [KDS 24 14 21:2021 PSC 설계](https://support.midasuser.com/hc/ko/articles/64738439500697)
 
 교량 PSC 부재의 설계 기준과 재료, 설계 실행, 결과 표와 도형을 다룹니다.
-고유 URI **16개**와 본문 **33절**을 다룹니다.
+고유 URI **20개**와 본문 **37절**을 다룹니다.
 공통 URI 접두사는 `{base url}/DESIGN/PSC/KDS-24-14-21-2021/<CODE>`입니다.
 기준 선택에는 `{base url}/DESIGN/PSC/DSPSC`를 사용합니다.
 공용 `TABLE` URI의 18개 결과 절은 `TABLE_TYPE`으로 구분합니다.
 
 ---
 
-## Endpoint 목록 (33개 절)
+## Endpoint 목록 (37개 절)
 
 | No. | Endpoint | 기능 | Active Methods |
 | --- | --- | --- | --- |
@@ -49,6 +49,10 @@
 | 30 | [`TABLE` · `PSC_STRESS_TENDON_VBEAM`](#30-table--psc_stress_tendon_vbeam--check-tensile-stress-for-prestressing-tendons---virtual-beam) | 가상보의 프리스트레싱 긴장재의 인장응력 검토 결과를 조회합니다. | POST |
 | 31 | [`TABLE` · `PSC_PRINCIPAL_CS_VBEAM`](#31-table--psc_principal_cs_vbeam--principal-stress-at-a-construction-stage---virtual-beam) | 가상보의 시공단계별 단면의 주응력 결과를 조회합니다. | POST |
 | 32 | [`TABLE` · `PSC_PRINCIPAL_SVC_VBEAM`](#32-table--psc_principal_svc_vbeam--principal-stress-at-service-loads---virtual-beam) | 가상보의 사용하중에 대한 주응력 결과를 조회합니다. | POST |
+| 33 | [`RPSC`](#33-rpsc--longitudinal-rebar---reinforcements) | PSC 단면의 종방향 철근(Reinforcements)을 설정합니다. | POST · GET · PUT · DELETE |
+| 34 | [`SECF`](#34-secf--longitudinal-rebar---stiffness) | PSC 단면의 종방향 철근 강성(Stiffness) 고려 여부를 설정합니다. | POST · GET · PUT · DELETE |
+| 35 | [`STRPSSM`](#35-strpssm--longitudinal-rebar---stress-points) | PSC 단면의 추가 응력점(Stress Points)을 설정합니다. | POST · GET · PUT · DELETE |
+| 36 | [`RPSC-VBEAM`](#36-rpsc-vbeam--longitudinal-rebar---reinforcements---virtual-beam) | 가상보의 종방향 철근(Reinforcements)을 설정합니다. | POST · GET · PUT · DELETE |
 
 ---
 
@@ -12197,6 +12201,1546 @@ payload = json.loads(r'''
 {
   "Argument": {
     "TABLE_TYPE": "PSC_PRINCIPAL_SVC_VBEAM"
+  }
+}
+''')
+response = requests.post(URI, headers=HEADERS, json=payload)
+response.raise_for_status()
+print(response.json())
+```
+
+
+---
+
+## 33. `RPSC` — Longitudinal Rebar - Reinforcements
+
+> **기능** PSC 단면의 종방향 철근(Reinforcements)을 설정합니다.
+
+### Input URI
+
+```
+{base url}/DESIGN/PSC/KDS-24-14-21-2021/RPSC
+```
+
+### Active Methods
+
+`POST` · `GET` · `PUT` · `DELETE`
+
+### Specifications
+
+**원문** [한국어 64991952532249](https://support.midasuser.com/hc/ko/articles/64991952532249)
+
+**Keyed Object Entry**
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Root Object] Keyed object (dictionary). Each property name is a section ID string (e.g., "1"), Section Manager Target = Section. Virtual sections use /DESIGN/PSC/KDS-24-14-21-2021/RPSC-VBEAM | `"Assign"` | object | - | **Required** |
+
+**Item (Value Object Schema)**
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [General] Same Rebar Data at i & j-end | `"OPT_MBAR_J"` | boolean | true | **Required** |
+| 2 | [General] Longitudinal Reinforcement | `"MBARS"` | array [object] | - | **Required** |
+| 2.1 | └ [General] Rebar | `"MBAR_ITEMS"` | array [object] | - | Optional |
+| 2.1.1 | 　　└ [General] I / J · I · J | `"IJ"` | string | - | **Required** |
+| 2.1.2 | 　　└ [General] Dia | `"NAME"` | string | - | **Required** |
+| 2.1.3 | 　　└ [General] Ref. Y · Centroid: 0 · Left: 1 | `"REF_Y"` | integer | - | **Required** |
+| 2.1.4 | 　　└ [General] Y | `"Y"` | number | 0 | Optional |
+| 2.1.5 | 　　└ [General] Ref. Z · Top: 0 · Bottom: 1 | `"REF_Z"` | integer | - | **Required** |
+| 2.1.6 | 　　└ [General] Z | `"Z"` | number | 0 | Optional |
+| 2.1.7 | 　　└ [General] Num · Minimum: 1 | `"NUM"` | integer | - | **Required** |
+| 2.1.8 | 　　└ [General] Spacing · Minimum: 0 | `"SPACING"` | number | 0 | Optional |
+| 2.1.9 | 　　└ [General] Part · (blank): 0 · Part 1: 1 · Part 2: 2 | `"PART"` | integer | - | **Required** |
+| 3 | [General] Cracked Section | `"OPT_CRACKED"` | boolean | - | Optional |
+| 4 | [General] Same Rebar Data at i & j-end | `"OPT_SBAR_J"` | boolean | - | **Required** |
+| 5 | [General] Shear Reinforcement | `"SBAR_ITEMS"` | array [object] | - | **Required** |
+| 5.1 | └ [General] Diagonal Reinforcement | `"OPT_DR"` | boolean | false | Optional |
+| 5.2 | └ [General] Pitch | `"DR_PITCH"` | number | - | Optional |
+| 5.3 | └ [General] Angle | `"DR_THETA"` | number | - | Optional |
+| 5.4 | └ [General] Aw | `"DR_AW"` | number | - | Optional |
+| 5.5 | └ [General] Steel Bar for Web | `"OPT_SBW"` | boolean | false | Optional |
+| 5.6 | └ [General] Pitch | `"SBW_PITCH"` | number | - | Optional |
+| 5.7 | └ [General] Angle | `"SBW_ANGLE"` | number | - | Optional |
+| 5.8 | └ [General] Ap | `"SBW_AP"` | number | - | Optional |
+| 5.9 | └ [General] Pe | `"SBW_PS"` | number | - | Optional |
+| 5.10 | └ [General] Shear Reduction Factor | `"SBW_FACTOR"` | number | - | Optional |
+| 5.11 | └ [General] Torsional Reinforcement | `"OPT_TR"` | boolean | false | Optional |
+| 5.12 | └ [General] Pitch | `"TR_PITCH"` | number | - | Optional |
+| 5.13 | └ [General] Awt | `"TR_AWT"` | number | - | Optional |
+| 5.14 | └ [General] Alt | `"TR_ALT"` | number | - | Optional |
+| 5.15 | └ [General] Stirrup Reinforcement | `"OPT_SR"` | boolean | false | Optional |
+| 5.16 | └ [General] Pitch | `"SR_PITCH"` | number | - | Optional |
+| 5.17 | └ [General] Aw | `"SR_AW"` | number | - | Optional |
+| 5.18 | └ [General] Enclosing Stirrup | `"OPT_LBAR_FLG"` | boolean | false | Optional |
+| 5.19 | └ [General] for Enclosed Section Area Cover Thickness | `"LBAR_THICK"` | number | - | Optional |
+| 5.20 | └ [General] Include Flange/Cantilever | `"LBAR_INC_FC"` | boolean | - | Optional |
+
+### JSON Schema
+
+```json
+{
+  "type": "object",
+  "required": [
+    "Assign"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "Assign": {
+      "type": "object",
+      "description": "Keyed object (dictionary). Each property name is a section ID string (e.g., \"1\"), Section Manager Target = Section. Virtual sections use /DESIGN/PSC/KDS-24-14-21-2021/RPSC-VBEAM",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[0-9]+$": {
+          "title": "Section Manager - Reinforcements",
+          "type": "object",
+          "required": [
+            "OPT_MBAR_J",
+            "OPT_SBAR_J",
+            "SBAR_ITEMS",
+            "MBARS"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "OPT_MBAR_J": {
+              "type": "boolean",
+              "default": true,
+              "description": "Longitudinal Reinforcement tab: same rebar data at i & j-end (true = J is a copy of I and MBARS has one entry)"
+            },
+            "MBARS": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "description": "Longitudinal reinforcement: [0] = i-end, [1] = j-end (only when OPT_MBAR_J is false). Each rebar row is stored at the end named by its IJ. An empty MBAR_ITEMS ([]) removes the rows of the end at that position; a group without MBAR_ITEMS ({}, the GET form) keeps the stored rows of that end on PUT",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "MBAR_ITEMS": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "IJ",
+                        "NAME",
+                        "REF_Y",
+                        "REF_Z",
+                        "NUM",
+                        "PART"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "IJ": {
+                          "type": "string",
+                          "enum": [
+                            "I",
+                            "J"
+                          ],
+                          "description": "End the row belongs to (I or J). The row is stored at this end"
+                        },
+                        "NAME": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "Rebar diameter name from the model rebar list (Dia combo). Names that are not a rebar size of the model rebar standard are rejected"
+                        },
+                        "REF_Y": {
+                          "type": "integer",
+                          "description": "Reference of Y",
+                          "enum": [
+                            0,
+                            1
+                          ]
+                        },
+                        "Y": {
+                          "type": "number",
+                          "default": 0,
+                          "description": "Distance from Ref. Y, current length unit"
+                        },
+                        "REF_Z": {
+                          "type": "integer",
+                          "description": "Reference of Z",
+                          "enum": [
+                            0,
+                            1
+                          ]
+                        },
+                        "Z": {
+                          "type": "number",
+                          "default": 0,
+                          "description": "Distance from Ref. Z, current length unit"
+                        },
+                        "NUM": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "description": "Number of bars in the row"
+                        },
+                        "SPACING": {
+                          "type": "number",
+                          "minimum": 0,
+                          "default": 0,
+                          "description": "Bar spacing, current length unit"
+                        },
+                        "PART": {
+                          "type": "integer",
+                          "description": "Section part of the row. Allowed values depend on the section type",
+                          "enum": [
+                            0,
+                            1,
+                            2
+                          ]
+                        }
+                      },
+                      "description": "One longitudinal rebar row (Type Line, Input Method A)"
+                    },
+                    "description": "Rebar rows. [] = no longitudinal rebar at this end. When omitted, POST stores none and PUT keeps the stored rows of this end"
+                  }
+                }
+              }
+            },
+            "OPT_CRACKED": {
+              "type": "boolean",
+              "description": "Cracked section. Shown only for composite sections (concrete composite CI/CT/PC); when omitted the stored value is kept (false for a new record)"
+            },
+            "OPT_SBAR_J": {
+              "type": "boolean",
+              "description": "Shear Reinforcement tab: same rebar data at i & j-end (true = J is a copy of I and SBAR_ITEMS has one entry)"
+            },
+            "SBAR_ITEMS": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "OPT_DR": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Diagonal reinforcement present"
+                  },
+                  "DR_PITCH": {
+                    "type": "number",
+                    "description": "Diagonal reinforcement pitch, current length unit"
+                  },
+                  "DR_THETA": {
+                    "type": "number",
+                    "description": "Diagonal reinforcement angle [deg]"
+                  },
+                  "DR_AW": {
+                    "type": "number",
+                    "description": "Diagonal reinforcement area Aw, current area unit"
+                  },
+                  "OPT_SBW": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Steel bar for web (prestressing bar) present"
+                  },
+                  "SBW_PITCH": {
+                    "type": "number",
+                    "description": "Steel bar for web pitch, current length unit"
+                  },
+                  "SBW_ANGLE": {
+                    "type": "number",
+                    "description": "Steel bar for web angle [deg]"
+                  },
+                  "SBW_AP": {
+                    "type": "number",
+                    "description": "Steel bar for web area Ap, current area unit"
+                  },
+                  "SBW_PS": {
+                    "type": "number",
+                    "description": "Steel bar for web effective prestress Pe"
+                  },
+                  "SBW_FACTOR": {
+                    "type": "number",
+                    "description": "Steel bar for web shear reduction factor"
+                  },
+                  "OPT_TR": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Torsional reinforcement present"
+                  },
+                  "TR_PITCH": {
+                    "type": "number",
+                    "description": "Torsional reinforcement pitch, current length unit"
+                  },
+                  "TR_AWT": {
+                    "type": "number",
+                    "description": "Torsional reinforcement area of one closed stirrup leg Awt, current area unit"
+                  },
+                  "TR_ALT": {
+                    "type": "number",
+                    "description": "Longitudinal torsional reinforcement area Alt, current area unit"
+                  },
+                  "OPT_SR": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Stir Exist"
+                  },
+                  "SR_PITCH": {
+                    "type": "number",
+                    "description": "[SR] Pitch"
+                  },
+                  "SR_AW": {
+                    "type": "number",
+                    "description": "[SR] Aw"
+                  },
+                  "OPT_LBAR_FLG": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Enclosing stirrup"
+                  },
+                  "LBAR_THICK": {
+                    "type": "number",
+                    "description": "Cover thickness for the enclosed section area, current length unit"
+                  },
+                  "LBAR_INC_FC": {
+                    "type": "boolean",
+                    "description": "Include flange/cantilever in the enclosed section area"
+                  }
+                },
+                "description": "Shear reinforcement of one end (Shear Reinforcement tab). Each check box enables its values; values of an unchecked group are ignored"
+              },
+              "description": "Shear reinforcement per end: [0] = i-end, [1] = j-end (only when OPT_SBAR_J is false). Required"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### Response HEAD
+
+공식 응답 예제의 최상위 Key입니다.
+
+- `RPSC`
+
+### Request / Response JSON
+
+**Request**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "OPT_MBAR_J": false,
+      "OPT_SBAR_J": false,
+      "SBAR_ITEMS": [
+        {
+          "OPT_DR": true,
+          "DR_PITCH": 0.5,
+          "DR_THETA": 90,
+          "DR_AW": 0.0342,
+          "OPT_SBW": false,
+          "OPT_TR": false,
+          "OPT_SR": false,
+          "OPT_LBAR_FLG": false
+        },
+        {
+          "OPT_DR": false,
+          "OPT_SBW": false,
+          "OPT_TR": true,
+          "TR_PITCH": 0.15,
+          "TR_AWT": 0.0001267,
+          "TR_ALT": 0.0015888,
+          "OPT_SR": false,
+          "OPT_LBAR_FLG": true,
+          "LBAR_THICK": 0.05,
+          "LBAR_INC_FC": false
+        }
+      ],
+      "MBARS": [
+        {
+          "MBAR_ITEMS": [
+            {
+              "IJ": "I",
+              "NAME": "D16",
+              "REF_Y": 0,
+              "Y": 0.0,
+              "REF_Z": 1,
+              "Z": 0.05,
+              "NUM": 4,
+              "SPACING": 0.1,
+              "PART": 0
+            }
+          ]
+        },
+        {
+          "MBAR_ITEMS": [
+            {
+              "IJ": "J",
+              "NAME": "D19",
+              "REF_Y": 0,
+              "Y": 0.0,
+              "REF_Z": 1,
+              "Z": 0.05,
+              "NUM": 4,
+              "SPACING": 0.1,
+              "PART": 1
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+```
+
+**Response**
+
+```json
+{
+  "RPSC": {
+    "1": {
+      "OPT_MBAR_J": false,
+      "OPT_SBAR_J": false,
+      "SBAR_ITEMS": [
+        {
+          "OPT_DR": true,
+          "DR_PITCH": 0.5,
+          "DR_THETA": 90,
+          "DR_AW": 0.0342,
+          "OPT_SBW": false,
+          "OPT_TR": false,
+          "OPT_SR": false,
+          "OPT_LBAR_FLG": false
+        },
+        {
+          "OPT_DR": false,
+          "OPT_SBW": false,
+          "OPT_TR": true,
+          "TR_PITCH": 0.15,
+          "TR_AWT": 0.0001267,
+          "TR_ALT": 0.0015888,
+          "OPT_SR": false,
+          "OPT_LBAR_FLG": true,
+          "LBAR_THICK": 0.05,
+          "LBAR_INC_FC": false
+        }
+      ],
+      "MBARS": [
+        {
+          "MBAR_ITEMS": [
+            {
+              "IJ": "I",
+              "NAME": "D16",
+              "REF_Y": 0,
+              "Y": 0,
+              "REF_Z": 1,
+              "Z": 0.05,
+              "NUM": 4,
+              "SPACING": 0.1,
+              "PART": 0
+            }
+          ]
+        },
+        {
+          "MBAR_ITEMS": [
+            {
+              "IJ": "J",
+              "NAME": "D19",
+              "REF_Y": 0,
+              "Y": 0,
+              "REF_Z": 1,
+              "Z": 0.05,
+              "NUM": 4,
+              "SPACING": 0.1,
+              "PART": 1
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+```
+
+### Python 예제
+
+```python
+import json
+import requests
+
+BASE_URL = "https://moa-engineers.midasit.com:443/civil"
+HEADERS = {"MAPI-Key": "<발급된 키>", "Content-Type": "application/json"}
+URI = f"{BASE_URL}/DESIGN/PSC/KDS-24-14-21-2021/RPSC"
+
+payload = json.loads(r'''
+{
+  "Assign": {
+    "1": {
+      "OPT_MBAR_J": false,
+      "OPT_SBAR_J": false,
+      "SBAR_ITEMS": [
+        {
+          "OPT_DR": true,
+          "DR_PITCH": 0.5,
+          "DR_THETA": 90,
+          "DR_AW": 0.0342,
+          "OPT_SBW": false,
+          "OPT_TR": false,
+          "OPT_SR": false,
+          "OPT_LBAR_FLG": false
+        },
+        {
+          "OPT_DR": false,
+          "OPT_SBW": false,
+          "OPT_TR": true,
+          "TR_PITCH": 0.15,
+          "TR_AWT": 0.0001267,
+          "TR_ALT": 0.0015888,
+          "OPT_SR": false,
+          "OPT_LBAR_FLG": true,
+          "LBAR_THICK": 0.05,
+          "LBAR_INC_FC": false
+        }
+      ],
+      "MBARS": [
+        {
+          "MBAR_ITEMS": [
+            {
+              "IJ": "I",
+              "NAME": "D16",
+              "REF_Y": 0,
+              "Y": 0.0,
+              "REF_Z": 1,
+              "Z": 0.05,
+              "NUM": 4,
+              "SPACING": 0.1,
+              "PART": 0
+            }
+          ]
+        },
+        {
+          "MBAR_ITEMS": [
+            {
+              "IJ": "J",
+              "NAME": "D19",
+              "REF_Y": 0,
+              "Y": 0.0,
+              "REF_Z": 1,
+              "Z": 0.05,
+              "NUM": 4,
+              "SPACING": 0.1,
+              "PART": 1
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+''')
+response = requests.post(URI, headers=HEADERS, json=payload)
+response.raise_for_status()
+print(response.json())
+```
+
+
+---
+
+## 34. `SECF` — Longitudinal Rebar - Stiffness
+
+> **기능** PSC 단면의 종방향 철근 강성(Stiffness) 고려 여부를 설정합니다.
+
+### Input URI
+
+```
+{base url}/DESIGN/PSC/KDS-24-14-21-2021/SECF
+```
+
+### Active Methods
+
+`POST` · `GET` · `PUT` · `DELETE`
+
+### Specifications
+
+**원문** [한국어 64991952706969](https://support.midasuser.com/hc/ko/articles/64991952706969)
+
+**Keyed Object Entry**
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Root Object] Keyed object (dictionary). Each property name is a section ID string (e.g., "1"). Section Manager Mode = Stiffness | `"Assign"` | object | - | **Required** |
+
+**Item (Value Object Schema)**
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [General] Stiffness Scale Factor | `"ITEMS"` | array [object] | - | **Required** |
+| 1.1 | └ [General] No · Minimum: 0 | `"ID"` | integer | 0 | Optional |
+| 1.2 | └ [General] I=J | `"bDiffIJ"` | boolean | true | Optional |
+| 1.3 | └ [General] fArea · Minimum: 0 | `"AREA_SF"` | number | 1 | Optional |
+| 1.4 | └ [General] fAsy · Minimum: 0 | `"ASY_SF"` | number | 1 | Optional |
+| 1.5 | └ [General] fAsz · Minimum: 0 | `"ASZ_SF"` | number | 1 | Optional |
+| 1.6 | └ [General] fIxx · Minimum: 0 | `"IXX_SF"` | number | 1 | Optional |
+| 1.7 | └ [General] fIyy · Minimum: 0 | `"IYY_SF"` | number | 1 | Optional |
+| 1.8 | └ [General] fIzz · Minimum: 0 | `"IZZ_SF"` | number | 1 | Optional |
+| 1.9 | └ [General] fWgt · Minimum: 0 | `"WGT_SF"` | number | 1 | Optional |
+| 1.10 | └ [General] fW · Minimum: 0 | `"W_SF"` | number | 1 | Optional |
+| 1.11 | └ [General] Part · Before: 1 · After: 2 · All: 3 | `"IPART"` | integer | 1 | Optional |
+| 1.12 | └ [General] Group | `"GROUP_NAME"` | string |  | Optional |
+| 1.13 | └ [General] fArea (j-end) · Minimum: 0 | `"J1"` | number | 1 | Optional |
+| 1.14 | └ [General] fAsy (j-end) · Minimum: 0 | `"J2"` | number | 1 | Optional |
+| 1.15 | └ [General] fAsz (j-end) · Minimum: 0 | `"J3"` | number | 1 | Optional |
+| 1.16 | └ [General] fIxx (j-end) · Minimum: 0 | `"J4"` | number | 1 | Optional |
+| 1.17 | └ [General] fIyy (j-end) · Minimum: 0 | `"J5"` | number | 1 | Optional |
+| 1.18 | └ [General] fIzz (j-end) · Minimum: 0 | `"J6"` | number | 1 | Optional |
+| 1.19 | └ [General] fWgt (j-end) · Minimum: 0 | `"J7"` | number | 1 | Optional |
+| 1.20 | └ [General] fW (j-end) · Minimum: 0 | `"J8"` | number | 1 | Optional |
+
+### JSON Schema
+
+```json
+{
+  "type": "object",
+  "required": [
+    "Assign"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "Assign": {
+      "type": "object",
+      "description": "Keyed object (dictionary). Each property name is a section ID string (e.g., \"1\"). Section Manager Mode = Stiffness",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[0-9]+$": {
+          "title": "Section Manager - Stiffness",
+          "type": "object",
+          "required": [
+            "ITEMS"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "ITEMS": {
+              "type": "array",
+              "minItems": 1,
+              "description": "Stiffness scale-factor rows of the section, one per boundary group. Rows not sent are kept; DELETE removes all rows of the section. Writing deletes analysis results",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "ID": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0,
+                    "description": "Serial number of the scale-factor row within the section (grid No). An existing serial is updated; a row for a boundary group that already has a record uses that record"
+                  },
+                  "bDiffIJ": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Different scale factors at the i- and j-end (grid I=J = X). Only tapered sections can have different ends; other sections always store J = I"
+                  },
+                  "AREA_SF": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "Cross-sectional area scale factor (i-end, or both ends when I=J), ≥ 0, 1 = unchanged"
+                  },
+                  "ASY_SF": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "Effective shear area Asy scale factor (i-end, or both ends when I=J), ≥ 0, 1 = unchanged"
+                  },
+                  "ASZ_SF": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "Effective shear area Asz scale factor (i-end, or both ends when I=J), ≥ 0, 1 = unchanged"
+                  },
+                  "IXX_SF": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "Torsional resistance Ixx scale factor (i-end, or both ends when I=J), ≥ 0, 1 = unchanged"
+                  },
+                  "IYY_SF": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "Moment of inertia Iyy scale factor (i-end, or both ends when I=J), ≥ 0, 1 = unchanged"
+                  },
+                  "IZZ_SF": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "Moment of inertia Izz scale factor (i-end, or both ends when I=J), ≥ 0, 1 = unchanged"
+                  },
+                  "WGT_SF": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "Weight scale factor (i-end, or both ends when I=J), ≥ 0, 1 = unchanged"
+                  },
+                  "W_SF": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "Warping scale factor (i-end, or both ends when I=J), ≥ 0, 1 = unchanged"
+                  },
+                  "IPART": {
+                    "type": "integer",
+                    "default": 1,
+                    "description": "Composite section part the factors apply to",
+                    "enum": [
+                      1,
+                      2,
+                      3
+                    ]
+                  },
+                  "GROUP_NAME": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Name of an existing boundary group, or \"\" for the default row (no group). Names of boundary groups that do not exist are rejected"
+                  },
+                  "J1": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "j-end cross-sectional area scale factor (tapered section with bDiffIJ true), ≥ 0"
+                  },
+                  "J2": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "j-end effective shear area asy scale factor (tapered section with bDiffIJ true), ≥ 0"
+                  },
+                  "J3": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "j-end effective shear area asz scale factor (tapered section with bDiffIJ true), ≥ 0"
+                  },
+                  "J4": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "j-end torsional resistance ixx scale factor (tapered section with bDiffIJ true), ≥ 0"
+                  },
+                  "J5": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "j-end moment of inertia iyy scale factor (tapered section with bDiffIJ true), ≥ 0"
+                  },
+                  "J6": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "j-end moment of inertia izz scale factor (tapered section with bDiffIJ true), ≥ 0"
+                  },
+                  "J7": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "j-end weight scale factor (tapered section with bDiffIJ true), ≥ 0"
+                  },
+                  "J8": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 1,
+                    "description": "j-end warping scale factor (tapered section with bDiffIJ true), ≥ 0"
+                  }
+                },
+                "description": "One row of the stiffness scale-factor grid. Fields not sent keep their stored value (new row: 1)"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### Response HEAD
+
+공식 응답 예제의 최상위 Key입니다.
+
+- `SECF`
+
+### Request / Response JSON
+
+**Request**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "ITEMS": [
+        {
+          "ID": 1,
+          "GROUP_NAME": "",
+          "IXX_SF": 0.5,
+          "IYY_SF": 0.8,
+          "IPART": 1,
+          "bDiffIJ": false
+        }
+      ]
+    }
+  }
+}
+```
+
+**Response**
+
+```json
+{
+  "SECF": {
+    "1": {
+      "ITEMS": [
+        {
+          "ID": 1,
+          "GROUP_NAME": "",
+          "IXX_SF": 0.5,
+          "IYY_SF": 0.8,
+          "IPART": 1,
+          "bDiffIJ": false
+        }
+      ]
+    }
+  }
+}
+```
+
+### Python 예제
+
+```python
+import json
+import requests
+
+BASE_URL = "https://moa-engineers.midasit.com:443/civil"
+HEADERS = {"MAPI-Key": "<발급된 키>", "Content-Type": "application/json"}
+URI = f"{BASE_URL}/DESIGN/PSC/KDS-24-14-21-2021/SECF"
+
+payload = json.loads(r'''
+{
+  "Assign": {
+    "1": {
+      "ITEMS": [
+        {
+          "ID": 1,
+          "GROUP_NAME": "",
+          "IXX_SF": 0.5,
+          "IYY_SF": 0.8,
+          "IPART": 1,
+          "bDiffIJ": false
+        }
+      ]
+    }
+  }
+}
+''')
+response = requests.post(URI, headers=HEADERS, json=payload)
+response.raise_for_status()
+print(response.json())
+```
+
+
+---
+
+## 35. `STRPSSM` — Longitudinal Rebar - Stress Points
+
+> **기능** PSC 단면의 추가 응력점(Stress Points)을 설정합니다.
+
+### Input URI
+
+```
+{base url}/DESIGN/PSC/KDS-24-14-21-2021/STRPSSM
+```
+
+### Active Methods
+
+`POST` · `GET` · `PUT` · `DELETE`
+
+### Specifications
+
+**원문** [한국어 64991927794713](https://support.midasuser.com/hc/ko/articles/64991927794713)
+
+**Keyed Object Entry**
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Root Object] Keyed object (dictionary). Each property name is a section ID string (e.g., "1"). Section Manager Mode = Stress Points | `"Assign"` | object | - | **Required** |
+
+**Item (Value Object Schema)**
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [General] Same Additional Stress Points Data at i & j-end | `"OPT_SAME_J"` | boolean | true | Optional |
+| 2 | [General] Point · Minimum: 0 | `"POINT_SIZE_1"` | integer | - | **Required** |
+| 3 | [General] Point · Minimum: 0 | `"POINT_SIZE_2"` | integer | - | **Required** |
+| 4 | [General] Additional Stress Point (i-end) | `"POINT1"` | array [object] | - | **Required** |
+| 4.1 | └ [General] y | `"Y"` | number | - | **Required** |
+| 4.2 | └ [General] z | `"Z"` | number | - | **Required** |
+| 5 | [General] Additional Stress Point (j-end) | `"POINT2"` | array [object] | - | **Required** |
+| 5.1 | └ [General] y | `"Y"` | number | - | **Required** |
+| 5.2 | └ [General] z | `"Z"` | number | - | **Required** |
+
+### JSON Schema
+
+```json
+{
+  "type": "object",
+  "required": [
+    "Assign"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "Assign": {
+      "type": "object",
+      "description": "Keyed object (dictionary). Each property name is a section ID string (e.g., \"1\"). Section Manager Mode = Stress Points",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[0-9]+$": {
+          "title": "Section Manager - Stress Points",
+          "type": "object",
+          "required": [
+            "POINT_SIZE_1",
+            "POINT_SIZE_2",
+            "POINT1",
+            "POINT2"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "OPT_SAME_J": {
+              "type": "boolean",
+              "default": true,
+              "description": "Same additional stress points at the i- and j-end. true: the j-end points are made from the i-end points and POINT2 is ignored"
+            },
+            "POINT_SIZE_1": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Number of i-end points (length of POINT1). Required; the points come from POINT1"
+            },
+            "POINT_SIZE_2": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Number of j-end points (length of POINT2). Required; 0 when OPT_SAME_J is true"
+            },
+            "POINT1": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "Y",
+                  "Z"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "Y": {
+                    "type": "number",
+                    "description": "Local y coordinate of the point, current length unit"
+                  },
+                  "Z": {
+                    "type": "number",
+                    "description": "Local z coordinate of the point, current length unit"
+                  }
+                },
+                "description": "One additional stress point"
+              },
+              "description": "Additional stress points at the i-end. Stored points are replaced when POINT1 is non-empty (OPT_SAME_J true) or when POINT1 and POINT2 are both non-empty (OPT_SAME_J false)"
+            },
+            "POINT2": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "Y",
+                  "Z"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "Y": {
+                    "type": "number",
+                    "description": "Local y coordinate of the point, current length unit"
+                  },
+                  "Z": {
+                    "type": "number",
+                    "description": "Local z coordinate of the point, current length unit"
+                  }
+                },
+                "description": "One additional stress point"
+              },
+              "description": "Additional stress points at the j-end. Ignored when OPT_SAME_J is true (send [])"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### Response HEAD
+
+공식 응답 예제의 최상위 Key입니다.
+
+- `STRPSSM`
+
+### Request / Response JSON
+
+**Request**
+
+```json
+{
+  "Assign": {
+    "1": {
+      "OPT_SAME_J": true,
+      "POINT_SIZE_1": 1,
+      "POINT_SIZE_2": 0,
+      "POINT1": [
+        {
+          "Y": 0.1,
+          "Z": 0.5
+        }
+      ],
+      "POINT2": []
+    }
+  }
+}
+```
+
+**Response**
+
+```json
+{
+  "STRPSSM": {
+    "1": {
+      "OPT_SAME_J": true,
+      "POINT_SIZE_1": 1,
+      "POINT_SIZE_2": 0,
+      "POINT1": [
+        {
+          "Y": 0.1,
+          "Z": 0.5
+        }
+      ],
+      "POINT2": []
+    }
+  }
+}
+```
+
+### Python 예제
+
+```python
+import json
+import requests
+
+BASE_URL = "https://moa-engineers.midasit.com:443/civil"
+HEADERS = {"MAPI-Key": "<발급된 키>", "Content-Type": "application/json"}
+URI = f"{BASE_URL}/DESIGN/PSC/KDS-24-14-21-2021/STRPSSM"
+
+payload = json.loads(r'''
+{
+  "Assign": {
+    "1": {
+      "OPT_SAME_J": true,
+      "POINT_SIZE_1": 1,
+      "POINT_SIZE_2": 0,
+      "POINT1": [
+        {
+          "Y": 0.1,
+          "Z": 0.5
+        }
+      ],
+      "POINT2": []
+    }
+  }
+}
+''')
+response = requests.post(URI, headers=HEADERS, json=payload)
+response.raise_for_status()
+print(response.json())
+```
+
+
+---
+
+## 36. `RPSC-VBEAM` — Longitudinal Rebar - Reinforcements - Virtual Beam
+
+> **기능** 가상보의 종방향 철근(Reinforcements)을 설정합니다.
+
+### Input URI
+
+```
+{base url}/DESIGN/PSC/KDS-24-14-21-2021/RPSC-VBEAM
+```
+
+### Active Methods
+
+`POST` · `GET` · `PUT` · `DELETE`
+
+### Specifications
+
+**원문** [한국어 64991927617689](https://support.midasuser.com/hc/ko/articles/64991927617689)
+
+**Keyed Object Entry**
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Root Object] Keyed object (dictionary). Each property name is a virtual section ID string (e.g., "1"), Section Manager Target = Virtual Beam (Sections for Design list). Sections use /DESIGN/PSC/KDS-24-14-21-2021/RPSC. Writing deletes PSC design results | `"Assign"` | object | - | **Required** |
+
+**Item (Value Object Schema)**
+
+| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [General] Same Rebar Data at i & j-end | `"OPT_MBAR_J"` | boolean | true | **Required** |
+| 2 | [General] Longitudinal Reinforcement | `"MBARS"` | array [object] | - | **Required** |
+| 2.1 | └ [General] Rebar | `"MBAR_ITEMS"` | array [object] | - | Optional |
+| 2.1.1 | 　　└ [General] I / J · I · J | `"IJ"` | string | - | **Required** |
+| 2.1.2 | 　　└ [General] Dia | `"NAME"` | string | - | **Required** |
+| 2.1.3 | 　　└ [General] Ref. Y · Centroid: 0 · Left: 1 | `"REF_Y"` | integer | - | **Required** |
+| 2.1.4 | 　　└ [General] Y | `"Y"` | number | 0 | Optional |
+| 2.1.5 | 　　└ [General] Ref. Z · Top: 0 · Bottom: 1 | `"REF_Z"` | integer | - | **Required** |
+| 2.1.6 | 　　└ [General] Z | `"Z"` | number | 0 | Optional |
+| 2.1.7 | 　　└ [General] Num · Minimum: 1 | `"NUM"` | integer | - | **Required** |
+| 2.1.8 | 　　└ [General] Spacing · Minimum: 0 | `"SPACING"` | number | 0 | Optional |
+| 2.1.9 | 　　└ [General] Part · (blank): 0 · Part 1: 1 · Part 2: 2 | `"PART"` | integer | - | **Required** |
+| 3 | [General] Cracked Section | `"OPT_CRACKED"` | boolean | - | Optional |
+| 4 | [General] Same Rebar Data at i & j-end | `"OPT_SBAR_J"` | boolean | - | **Required** |
+| 5 | [General] Shear Reinforcement | `"SBAR_ITEMS"` | array [object] | - | **Required** |
+| 5.1 | └ [General] Diagonal Reinforcement | `"OPT_DR"` | boolean | false | Optional |
+| 5.2 | └ [General] Pitch | `"DR_PITCH"` | number | - | Optional |
+| 5.3 | └ [General] Angle | `"DR_THETA"` | number | - | Optional |
+| 5.4 | └ [General] Aw | `"DR_AW"` | number | - | Optional |
+| 5.5 | └ [General] Steel Bar for Web | `"OPT_SBW"` | boolean | false | Optional |
+| 5.6 | └ [General] Pitch | `"SBW_PITCH"` | number | - | Optional |
+| 5.7 | └ [General] Angle | `"SBW_ANGLE"` | number | - | Optional |
+| 5.8 | └ [General] Ap | `"SBW_AP"` | number | - | Optional |
+| 5.9 | └ [General] Pe | `"SBW_PS"` | number | - | Optional |
+| 5.10 | └ [General] Shear Reduction Factor | `"SBW_FACTOR"` | number | - | Optional |
+| 5.11 | └ [General] Torsional Reinforcement | `"OPT_TR"` | boolean | false | Optional |
+| 5.12 | └ [General] Pitch | `"TR_PITCH"` | number | - | Optional |
+| 5.13 | └ [General] Awt | `"TR_AWT"` | number | - | Optional |
+| 5.14 | └ [General] Alt | `"TR_ALT"` | number | - | Optional |
+| 5.15 | └ [General] Stirrup Reinforcement | `"OPT_SR"` | boolean | false | Optional |
+| 5.16 | └ [General] Pitch | `"SR_PITCH"` | number | - | Optional |
+| 5.17 | └ [General] Aw | `"SR_AW"` | number | - | Optional |
+| 5.18 | └ [General] Enclosing Stirrup | `"OPT_LBAR_FLG"` | boolean | false | Optional |
+| 5.19 | └ [General] for Enclosed Section Area Cover Thickness | `"LBAR_THICK"` | number | - | Optional |
+| 5.20 | └ [General] Include Flange/Cantilever | `"LBAR_INC_FC"` | boolean | - | Optional |
+
+### JSON Schema
+
+```json
+{
+  "type": "object",
+  "required": [
+    "Assign"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "Assign": {
+      "type": "object",
+      "description": "Keyed object (dictionary). Each property name is a virtual section ID string (e.g., \"1\"), Section Manager Target = Virtual Beam (Sections for Design list). Sections use /DESIGN/PSC/KDS-24-14-21-2021/RPSC. Writing deletes PSC design results",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[0-9]+$": {
+          "title": "Section Manager - Reinforcements (Virtual Beam)",
+          "type": "object",
+          "required": [
+            "OPT_MBAR_J",
+            "OPT_SBAR_J",
+            "SBAR_ITEMS",
+            "MBARS"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "OPT_MBAR_J": {
+              "type": "boolean",
+              "default": true,
+              "description": "Longitudinal Reinforcement tab: same rebar data at i & j-end (true = J is a copy of I and MBARS has one entry)"
+            },
+            "MBARS": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "description": "Longitudinal reinforcement: [0] = i-end, [1] = j-end (only when OPT_MBAR_J is false). Each rebar row is stored at the end named by its IJ. An empty MBAR_ITEMS ([]) removes the rows of the end at that position; a group without MBAR_ITEMS ({}, the GET form) keeps the stored rows of that end on PUT",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "MBAR_ITEMS": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "IJ",
+                        "NAME",
+                        "REF_Y",
+                        "REF_Z",
+                        "NUM",
+                        "PART"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "IJ": {
+                          "type": "string",
+                          "enum": [
+                            "I",
+                            "J"
+                          ],
+                          "description": "End the row belongs to (I or J). The row is stored at this end"
+                        },
+                        "NAME": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "Rebar diameter name from the model rebar list (Dia combo). Names that are not a rebar size of the model rebar standard are rejected"
+                        },
+                        "REF_Y": {
+                          "type": "integer",
+                          "description": "Reference of Y",
+                          "enum": [
+                            0,
+                            1
+                          ]
+                        },
+                        "Y": {
+                          "type": "number",
+                          "default": 0,
+                          "description": "Distance from Ref. Y, current length unit"
+                        },
+                        "REF_Z": {
+                          "type": "integer",
+                          "description": "Reference of Z",
+                          "enum": [
+                            0,
+                            1
+                          ]
+                        },
+                        "Z": {
+                          "type": "number",
+                          "default": 0,
+                          "description": "Distance from Ref. Z, current length unit"
+                        },
+                        "NUM": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "description": "Number of bars in the row"
+                        },
+                        "SPACING": {
+                          "type": "number",
+                          "minimum": 0,
+                          "default": 0,
+                          "description": "Bar spacing, current length unit"
+                        },
+                        "PART": {
+                          "type": "integer",
+                          "description": "Section part of the row. Allowed values depend on the section type",
+                          "enum": [
+                            0,
+                            1,
+                            2
+                          ]
+                        }
+                      },
+                      "description": "One longitudinal rebar row (Type Line, Input Method A)"
+                    },
+                    "description": "Rebar rows. [] = no longitudinal rebar at this end. When omitted, POST stores none and PUT keeps the stored rows of this end"
+                  }
+                }
+              }
+            },
+            "OPT_CRACKED": {
+              "type": "boolean",
+              "description": "Cracked section. Not shown for virtual beams but stored. When omitted the stored value is kept (false for a new record)"
+            },
+            "OPT_SBAR_J": {
+              "type": "boolean",
+              "description": "Shear Reinforcement tab: same rebar data at i & j-end (true = J is a copy of I and SBAR_ITEMS has one entry)"
+            },
+            "SBAR_ITEMS": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "OPT_DR": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Diagonal reinforcement present"
+                  },
+                  "DR_PITCH": {
+                    "type": "number",
+                    "description": "Diagonal reinforcement pitch, current length unit"
+                  },
+                  "DR_THETA": {
+                    "type": "number",
+                    "description": "Diagonal reinforcement angle [deg]"
+                  },
+                  "DR_AW": {
+                    "type": "number",
+                    "description": "Diagonal reinforcement area Aw, current area unit"
+                  },
+                  "OPT_SBW": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Steel bar for web (prestressing bar) present"
+                  },
+                  "SBW_PITCH": {
+                    "type": "number",
+                    "description": "Steel bar for web pitch, current length unit"
+                  },
+                  "SBW_ANGLE": {
+                    "type": "number",
+                    "description": "Steel bar for web angle [deg]"
+                  },
+                  "SBW_AP": {
+                    "type": "number",
+                    "description": "Steel bar for web area Ap, current area unit"
+                  },
+                  "SBW_PS": {
+                    "type": "number",
+                    "description": "Steel bar for web effective prestress Pe"
+                  },
+                  "SBW_FACTOR": {
+                    "type": "number",
+                    "description": "Steel bar for web shear reduction factor"
+                  },
+                  "OPT_TR": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Torsional reinforcement present"
+                  },
+                  "TR_PITCH": {
+                    "type": "number",
+                    "description": "Torsional reinforcement pitch, current length unit"
+                  },
+                  "TR_AWT": {
+                    "type": "number",
+                    "description": "Torsional reinforcement area of one closed stirrup leg Awt, current area unit"
+                  },
+                  "TR_ALT": {
+                    "type": "number",
+                    "description": "Longitudinal torsional reinforcement area Alt, current area unit"
+                  },
+                  "OPT_SR": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Stir Exist"
+                  },
+                  "SR_PITCH": {
+                    "type": "number",
+                    "description": "[SR] Pitch"
+                  },
+                  "SR_AW": {
+                    "type": "number",
+                    "description": "[SR] Aw"
+                  },
+                  "OPT_LBAR_FLG": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Enclosing stirrup"
+                  },
+                  "LBAR_THICK": {
+                    "type": "number",
+                    "description": "Cover thickness for the enclosed section area, current length unit"
+                  },
+                  "LBAR_INC_FC": {
+                    "type": "boolean",
+                    "description": "Include flange/cantilever in the enclosed section area"
+                  }
+                },
+                "description": "Shear reinforcement of one end (Shear Reinforcement tab). Each check box enables its values; values of an unchecked group are ignored"
+              },
+              "description": "Shear reinforcement per end: [0] = i-end, [1] = j-end (only when OPT_SBAR_J is false). Required"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### Response HEAD
+
+공식 응답 예제의 최상위 Key입니다.
+
+- `RPSC`
+
+### Request / Response JSON
+
+**Request**
+
+```json
+{
+  "Assign": {
+    "24": {
+      "OPT_MBAR_J": true,
+      "OPT_SBAR_J": true,
+      "SBAR_ITEMS": [
+        {
+          "OPT_DR": false,
+          "OPT_SBW": false,
+          "OPT_TR": true,
+          "TR_PITCH": 0.15,
+          "TR_AWT": 0.0001267,
+          "TR_ALT": 0.0015888,
+          "OPT_SR": false,
+          "OPT_LBAR_FLG": true,
+          "LBAR_THICK": 0.05,
+          "LBAR_INC_FC": false
+        }
+      ],
+      "MBARS": [
+        {
+          "MBAR_ITEMS": [
+            {
+              "IJ": "I",
+              "NAME": "D22",
+              "REF_Y": 0,
+              "Y": 0.0,
+              "REF_Z": 1,
+              "Z": 0.06,
+              "NUM": 6,
+              "SPACING": 0.1,
+              "PART": 1
+            },
+            {
+              "IJ": "I",
+              "NAME": "D16",
+              "REF_Y": 0,
+              "Y": 0.0,
+              "REF_Z": 1,
+              "Z": 0.05,
+              "NUM": 8,
+              "SPACING": 0.1,
+              "PART": 2
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+```
+
+**Response**
+
+```json
+{
+  "RPSC": {
+    "24": {
+      "OPT_MBAR_J": true,
+      "OPT_SBAR_J": true,
+      "SBAR_ITEMS": [
+        {
+          "OPT_DR": false,
+          "OPT_SBW": false,
+          "OPT_TR": true,
+          "TR_PITCH": 0.15,
+          "TR_AWT": 0.0001267,
+          "TR_ALT": 0.0015888,
+          "OPT_SR": false,
+          "OPT_LBAR_FLG": true,
+          "LBAR_THICK": 0.05,
+          "LBAR_INC_FC": false
+        }
+      ],
+      "MBARS": [
+        {
+          "MBAR_ITEMS": [
+            {
+              "IJ": "I",
+              "NAME": "D22",
+              "REF_Y": 0,
+              "Y": 0,
+              "REF_Z": 1,
+              "Z": 0.06,
+              "NUM": 6,
+              "SPACING": 0.1,
+              "PART": 1
+            },
+            {
+              "IJ": "I",
+              "NAME": "D16",
+              "REF_Y": 0,
+              "Y": 0,
+              "REF_Z": 1,
+              "Z": 0.05,
+              "NUM": 8,
+              "SPACING": 0.1,
+              "PART": 2
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+```
+
+### Python 예제
+
+```python
+import json
+import requests
+
+BASE_URL = "https://moa-engineers.midasit.com:443/civil"
+HEADERS = {"MAPI-Key": "<발급된 키>", "Content-Type": "application/json"}
+URI = f"{BASE_URL}/DESIGN/PSC/KDS-24-14-21-2021/RPSC-VBEAM"
+
+payload = json.loads(r'''
+{
+  "Assign": {
+    "24": {
+      "OPT_MBAR_J": true,
+      "OPT_SBAR_J": true,
+      "SBAR_ITEMS": [
+        {
+          "OPT_DR": false,
+          "OPT_SBW": false,
+          "OPT_TR": true,
+          "TR_PITCH": 0.15,
+          "TR_AWT": 0.0001267,
+          "TR_ALT": 0.0015888,
+          "OPT_SR": false,
+          "OPT_LBAR_FLG": true,
+          "LBAR_THICK": 0.05,
+          "LBAR_INC_FC": false
+        }
+      ],
+      "MBARS": [
+        {
+          "MBAR_ITEMS": [
+            {
+              "IJ": "I",
+              "NAME": "D22",
+              "REF_Y": 0,
+              "Y": 0.0,
+              "REF_Z": 1,
+              "Z": 0.06,
+              "NUM": 6,
+              "SPACING": 0.1,
+              "PART": 1
+            },
+            {
+              "IJ": "I",
+              "NAME": "D16",
+              "REF_Y": 0,
+              "Y": 0.0,
+              "REF_Z": 1,
+              "Z": 0.05,
+              "NUM": 8,
+              "SPACING": 0.1,
+              "PART": 2
+            }
+          ]
+        }
+      ]
+    }
   }
 }
 ''')

@@ -22,16 +22,16 @@
 
 | 항목 | 상태 |
 | --- | --- |
-| 공식 JSON Manual | 공식 글 870건(en-us 800 + ko 전용 70), 참조 챕터 33개 |
+| 공식 JSON Manual | 공식 글 874건(en-us 800 + ko 전용 74), 참조 챕터 33개 |
 | 공식 목차의 경로 281개 (`db` 234 · `ope` 19 · `doc` 11 · `post` 10 · `view` 7) | 모두 해당 섹션 있음 (표기가 목차와 다른 9건 포함) |
-| 교량 설계·평가 하위 목차 | 6개 목차의 고유 URI 177개를 28~32장에 반영 |
+| 교량 설계·평가 하위 목차 | 6개 목차의 고유 URI 181개를 28~32장에 반영 |
 | 설계·평가 챕터 | STEEL KDS 41 30:2022 · RC KDS 41 20:2022 · SRC AIK-SRC2K · 교량 설계·평가 28~32장 |
 | 결과 표시 모드 (`view/RESULTGRAPHIC`) | [16-2장](./docs/manual/16_2_VIEW_ResultGraphic.md)에 개별 글 28건 |
 | Plug-in 문서 | 75건 중 63건 작성 ([목록](./docs/plugin/INDEX.md)) |
-| 교량 설계·평가 (2026-11-26 공식 목차 갱신) | [RC AASHTO-LRFD24/20 102건](./docs/manual/28_Design_RC_AASHTO_LRFD.md) · [PSC AASHTO-LRFD24 설계 42건](./docs/manual/29_Design_PSC_AASHTO_LRFD24.md) · [PSC AASHTO-LRFR19 평가 34건](./docs/manual/30_Rating_PSC_AASHTO_LRFR19.md) · [RC KDS 24 14 21:2021 설계 19건](./docs/manual/31_Design_RC_KDS241421.md) · [PSC KDS 24 14 21:2021 설계 33건](./docs/manual/32_Design_PSC_KDS241421.md) |
-| 필드 단위 완전성 | 문서화된 공식 글 848건의 요청 Key 13,516개에서 누락 0건 |
-| 글별 스펙 대조 | 기본값·Value 타입·필수·Response HEAD 29,368개 비교. 실제 차이 0건, 등록 보류 91건, 모호 1,006건 |
-| AI 검색용 색인 | `docs/index/`의 엔드포인트 578개 모두 문서화. 청크 2,504개. 검색 시험(BM25) hit@5는 엔드포인트 92%, Key 73.3% |
+| 교량 설계·평가 (2026-12-03 공식 목차 갱신) | [RC AASHTO-LRFD24/20 102건](./docs/manual/28_Design_RC_AASHTO_LRFD.md) · [PSC AASHTO-LRFD24 설계 42건](./docs/manual/29_Design_PSC_AASHTO_LRFD24.md) · [PSC AASHTO-LRFR19 평가 34건](./docs/manual/30_Rating_PSC_AASHTO_LRFR19.md) · [RC KDS 24 14 21:2021 설계 19건](./docs/manual/31_Design_RC_KDS241421.md) · [PSC KDS 24 14 21:2021 설계 37건](./docs/manual/32_Design_PSC_KDS241421.md) |
+| 필드 단위 완전성 | 문서화된 공식 글 852건의 요청 Key 13,614개에서 누락 0건 |
+| 글별 스펙 대조 | 기본값·Value 타입·필수·Response HEAD 29,792개 비교. 실제 차이 0건, 등록 보류 91건, 모호 1,006건 |
+| AI 검색용 색인 | `docs/index/`의 엔드포인트 582개 모두 문서화. 청크 2,531개. 검색 시험(BM25) hit@5는 엔드포인트 92%, Key 73.3% |
 
 ## 문서 읽는 법
 

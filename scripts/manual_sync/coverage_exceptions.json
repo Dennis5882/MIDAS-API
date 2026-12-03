@@ -5,7 +5,6 @@
   "57711471216537": "AIK-SRC2K — 설계코드별 목차 글 (자체 엔드포인트 없음)"
  },
  "toc_only": {
-  "OPE/STORPROP": "로케일 분기: en-us·ja·목차는 STORPROP, ko 본문은 STORYPROP. 15장은 STORYPROP (12절 주석)",
   "POST/BEAMDESIGNFORCES": "목차 표기 문제: 개별 글의 Input URI는 POST/TABLE + TABLE_TYPE. 23장에 문서화됨",
   "POST/COLUMNDESIGNFORCES": "목차 표기 문제: 개별 글의 Input URI는 POST/TABLE + TABLE_TYPE. 23장에 문서화됨",
   "POST/BRACEDESIGNFORCES": "목차 표기 문제: 개별 글의 Input URI는 POST/TABLE + TABLE_TYPE. 23장에 문서화됨",
@@ -20,11 +19,11 @@
   "DB/REBC": "개별 글과 24장 섹션은 있으나 공식 목차 표에 행이 없음 (목차 결함, 2026-11-26 확인)",
   "DB/REBR": "개별 글과 24장 섹션은 있으나 공식 목차 표에 행이 없음 (목차 결함, 2026-11-26 확인)",
   "DB/REBW": "개별 글과 24장 섹션은 있으나 공식 목차 표에 행이 없음 (목차 결함, 2026-11-26 확인)",
-  "OPE/STORYPROP": "toc_only의 OPE/STORPROP과 같은 건",
   "POST/TABLE": "공용 URI. 목차는 테이블 이름으로 나열",
   "POST/TEXT": "공용 URI. 목차는 결과 이름으로 나열",
   "DB/THR": "22장의 'db/THR*' 묶음 표기를 잡은 것 (엔드포인트 아님)",
-  "DB/USER": "04장의 SECT 'DB/User' 단면 유형 표기를 잡은 것 (엔드포인트 아님)"
+  "DB/USER": "04장의 SECT 'DB/User' 단면 유형 표기를 잡은 것 (엔드포인트 아님)",
+  "OPE/STORPROP": "15장 12절 ⚠️ 주석이 en-us 본문 표기 STORPROP을 언급. 목차는 2026-12-03부터 STORYPROP"
  },
  "toc_uri_mismatch": {
   "DB/ULCT@49513792356505": "본문 Input URI db/LTSR은 복사 오류로 판단 (24장 14절 주석, OM 결함 후보)",
@@ -35,6 +34,7 @@
   "POST/STEELMEMBERDESIGNFORCES@49514496461593": "목차는 /post/<이름>, 본문은 POST/TABLE (toc_only와 같은 건)",
   "POST/SRCBEAMDESIGNFORCES@49514560567961": "목차는 /post/<이름>, 본문은 POST/TABLE (toc_only와 같은 건)",
   "POST/SRCCOLUMNDESIGNFORCES@49514609393049": "목차는 /post/<이름>, 본문은 POST/TABLE (toc_only와 같은 건)",
-  "POST/COLDFORMEDSTEELMEMBERDESIGNFORCES@49514621265305": "목차는 /post/<이름>, 본문은 POST/TABLE (toc_only와 같은 건)"
+  "POST/COLDFORMEDSTEELMEMBERDESIGNFORCES@49514621265305": "목차는 /post/<이름>, 본문은 POST/TABLE (toc_only와 같은 건)",
+  "OPE/STORYPROP@49514773501721": "로케일 분기: 목차(2026-12-03~)·ko 본문은 STORYPROP, en-us·ja 본문은 STORPROP. 15장은 STORYPROP (12절 주석)"
  }
 }

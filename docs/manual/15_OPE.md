@@ -1679,8 +1679,11 @@ print("GET:", resp.json())
 > `4`)하는 자기모순이 있어, 판단을 보류하고 표기값을 그대로 유지함.
 
 > ⚠️ 2026-11-26 보충: **로케일마다 표기가 다릅니다.** Input URI가 `ope/STORYPROP`인 것은
-> **ko 본문**이고, en-us·ja 본문과 공식 목차(OPE 12행)는 `ope/STORPROP`입니다. 응답 키는 세 로케일
-> 모두 `"STORYPROP"`입니다. 위 문단의 "공식 Input URI"는 ko 기준이며,
+> **ko 본문**이고, en-us·ja 본문은 `ope/STORPROP`입니다. 응답 키는 세 로케일 모두 `"STORYPROP"`입니다.
+> 위 문단의 "공식 Input URI"는 ko 기준이며, 응답 키와 같은 `STORYPROP`을 씁니다.
+>
+> ⚠️ 2026-12-03 갱신: 공식 목차(OPE 12행, en-us·ko)가 `/ope/STORPROP`에서 `/ope/STORYPROP`으로
+> 바뀌었습니다. en-us 본문의 Input URI는 아직 `ope/STORPROP`입니다.
 
 ### Input URI
 

@@ -1,10 +1,10 @@
 {
- "article_count": 870,
+ "article_count": 874,
  "articles": {
   "33016922742937": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/33016922742937-MIDAS-API-Online-Manual",
    "title": "MIDAS API Online Manual",
-   "updated_at": "2026-11-30T05:22:00Z"
+   "updated_at": "2026-12-03T06:59:42Z"
   },
   "35409287717657": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/35409287717657-Main-Control-Data",
@@ -2929,7 +2929,7 @@
   "57711427405209": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/57711427405209-KDS-41-20-2022",
    "title": "KDS 41 20 : 2022",
-   "updated_at": "2026-11-17T00:40:16Z"
+   "updated_at": "2026-12-03T05:42:28Z"
   },
   "57711471216537": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/57711471216537-AIK-SRC2K",
@@ -4284,7 +4284,7 @@
   "64738439500697": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/64738439500697-KDS-24-14-21-2021",
    "title": "KDS 24 14 21 : 2021",
-   "updated_at": "2026-11-26T07:13:48Z"
+   "updated_at": "2026-12-03T06:45:26Z"
   },
   "64738444883737": {
    "html_url": "https://support.midasuser.com/hc/en-us/articles/64738444883737-AASHTO-LRFR19",
@@ -4350,6 +4350,26 @@
    "html_url": "https://support.midasuser.com/hc/en-us/articles/64860474605081-Static-Seismic-Load-DPT-1301-1302-61-2018",
    "title": "Static Seismic Load - DPT(1301/1302-61:2018)",
    "updated_at": "2026-11-30T05:20:38Z"
+  },
+  "64991927617689": {
+   "html_url": "https://support.midasuser.com/hc/ko/articles/64991927617689-DESIGN-PSC-KDS-24-14-21-2021-RPSC-VBEAM-Longitudinal-Rebar-Reinforcements-Virtual-Beam",
+   "title": "DESIGN/PSC/KDS-24-14-21-2021/RPSC-VBEAM : Longitudinal Rebar - Reinforcements - Virtual Beam",
+   "updated_at": "2026-12-03T06:45:10Z"
+  },
+  "64991927794713": {
+   "html_url": "https://support.midasuser.com/hc/ko/articles/64991927794713-DESIGN-PSC-KDS-24-14-21-2021-STRPSSM-Longitudinal-Rebar-Stress-Points",
+   "title": "DESIGN/PSC/KDS-24-14-21-2021/STRPSSM : Longitudinal Rebar - Stress Points",
+   "updated_at": "2026-12-03T06:45:12Z"
+  },
+  "64991952532249": {
+   "html_url": "https://support.midasuser.com/hc/ko/articles/64991952532249-DESIGN-PSC-KDS-24-14-21-2021-RPSC-Longitudinal-Rebar-Reinforcements",
+   "title": "DESIGN/PSC/KDS-24-14-21-2021/RPSC : Longitudinal Rebar - Reinforcements",
+   "updated_at": "2026-12-03T06:45:08Z"
+  },
+  "64991952706969": {
+   "html_url": "https://support.midasuser.com/hc/ko/articles/64991952706969-DESIGN-PSC-KDS-24-14-21-2021-SECF-Longitudinal-Rebar-Stiffness",
+   "title": "DESIGN/PSC/KDS-24-14-21-2021/SECF : Longitudinal Rebar - Stiffness",
+   "updated_at": "2026-12-03T06:45:10Z"
   }
  },
  "section_id": "30087500371097"
