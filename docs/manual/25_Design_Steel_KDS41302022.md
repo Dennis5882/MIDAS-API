@@ -1459,16 +1459,16 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 > **기능:** 부재별로 지하 하중조합(Underground Loads) 적용 여부를 배정합니다.
 >
-> ⚠️ **ULCT는 공식 문서에 주소가 세 가지로 보입니다** (2026-11-26 확인).
+> **ULCT는 공식 문서에 주소가 두 가지로 보입니다** (2026-12-07 갱신. 이전에는 세 가지였고,
+> `/db/ULCT` 글의 본문 Input URI `db/LTSR`이 2026-12-07 `db/ULCT`로 정정되었습니다).
 >
 > | 위치 | 적힌 주소 |
 > | --- | --- |
-> | 공식 목차 Design 8행 | `/db/ULCT` |
-> | 그 행이 링크한 [글 `49513792356505` ↗](https://support.midasuser.com/hc/en-us/articles/49513792356505) 본문의 Input URI (en-us·ko·ja) | `db/LTSR` |
+> | 공식 목차 Design 8행이 링크한 [글 `49513792356505` ↗](https://support.midasuser.com/hc/en-us/articles/49513792356505) | `/db/ULCT` |
 > | 이 절의 원문 글 `57424449702681` | `DESIGN/STEEL/KDS-41-30-2022/ULCT` |
 >
-> 이 절은 자기 원문 글이 명시한 `DESIGN/STEEL/KDS-41-30-2022/ULCT`를 그대로 씁니다. 위 두 행은
-> 별개의 `/db/` 글에 대한 것으로, 판단 근거는
+> 이 절은 자기 원문 글이 명시한 `DESIGN/STEEL/KDS-41-30-2022/ULCT`를 그대로 씁니다. 위 행은
+> 별개의 `/db/` 글에 대한 것으로, 자세한 내용은
 > [24장 14절 `/db/ULCT`](./24_DB_Design.md#14-dbulct--underground-load-combination-type-지하-하중조합-타입)에 있습니다.
 
 ### Input URI

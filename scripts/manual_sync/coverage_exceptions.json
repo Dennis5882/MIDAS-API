@@ -26,7 +26,6 @@
   "OPE/STORPROP": "15장 12절 ⚠️ 주석이 en-us 본문 표기 STORPROP을 언급. 목차는 2026-12-03부터 STORYPROP"
  },
  "toc_uri_mismatch": {
-  "DB/ULCT@49513792356505": "본문 Input URI db/LTSR은 복사 오류로 판단 (24장 14절 주석, OM 결함 후보)",
   "POST/BEAMDESIGNFORCES@49514295460889": "목차는 /post/<이름>, 본문은 POST/TABLE (toc_only와 같은 건)",
   "POST/COLUMNDESIGNFORCES@49514320078489": "목차는 /post/<이름>, 본문은 POST/TABLE (toc_only와 같은 건)",
   "POST/BRACEDESIGNFORCES@49514395318041": "목차는 /post/<이름>, 본문은 POST/TABLE (toc_only와 같은 건)",

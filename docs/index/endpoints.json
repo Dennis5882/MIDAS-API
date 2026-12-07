@@ -9061,40 +9061,6 @@
      ],
      "doc": [
       "24_DB_Design.md#7-dbltsr--limiting-slenderness-ratio-세장비-제한"
-     ],
-     "doc_candidates": [
-      "24_DB_Design.md#14-dbulct--underground-load-combination-type-지하-하중조합-타입"
-     ]
-    },
-    {
-     "id": "49513792356505",
-     "locale": "en-us",
-     "title": "Underground Load Combination Type",
-     "url": "https://support.midasuser.com/hc/en-us/articles/49513792356505-Underground-Load-Combination-Type",
-     "updated_at": "2026-07-02T08:46:14Z",
-     "variants": {},
-     "variant_evidence": {},
-     "methods": [
-      "DELETE",
-      "GET",
-      "POST",
-      "PUT"
-     ],
-     "keys": [
-      "bUNDERLOADTYPE"
-     ],
-     "toc_linked": true,
-     "toc_links": [
-      {
-       "catalog_id": "33016922742937",
-       "uri": "DB/ULCT"
-      }
-     ],
-     "status": "current",
-     "locations": [],
-     "doc": [],
-     "doc_candidates": [
-      "24_DB_Design.md#14-dbulct--underground-load-combination-type-지하-하중조합-타입"
      ]
     }
    ],
@@ -9102,13 +9068,12 @@
     "COMP",
     "LTSR",
     "TENS",
-    "bNOTCHECK",
-    "bUNDERLOADTYPE"
+    "bNOTCHECK"
    ],
    "doc": [
     "24_DB_Design.md#7-dbltsr--limiting-slenderness-ratio-세장비-제한"
    ],
-   "key_count": 5,
+   "key_count": 4,
    "documented": true,
    "summary_basis": "non_legacy",
    "legacy_methods": [],
@@ -27029,6 +26994,68 @@
     "04_DB_Properties.md#14-dbtsgr"
    ],
    "key_count": 11,
+   "documented": true,
+   "summary_basis": "non_legacy",
+   "legacy_methods": [],
+   "legacy_keys": []
+  },
+  {
+   "endpoint": "DB/ULCT",
+   "methods": [
+    "DELETE",
+    "GET",
+    "POST",
+    "PUT"
+   ],
+   "jp_only": false,
+   "toc_name": "DB/ULCT",
+   "articles": [
+    {
+     "id": "49513792356505",
+     "locale": "en-us",
+     "title": "Underground Load Combination Type",
+     "url": "https://support.midasuser.com/hc/en-us/articles/49513792356505-Underground-Load-Combination-Type",
+     "updated_at": "2026-12-07T07:49:31Z",
+     "variants": {},
+     "variant_evidence": {},
+     "methods": [
+      "DELETE",
+      "GET",
+      "POST",
+      "PUT"
+     ],
+     "keys": [
+      "bUNDERLOADTYPE"
+     ],
+     "toc_linked": true,
+     "toc_links": [
+      {
+       "catalog_id": "33016922742937",
+       "uri": "DB/ULCT"
+      }
+     ],
+     "status": "current",
+     "locations": [
+      {
+       "ref": "24_DB_Design.md#14-dbulct--underground-load-combination-type-지하-하중조합-타입",
+       "kind": "section",
+       "chunk_ids": [
+        "24_DB_Design:14-dbulct--underground-load-combination-type-지하-하중조합-타입:0"
+       ]
+      }
+     ],
+     "doc": [
+      "24_DB_Design.md#14-dbulct--underground-load-combination-type-지하-하중조합-타입"
+     ]
+    }
+   ],
+   "keys": [
+    "bUNDERLOADTYPE"
+   ],
+   "doc": [
+    "24_DB_Design.md#14-dbulct--underground-load-combination-type-지하-하중조합-타입"
+   ],
+   "key_count": 1,
    "documented": true,
    "summary_basis": "non_legacy",
    "legacy_methods": [],

@@ -2028,15 +2028,12 @@ print(requests.get(f"{BASE_URL}/db/REBR", headers=HEADERS).json())
 
 > **기능:** 부재별로 지하 하중조합(Underground Loads) 적용 여부를 지정합니다.
 >
-> ⚠️ **Input URI는 공식 원문과 다르게 `/db/ULCT`로 적었습니다** (2026-11-26 확인, article id
-> `49513792356505`). 원문 본문의 Input URI는 en-us·ko·ja 모두 `db/LTSR`이지만, 아래 근거로
-> 복사 오류라고 판단했습니다.
->
-> - 공식 목차(Design 8행)는 이 글을 `/db/ULCT`로 링크합니다.
-> - `db/LTSR`은 바로 위 행 [Limiting Slenderness Ratio ↗](https://support.midasuser.com/hc/en-us/articles/49513681377689) 글의 주소이며,
->   그 글의 필드(`bNOTCHECK`/`COMP`/`TENS`)는 이 글의 필드(`bUNDERLOADTYPE`)와 다릅니다.
-> - 설계코드 네임스페이스의 같은 기능도 `.../ULCT`입니다
->   (`DESIGN/STEEL/KDS-41-30-2022/ULCT`, `DESIGN/RC/KDS-41-20-2022/ULCT`). 이 둘은 별개 아티클입니다.
+> 2026-12-07 공식 원문의 Input URI가 `db/ULCT`로 정정되어 이 절의 주소와 일치합니다(article id
+> `49513792356505`). 이전에는 본문이 en-us·ko·ja 모두 `db/LTSR`이었고(바로 위 행 [Limiting
+> Slenderness Ratio ↗](https://support.midasuser.com/hc/en-us/articles/49513681377689) 글의 주소),
+> 이 저장소는 공식 목차(Design 8행)와 필드를 근거로 `/db/ULCT`로 적어 두었습니다. 설계코드
+> 네임스페이스의 같은 기능(`DESIGN/STEEL/KDS-41-30-2022/ULCT`, `DESIGN/RC/KDS-41-20-2022/ULCT`)은
+> 별개 아티클입니다.
 
 ### Input URI
 

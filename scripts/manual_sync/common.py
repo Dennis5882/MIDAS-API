@@ -62,8 +62,10 @@ _PLUGIN_TOOL_IDS = [
     # 2026-12-02 정기 점검에서 랜딩 재스크래핑으로 발견: Section Designer for MIDAS CIVIL NX
     # (2026-11-30 생성, ko/en-us 양쪽) + Wind Exposure (2026-11-26 생성, ko 전용, en-us 404)
     "64859092578201", "64742694160153",
+    # 2026-12-08 정기 점검에서 랜딩 재스크래핑으로 발견: Assign Floor Loads(v2) (2026-11-30 생성, ko/en-us 양쪽)
+    "64876026002329",
 ]
-PLUGIN_ARTICLE_IDS = [_PLUGIN_LANDING_ID] + _PLUGIN_GUIDE_IDS + _PLUGIN_TOOL_IDS  # 80 ids
+PLUGIN_ARTICLE_IDS = [_PLUGIN_LANDING_ID] + _PLUGIN_GUIDE_IDS + _PLUGIN_TOOL_IDS  # 81 ids
 
 # Zendesk resources tracked by this repo. "manual" = JSON Manual section (REST endpoint
 # schema reference, docs/manual/*), "plugin" = Plug-in article-id allowlist (GUI-embedded
