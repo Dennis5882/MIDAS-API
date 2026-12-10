@@ -2,6 +2,7 @@
 import json
 import os
 import time
+import urllib.error
 import urllib.request
 
 _DOCS_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "docs")
@@ -64,8 +65,11 @@ _PLUGIN_TOOL_IDS = [
     "64859092578201", "64742694160153",
     # 2026-12-08 정기 점검에서 랜딩 재스크래핑으로 발견: Assign Floor Loads(v2) (2026-11-30 생성, ko/en-us 양쪽)
     "64876026002329",
+    # 2026-12-11 정기 점검에서 랜딩 재스크래핑으로 발견: Cracked Section Stiffness (2026-12-08 생성,
+    # en-us 전용, ko 404) + Flood Elevation Map (2026-12-02 생성, ko 전용, en-us 404)
+    "65165646251417", "64946078328729",
 ]
-PLUGIN_ARTICLE_IDS = [_PLUGIN_LANDING_ID] + _PLUGIN_GUIDE_IDS + _PLUGIN_TOOL_IDS  # 81 ids
+PLUGIN_ARTICLE_IDS = [_PLUGIN_LANDING_ID] + _PLUGIN_GUIDE_IDS + _PLUGIN_TOOL_IDS  # 83 ids
 
 # Zendesk resources tracked by this repo. "manual" = JSON Manual section (REST endpoint
 # schema reference, docs/manual/*), "plugin" = Plug-in article-id allowlist (GUI-embedded
@@ -186,9 +190,18 @@ def fetch_articles_by_ids(ids):
     """
     articles = {}
     for aid in ids:
-        data = _get_json(
-            f"https://support.midasuser.com/api/v2/help_center/articles/{aid}.json"
-        )
+        data = None
+        # 로케일 무관 엔드포인트는 기본 로케일(ko) 번역이 없는 en-us 전용 글에서 404가 난다
+        # (2026-12-11 "Cracked Section Stiffness"). 그 경우 en-us, ko 순으로 대체 조회한다.
+        for prefix in ("", "en-us/", "ko/"):
+            try:
+                data = _get_json(
+                    f"https://support.midasuser.com/api/v2/help_center/{prefix}articles/{aid}.json"
+                )
+                break
+            except urllib.error.HTTPError as e:
+                if e.code != 404 or prefix == "ko/":
+                    raise
         a = data["article"]
         articles[str(a["id"])] = {
             "title": a["title"],

@@ -22,7 +22,7 @@ Manual과 같지만, 문서 성격은 다르다:
 | 대상 독자 | REST API를 직접 호출하는 개발자 | GUI에서 완성된 도구를 쓰는 엔지니어(+직접 Plug-in을 만들려는 개발자) |
 | 원문 성격 | 엔드포인트별 Key/Value 스키마 표 | 스크린샷 기반 GUI 사용법 워크스루 |
 | 문서 단위 | 챕터(엔드포인트 그룹) | 개별 Plug-in 툴 1개 = 파일 1개 |
-| Zendesk 섹션 | JSON Manual (870개 아티클, 2026-12-02 기준) | Plug-in (Introduction 4건 + Plug-in Item 76건) |
+| Zendesk 섹션 | JSON Manual (870개 아티클, 2026-12-02 기준) | Plug-in (Introduction 4건 + Plug-in Item 78건) |
 
 **따라서 `docs/manual`의 "TABLE_TYPE 표 → Response HEAD → Request/Response JSON → Python 예제"
 관례를 그대로 적용하지 않는다.** 대신 [아래 템플릿](#toolsmd-개별-문서-템플릿)을 따른다.
@@ -40,7 +40,7 @@ Manual과 같지만, 문서 성격은 다르다:
 쓰기 때문에 그대로 추적된다. 현재 폐기된 항목은 없다.
 
 - Guide: 4/4 작성 완료
-- Plug-in Item: 76건 등재(작성 완료 63 + 미작성 13, **폐기됨 0**). 연혁: 원문 53건 중 "Image
+- Plug-in Item: 78건 등재(작성 완료 63 + 미작성 15, **폐기됨 0**). 연혁: 원문 53건 중 "Image
   Capture Generator"는 "Easy Capture Generator"와 동일 URL의 별칭이라 1건으로 병합 +
   2026-08-06 신규 발견 4건 + 2026-08-15 신규 발견 2건 + 2026-08-24 신규 발견 5건 +
   2026-08-30 신규 발견 2건("Point to Patch Convertor"·"Model Report Builder") +
@@ -51,7 +51,7 @@ Manual과 같지만, 문서 성격은 다르다:
   코드별 별칭("[Peru E.030:2026]", "[SNZ TS 1170.5:2025]")으로 두 번 더 나열되나 동일
   아티클이라 건수에 포함하지 않음 — 해당 코드들은
   [Response_Spectrum_Generator.md](tools/Response_Spectrum_Generator.md)의 "적용 기준"에
-  이미 반영돼 있음) + 2026-10-11 신규 발견 1건("Stress Profile Generator") + 2026-11-16 신규 발견 2건("Ground Snow Load Map"·"Basic Wind Speed Map", 둘 다 ko 전용) + 2026-12-02 신규 발견 2건("Section Designer for MIDAS CIVIL NX", "Wind Exposure"(ko 전용)) + 2026-12-08 신규 발견 1건("Assign Floor Loads(v2)")
+  이미 반영돼 있음) + 2026-10-11 신규 발견 1건("Stress Profile Generator") + 2026-11-16 신규 발견 2건("Ground Snow Load Map"·"Basic Wind Speed Map", 둘 다 ko 전용) + 2026-12-02 신규 발견 2건("Section Designer for MIDAS CIVIL NX", "Wind Exposure"(ko 전용)) + 2026-12-08 신규 발견 1건("Assign Floor Loads(v2)") + 2026-12-11 신규 발견 2건("Cracked Section Stiffness"(en-us 전용), "Flood Elevation Map"(ko 전용))
 
 ---
 
@@ -66,7 +66,7 @@ Manual과 같지만, 문서 성격은 다르다:
 
 ---
 
-## Plug-in Item — 개별 툴 (76건)
+## Plug-in Item — 개별 툴 (78건)
 
 원문 페이지는 하위 카테고리 없이 알파벳순 flat 목록이라, 이 표도 원문 순서를 그대로 따른다.
 파일명은 번호를 매기지 않고 툴 이름을 슬러그화한 것 — 신규 Plug-in이 추가돼도 기존 파일 재번호가
@@ -150,6 +150,8 @@ Manual과 같지만, 문서 성격은 다르다:
 | 74 | Section Designer for MIDAS CIVIL NX | — | ⬜ 미작성 | [원문](https://support.midasuser.com/hc/en-us/articles/64859092578201-Section-Designer-for-MIDAS-CIVIL-NX) |
 | 75 | Wind Exposure | — | ⬜ 미작성 (ko 전용) | [원문](https://support.midasuser.com/hc/ko/articles/64742694160153-Wind-Exposure) |
 | 76 | Assign Floor Loads(v2) | — | ⬜ 미작성 | [원문](https://support.midasuser.com/hc/en-us/articles/64876026002329-Assign-Floor-Loads-v2) |
+| 77 | Cracked Section Stiffness | — | ⬜ 미작성 (en-us 전용) | [원문](https://support.midasuser.com/hc/en-us/articles/65165646251417-Cracked-Section-Stiffness) |
+| 78 | Flood Elevation Map | — | ⬜ 미작성 (ko 전용) | [원문](https://support.midasuser.com/hc/ko/articles/64946078328729-Flood-Elevation-Map) |
 
 [^1]: 원문 페이지에는 "Image Capture Generator"라는 이름으로도 한 번 더 나열되어 있으나 같은
     URL(`35639906272025-Easy-Capture-Generator`)을 가리키는 동일 아티클이다.
@@ -215,6 +217,15 @@ Manual과 같지만, 문서 성격은 다르다:
 > `64876026002329`, 2026-11-30 생성, 랜딩에는 "Assign Floor Loads(v2.0.0)"로 표기). 기존 No.9
 > "Assign Floor Loads"는 랜딩에서 "(v1.0.0)"으로 표기되며 별개 아티클로 유지된다.
 > `PLUGIN_ARTICLE_IDS`는 80개 → 81개가 됐다.
+>
+> **2026-12-11 정기 점검(변경):** 랜딩 페이지 `updated_at` 갱신(2026-12-07 → 2026-12-08)을 계기로
+> en-us·ko 랜딩 링크를 각각 재스크래핑해 신규 2건을 발견했다 — No.77 "Cracked Section
+> Stiffness"(id `65165646251417`, 2026-12-08 생성, **en-us 번역만 존재**, ko 404)와 No.78
+> "Flood Elevation Map"(id `64946078328729`, 2026-12-02 생성, **ko 번역만 존재**, en-us 404).
+> 지금까지 ko 전용만 있었는데 en-us 전용이 처음 나와, `fetch_articles_by_ids()`의 로케일 무관
+> 엔드포인트가 en-us 전용 글에서 404를 내므로 en-us·ko 순 대체 조회를 추가했다.
+> `PLUGIN_ARTICLE_IDS`는 81개 → 83개가 됐다. No.76 "Assign Floor Loads(v2)"는 2026-12-09 본문이
+> 갱신됐으나 미작성 항목이라 반영할 문서가 없다.
 
 ---
 
