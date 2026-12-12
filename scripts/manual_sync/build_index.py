@@ -93,6 +93,11 @@ def json_members(raw):
         pos += 1
 
 
+def scalar_list(raw):
+    """A list holding only scalars, such as one row of a DATA table."""
+    return raw.startswith("[") and all(value[:1] not in ("{", "[") for _, _, value in json_members(raw))
+
+
 def partition_json(raw, limit):
     """Group adjacent object members or array elements under the original enclosing keys."""
     if len(raw) <= limit or raw[0] not in "{[":
@@ -116,10 +121,11 @@ def partition_json(raw, limit):
     for key, lead, value in members:
         # Split a large child only after accounting for its entire enclosing structure.
         room = limit - len(render([(key, lead)]))
-        if key is None:
-            # An array element is indivisible. In particular, a DATA row must keep all its columns.
+        if key is None and (value[0] not in "{[" or scalar_list(value)):
+            # A scalar element or a DATA row is indivisible: the row must keep all its columns.
             pieces = [value if len(value) <= room else JSON_SPACE.sub(lambda m: m[1] or "", value)]
         else:
+            # Objects and nested arrays inside an array are split like any other member.
             pieces = partition_json(value, room)
         for part_number, piece in enumerate(pieces):
             member = (key, lead + piece)
@@ -132,11 +138,34 @@ def partition_json(raw, limit):
     return [part if len(part) <= limit else JSON_SPACE.sub(lambda m: m[1] or "", part) for part in parts]
 
 
+PART_PREFIX = 4  # carry text before a split block into its first part when it is this short (fraction of limit)
+
+
+def split_lines(fence, body, limit):
+    """Fallback for a block that cannot be parsed: cut at line boundaries, each piece fenced."""
+    pieces, cur, size = [], [], 0
+    room = limit - len(fence) - len("\n\n```") - len("(일부: 999/999)\n\n")
+    for line in body.split("\n"):
+        if cur and size + len(line) + 1 > room:
+            pieces.append("\n".join(cur))
+            cur, size = [], 0
+        cur.append(line)
+        size += len(line) + 1
+    if cur:
+        pieces.append("\n".join(cur))
+    return pieces
+
+
 def split_oversized_chunk(text, limit):
-    """Split around JSON fences, then split any individual fence that exceeds the limit."""
+    """Split around JSON fences, then split any individual fence that exceeds the limit.
+
+    Short text before a split block goes into its first part and short text after it into its
+    last part, so no part is left holding only a heading or caption.
+    """
     if len(text) <= limit:
         yield text
         return
+    out = []
     pending, cursor = "", 0
     for match in JSON_BLOCK.finditer(text):
         pending += text[cursor:match.start()]
@@ -152,30 +181,43 @@ def split_oversized_chunk(text, limit):
             if len(pending) + len(compact) <= limit:
                 pending += compact
                 continue
-        if pending.strip():
-            yield pending.strip("\n")
+        prefix = pending.strip("\n")
+        if prefix.strip() and len(prefix) > limit // PART_PREFIX:
+            out.append(prefix)
+            prefix = ""
         pending = ""
         if len(block) <= limit:
-            pending = block
+            pending = (prefix + "\n\n" if prefix.strip() else "") + block
             continue
+        fence = match["fence"]
         raw = match["body"].strip()
         try:
             json.loads(raw)
+            parsed = True
         except json.JSONDecodeError:
             value, note = load_json(raw)
-            if value is None:
-                raise ValueError(f"Cannot split JSON block ({note})") from None
-            raw = json.dumps(value, ensure_ascii=False, indent=2)
-        fence = match["fence"]
-        # Reserve space for both fences, newlines and the largest possible part label.
+            parsed = value is not None
+            if parsed:
+                raw = json.dumps(value, ensure_ascii=False, indent=2)
+            else:
+                print(f"warning: JSON block not parsed ({note}); split by line", file=sys.stderr)
+        lead = prefix + "\n\n" if prefix.strip() else ""
+        # Reserve space for the lead text, both fences, newlines and the largest possible part label.
         digits = len(str(len(raw)))
-        overhead = len(f"(일부: {'9' * digits}/{'9' * digits})\n\n{fence}\n\n```")
-        pieces = partition_json(raw, limit - overhead)
+        overhead = len(lead) + len(f"(일부: {'9' * digits}/{'9' * digits})\n\n{fence}\n\n```")
+        pieces = partition_json(raw, limit - overhead) if parsed else split_lines(fence, raw, limit - len(lead))
         for number, piece in enumerate(pieces, 1):
-            yield f"(일부: {number}/{len(pieces)})\n\n{fence}\n{piece}\n```"
+            out.append(f"{lead if number == 1 else ''}(일부: {number}/{len(pieces)})\n\n{fence}\n{piece}\n```")
     pending += text[cursor:]
-    if pending.strip():
-        yield pending.strip("\n")
+    tail = pending.strip("\n")
+    if tail.strip():
+        if out and len(out[-1]) + len(tail) + 2 <= limit and (trivial(tail) or len(tail) <= limit // PART_PREFIX):
+            out[-1] += "\n\n" + tail
+        else:
+            out.append(tail)
+    for part in out:
+        if not trivial(part):
+            yield part
 
 
 def split_text(lines, limit=MAX_CHARS, *, split_json=True):
@@ -469,14 +511,17 @@ def document_chunks(sections, mapping, metadata, by_uri, jp_endpoints):
 
 
 def article_locations(article, locations):
+    """Own locations, or for a legacy article without any, those of every successor.
+
+    A successor's documentation is a navigation target for the legacy article. Its chunks
+    retain their original citation through source_article_id.
+    """
     aid = article["id"]
-    source = aid
-    if not locations[aid] and len(article.get("legacy_of", ())) == 1:
-        # A successor's documentation is a navigation target for the legacy
-        # article. Its chunks retain their original citation.
-        source = article["legacy_of"][0]
-    return [{"ref": ref, "kind": kind, "chunk_ids": ids} if source == aid else
-            {"ref": ref, "kind": "legacy-reference", "chunk_ids": ids, "source_article_id": source}
+    if locations[aid] or not article.get("legacy_of"):
+        return [{"ref": ref, "kind": kind, "chunk_ids": ids}
+                for (ref, kind), ids in sorted(locations[aid].items())]
+    return [{"ref": ref, "kind": "legacy-reference", "chunk_ids": ids, "source_article_id": source}
+            for source in article["legacy_of"]
             for (ref, kind), ids in sorted(locations[source].items())]
 
 
@@ -522,6 +567,26 @@ def main():
     # folder (tests) keeps its llms.txt there instead of touching the repository root.
     default = os.path.abspath(OUT) == os.path.abspath(build_llms.INDEX_DIR)
     build_llms.main(index_dir=OUT, out=build_llms.OUT if default else os.path.join(OUT, "llms.txt"))
+    if default:
+        update_readme_counts(os.path.join(ROOT, "README.md"), len(records),
+                             sum(r["documented"] for r in records), len(chunks))
+
+
+README_COUNTS = re.compile(r"^(\| AI 검색용 색인 \| .*?엔드포인트 )[\d,]+(개, 문서화 )[\d,]+(개, 청크 )[\d,]+(개)", re.M)
+
+
+def update_readme_counts(path, endpoints, documented, chunks):
+    """Write the generated index counts into the README row that validate_manual.py checks."""
+    with open(path, encoding="utf-8", newline="") as stream:
+        text = stream.read()
+    updated, found = README_COUNTS.subn(
+        lambda m: f"{m[1]}{endpoints:,}{m[2]}{documented:,}{m[3]}{chunks:,}{m[4]}", text)
+    if not found:
+        print("warning: README.md has no AI index counts row", file=sys.stderr)
+    elif updated != text:
+        with open(path, "w", encoding="utf-8", newline="") as stream:
+            stream.write(updated)
+        print(f"README.md index counts updated: {endpoints:,} / {documented:,} / {chunks:,}")
 
 
 if __name__ == "__main__":

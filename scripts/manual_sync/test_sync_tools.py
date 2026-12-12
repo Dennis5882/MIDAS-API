@@ -1,4 +1,5 @@
 """Offline regressions for fill_fields, eval_retrieval, check_diff and build_index anchors."""
+import collections
 import contextlib
 import io
 import json
@@ -226,6 +227,64 @@ class GeneratedIndexTests(unittest.TestCase):
                     else:
                         members.extend(fragment.items())
                 self.assertEqual(members, expected if wrapper == "Result" else list(expected.items()))
+
+    def test_generated_chunks_have_content(self):
+        path = Path(build_index.OUT) / "chunks.jsonl"
+        with path.open(encoding="utf-8") as stream:
+            empty = [c["id"] for c in map(json.loads, stream) if build_index.trivial(c["text"])]
+        self.assertEqual(empty, [])
+
+    def test_heading_and_caption_stay_with_split_json(self):
+        body = json.dumps({"Assign": {str(i): {"NAME": f"value {i}"} for i in range(30)}}, indent=2)
+        text = f"### JSON Schema\n\n```json\n{body}\n```\n\n> 끝 주석"
+        parts = list(build_index.split_oversized_chunk(text, 400))
+        self.assertGreater(len(parts), 1)
+        self.assertTrue(parts[0].startswith("### JSON Schema\n\n(일부: 1/"))
+        self.assertTrue(parts[-1].endswith("> 끝 주석"))
+        self.assertTrue(all(len(part) <= 400 for part in parts))
+
+    def test_array_of_large_objects_is_split(self):
+        raw = json.dumps([{f"K{k}": "v" * 40 for k in range(6)}] * 5, indent=2)
+        parts = build_index.partition_json(raw, 200)
+        self.assertGreater(len(parts), 1)
+        self.assertTrue(all(len(part) <= 200 for part in parts))
+        for part in parts:
+            json.loads(part)
+
+    def test_data_rows_stay_whole(self):
+        raw = json.dumps({"HEAD": ["A", "B"], "DATA": [[i, "x" * 40] for i in range(20)]}, indent=2)
+        for part in build_index.partition_json(raw, 200):
+            value = json.loads(part)
+            self.assertEqual(value["HEAD"], ["A", "B"])
+            self.assertTrue(all(len(row) == 2 for row in value["DATA"]))
+
+    def test_unparseable_json_falls_back_to_lines(self):
+        body = "{\n" + "\n".join(f'  "K{i}": "{"v" * 30}", // note' for i in range(40)) + "\n  ...\n}"
+        text = f"```json\n{body}\n```"
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            parts = list(build_index.split_oversized_chunk(text, 500))
+        self.assertIn("split by line", err.getvalue())
+        self.assertGreater(len(parts), 1)
+        self.assertTrue(all(len(part) <= 500 and part.endswith("```") for part in parts))
+
+    def test_legacy_article_uses_every_successor(self):
+        locations = collections.defaultdict(lambda: collections.defaultdict(list))
+        locations["A"]["a.md#x", "section"].append("a:0")
+        locations["B"]["b.md#y", "section"].append("b:0")
+        found = build_index.article_locations({"id": "L", "legacy_of": ["A", "B"]}, locations)
+        self.assertEqual([(loc["ref"], loc["source_article_id"]) for loc in found],
+                         [("a.md#x", "A"), ("b.md#y", "B")])
+        self.assertTrue(all(loc["kind"] == "legacy-reference" for loc in found))
+
+    def test_readme_counts_are_written(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "README.md")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("| AI 검색용 색인 | 엔드포인트 1개, 문서화 1개, 청크 1개. 끝 |\n")
+            with contextlib.redirect_stdout(io.StringIO()):
+                build_index.update_readme_counts(path, 583, 582, 2650)
+            with open(path, encoding="utf-8") as f:
+                self.assertEqual(f.read(), "| AI 검색용 색인 | 엔드포인트 583개, 문서화 582개, 청크 2,650개. 끝 |\n")
 
     def test_articles_with_candidates_have_confirmed_chunks(self):
         index_dir = Path(build_index.OUT)

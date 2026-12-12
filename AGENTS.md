@@ -39,7 +39,7 @@ python -X utf8 validate_manual.py                     # JSON 블록, 목차 앵�
 python -X utf8 check_coverage.py                      # 공식 글 ↔ 문서 섹션 누락
 python -X utf8 check_fields.py                        # 필드(Key) 단위 누락
 python -X utf8 restore_descriptions.py --dry-run --english   # 설명이 원문과 다른 행
-python -X utf8 build_index.py                         # docs/index/와 llms.txt 다시 생성
+python -X utf8 build_index.py                         # docs/index/, llms.txt, README 색인 수치 다시 생성
 python -X utf8 check_specs.py                          # 기본값·타입·필수·Response HEAD 원문 대조
 python -X utf8 -m unittest discover -p 'test*.py'
 ```

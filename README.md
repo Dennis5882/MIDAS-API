@@ -31,7 +31,7 @@
 | 교량 설계·평가 (2026-12-03 공식 목차 갱신) | [RC AASHTO-LRFD24/20 102건](./docs/manual/28_Design_RC_AASHTO_LRFD.md) · [PSC AASHTO-LRFD24 설계 42건](./docs/manual/29_Design_PSC_AASHTO_LRFD24.md) · [PSC AASHTO-LRFR19 평가 34건](./docs/manual/30_Rating_PSC_AASHTO_LRFR19.md) · [RC KDS 24 14 21:2021 설계 19건](./docs/manual/31_Design_RC_KDS241421.md) · [PSC KDS 24 14 21:2021 설계 37건](./docs/manual/32_Design_PSC_KDS241421.md) |
 | 필드 단위 완전성 | 문서화된 공식 글 852건의 요청 Key 13,614개에서 누락 0건 |
 | 글별 스펙 대조 | 기본값·Value 타입·필수·Response HEAD 29,792개 비교. 실제 차이 0건, 등록 보류 91건, 모호 1,006건 |
-| AI 검색용 색인 | `docs/index/`의 엔드포인트 583개, 문서화 583개, 청크 2,623개. 최신 검색 시험은 [llms.txt](./llms.txt) 참고 |
+| AI 검색용 색인 | `docs/index/`의 엔드포인트 583개, 문서화 583개, 청크 2,592개. 최신 검색 시험은 [llms.txt](./llms.txt) 참고 |
 
 ## 문서 읽는 법
 

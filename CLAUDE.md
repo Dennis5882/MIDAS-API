@@ -32,7 +32,7 @@
 | 섹션 이름(`--section`) | Zendesk 대상 | 추적 방식 | 로컬 문서 |
 | --- | --- | --- | --- |
 | `manual` | JSON Manual 섹션(874개 아티클 = en-us 800 + ko 전용 74, `section_id=30087500371097`) | 섹션 목록 API를 en-us·ko 두 로케일로 읽어 합침 (`common.LISTING_LOCALES`) | `docs/manual/*.md` |
-| `plugin` | Plug-in 섹션(`section_id=35681419399961`) | ⚠️ 섹션 목록 API가 랜딩 페이지 1건만 반환하므로, `common.py`의 `PLUGIN_ARTICLE_IDS`(80개 고정 목록)를 1건씩 개별 조회 | `docs/plugin/**/*.md` |
+| `plugin` | Plug-in 섹션(`section_id=35681419399961`) | ⚠️ 섹션 목록 API가 랜딩 페이지 1건만 반환하므로, `common.py`의 `PLUGIN_ARTICLE_IDS`(83개 고정 목록)를 1건씩 개별 조회 | `docs/plugin/**/*.md` |
 
 ```bash
 cd scripts/manual_sync
@@ -44,7 +44,7 @@ python check_coverage.py                  # 누락 점검 (변경 여부와 무�
 python check_fields.py                    # 필드(Key) 단위 누락 점검 (exit 1=빠진 Key 있음)
 python fill_fields.py                     # 빠진 Key를 공식 표에서 그대로 옮겨 섹션 끝에 추가 (추가만, 재실행 안전)
 python restore_descriptions.py --dry-run  # 지원하는 파라미터 표의 설명·필수 표기 원문 대조
-python build_index.py                     # docs/index/ (endpoints.json, chunks.jsonl)와 llms.txt 자동 생성
+python build_index.py                     # docs/index/ (endpoints.json, chunks.jsonl), llms.txt, README 색인 수치 자동 생성
 python check_specs.py                      # 글별 기본값·타입·필수·Response HEAD 대조 (exit 1=실제 차이)
 python eval_retrieval.py                  # 색인 검색 시험 (BM25)
 ```
