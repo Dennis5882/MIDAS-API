@@ -31,25 +31,25 @@
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 1 | 응답 테이블 제목 | `"TABLE_NAME"` | String | Empty | Optional |
-| 2 | 결과 테이블 타입 (테이블별 enum, 각 절 참조) | `"TABLE_TYPE"` | String | — | **Required** |
-| 3 | 결과 테이블 저장 경로 | `"EXPORT_PATH"` | String | — | Optional |
-| 4 | 응답 단위 설정 | `"UNIT"` | Object | System | Optional |
+| 1 | Table Name | `"TABLE_NAME"` | String | Empty | Optional |
+| 2 | Result Table Type | `"TABLE_TYPE"` | String | — | **Required** |
+| 3 | Result Table Save Path | `"EXPORT_PATH"` | String | — | Optional |
+| 4 | Response Unit Setting | `"UNIT"` | Object | System | Optional |
 | 4-1 | └ 힘(Force) | `UNIT.FORCE` | String | — | Optional |
 | 4-2 | └ 길이(Length) | `UNIT.DIST` | String | — | Optional |
 | 4-3 | └ 열(Heat) | `UNIT.HEAT` | String | — | Optional |
 | 4-4 | └ 온도(Temperature) | `UNIT.TEMP` | String | — | Optional |
-| 5 | 응답 숫자 형식 | `"STYLES"` | Object | System | Optional |
+| 5 | Response Number Format | `"STYLES"` | Object | System | Optional |
 | 5-1 | └ 숫자 형식 · `"Default"` / `"Fixed"` / `"Scientific"` / `"General"` | `STYLES.FORMAT` | String | — | Optional |
 | 5-2 | └ 소수 자릿수 (0~15) | `STYLES.PLACE` | Integer | — | Optional |
-| 6 | 결과 테이블 표시 열 | `"COMPONENTS"` | Array [String] | All | Optional |
-| 7 | 노드/요소 지정 (아래 3방식 중 하나) | `"NODE_ELEMS"` | Object | All | Optional |
+| 6 | Components of Result Table | `"COMPONENTS"` | Array [String] | All | Optional |
+| 7 | Node / Element No. Input | `"NODE_ELEMS"` | Object | All | Optional |
 | 7-1 | 방식1: ID 각각 지정 (예: `[101, 102, 103]`) | `NODE_ELEMS.KEYS` | Array [Integer] | — | Optional |
 | 7-2 | 방식2: ID 범위 지정 (예: `"101 to 105"`) | `NODE_ELEMS.TO` | String | — | Optional |
 | 7-3 | 방식3: 구조 그룹명 지정 (예: `"SG1"`) | `NODE_ELEMS.STRUCTURE_GROUP_NAME` | String | — | Optional |
-| 8 | 하중 이름 & 타입 (아래 접미사 규칙) | `"LOAD_CASE_NAMES"` | Array [String] | All | Optional |
-| 9 | 시공단계 스텝 활성화 (아래 ⚠️ — 값별 동작이 다름) | `"OPT_CS"` | Boolean | `false`(표기상) | Optional |
-| 10 | 시공단계 스텝 이름 | `"STAGE_STEP"` | Array [String] | All | Optional |
+| 8 | Load Name & Type | `"LOAD_CASE_NAMES"` | Array [String] | All | Optional |
+| 9 | Activation - Construction Stage Step | `"OPT_CS"` | Boolean | `false`(표기상) | Optional |
+| 10 | Stage Step Name | `"STAGE_STEP"` | Array [String] | All | Optional |
 
 **`LOAD_CASE_NAMES` 접미사 규칙**
 
@@ -347,9 +347,9 @@ for row in table.get("DATA", []):
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 1 | 시공단계 스텝 활성화 (값별 동작은 [공통 파라미터 표](#공통-request-구조-및-파라미터) ⚠️ 참조) | `"OPT_CS"` | Boolean | `false`(표기상) | Optional |
+| 1 | Activation - Construction Stage Step | `"OPT_CS"` | Boolean | `false`(표기상) | Optional |
 | 2 | [Construction Stage] Stage Step Name | `"STAGE_STEP"` | Array [String] | All | Optional |
-| 3 | 변위 표시 방식 · 누적: `"Accumulative"` / 현재: `"Current"` / 실제: `"Real"` | `"DISP_OPT"` | String | `"Accumulative"` | Optional |
+| 3 | [Construction Stage] Displacement Option · "Accumulative" · "Current" · "Real" | `"DISP_OPT"` | String | `"Accumulative"` | Optional |
 
 > ⚠️ 2026-08-26 확인 (article id `36009638400281`): `DISP_OPT`는 이전 버전 문서에 누락되어 있었음
 > — `OPT_CS=true`(시공단계 조회)일 때만 의미가 있는 필드로, 공식 Specifications 표·JSON Schema
@@ -1145,9 +1145,9 @@ print(f"프리스트레스 부재력 {len(table.get('DATA', []))}행")
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 11 | 부재 위치 · I단: `"PartI"` / 1/4점: `"Part1/4"` / 2/4점: `"Part2/4"` / 3/4점: `"Part3/4"` / J단: `"PartJ"` | `"PARTS"` | Array [String] | All | Optional |
-| 12 | 단면 위치(`BEAMSTRESS7DOF` 전용) · `"Pos-1"`/`"Pos-2"`/`"Pos-3"`/`"Pos-4"`/`"Max"` | `"SECTION_POSITION"` | Array [String] | All | Optional |
-| 13 | 최댓값 계산 대상 성분(`BEAMSTRESSVBM` 전용) · `Axial`/`Shear-y`/`Shear-z`/`Bend(+y)`/`Bend(-y)`/`Bend(+z)`/`Bend(-z)` | `"ITEM_TO_DISPLAY"` | Array [String] | All | Optional |
+| 11 | Element Part Number · "Part I" · "Part 1/4" · "Part 2/4" · "Part 3/4" · "Part J" | `"PARTS"` | Array [String] | All | Optional |
+| 12 | [Beam Stress - 7th DOF] Section Position · "Pos-1" · "Pos-2" · "Pos-3" · "Pos-4" · "Max" | `"SECTION_POSITION"` | Array [String] | All | Optional |
+| 13 | Select Component · Beam Stress / "Axial" / "Shear-y" / "Shear-z" / "Bend(+y)" / "Bend(-y)" / "Bend(+z)" / "Bend(-z)" | `"ITEM_TO_DISPLAY"` | Array [String] | All | Optional |
 
 > ⚠️ 2026-08-26 확인: 위 3개 파라미터(`PARTS`/`SECTION_POSITION`/`ITEM_TO_DISPLAY`) 모두 이전
 > 버전 문서에 누락되어 있었음.
@@ -1156,8 +1156,8 @@ print(f"프리스트레스 부재력 {len(table.get('DATA', []))}행")
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 1 | 시공단계 스텝 활성화 (값별 동작은 [공통 파라미터 표](#공통-request-구조-및-파라미터) ⚠️ 참조) | `"OPT_CS"` | Boolean | `false`(표기상) | Optional |
-| 2 | 시공단계 스텝 이름 목록 | `"STAGE_STEP"` | Array [String] | All | Optional |
+| 1 | Activation - Construction Stage Step | `"OPT_CS"` | Boolean | `false`(표기상) | Optional |
+| 2 | [Construction Stage] Stage Step Name | `"STAGE_STEP"` | Array [String] | All | Optional |
 
 > ⚠️ 2026-08-30 정기 점검 확인 (article id `36011455813273`, 원문 갱신 2026-08-27): `BEAMSTRESS`·
 > `BEAMSTRESS7DOF` 시공단계(CS) 조회 예제가 원문에 추가/보강되어 있었으나 이전 버전 문서에는
@@ -1390,8 +1390,8 @@ print(f"보 응력 {len(table.get('DATA', []))}행")
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 11 | 부재 위치 · I단: `"PartI"` / 1/4점: `"Part1/4"` / 2/4점: `"Part2/4"` / 3/4점: `"Part3/4"` / J단: `"PartJ"` | `"PARTS"` | Array [String] | All | Optional |
-| 12 | 단면 위치(각형강관·I형강 단면의 응력 검토점 번호) · 최댓값: `"Maximum"` / 1~28번 위치: `"1"`~`"28"` | `"SECTION_POSITION"` | Array [String] | All | Optional |
+| 11 | Element Part Number · "Part I" · "Part 1/4" · "Part 2/4" · "Part 3/4" · "Part J" | `"PARTS"` | Array [String] | All | Optional |
+| 12 | Section Position · Beam Stress (Equivalent) / "Maximum" / "1"~"28" | `"SECTION_POSITION"` | Array [String] | All | Optional |
 
 > ⚠️ 2026-08-26 확인 (article id `36011572000153`): `PARTS`·`SECTION_POSITION` 모두 이전 버전
 > 문서에 누락되어 있었음. `SECTION_POSITION`의 값 체계는 10절(Beam Stress) `BEAMSTRESS7DOF`의
@@ -1483,12 +1483,12 @@ for row in table.get("DATA", []):
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 11 | 부재 위치 · I단: `"PartI"` / 1/4점: `"Part1/4"` / 2/4점: `"Part2/4"` / 3/4점: `"Part3/4"` / J단: `"PartJ"` | `"PARTS"` | Array [String] | All | Optional |
-| 12 | 단면 위치(`BEAMSTRESS7DOFPSC` 전용) · `"Pos-1"`~`"Pos-16"` / 최댓값: `"Max"` / 최솟값: `"Min"` / 전체: `"All"` | `"SECTION_POSITION"` | Array [String] | All | Optional |
+| 11 | Element Part Number · "Part I" · "Part 1/4" · "Part 2/4" · "Part 3/4" · "Part J" | `"PARTS"` | Array [String] | All | Optional |
+| 12 | Section Position · Beam Stress - PSC / "Pos-1" ~ "Pos-10" / "Max" / "Min" / "All" | `"SECTION_POSITION"` | Array [String] | All | Optional |
 
 > ⚠️ 2026-08-26 확인 (article id `36011704177561`): `PARTS`·`SECTION_POSITION` 모두 이전 버전
-> 문서에 누락되어 있었음. `SECTION_POSITION`의 위치 개수(16개)는 10절 `BEAMSTRESS7DOF`(4개)보다
-> 많다 — PSC 단면이 더 세분화된 검토점을 갖기 때문으로 추정.
+> 문서에 누락되어 있었음. `SECTION_POSITION`은 공식 Specifications 표가 `"Pos-1"` ~ `"Pos-10"`으로,
+> JSON Schema의 `enum`이 `"Pos-1"` ~ `"Pos-16"`으로 적는다. 위 표의 설명은 공식 표 그대로다.
 
 ### Response HEAD
 
@@ -1621,8 +1621,8 @@ for row in table.get("DATA", []):
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 하중케이스 이름 목록 | `"LOAD_CASE_NAMES"` | Array [String] | — | **Required** |
-| 2 | 반력 극값 기준 추가 설정 | `"ADDITIONAL"` | Object | — | **Required** |
+| 1 | [General] Load Case Names | `"LOAD_CASE_NAMES"` | Array [String] | — | **Required** |
+| 2 | [General] ADDITIONAL | `"ADDITIONAL"` | Object | — | **Required** |
 | 2-1 | └ 반력 절점 기준 설정 | `ADDITIONAL.SET_REACTION_PARAMS` | Object | — | **Required** |
 | 2-1-1 | 　└ 반력 절점 ID | `SET_REACTION_PARAMS.NODE_KEY` | Integer | — | **Required** |
 | 2-1-2 | 　└ 반력 성분 사용 여부 6자리(0/1), 순서 Fx·Fy·Fz·Mx·My·Mz | `SET_REACTION_PARAMS.COMPONENT` | String | — | **Required** |

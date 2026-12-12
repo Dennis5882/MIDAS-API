@@ -2701,8 +2701,8 @@ midas_api("POST", "/db/TSGR", tsgr_data)
 | (8) | Izz - part I | `"IZZ_SF"` | Number | 1 | Optional |
 | (9) | Weight - part I | `"WGT_SF"` | Number | 1 | Optional |
 | (10) | Warping Scale Factor (I) | `"W_SF"` | Number | 1 | Optional |
-| (11) | Composite Section 적용 시점 · Before만: `1` / After만: `2` / Before+After: `3` | `"IPART"` | Integer | 1 | Optional |
-| (12) | Tapered Section — J단 별도 값 사용 여부 | `"bDiffIJ"` | Boolean | `true` | Optional |
+| (11) | For Composite Section · Before on, After off: 1 · Before off, After on: 2 · Before on, After on: 3 | `"IPART"` | Integer | 1 | Optional |
+| (12) | [For Tapered Section] Part J Active Option | `"bDiffIJ"` | Boolean | `true` | Optional |
 | (13) | Area Scale Factor (J, Tapered) | `"J1"` | Number | 1 | Optional |
 | (14) | [For Tapered Section] Asy - part J | `"J2"` | Number | 1 | Optional |
 | (15) | [For Tapered Section] Asz - part J | `"J3"` | Number | 1 | Optional |
@@ -3808,7 +3808,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `ASSIGN
 | 1 | Strain Energy Proportional | `"bExistStrain"` | Boolean | - | **Required** |
 | 2 | [Strain Energy Proportional] Damping Ratio for Specified Elements and Boundaries · Insert the data as an object | `"STRAIN_GROUP_ITEMS"` | Array[Object] | - | **Required** |
 | (1) | Damping Ratio Type · Material: `"MATERIAL"` / Structure Group: `"STRUCTURE"` / Boundary: `"BOUNDARY"` | `"GROUP_TYPE"` | String | - | **Required** |
-| (2) | Damping Ratio Name(재료는 ID, 구조군/경계군은 이름) | `"GROUP_NAME"` | String | - | **Required** |
+| (2) | Damping Ratio Name · Material: ID · Structure Group: Name · Boundary: Name | `"GROUP_NAME"` | String | - | **Required** |
 | (3) | Damping Ratio | `"DAMPING_RATIO"` | Number | - | **Required** |
 | 3 | Calculate Only When Used | `"OPT_CALC_WHEN_USED"` | Boolean | - | **Required** |
 | 4 | Priority between Material Data and Structure Group · Material Data: 0 · Structure Group: 1 | `"STRAIN_GROUP_PRIORITY"` | Integer | - | **Required** |
@@ -3831,7 +3831,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `ASSIGN
 | 16 | Period Mode 2 Value | `"PERIOD_MODE_2_DEFAULT"` | Number | - | **Required** |
 | 17 | Damping Ratio Mode 1 value | `"DAMPING_MODE_1_DEFAULT"` | Number | - | **Required** |
 | 18 | Damping Ratio Mode 2 | `"DAMPING_MODE_2_DEFAULT"` | Number | - | **Required** |
-| 19 | 그룹별 Rayleigh 감쇠 오버라이드 | `"GROUP_DAMPING_ITEMS"` | Array[Object] | - | **Required** |
+| 19 | [Element Mass & Stiffness Proportional] Damping Coefficients for Specified Material Data/Group · Insert the data as an object | `"GROUP_DAMPING_ITEMS"` | Array[Object] | - | **Required** |
 | 20 | [Element Mass & Stiffness Proportional] Priority between Material Data and Structure Group · Material Data: 0 · Structure Group: 1 | `"ELEM_GROUP_PRIORITY"` | Integer | - | **Required** |
 | 21 | [Element Mass & Stiffness Proportional] Priority between Structure Groups · Smallest Damping Ratio: 0 · Largest Damping Ratio: 1 | `"ELEM_VALUE_PRIORITY"` | Integer | - | **Required** |
 
@@ -3948,7 +3948,7 @@ midas_api("POST", "/db/GRDP", grdp_data)
 | (7) | Izz · Area Moment of Inertia about the element local z-axis | `"IZZ_SF"` | Number | 1.0 | Optional |
 | (8) | Weight · Cross-sectional area used for calculating self-weight | `"WGT_SF"` | Number | 1.0 | Optional |
 | (9) | Boundary Group | `"GROUP_NAME"` | String | Blank | Optional |
-| (10) | Part(합성단면 전용) · Before: `"Before"` / After: `"After"` / All: `"All"` | `"iPart"` | String | `"Before"` | Optional |
+| (10) | Part · For sections defined as Composite Type, Scale Factors can be defined for "Before" (before composite action), "After" (after composite action) and "All". | `"iPart"` | String | `"Before"` | Optional |
 
 ### Request Body
 

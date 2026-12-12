@@ -369,7 +369,7 @@ create_load_sequence()
 | 3 | Use Static Load Generation | `"bSTLD"` | Boolean | - | - |
 | 4 | Use Time History Load Generation | `"bTHIS"` | Boolean | - | - |
 | 5 | Time History Load Case Name | `"NAME_THIS"` | String | - | - |
-| 6 | Vertical Coordinate (`"GLOBAL_X"`(⚠️ 미확인) / `"GLOBAL_Y"` / `"GLOBAL_Z"`) | `"VERT_COORD"` | String | - | - |
+| 6 | Vertical Coordinate · Global Y: "GLOBAL_Y" · Global Z: "GLOBAL_Z" | `"VERT_COORD"` | String | - | - |
 | 7 | Water Weight Density | `"DENSITY"` | Number | - | - |
 | 8 | Water Depth | `"DEPTH"` | Number | - | - |
 | 9 | Use Self Weight | `"bSELFW"` | Boolean | - | - |
@@ -377,8 +377,7 @@ create_load_sequence()
 
 > ⚠️ **2026-08-25 확인:** 원문 Specifications 표는 `VERT_COORD`의 옵션으로 `"GLOBAL_Y"`/`"GLOBAL_Z"`
 > 2개만 불릿으로 제시하며(JSON Schema·예제에도 enum 목록 없음), `"GLOBAL_X"`는 원문 어디에도
-> 근거가 없다. 실제로 존재할 가능성이 높은 값(X/Y/Z 3축 구조 관례상)이라 삭제하지 않고 미확인
-> 표시만 남긴다(아티클 id `35988728179097`).
+> 근거가 없다. 2026-12-12부터 표의 설명은 원문대로 두 값만 적는다(아티클 id `35988728179097`).
 
 ### Parameters — COEF 객체 (항력·관성력 계수)
 

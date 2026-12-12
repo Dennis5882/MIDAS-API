@@ -726,7 +726,7 @@ print("POST:", resp.status_code, resp.json())
 |-----|------|-----|-----------|--------|------|
 | 1 | Load Case Name | `"LCNAME"` | String | — | **Required** |
 | 2 | Load Group Name | `"GROUP_NAME"` | String | — | Optional |
-| 3 | 하중 타입 · 집중하중: `"CONLOAD"` / 집중모멘트: `"CONMOMENT"` / 등분포하중: `"UNILOAD"` / 등분포모멘트: `"UNIMOMENT"` / 사다리꼴하중: `"TRALOAD"` / 사다리꼴모멘트: `"TRAMOMENT"` / 등분포압력: `"UNIPRESSURE"` / 사다리꼴압력: `"TRAPRESSURE"` / 곡선하중: `"CURVED"` | `"TYPE"` | String | — | **Required** |
+| 3 | Load Type · Concentrated Forces: "CONLOAD" · Concentrated Moments / Torsions: "CONMOMENT" · Uniform Loads: "UNILOAD" · Uniform Moments / Torsions: "UNIMOMENT" · Trapezoidal Loads: "TRALOAD" · Trapezoidal Moments / Torsions: "TRAMOMENT" · Uniform Pressure: "UNIPRESSURE" · Trapezoidal Pressure: "TRAPRESSURE" · Curved Loads: "CURVED" | `"TYPE"` | String | — | **Required** |
 | 4 | Method, Elements and Nodes Information to load | `"TARGET"` | Object | — | **Required** |
 | 4-1 | └ 적용 방법 · 하중선 위: `0` / 선택 요소: `1` | `TARGET.METHOD` | Integer | — | **Required** |
 | 4-2 | └ 적용 대상 요소 목록 | `TARGET.ELEM` | Array [Integer] | — | **Required** |
@@ -743,7 +743,7 @@ print("POST:", resp.status_code, resp.json())
 | 6-2 | └ I단 값 | `ADD_H.I_END` | Real | — | — |
 | 6-3 | └ J단 값(`USE_J_END=true`일 때) | `ADD_H.J_END` | Real | — | — |
 | 6-4 | └ J단 활성화 | `ADD_H.USE_J_END` | Boolean | — | — |
-| 7 | 하중 값 | `"LOAD"` | Object | — | **Required** |
+| 7 | Load | `"LOAD"` | Object | — | **Required** |
 | 7-1 | └ 방향 · 국부x/y/z(`"LX"`/`"LY"`/`"LZ"`), 전체X/Y/Z(`"GX"`/`"GY"`/`"GZ"`); `UNIPRESSURE`/`TRAPRESSURE`는 `ADD_H` 설정에 따라 `LY`/`LZ`만 가능 | `LOAD.DIR` | String | — | **Required** |
 | 7-2 | └ 투영 여부 (METHOD=0→기본 false, METHOD=1→기본 true) | `LOAD.USE_PROJECTION` | Boolean | Systems | Optional |
 | 7-3 | └ 거리 타입(모든 타입 공통, `CURVED` 포함) · 상대: `0` / 절대: `1` | `LOAD.TYPE` | Integer | — | **Required** |
@@ -979,7 +979,7 @@ print("POST (복사):", resp.status_code, resp.json())
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 1 | 메셔 설정 | `"MESHER"` | Object | — | **Required** |
+| 1 | Mesher | `"MESHER"` | Object | — | **Required** |
 | 1-1 | └ 자동 메시 방법 · 노드: `"Nodes"` / 선요소: `"LineElements"` / 평면요소: `"PlanarElements"` | `MESHER.METHOD` | String | "Line Elements" | Optional |
 | 1-2 | └ 메시 대상 요소/노드 목록 | `MESHER.TARGETS` | Array [Integer] | — | **Required** |
 | 1-3 | └ 메시 형태 · 사각형: `"Quadrilateral"` / 사각+삼각: `"Quadandtriangle"` / 삼각형: `"Triangle"` | `MESHER.TYPE` | String | `"Quadrilateral"` | Optional |
@@ -993,7 +993,7 @@ print("POST (복사):", resp.status_code, resp.json())
 | 2 | Mesh Size | `"MESH_SIZE"` | Object | — | **Required** |
 | 2-1 | └ 길이 기준 (`DIV`와 동시 사용 불가) | `MESH_SIZE.LENGTH` | Number | — | **Required** |
 | 2-2 | └ 분할수 기준 (`LENGTH`와 동시 사용 불가) | `MESH_SIZE.DIV` | Number | — | **Required** |
-| 3 | 요소 속성 | `"PROPERTY"` | Object | — | **Required** |
+| 3 | Property | `"PROPERTY"` | Object | — | **Required** |
 | 3-1 | └ 요소 타입 · `"Plate"`/`"PlaneStress"`/`"PlaneStrain"`/`"Axisymmetric"` | `PROPERTY.ELEMENT_TYPE` | String | `"Plate"` | Optional |
 | 3-2 | └ 요소 세부 타입 | `PROPERTY.ELEMENT_SUB_TYPE` | Object | — | Optional |
 | 3-2-a | 　└ 판 두께 타입(`ELEMENT_TYPE="Plate"`일 때) · `"Thick"`/`"Thin"` | `ELEMENT_SUB_TYPE.TYPE` | String | `"Thick"` | Optional |
@@ -1168,7 +1168,7 @@ print("POST:", resp.status_code, resp.json())
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 1 | 변환 방식 · 점스프링: `"POINT_SPRING"` / 탄성링크: `"ELASTIC_LINK"` | `"CONVERT_TO"` | String | — | **Required** |
+| 1 | Convert Method · Point Spring: "POINT_SPRING" · Elastic Link: "ELASTIC_LINK" | `"CONVERT_TO"` | String | — | **Required** |
 | 2 | Boundary Group Name | `"GROUP_NAME"` | String | `""` | Optional |
 | 3 | Node / Element No.Input | `"NODE_ELEMS"` | Object | — | **Required** |
 | 3-1 | └ 번호 배열 | `NODE_ELEMS.KEYS` | Array [Integer] | — | **Required** |
@@ -1176,7 +1176,7 @@ print("POST:", resp.status_code, resp.json())
 | 4-1 | └ 타입 · 프레임: `"FRAME"` / 평면: `"PLANAR"` / 솔리드(면): `"SOLID_FACE"` / 솔리드(절점): `"SOLID_NODE"` | `ELEMENT.TYPE` | String | — | **Required** |
 | 4-2 | └ 폭 (`FRAME` 전용) | `ELEMENT.WIDTH` | Number | — | **Required**(FRAME일 때) |
 | 4-3 | └ 면 번호 1~6 (`SOLID_FACE` 전용) | `ELEMENT.FACE` | Integer | — | **Required**(SOLID_FACE일 때) |
-| 5 | 경계 정보 | `"BOUNDARY"` | Object | — | **Required** |
+| 5 | Boundary Information | `"BOUNDARY"` | Object | — | **Required** |
 | 5-1 | └ 경계 타입 · 선형: `"LINEAR"` / 압축전담: `"COMP"` / 인장전담: `"TENS"` / 다선형: `"MULTI"` | `BOUNDARY.TYPE` | String | — | **Required** |
 | 5-2 | └ 강성 [Kx,Ky,Kz] (`CONVERT_TO="POINT_SPRING"`의 LINEAR/MULTI) | `BOUNDARY.STIFF` | Array [Number, 3] | — | **Required**(해당 타입) |
 | 5-3 | └ 감쇠 고려 여부 (`CONVERT_TO="POINT_SPRING"`의 LINEAR/MULTI) | `BOUNDARY.bDAMP` | Boolean | — | **Required**(해당 타입) |
@@ -1552,10 +1552,11 @@ for name, info in stories.items():
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 1 | 국가 기준코드 설정 · `"NTC2012"` / `"NTC2008"` / `"KBC2009"` / `"NSR-10"` / `"NTC2018"` / `"NTC2020"` / `"IS1893(2016)"` / `"IS16700(2023)"` | `"COUNTRY_CODE"` | String | — | **Required** |
+| 1 | Set Country Code · "NTC2012" · "NTC2008" · "KBC2009" · "NTC2012" · "NSR-10" · "NTC2018" · "NTCS2020" · "IS1893(2016)" · "IS16700(2023)" | `"COUNTRY_CODE"` | String | — | **Required** |
 
-> ⚠️ 2026-08-26 확인 (article id `49514705474457`): 이전 버전 문서는 `"NTCS2020"`으로 표기했으나
-> 공식 Specifications 표에는 `"NTC2020"`(S 없음)으로 되어 있어 정정함. 예제에는 이 값이
+> ⚠️ 2026-12-12 재확인 (article id `49514705474457`): 영문 Specifications 표는 `"NTCS2020"`으로 적고
+> `"NTC2012"`를 두 번 나열한다. 한글 표는 `"NTC2020"`(S 없음)으로 적고 `"NTC2018"`이 맨 앞에 온다.
+> 위 표의 설명은 영문 원문 그대로다. 예제에는 이 값이
 > 등장하지 않아 표로만 확인했으며, `STORY_IRR_PARAM`(11절)의 `COUNTRY_CODE` 목록에는 별도로
 > `"NTCS2020"`/`"NTCS2023"`이 존재하므로 두 엔드포인트가 서로 다른 리터럴을 쓰는 것일 수 있다 —
 > 오타인지 실제로 다른 코드인지는 공식 확인 필요.
@@ -1733,8 +1734,8 @@ print("GET:", resp.json())
 |-----|------|-----|-----------|--------|------|
 | 1 | Force Unit of Response Unit Setting · "N", "KN", "KGF", "TONF", "LBF", "KIPS" | `"FORCE_UNIT"` | String | System | Optional |
 | 2 | Length Unit of Response Unit Setting · "M", "CM", "MM", "FT", "IN" | `"LENGTH_UNIT"` | String | System | Optional |
-| 3 | 응답 숫자 형식 · `"Fixed"`/`"Scientific"` | `"FORMAT"` | String | System | Optional |
-| 4 | 응답 숫자 소수 자릿수(0~15) | `"PLACE"` | String | System | Optional |
+| 3 | Response Number Format · "Fixed", "Scientific" | `"FORMAT"` | String | System | Optional |
+| 4 | Digit Place of Response Number Format · 0 to 15 | `"PLACE"` | String | System | Optional |
 
 ### Python Example
 

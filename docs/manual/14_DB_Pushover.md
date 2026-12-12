@@ -1397,7 +1397,7 @@ print("DELETE:", resp.status_code)
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
 | 1 | ID | `"ID"` | Integer | — | **Required** |
-| 2 | 요소 타입 · Beam/Column: `"BEAM"` / Wall(⚠️ Gen NX 전용): `"WALL"` / Truss: `"TRUSS"` / General Link: `"G-LINK"` | `"TYPE"` | String | — | **Required** |
+| 2 | Element Type | `"TYPE"` | String | — | **Required** |
 | 3 | Pushover Hinge Type | `"HINGE_TYPE"` | String | — | **Required** |
 | 4 | Fiber Key | `"FIBER_KEY"` | Integer | — | **Required** |
 

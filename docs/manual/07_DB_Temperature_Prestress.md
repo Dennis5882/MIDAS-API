@@ -668,16 +668,16 @@ midas_api("DELETE", "/db/NTMP", {"Assign": {"190": {}}})
 | 12 | Relaxation Coefficient – Factor ¹⁾ | `"RV"` | Integer | - | Required |
 | 13 | Ultimate Strength | `"US"` | Number | 0 | Optional |
 | 14 | Yield Strength | `"YS"` | Number | 0 | Optional |
-| 15 | Curvature Friction Factor (Post/External 전용) | `"FF"` | Number | 0 | Optional |
-| 16 | Wobble Friction Factor (Post 전용, Magura/IRC/KSCE/IRC112 코드) | `"WF"` | Number | 0 | Optional |
+| 15 | Curvature Friction Factor · Post-Tension/External: Use · Pre-Tension: Not use | `"FF"` | Number | 0 | Optional |
+| 16 | Wobble Friction Factor · Post-Tension: Use · Pre-Tension/External: Not use | `"WF"` | Number | 0 | Optional |
 | 16 | [CEB-FIP 1978, 1990, 2010, European] Wobble Type · Wobble Fraction Factor: 0 · Unintentional Angular Disp.: 1 | `"W_TYPE"` | Integer | 0 | Optional |
 | 17 | Wobble Fraction Factor (`W_TYPE`=0) | `"WF"` | Number | 0 | Optional |
 | 17 | [CEB-FIP 1978, 1990, 2010, European] Unintentional Angular Disp. · "W_TYPE": 1 · Post-Tension/External: Use · Pre-Tension: Not use | `"W_ANGLE"` | Number | 0 | Optional |
 | 18 | [CEB-FIP 1978, 1990, 2010, European] Relaxation Coefficient Class ¹⁾ · Only for CEB-FIP 2010 | `"TDMFK"` | Integer | 1 | Optional |
-| — | Relaxation Factor ξ (TB05/TB10092/Q-CR/AS/JTJ/JTG 코드) | `"FT"` | Number | - | Required |
+| — | [TB05, TB10092-17, Q/CR 9300-18; AS 5100.5-2017; JTJ023-85; JTG18/JTG04] Relaxation coefficient - Factor (ξ) | `"FT"` | Number | - | Required |
 | — | [TB05, TB10092-17, Q/CR 9300-18] Low Relaxation | `"LR"` | Boolean | `false` | Optional |
-| — | Overstress Reduction Factor 적용 (TB05/TB10092/Q-CR/JTG 코드) | `"bOSRF"` | Boolean | `false` | Optional |
-| — | Characteristic Strength fpk (TB05/TB10092/Q-CR/JTJ/JTG 코드) | `"FPK"` | Number | - | Required |
+| — | [TB05, TB10092-17, Q/CR 9300-18; JTG18/JTG04] Application of Overstress Reduction Factor | `"bOSRF"` | Boolean | `false` | Optional |
+| — | [TB05, TB10092-17, Q/CR 9300-18; JTJ023-85; JTG18/JTG04] Characteristic Value of Strength (fpk) | `"FPK"` | Number | - | Required |
 | — | [User Defined] Relaxation Function Name | `"TDMFNAME"` | String | - | **Required** |
 
 > ⚠️ 공식 Specifications 표는 `TYPE`의 Internal 값을 `"INTERAL"`로 적지만, 같은 글의 요청 예제는 모두 `"INTERNAL"`입니다. 예제를 따랐습니다.

@@ -1531,7 +1531,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
 | 1 | [Root Object] Object keyed by ID strings (e.g., "1"), where each entry represents an element. | `"Assign"` | Object | — | **Required** |
-| 2 | 지하 하중 타입 (`true`=지하 하중용, `false`=비지하 하중용) | `"bUNDERLOADTYPE"` | Boolean (oneOf) | `false` | Optional |
+| 2 | Assign Member · For Underground Loads : true · For None-underground Loads : false | `"bUNDERLOADTYPE"` | Boolean (oneOf) | `false` | Optional |
 
 ### Request / Response JSON
 
@@ -4422,13 +4422,13 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
-| 1 | Argument 래퍼 | `"Argument"` | Object | — | **Required** |
-| 2 | 수행 대상 타입 (`"ALL"`=전체 요소, `"ELEMS"`=요소별, `"SECTIONS"`=단면별) | `"PERFORM_TYPE"` | String (oneOf) | `"ALL"` | Optional |
-| 3 | 요소 입력 (ELEMS/SECTIONS 중 하나) | `"ELEMS"` | Object | — | Optional |
-| 3.1 | 개별 ID | `"KEYS"` | Array[Integer] | — | Optional |
-| 3.2 | ID 범위 (예 `"1to160"`) | `"TO"` | String | — | Optional |
-| 3.3 | 구조 그룹 이름 | `"STRUCTURE_GROUP_NAME"` | String | — | Optional |
-| 4 | 단면 번호 (ELEMS/SECTIONS 중 하나) | `"SECTIONS"` | Array[Integer] | — | Optional |
+| 1 | [Root Object] Execute design calculation | `"Argument"` | Object | — | **Required** |
+| 2 | [General] Perform Target · All Elements: "ALL" · By Element No.: "ELEMS" · By Section No.: "SECTIONS" | `"PERFORM_TYPE"` | String (oneOf) | `"ALL"` | Optional |
+| 3 | Element No. Use either ELEMS or SECTIONS, not both. | `"ELEMS"` | Object | — | Optional |
+| 3.1 | Specify Each ID | `"KEYS"` | Array[Integer] | — | Optional |
+| 3.2 | Specify ID Range | `"TO"` | String | — | Optional |
+| 3.3 | Structure Group Name | `"STRUCTURE_GROUP_NAME"` | String | — | Optional |
+| 4 | Section No. Use either ELEMS or SECTIONS, not both. | `"SECTIONS"` | Array[Integer] | — | Optional |
 
 > `Argument`는 `"ELEMS"` 또는 `"SECTIONS"` 중 **정확히 하나**만 포함해야 하며(oneOf), `ELEMS` 내부에서는 `KEYS`/`TO`/`STRUCTURE_GROUP_NAME` 중 하나만 사용합니다. `PERFORM_TYPE="ALL"`이면 대상 지정 없이 전체 수행됩니다.
 >
@@ -5718,13 +5718,13 @@ print(res.json())
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
-| 1 | Argument 래퍼 | `"Argument"` | Object | — | **Required** |
-| 2 | 이미지 저장 경로 및 파일명 | `"EXPORT_PATH"` | String | — | **Required** |
+| 1 | [Root Object] Root argument object | `"Argument"` | Object | — | **Required** |
+| 2 | [General] Image File Save Path & File Name e.g., C:\MIDAS\Images\result.jpg | `"EXPORT_PATH"` | String | — | **Required** |
 | 3 | [General] Smart Report Image Name | `"FIGURE_NAME"` | String | — | Optional |
 | 4 | [General] Hidden Option | `"SET_HIDDEN"` | Boolean | `false` | Optional |
 | 5 | [General] Active *) | `"ACTIVE"` | Object | — | Optional |
-| 6 | 이미지 폭 px (100~10000) | `"WIDTH"` | Integer | `1000` | Optional |
-| 7 | 이미지 높이 px (100~10000) | `"HEIGHT"` | Integer | `1000` | Optional |
+| 6 | [General] Image Width's Pixel Size Constraints: · Value Range: >= 100, <= 10000 | `"WIDTH"` | Integer | `1000` | Optional |
+| 7 | [General] Image Height's Pixel Size Constraints: · Value Range: >= 100, <= 10000 | `"HEIGHT"` | Integer | `1000` | Optional |
 | 8 | [General] Construction Stage Name | `"STAGE_NAME"` | String | — | Optional |
 | 9 | [General] Angle | `"ANGLE"` | Object | — | Optional |
 | 9.1 | [General] Horizontal | `"HORIZONTAL"` | Number | `0` | Optional |
@@ -5734,16 +5734,16 @@ print(res.json())
 | 12 | [General] Zoom Level Constraints: · Value Range: >= 25, <= 200 | `"ZOOM_LEVEL"` | Number | `100` | Optional |
 | 13 | [General] Background Color Top | `"BGCOLOR_TOP"` | Object | — | Optional |
 | 14 | [General] Result Graphic | `"RESULT_GRAPHIC"` | Object | — | **Required** |
-| 14.1 | 현재 모드 (`"INFLL_DESIGN_STEEL"`=Steel Design) | `"CURRENT_MODE"` | String (oneOf) | — | **Required** |
+| 14.1 | [General] Current Mode · Steel Design: "INFLL_DESIGN_STEEL" | `"CURRENT_MODE"` | String (oneOf) | — | **Required** |
 | 14.2 | [General] Load Cases/Combinations | `"LOAD_CASE_COMB"` | Object | — | **Required** |
-| 14.2.1 | 하중 타입 (`"CBS"`=Steel Design Load Combination) | `"TYPE"` | String (oneOf) | — | **Required** |
+| 14.2.1 | [General] Load Case Type · Steel Design Load Combination: "CBS" | `"TYPE"` | String (oneOf) | — | **Required** |
 | 14.2.2 | [General] Load Name | `"NAME"` | String | — | **Required** |
-| 14.3 | 표시 성분 (`COMP`: Axial/Shear-y/Shear-z/Bend-y/Bend-z/Combined) | `"COMPONENTS"` | Object | — | Optional |
-| 14.4 | 표시 타입 (CONTOUR / VALUES / LEGEND / CODE_CHECKING_RATIO) | `"TYPE_OF_DISPLAY"` | Object | — | Optional |
+| 14.3 | [General] Ratio by Components · Axial: "Axial" · Shear-y: "Shear-y" · Shear-z: "Shear-z" · Bend-y: "Bend-y" · Bend-z: "Bend-z" · Combined: "Combined" | `"COMPONENTS"` | Object | — | Optional |
+| 14.4 | [General] Type of Display *) | `"TYPE_OF_DISPLAY"` | Object | — | Optional |
 | 14.4.1 | [General] Contour | `"CONTOUR"` | Object | — | Optional |
 | 14.4.2 | [General] Values | `"VALUES"` | Object | — | Optional |
 | 14.4.3 | [General] Legend | `"LEGEND"` | Object | — | Optional |
-| 14.4.4 | Code Checking Ratio (COMP=Combined일 때; CHECK, DISPLAY_MEMBERS.BEAM·COLUMN·BRACE, COLUMN_SECTION_SIZE.SCALE_FACTOR, VALUE_OPTION) | `"CODE_CHECKING_RATIO"` | Object | — | Optional |
+| 14.4.4 | [When "COMP" is Combined] Code Checking Ratio | `"CODE_CHECKING_RATIO"` | Object | — | Optional |
 
 > `RESULT_GRAPHIC` 하위는 위 표 외에도 스키마에 상세 중첩 필드가 정의되어 있습니다(각 색상/값/범례 옵션의 기본값·범위는 위의 **JSON Schema** 블록 참조).
 

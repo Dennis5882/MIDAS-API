@@ -379,7 +379,7 @@ print(result)
 | 2 | Mass Type · Lumped Mass: 1 · Consistent Mass: 2 | `"MASS"` | Integer | - | Optional |
 | 3 | Consider Off-diagonal Masses | `"bMASSOFFSET"` | Boolean | `false` | Optional |
 | 4 | Convert Self-Weight to Mass | `"bSELFWEIGHT"` | Boolean | `false` | Optional |
-| 5 | Structure Mass Type (자중→질량 변환 시) · `1`=Convert to X,Y,Z / `2`=Convert to X,Y / `3`=Convert to Z | `"SMASS"` | Integer | `1` | Optional |
+| 5 | [When Convert Self-weight into Masses, "bSELFWEIGHT" is True] Structure Mass Type · Convert to X, Y, Z: 1 · Convert to X, Y: 2 · Convert to Z: 3 | `"SMASS"` | Integer | `1` | Optional |
 | 6 | Gravity Acceleration | `"GRAV"` | Number | System | Optional |
 | 7 | Initial Temperature | `"TEMP"` | Number | 0 | Optional |
 | 8 | Align Top of Beam Section | `"bALIGNBEAM"` | Boolean | `false` | Optional |
@@ -904,8 +904,8 @@ print(result)
 | 1 | Plane Name | `"NAME"` | String | - | **Required** |
 | 2 | Plane Type · `1`=3 Points / `2`=X-Y Plane / `3`=X-Z Plane / `4`=Y-Z Plane | `"TYPE"` | Integer | - | **Required** |
 | 3 | Tolerance | `"TOL"` | Number | `0` | Optional |
-| 4 | Point Data (TYPE=1 시) · 1st/2nd/3rd 점 좌표 `[X, Y, Z]` | `"POINT"[].ITEM"` | Array [Number] | - | Required (TYPE=1) |
-| 5 | Coordinate (TYPE=2,3,4 시) · Z/Y/X 위치 | `"COORD"` | Number | `0` | Optional |
+| 4 | [When Plane Type, "TYPE" is 1] Point Data | `"POINT"[].ITEM"` | Array [Number] | - | Required (TYPE=1) |
+| 5 | [When Plane Type, "TYPE" is 2 to 4] Coordinates | `"COORD"` | Number | `0` | Optional |
 
 > ⚠️ **2026-08-25 재확인 정정:** `TOL` 기본값 `-`→`0`, `COORD`는 원문 Specifications 표에
 > Required가 아닌 **Optional(기본값 0)**로 명시돼 있어 정정(아티클 id `35805287066649`).
@@ -1376,7 +1376,7 @@ print(result)
 | 3 | Inner Direction of Multiple Girders · (-) Local y: 0 · (+) Local y: 1 · Both: 2 · None: 3 | `"DIRECTION"` | Integer | - | **Required** |
 | 4 | Assign Elements · By Selection: 0 · Number: 1 | `"SECTTYPE"` | Integer | - | **Required** |
 | 5 | [When Exact Span Option, "bEXACTSPAN" is True] Span by Element Length | `"SPAN_LIST"` | Array [Number] | - | **Required** |
-| 6 | Span Base Items (bEXACTSPAN=true 시) · Element Key | `"SPAN_BASE_ITEMS"[].ELEM_KEY"` | Integer | - | Required (bEXACTSPAN=true) |
+| 6 | [When Exact Span Option, "bEXACTSPAN" is True] Element Number | `"SPAN_BASE_ITEMS"[].ELEM_KEY"` | Integer | - | Required (bEXACTSPAN=true) |
 | 7 | Span Base Items · Support type · `0`=None / `1`=Start / `2`=End | `"SPAN_BASE_ITEMS"[].SUPPORT"` | Integer | - | Required (bEXACTSPAN=true) |
 
 ### Python 예제

@@ -469,8 +469,8 @@ set_buckling_control()
 | 3 | Number of Generations for Each GL-link Force | `"iGNUM"` | Integer | - | Required |
 | 4 | [Ritz Vectors] Load Cases · Insert the data as an object | `"vRITZ"` | Array [Object] | - | **Required** |
 | (1) | [Ritz Vectors] Load Case Type · Ground Acc.: "GROUND" · General: "CASE" | `"KIND"` | String | - | **Required** |
-| (2) | Load Case Name (`KIND="CASE"`일 때) | `"CASE"` | String | - | Required |
-| (3) | Ground Acc. 방향 (`KIND="GROUND"`일 때, `"ACCX"`/`"ACCY"`/`"ACCZ"`) | `"GROUND"` | String | - | Required |
+| (2) | [Ritz Vectors] Load Case Name · General: Defined Load Case Name | `"CASE"` | String | - | Required |
+| (3) | [Ritz Vectors] Load Case Name · Ground Acc. X: "ACCX" · Ground Acc. Y: "ACCY" · Ground Acc. Z: "ACCZ" | `"GROUND"` | String | - | Required |
 | (4) | Number of Generations | `"iNOG"` | Integer | Blank | Optional |
 
 > ⚠️ **2026-08-25 확인:** 원문 Specifications 표는 (2)번 항목의 Key를 `"CASE"` 하나로만
@@ -1134,13 +1134,13 @@ set_moving_load_control()
 |-----|-------------|-----|------------|---------|----------|
 | 21 | Impact Factor · Active/Inactive | `"bIF"` | Boolean | false | Optional |
 | 22 | Code Type (`0`=JTG D60-2015/JTG04 / `1`=Other Codes / `2`=TB 10002-2017 / `3`=Q/CR 9300-2018) | `"iCODETYPE"` | Integer | - | Required |
-| 23 | Natural Frequency Method (`iCODETYPE`=0일 때 필수. `0`=User Input / `1`=Simple Beam / `2`=Continuous Beam / `3`=Arch Bridge / `4`=Cable Stayed Bridge / `5`=Suspension Bridge) | `"iNFM"` | Integer | - | Required (조건부) |
+| 23 | [When the Code Type is JTG D60-2015/JTG04] Natural Frequency Method · User Input: 0 · Simple Beam: 1 · Continuous Beam: 2 · Arch Bridge: 3 · Cable Stayed Bridge: 4 · Suspension Bridge: 5 | `"iNFM"` | Integer | - | **Required** |
 | 24 | Span Length (`0`=Span Length by Lane Input / `1`=Loaded Length by Influence Line) | `"iSLCM"` | Integer | - | Required |
 | 25 | Vehicle Load Class · Active/Inactive | `"bBC"` | Boolean | false | Optional |
 | 26 | Vehicle Load Class Type (`0`=Class I / `1`=Class II) | `"iBC"` | Integer | 0 | Required |
 | 27 | [When the Code Type is JTG D60-2015/JTG04] Natural Frequency Data | `"FREQ"` | Object | - | **Required** |
 | 28 | [When the Code Type is Other Code] Bridge Data | `"BRIDGE1"` | Object | - | **Required** |
-| 29 | Bridge Data — TB 10002-2017 / Q·CR 9300-2018 (`iCODETYPE`=2 또는 3일 때 필수) | `"BRIDGE2"` | Object | - | Required (조건부) |
+| 29 | [When the Code Type is TB 10002-2017 or Q/CR 8200-2018] Bridge Data | `"BRIDGE2"` | Object | - | **Required** |
 
 > ⚠️ **2026-08-25 확인:** `iCODETYPE`/`iNFM`/`iSLCM`/`iBC` 4개 필드 모두 원문 Specifications
 > 표에 enum 값 목록이 있는데도 이전 문서엔 누락돼 있었고, Required 여부도 실제로는 (조건부)
@@ -1898,18 +1898,19 @@ Hyper-S(MEC) 솔버용 비선형 해석 제어입니다. `LC_SCOPE`로 적용 �
 
 | No. | Description | Key | Value Type | Default | Required |
 |-----|-------------|-----|------------|---------|----------|
-| 1 | Load Case Scope (전체: `"ALL"` / 선택: `"SELECT"`, 기본 `"ALL"`) | `"LC_SCOPE"` | String (enum) | "ALL" | Optional |
-| 6 | Load Case Name (`LC_SCOPE="SELECT"`로 신규 생성 시 필수. 기존 항목 수정 시 미지정하면 기존 값 유지) | `"LOAD_CASE"` | String | - | Required (조건부) |
+| 1 | Nonlinear Analysis Type · Global: ALL · Load Case: SELECT | `"LC_SCOPE"` | String (enum) | "ALL" | Optional |
+| 6 | [When LC_SCOPE = "SELECT"] Load Case Name | `"LOAD_CASE"` | String | - | **Required** |
 | 2 | [When LC_SCOPE = "SELECT"] Geometry Nonlinear · Geometry: GEOM · Material: MATL · Geometry + Material: GEOM_MATL | `"NONLINEAR_TYPE"` | String (enum) | - | **Required** |
 | 3 | [When LC_SCOPE = "SELECT"] Iteration Method · Force Control: FORCE · Arc-Length: ARC · Displacement Control: DISP | `"ITER_METHOD"` | String (enum) | - | **Required** |
-| 4 | Load Steps 설정 | `"LOAD_STEPS"` | Object | - | Required |
+| 4 | Load step configuration | `"LOAD_STEPS"` | Object | - | Required |
 | 5 | Convergence criteria | `"CONV_CRITERIA"` | Object | - | **Required** |
-| 7 | 고급 설정 (미지정 시 서버 기본값 적용) | `"ADVANCED"` | Object | - | Optional |
+| 7 | Advanced Nonlinear Setting | `"ADVANCED"` | Object | - | Optional |
 
 > ⚠️ **2026-08-25 확인:** `LOAD_CASE`(6번)가 이전 문서엔 전혀 없었다 — `LC_SCOPE="SELECT"`로
 > 신규 항목을 만들 때 필수인 필드다. `ADVANCED`(7번) 객체도 통째로 누락돼 있었다(아티클 id
 > `56506850582425`). 원문 JSON Schema에 이례적으로 상세한 구현 주석이 함께 실려 있어 이를
-> 근거로 반영했다.
+> 근거로 반영했다. Schema 주석에 따르면 `LOAD_CASE`는 기존 항목을 수정할 때 지정하지 않으면 기존 값을
+> 유지한다.
 
 ### Parameters — LOAD_STEPS 객체 (`ITER_METHOD`별 사용 필드가 다름)
 
@@ -2120,7 +2121,7 @@ update_nonlinear_control_m1_arc()
 | No. | Description | Key | Value Type | Default | Required |
 |-----|-------------|-----|------------|---------|----------|
 | 7 | [- Cable-Pretension Force Control] Cable-Pretensions Force Type · Internal Force: "INTERNAL" · External Force: "EXTERNAL" | `"CPFC"` | String | "INTERNAL" | Optional |
-| - | External Force Type (대체 여부) | `"bEXT_REPL"` | Boolean | false | Optional |
+| - | [- Cable-Pretension Force Control] External Force Type · Add: false · Replace: true | `"bEXT_REPL"` | Boolean | false | Optional |
 | 8 | Convert Final Stage Member Forces to Initial Forces for Post C.S | `"bCONV"` | Boolean | false | Optional |
 | 9 | Truss (when `bCONV` true) | `"bTRUSS"` | Boolean | false | Optional |
 | 10 | Beam (when `bCONV` true) | `"bBEAM"` | Boolean | false | Optional |
@@ -2131,17 +2132,19 @@ update_nonlinear_control_m1_arc()
 
 | No. | Description | Key | Value Type | Default | Required |
 |-----|-------------|-----|------------|---------|----------|
-| - | Initial Tangent Displacement 사용 | `"bITD"` | Boolean | false | Optional |
+| - | [- Initial Displacement for C.S.] Initial Tangent Displacement for Erected Structures | `"bITD"` | Boolean | false | Optional |
 | - | Initial Tangent Displacement Type (All: `"ALL"` / Structure Group: `"GROUP"`) | `"ITD"` | String | "ALL" | Optional |
-| - | Structure Group Name (`ITD`="GROUP"일 때) | `"GROUP"` | String | - | Required (조건부) |
-| - | Lack-of-Fit Force Control 사용 | `"bLFFC"` | Boolean | false | Optional |
-| - | Lack-of-Fit Group Name (`bLFFC`=true일 때) | `"LFFGR"` | String | - | Required (조건부) |
+| - | [- Initial Displacement for C.S.] Structure Group Name for Initial Tangent Displacement · When the "ITD" is "GROUP" | `"GROUP"` | String | - | **Required** |
+| - | [- Initial Displacement for C.S.] Lack-of-Fit Force Control | `"bLFFC"` | Boolean | false | Optional |
+| - | [- Initial Displacement for C.S.] Structure Group Name · When the "bLFFC" is True | `"LFFGR"` | String | - | **Required** |
 | - | Apply Camber Displacement to C.S. | `"bCAMBER"` | Boolean | false | Optional |
 | - | Calculate Concurrent Forces of Frame | `"bCALC_CFF"` | Boolean | false | Optional |
 | - | Calculate Output of Each Part of Composite Section | `"bCALC_CSP"` | Boolean | false | Optional |
 | - | Self-constrained Forces & Stresses | `"bSELFCONS"` | Boolean | false | Optional |
 | - | Save Output of Construction Stage | `"bSAVE_OCS"` | Boolean | false | Optional |
-| - | Stress Decrease 사용 / 옵션 / 상수 | `"bSD"` / `"iSDOPT"` / `"SDCONST"` | Boolean / Integer / Number | - | Optional |
+| - | [- Stress Decrease at Transfer Length Zone by Post-Tension] Stress Decrease at Transfer Length Zone by Post-Tension | `"bSD"` | Boolean | false | Optional |
+| - | [- Stress Decrease at Transfer Length Zone by Post-Tension] Stress Decrease Method · Linear Interpolation: 0 · Constant Stress: 1 | `"iSDOPT"` | Integer | 0 | Optional |
+| - | [- Stress Decrease at Transfer Length Zone by Post-Tension] Ratio Value for Constant Type · When the "iSDOPT" is 1 | `"SDCONST"` | Number | 0 | Optional |
 | - | Beam Section Property Option (Constant: 0 / Change with Tendon: 1) | `"iBSC"` | Integer | 0 | Optional |
 
 > ⚠️ **2026-08-25 확인:** `iBSC`는 이전 문서에 "Bi-Section Control"(이분법 반복제어)로 잘못
@@ -2167,9 +2170,12 @@ update_nonlinear_control_m1_arc()
 | - | Convergence Failure | `"CF"` | Boolean | - | - |
 | - | Max Bi-Section Level for a Load Step | `"BSSTEP"` | Integer | - | - |
 | - | Max Allowable Diverged Steps | `"ADSTEP"` | Integer | - | - |
-| - | Energy Norm 사용 / 값 | `"bENEG"` / `"EV"` | Boolean / Number | - | Optional |
-| - | Displacement Norm 사용 / 값 | `"bDISP"` / `"DV"` | Boolean / Number | - | Optional |
-| - | Force Norm 사용 / 값 | `"bFORC"` / `"FV"` | Boolean / Number | - | Optional |
+| - | Considering Energy Norm | `"bENEG"` | Boolean | false | Optional |
+| - | Energy Norm | `"EV"` | Number | - | **Required** |
+| - | Considering Displacement Norm | `"bDISP"` | Boolean | false | Optional |
+| - | Displacement Norm | `"DV"` | Number | - | **Required** |
+| - | Considering Force Norm | `"bFORC"` | Boolean | false | Optional |
+| - | Force Norm | `"FV"` | Number | - | **Required** |
 | - | Include Equilibrium Element Nodal Forces | `"bIEMF"` | Boolean | false | Optional |
 
 ### Parameters — Time Dependent Effect (누가 단계, `iNLA_TYPE` = 1)
@@ -2182,14 +2188,15 @@ update_nonlinear_control_m1_arc()
 | - | Number of Iterations | `"iITER_CR"` | Integer | - | **Required** |
 | - | Creep Tolerance | `"TOL_CR"` | Number | 0 | Optional |
 | - | Only User’s Creep Coefficient | `"bOUCC"` | Boolean | false | Optional |
-| - | Internal Time Step for Creep 사용 | `"bITS"` | Boolean | false | Optional |
-| - | Internal Time Step for Creep 값 | `"iITS"` | Integer | - | Required |
+| - | Internal Time Step for Creep | `"bITS"` | Boolean | false | Optional |
+| - | Time Step | `"iITS"` | Integer | - | Required |
 | - | Auto Time Step Generation for Large Time Gap | `"bATS"` | Boolean | false | Optional |
 | - | Time Gap Steps (T>10 / >100 / >1000 / >5000 / >10000) | `"iT10"` / `"iT100"` / `"iT1K"` / `"iT5K"` / `"iT10K"` | Integer | - | Optional |
 | - | Tendon Tension Loss Effect (Creep & Shrinkage) | `"bTTLE_CS"` | Boolean | false | Optional |
 | - | Consider Re-Bar Confinement Effect | `"bRCE"` | Boolean | false | Optional |
 | - | Variation of Comp. Strength | `"bVAR"` | Boolean | false | Optional |
-| - | Tendon Tension Loss Effect (Elastic Shortening) 사용 / 타입 | `"bTTLE_ES"` / `"iTTLE_ES"` | Boolean / Integer | - | Optional |
+| - | Tendon Tension Load Effect (Elastic Shortening) | `"bTTLE_ES"` | Boolean | false | Optional |
+| - | Loss Option · Change with Variation of Tendon Force: 0 · Constant: 1 | `"iTTLE_ES"` | Integer | 0 | Optional |
 | - | Apply Time Dependent Effect Elastic Modulus to Post C.S. | `"bAPPLY_ELA"` | Boolean | false | Optional |
 
 > ⚠️ **2026-08-25 확인:** `TOL_CR` 기본값 `-`→`0`, `iITS`는 원문 표에서 `bITS`와 분리된 별도
@@ -2355,9 +2362,9 @@ Hyper-S(MEC) 솔버용 시공단계 해석 제어입니다. 기능별로 중첩 
 | 9 | Initial Displacement for C.S. | `"INITIAL_DISP"` | Object | - | Optional |
 | 10 | Consider Stress Decrease at Transfer Length Zone by Post-tension | `"STRESS_DECREASE"` | Object | - | Optional |
 | 11 | Beam Section Property Option (Constant: 0 / Change with Tendon: 1) | `"iBSC"` | integer (enum) | 1 | Optional |
-| 12 | Frame Output 설정 | `"FRAME_OUTPUT"` | Object | - | Optional |
+| 12 | Frame Output | `"FRAME_OUTPUT"` | Object | - | Optional |
 | 13 | Save Output of Current Stage (Beam/Truss) | `"bSAVE_OCS"` | Boolean | false | Optional |
-| 14 | Nonlinear Analysis Control (`iINC_NLA` ≠ 0일 때) | `"NONL_CONTROL"` | Object | - | Optional |
+| 14 | NONL_CONTROL | `"NONL_CONTROL"` | Object | - | Optional |
 
 > ⚠️ **2026-08-25 확인:** `iBSC`/`FRAME_OUTPUT`/`bSAVE_OCS`/`NONL_CONTROL` 4개 필드가 통째로
 > 누락돼 있었다. 특히 `iBSC`는 레거시 `STCT`(17번 절)와 이름은 같지만 **기본값이 다르다**

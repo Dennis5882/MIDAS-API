@@ -2859,16 +2859,16 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 |-----|------|-----|------|--------|------|
 | 1 | [Root Object] Keyed object (dictionary). Each property name is a material ID string (e.g., "1"). | `"Assign"` | Object | — | **Required** |
 | 2 | [General] Concrete material selection. | `"CONCRETE"` | Object | — | **Required** |
-| 2.1 | 코드 (None=사용자정의, Standard=표준) | `"CODE"` | String (oneOf) | — | **Required** |
+| 2.1 | [General] Code · None: "None" · Standard: "Standard" | `"CODE"` | String (oneOf) | — | **Required** |
 | 2.2 | [General] Light Weight Concrete Factor (Lambda) | `"LIGHTWEIGHT"` | Boolean | `false` | Optional |
 | 2.3 | [General] Lambda | `"LAMBDA"` | Number | `1` | Optional |
-| 2.4 | 표준코드 (KS19(RC)) — CODE=Standard | `"STANDARD_CODE"` | String (oneOf) | — | **Required** |
+| 2.4 | [When "CODE" is Standard] Standard Code · KS19(RC): "KS19(RC)" | `"STANDARD_CODE"` | String (oneOf) | — | **Required** |
 | 2.5 | [When "CODE" is Standard] Grade · C15: "C15" · C18: "C18" · C21: "C21" · C24: "C24" · C27: "C27" · C30: "C30" · C35: "C35" · C40: "C40" · C45: "C45" · C49: "C49" · C50: "C50" · C55: "C55" · C60: "C60" · C65: "C65" · C70: "C70" · C75: "C75" · C80: "C80" · C85: "C85" · C90: "C90" · C95: "C95" | `"GRADE"` | String (oneOf) | — | **Required** |
 | 2.6 | [When "CODE" is None] Name | `"NAME"` | String | — | **Required** |
 | 2.7 | [When "CODE" is None] Specified Compressive Strength (fc\|fck) [User input when Code=None / Auto-filled when Code=Standard] | `"FC"` | Number | — | **Required** |
 | 3 | [General] Rebar material selection. | `"REBAR"` | Object | — | **Required** |
-| 3.1 | 코드 (None=사용자정의, Standard=표준) | `"CODE"` | String (oneOf) | — | **Required** |
-| 3.2 | 표준코드 (KS19(RC)) — CODE=Standard | `"STANDARD_CODE"` | String (oneOf) | — | **Required** |
+| 3.1 | [General] Code · None: "None" · Standard: "Standard" | `"CODE"` | String (oneOf) | — | **Required** |
+| 3.2 | [When "CODE" is Standard] Standard Code · KS19(RC): "KS19(RC)" | `"STANDARD_CODE"` | String (oneOf) | — | **Required** |
 | 3.3 | [When "CODE" is Standard] Grade of Main Rebar · SD300: "SD300" · SD400: "SD400" · SD500: "SD500" · SD600: "SD600" · SD700: "SD700" · SD400S: "SD400S" · SD500S: "SD500S" · SD600S: "SD600S" | `"MAIN_REBAR_GRADE"` | String (oneOf) | — | **Required** |
 | 3.4 | [When "CODE" is Standard] Grade of Sub-Rebar · SD300: "SD300" · SD400: "SD400" · SD500: "SD500" · SD600: "SD600" · SD700: "SD700" · SD400S: "SD400S" · SD500S: "SD500S" · SD600S: "SD600S" | `"SUB_REBAR_GRADE"` | String (oneOf) | — | **Required** |
 | 3.5 | [When "CODE" is None] Name of Main Rebar | `"MAIN_REBAR_NAME"` | String | — | **Required** |
@@ -5879,35 +5879,43 @@ print("GET:", requests.get(URI, headers=HEADERS).json())   # 최상위 키 "DCRM
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
-| a | 주철근 규격 배열 (최대 5종) · 항목은 19종 (D4 ~ D57) | `"MAIN_REBAR"` | Array[String] | `["D22"]` | Optional |
+| a | [General] Main Rebar,(up to 5 types) · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"MAIN_REBAR"` | Array[String] | `["D22"]` | Optional |
 | b | [General] Stirrups · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"STIRRUPS"` | String (enum) | `"D10"` | Optional |
 | c | [General] Stirrup leg count · 2: "2" · 3: "3" · 4: "4" · 5: "5" · 6: "6" · 7: "7" · 8: "8" · 9: "9" · 10: "10" · 11: "11" · 12: "12" · 13: "13" · 14: "14" · 15: "15" · 16: "16" · 17: "17" · 18: "18" · 19: "19" · 20: "20" | `"STIRRUP_ARRANGEMENT"` | Integer (enum) | `2` | Optional |
 | d | [General] Side Bar · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"SIDE_BAR"` | String (enum) | `"D13"` | Optional |
-| e | 상단/하단 피복 | `"DT"` / `"DB"` | Number | `0` | 선택 |
-| f | 복철근 설계 / k 계수 | `"DOUBLY_REBAR"` / `"DOUBLY_K"` | Boolean / Number | `true` / `1` | 선택 |
-| g | 간격 제한 고려 | `"SPACING_LIMIT"` | Boolean | `true` | Optional |
-| h | 이음 옵션 (`None` \| `50%` \| `100%`) | `"SPLICED_BARS"` | String (enum) | `"50%"` | Optional |
+| e | [General] Top cover distance | `"DT"` | number | 0 | Optional |
+| e | Bottom cover distance | `"DB"` | number | 0 | Optional |
+| f | [General] Use doubly reinforced design | `"DOUBLY_REBAR"` | boolean | true | Optional |
+| f | [When "DOUBLY_REBAR" is true] Doubly reinforced k factor | `"DOUBLY_K"` | number | 1 | Optional |
+| g | [General] Consider Spacing Limit for Main Rebar | `"SPACING_LIMIT"` | Boolean | `true` | Optional |
+| h | [When "SPACING_LIMIT" is true] Splice option · None: "None" · 50%: "50%" · 100%: "100%" | `"SPLICED_BARS"` | String (enum) | `"50%"` | Optional |
 
 **`COLUMN` / `BRACE` 객체 (공통)**
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
-| a | 주철근 규격 배열 (최대 5종) | `"MAIN_REBAR"` | Array[String] | `["D22"]` | Optional |
-| b | 띠철근/나선철근 규격 · 19종 | `"TIES_SPIRALS"` | String (enum) | `"D10"` | Optional |
-| c | 다리 수 Y / Z · 2 ~ 20 | `"ARRANGEMENT_Y"` / `"ARRANGEMENT_Z"` | Integer (enum) | `2` | 선택 |
-| d | 주철근 중심 피복 do | `"DO"` | Number | `0` | Optional |
-| e | 간격 제한 / 이음 | `"SPACING_LIMIT"` / `"SPLICED_BARS"` | Boolean / String | `true` / `"50%"` | 선택 |
+| a | [General] Main Rebar,(up to 5 types) · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"MAIN_REBAR"` | Array[String] | `["D22"]` | Optional |
+| b | [General] Ties/Spirals · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"TIES_SPIRALS"` | String (enum) | `"D10"` | Optional |
+| c | [General] Tie leg count (Y) · 2: "2" · 3: "3" · 4: "4" · 5: "5" · 6: "6" · 7: "7" · 8: "8" · 9: "9" · 10: "10" · 11: "11" · 12: "12" · 13: "13" · 14: "14" · 15: "15" · 16: "16" · 17: "17" · 18: "18" · 19: "19" · 20: "20" | `"ARRANGEMENT_Y"` | integer | 2 | Optional |
+| c | Tie leg count (Z) · 2: "2" · 3: "3" · 4: "4" · 5: "5" · 6: "6" · 7: "7" · 8: "8" · 9: "9" · 10: "10" · 11: "11" · 12: "12" · 13: "13" · 14: "14" · 15: "15" · 16: "16" · 17: "17" · 18: "18" · 19: "19" · 20: "20" | `"ARRANGEMENT_Z"` | integer | 2 | Optional |
+| d | [General] Cover distance from main rebar center | `"DO"` | Number | `0` | Optional |
+| e | [General] Consider Spacing Limit for Main Rebar | `"SPACING_LIMIT"` | boolean | true | Optional |
+| e | [When "SPACING_LIMIT" is true] Splice option · None: "None" · 50%: "50%" · 100%: "100%" | `"SPLICED_BARS"` | string | "50%" | Optional |
 
 **`WALL` 객체**
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
 | a | [General] Vertical Rebar · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"VERTICAL_REBAR"` | Array[String] | `["D13"]` | Optional |
-| b | 수평 / 단부 / 경계요소 수평 철근 규격 · 19종 | `"HORIZONTAL_REBAR"` / `"END_REBAR"` / `"BE_HORZ_REBAR"` | String (enum) | `"D10"` | 선택 |
-| c | 경계요소 수평 / 수직 간격 | `"BE_HORZ_SPACE"` / `"BE_VERT_SPACE"` | Number | `0.2` / `0.1` | 선택 |
-| d | 단부 첫 수직철근까지 거리 / 벽면 피복 | `"DE"` / `"DW"` | Number | `0` | 선택 |
+| b | [General] Horizontal Rebar · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"HORIZONTAL_REBAR"` | string | "D10" | Optional |
+| b | [General] End Rebar · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"END_REBAR"` | string | "D10" | Optional |
+| b | [General] Boundary Element Horz. Rebar · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"BE_HORZ_REBAR"` | string | "D10" | Optional |
+| c | [General] Boundary Element Horz. Rebar Space (0.2 m) | `"BE_HORZ_SPACE"` | number | 0.2 | Optional |
+| c | Boundary Element Vert. Rebar Space (0.1 m) | `"BE_VERT_SPACE"` | number | 0.1 | Optional |
+| d | [General] Edge to first vertical bar | `"DE"` | number | 0 | Optional |
+| d | Cover distance to wall face | `"DW"` | number | 0 | Optional |
 | e | [General] Material by Rebar Diameter | `"MATERIAL_BY_DIAMETER"` | Boolean | `false` | Optional |
-| f | 직경별 재질 입력 (사용 시) | `"MATERIAL_BY_DIAMETER_INPUT"` | Object | — | 조건부 |
+| f | [When "MATERIAL_BY_DIAMETER" is true] Material by Rebar Diameter | `"MATERIAL_BY_DIAMETER_INPUT"` | Object | — | Optional |
 | g | [General] Additional Wall Data | `"ADDITIONAL_WALL_DATA"` | Object | — | Optional |
 
 **`MATERIAL_BY_DIAMETER_INPUT` 객체** — `VERTICAL_END_REBAR`·`HORIZONTAL_REBAR` 두 배열이 동일한 항목 구조를 가집니다.
@@ -5915,24 +5923,25 @@ print("GET:", requests.get(URI, headers=HEADERS).json())   # 최상위 키 "DCRM
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
 | a | [When "MATERIAL_BY_DIAMETER" is true] Vertical/end rebar material mapping | `"VERTICAL_END_REBAR"` | Array[Object] | — | Optional |
-| b | 수평 철근 재질 매핑 배열 | `"HORIZONTAL_REBAR"` | Array[Object] | — | Optional |
-| a→ | 철근 직경 · 19종 (D4 ~ D57) | `"REBAR_DIAMETER"` | String (enum) | — | Optional |
-| a→ | 재질 등급 · `None`,`SD300`,`SD400`,`SD500`,`SD600`,`SD700`,`SD400S`,`SD500S`,`SD600S` | `"MATERIAL"` | String (enum) | — | Optional |
+| b | [When "MATERIAL_BY_DIAMETER" is true] Horizontal rebar material mapping | `"HORIZONTAL_REBAR"` | Array[Object] | — | Optional |
+| a→ | [When "MATERIAL_BY_DIAMETER" is true] Rebar diameter · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"REBAR_DIAMETER"` | String (enum) | — | Optional |
+| a→ | [When "MATERIAL_BY_DIAMETER" is true] Material grade · None: "None" · SD300: "SD300" · SD400: "SD400" · SD500: "SD500" · SD600: "SD600" · SD700: "SD700" · SD400S: "SD400S" · SD500S: "SD500S" · SD600S: "SD600S" | `"MATERIAL"` | String (enum) | — | Optional |
 
 **`ADDITIONAL_WALL_DATA` 객체**
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
 | a | [General] Design of Out-of-plane Bending | `"OUT_OF_PLANE_BENDING"` | Boolean | `false` | Optional |
-| b | 수직 철근 간격 설정 (`UNIT`: `mm`/`in`, `LIST_FOR_DESIGN`: 간격 값 배열) | `"VERTICAL_REBAR_SPACING"` | Object | `{"UNIT":"mm","LIST_FOR_DESIGN":[100,150]}` | Optional |
+| b | [General] Spacing of Vertical Rebars | `"VERTICAL_REBAR_SPACING"` | Object | `{"UNIT":"mm","LIST_FOR_DESIGN":[100,150]}` | Optional |
 | c | [General] Spacing of Horizontal Rebars (From) - default 0.05 m (auto-converted) | `"HORIZONTAL_REBAR_SPACING_FROM"` | Number | `0.05` | Optional |
 | d | [General] End Rebar Design Method · Method-1: "1" · Method-2: "2" · Method-3: "3" · Method-4: "4" | `"END_REBAR_METHOD"` | Integer (enum) | `1` | Optional |
-| e | 단부 철근 배근 간격 (4개 / 6개 / 8개 이상) | `"DIST1"` / `"DIST2"` / `"DIST3"` | Number | `0.3` / `0.15` / `0.1` | 선택 |
+| e | [When "END_REBAR_METHOD" is 2 \| "END_REBAR_METHOD" is 3 \| "END_REBAR_METHOD" is 4] Dist1 (default 0.3 m) | `"DIST1"` | number | 0.3 | Optional |
+| e | Dist2 (default 0.15 m) | `"DIST2"` | number | 0.15 | Optional |
+| e | Dist3 (default 0.1 m) | `"DIST3"` | number | 0.1 | Optional |
 
 > ⚠️ **예제 표기 차이:** 아래 Request 예제는 `SPLICED_BARS` 를 정수(`1`)로, `VERTICAL_REBAR_SPACING` 을 `["@100", "@150", …]` 문자열 배열로 전송합니다. 스키마 정의(`SPLICED_BARS` = `"50%"` 등 문자열 enum, `VERTICAL_REBAR_SPACING` = 객체)와 표기 방식이 다르므로, 실제 전송 시에는 아래 예제 형식을 그대로 따르는 것이 안전합니다.
 >
 > 공식 표와 영문·한국어 원문을 함께 대조해 다음 표기를 유지합니다.
-> - `MATERIAL_BY_DIAMETER_INPUT` 필수(문서 `조건부`, 공식 표 `Optional`) — 필수 칸의 조건을 제거하기에 설명에 남아 있는 공식 적용 조건이 충분하지 않음.
 > - `VERTICAL_REBAR_SPACING` 기본값(문서 `{"UNIT":"mm","LIST_FOR_DESIGN":[100,150]}`, 공식 표 `[object Object]`) — 공식 표 기본값 칸이 객체 값을 `[object Object]`로 표시함.
 
 ### Request / Response JSON
@@ -6393,15 +6402,19 @@ print("GET:", requests.get(URI, headers=HEADERS).json())   # 최상위 키 "DCRE
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
-| a | 상단 주철근 (레이어별) | `"MAIN_BAR_TOP"` | Object | — | **Required** |
-| b | 하단 주철근 (레이어별) | `"MAIN_BAR_BOT"` | Object | — | **Required** |
-| a/b→ | 레이어1 (필수) / 레이어2 (선택) | `"LAYER1"` / `"LAYER2"` | Object | — | LAYER1 **필수** |
-| — | 레이어 내 철근 규격 · 19종 (D4 ~ D57) | `"NAME"` | String (enum) | — | **Required** |
-| — | 레이어 내 철근 개수 | `"NUM"` | Integer | — | **Required** |
-| c | 스터럽(전단철근) | `"SHEAR_BAR"` | Object | — | **Required** |
-| c→ | 스터럽 규격 / 다리 수 / 간격 | `"NAME"` / `"LEG"` / `"DIST"` | String / Integer / Number | — | **필수** |
-| d | 표피철근(skin bar, 있으면 사용) | `"SKIN_BAR"` | Object | — | Optional |
-| d→ | 표피철근 규격 / 개수 | `"NAME"` / `"NUM"` | String / Integer | — | **필수** |
+| a | [General] Top Rebar | `"MAIN_BAR_TOP"` | Object | — | **Required** |
+| b | [General] Bottom Rebar | `"MAIN_BAR_BOT"` | Object | — | **Required** |
+| a/b→ | [General] LAYER1 | `"LAYER1"` | object | - | **Required** |
+| a/b→ | LAYER2 | `"LAYER2"` | object | - | Optional |
+| — | [General] Top 1 Rebar Size / Top 2 Rebar Size / Bottom 1 Rebar Size / Bottom 2 Rebar Size · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"NAME"` | String (enum) | — | **Required** |
+| — | [General] Top 1 Rebar Number / Top 2 Rebar Number / Bottom 1 Rebar Number / Bottom 2 Rebar Number | `"NUM"` | Integer | — | **Required** |
+| c | [General] Stirrup | `"SHEAR_BAR"` | Object | — | **Required** |
+| c→ | [General] Stirrup Size · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"NAME"` | string | - | **Required** |
+| c→ | [General] Number of Leg | `"LEG"` | integer | - | **Required** |
+| c→ | [General] Stirrup spacing @ | `"DIST"` | number | - | **Required** |
+| d | [General] Skin Bar | `"SKIN_BAR"` | Object | — | Optional |
+| d→ | [General] Skin Bar Size · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"NAME"` | string | - | **Required** |
+| d→ | [General] Skin Bar Number | `"NUM"` | integer | - | **Required** |
 
 **`CREATE_SUB_SECTION == true` 일 때 — `ELEMS` (KEYS / TO / STRUCTURE_GROUP_NAME 중 택1)**
 
@@ -6667,7 +6680,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())   # 최상위 키 "REBB
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
-| a | 주철근 규격 · 19종 (D4 ~ D57) | `"NAME"` | String (enum) | — | **Required** |
+| a | [When "CREATE_SUB_SECTION" is true] Main Rebar Size | `"NAME"` | String (enum) | — | **Required** |
 | b | [When "CREATE_SUB_SECTION" is true] Numbers | `"NUM"` | Integer | — | **Required** |
 | c | [When "CREATE_SUB_SECTION" is true] Rows | `"ROW"` | Integer | — | **Required** |
 | d | [When "CREATE_SUB_SECTION" is true] Corner | `"USE_CORNER"` | Boolean | — | **Required** |
@@ -6677,10 +6690,10 @@ print("GET:", requests.get(URI, headers=HEADERS).json())   # 최상위 키 "REBB
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
-| a | 후프 철근 규격 · 19종 (D4 ~ D57) | `"NAME"` | String (enum) | — | **Required** |
-| b | 다리 수 (local Y) | `"LEG_Y"` | Integer | — | **Required** |
-| c | 다리 수 (local Z) | `"LEG_Z"` | Integer | — | **Required** |
-| d | 철근 간격 @ | `"DIST"` | Number | — | **Required** |
+| a | [When "CREATE_SUB_SECTION" is true] End Hoop Rebar Size / Center Hoop Rebar Size | `"NAME"` | String (enum) | — | **Required** |
+| b | [When "CREATE_SUB_SECTION" is true] End(I & J) y / Center(M) y | `"LEG_Y"` | Integer | — | **Required** |
+| c | [When "CREATE_SUB_SECTION" is true] End(I & J) z / Center(M) z | `"LEG_Z"` | Integer | — | **Required** |
+| d | [When "CREATE_SUB_SECTION" is true] Distance between rebars. End(I & J) @ / Distance between rebars. Center(M) @ | `"DIST"` | Number | — | **Required** |
 
 **`CREATE_SUB_SECTION == true` 일 때 — `ELEMS` (KEYS / TO / STRUCTURE_GROUP_NAME 중 택1)**
 
@@ -7138,7 +7151,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())   # 최상위 키 "REBW
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
-| a | 주철근 규격 · 19종 (D4 ~ D57) | `"NAME"` | String (enum) | — | **Required** |
+| a | [General] Main Rebar Size · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"NAME"` | String (enum) | — | **Required** |
 | b | [General] Numbers Constraints: · Items: min 4 | `"NUM"` | Integer | — | **Required** |
 | c | [General] Rows | `"ROW"` | Integer | — | **Required** |
 
@@ -7146,10 +7159,10 @@ print("GET:", requests.get(URI, headers=HEADERS).json())   # 최상위 키 "REBW
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
-| a | 후프 철근 규격 · 19종 (D4 ~ D57) | `"NAME"` | String (enum) | — | **Required** |
-| b | 다리 수 (local Y) | `"LEG_Y"` | Integer | — | **Required** |
-| c | 다리 수 (local Z) | `"LEG_Z"` | Integer | — | **Required** |
-| d | 철근 간격 @ | `"DIST"` | Number | — | **Required** |
+| a | [General] End Hoop Rebar Size / Center Hoop Rebar Size · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"NAME"` | String (enum) | — | **Required** |
+| b | [General] End(I & J) y / Center(M) y | `"LEG_Y"` | Integer | — | **Required** |
+| c | [General] End(I & J) z / Center(M) z | `"LEG_Z"` | Integer | — | **Required** |
+| d | [General] Distance between rebars End(I & J) @ / Distance between rebars. Center(M) @ | `"DIST"` | Number | — | **Required** |
 
 **`CREATE_SUB_SECTION == true` 일 때 — `ELEMS` (KEYS / TO / STRUCTURE_GROUP_NAME 중 택1)**
 
@@ -7825,7 +7838,11 @@ print("POST:", res.status_code, res.json())   # {"message": "success"}
 | 4 | [When "TABLE_TYPE" is PROP] Section Numbers | `"SECTIONS"` | Array[Integer] | — | Optional |
 | 5 | Primary Sorting Option · SECT: "0" · MEMB: "1" | `"PRI_SORT"` | Integer | `1` | Optional |
 | 6 | [General] Result View Option · All: "0" · OK: "1" · NG: "2" | `"RESULT"` | Integer | `0` | Optional |
-| 7 | 응답 표 제목 · 저장 경로 · 단위 · 포맷 · 표시 열 | `"TABLE_NAME"`/`"EXPORT_PATH"`/`"UNIT"`/`"STYLES"`/`"COMPONENTS"` | 각 타입 | — | 선택 |
+| 7 | [General] Table Name | `"TABLE_NAME"` | string | "RC Column Design Result" | Optional |
+| 7 | Export Path | `"EXPORT_PATH"` | string | - | Optional |
+| 7 | Unit Settings | `"UNIT"` | object | System | Optional |
+| 7 | Number Format | `"STYLES"` | object | System | Optional |
+| 7 | Components · MEMB: "MEMB" · SECT: "SECT" · Section: "Section" · Bc: "Bc" · Hc: "Hc" · fck: "fck" · Height: "Height" · fy: "fy" · fys: "fys" · LCB: "LCB" · phiPn.max: "phiPn.max" · Pu: "Pu" · phiPn: "phiPn" · Rat-P: "Rat-P" · Mc: "Mc" · phiMn: "phiMn" · Rat-M: "Rat-M" · Mc/Pu: "Mc/Pu" · Mcz/Mcy: "Mcz/Mcy" · Ast: "Ast" · V-Rebar: "V-Rebar" · LCB_Vu_end: "LCB_Vu_end" · LCB_Vu_mid: "LCB_Vu_mid" · Vu.end: "Vu.end" · Vu.mid: "Vu.mid" · Rat-V.end: "Rat-V.end" · Rat-V.mid: "Rat-V.mid" · As-H.end: "As-H.end" · As-H.mid: "As-H.mid" · H-Rebar.end: "H-Rebar.end" · H-Rebar.mid: "H-Rebar.mid" · CHK: "CHK" | `"COMPONENTS"` | Array [string] | - | Optional |
 
 **응답 `HEAD` 열 설명** (32개 열)
 
@@ -8217,7 +8234,11 @@ print("POST:", res.status_code, res.json())   # {"message": "success"}
 | 4 | [oneOf Choose exactly one of the following keys: "ELEMS" or "SECTIONS".] Section Numbers Use either ELEMS or SECTIONS, not both. | `"SECTIONS"` | Array[Integer] | — | Optional |
 | 5 | Primary Sorting Option · SECT: "0" · MEMB: "1" | `"PRI_SORT"` | Integer | `1` | Optional |
 | 6 | Result View Option · All: "0" · OK: "1" · NG: "2" | `"RESULT"` | Integer | `0` | Optional |
-| 7 | 표 제목 · 저장 경로 · 단위 · 포맷 · 표시 열 | `"TABLE_NAME"`/`"EXPORT_PATH"`/`"UNIT"`/`"STYLES"`/`"COMPONENTS"` | 각 타입 | — | 선택 |
+| 7 | Table Name Output table title in response | `"TABLE_NAME"` | string | "RC Brace Design Result" | Optional |
+| 7 | Export Path Optional: Save results to file path | `"EXPORT_PATH"` | string | - | Optional |
+| 7 | Unit Settings | `"UNIT"` | object | System | Optional |
+| 7 | Number Format | `"STYLES"` | object | System | Optional |
+| 7 | Components · Element Number: "MEMB" · Section Property Number: "SECT" · Sectional Shape: "Section" · Width of Brace Member: "Bc" · Depth of Brace Member: "Hc" · Height of Brace Member: "Height" · Design Compressive Strength of Concrete (f'c): "fck" · Design Yield Strength of Main Rebars: "fy" · Design Yield Strength of Shear Rebars: "fys" · Load Combination for P-M Interaction: "LCB" · Maximum Design Axial Strength: "phiPn.max" · Factored Axial Force: "Pu" · Design Axial Strength: "phiPn" · Axial Strength Ratio (Pu/phiPn): "Rat-P" · Factored Moment: "Mc" · Design Moment Strength: "phiMn" · Moment Strength Ratio (Mc/phiMn): "Rat-M" · Y-axis Moment Strength Ratio: "Rat-My" · Z-axis Moment Strength Ratio: "Rat-Mz" · Eccentricity: "Mc/Pu" · Moment Rotation (Mcz/Mcy): "Mcz/Mcy" · Quantity of Main Rebars: "Ast" · Vertical Rebar Configuration: "V-Rebar" · Maximum Factored Shear Force: "Vu" · Shear Strength Ratio (Vu/phiVn): "Rat-V" · Reinforcing Steel Area for Shear: "As-H" · Shear Rebar Spacing: "H-Rebar" · Status of Design Results: "CHK" | `"COMPONENTS"` | Array [string] | - | Optional |
 
 **응답 `HEAD` 열 설명** (28개 열)
 
@@ -8670,7 +8691,10 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `label`
 | 5 | [When "TABLE_TYPE" is WID] Primary Sorting Option · Wall Mark: "0" · WID: "1" | `"PRI_SORT_WID"` | Integer (oneOf) | `1` | Optional |
 | 6 | [General] Result View Option · All: "0" · OK: "1" · NG: "2" | `"RESULT"` | Integer | `0` | Optional |
 | 7 | [General] Export Path Optional: Save results to file path | `"EXPORT_PATH"` | String | — | Optional |
-| 8 | 표 제목 · 단위 · 포맷 · 표시 열 | `"TABLE_NAME"`/`"UNIT"`/`"STYLES"`/`"COMPONENTS"` | 각 타입 | — | 선택 |
+| 8 | [General] Table Name Output table title in response | `"TABLE_NAME"` | string | "RC Wall Design Result" | Optional |
+| 8 | Unit Settings | `"UNIT"` | object | System | Optional |
+| 8 | Number Format | `"STYLES"` | object | System | Optional |
+| 8 | Components · Wall Number: "WID" · Story Name: "Story" · Designation for Shear Wall Member: "WallMark" · Length of Shear Wall Member: "Lw" · Story Height of Shear Wall Member: "HTw" · Thickness of Shear Wall Member: "hw" · Design Compressive Strength of Concrete (f'c): "fck" · Design Yield Strength of Vertical Rebars: "fy" · Design Yield Strength of Horizontal Rebars: "fys" · Maximum Design Axial Strength: "phiPn.max" · Factored Compression (Tension) Force (Maximum for Wall Mark): "Pu" · Design Axial Strength in Y-direction: "phiPny" · Design Axial Strength in Z-direction: "phiPnz" · Axial Strength Ratio in Y-direction (Maximum for Wall Mark): "Rat-Py" · Axial Strength Ratio in Z-direction (Maximum for Wall Mark): "Rat-Pz" · Load Combination for Moment: "LCB_Mc" · Factored Moment in Y-direction (Maximum for Wall Mark): "Mcy" · Factored Moment in Z-direction (Maximum for Wall Mark): "Mcz" · Design Moment Strength in Y-direction: "phiMny" · Design Moment Strength in Z-direction: "phiMnz" · Moment Strength Ratio in Y-direction (Maximum for Wall Mark): "Rat-My" · Moment Strength Ratio in Z-direction (Maximum for Wall Mark): "Rat-Mz" · Required transverse reinforcement and spacing for the boundary element: "BE" · Required transverse reinforcement and spacing for the boundary element: "BEREBAR" · Required horizontal boundary length where the boundary element: "BEL" · Load Combination for Shear Force: "LCB_Vu" · Maximum Factored Shear Force (Maximum for Wall Mark): "Vu" · Design Shear Strength: "phiVn" · Shear Strength Ratio (Maximum for Wall Mark): "Rat-V" · Vertical Rebar Quantity (Maximum for Wall Mark, LengthUnit²/LengthUnit × 100): "As-V" · Vertical Rebar Placement: "V-Rebar" · Horizontal Reinforcing Steel Area (LengthUnit²/LengthUnit × 100): "As-H" · Horizontal Rebar Spacing: "H-Rebar" · Vertical End Rebar: "End-Rebar" · Number of Layers for Vertical Rebars (2 Layers): "BarLayer" · Status of Design Results: "CHK" | `"COMPONENTS"` | Array [string] | - | Optional |
 
 **응답 `COMPONENTS`(열) 설명 — 아래 예제에 쓰인 13개 열**
 
@@ -9102,7 +9126,11 @@ print("POST:", res.status_code, res.json())   # {"message": "success"}
 | 1 | [Root Object] Map of keyed objects where each key is a string identifier. | `"Argument"` | Object | — | **Required** |
 | 2 | [General] Element Numbers | `"ELEMS"` | Object | — | Optional |
 | 3 | [General] Result View Option · All: "0" · OK: "1" · NG: "2" | `"RESULT"` | Integer | `0` | Optional |
-| 4 | 표 제목 · 저장 경로 · 단위 · 포맷 · 표시 열 | `"TABLE_NAME"`/`"EXPORT_PATH"`/`"UNIT"`/`"STYLES"`/`"COMPONENTS"` | 각 타입 | — | 선택 |
+| 4 | [General] Table Name Output table title in response | `"TABLE_NAME"` | string | "RC Haunched Beam Design Result" | Optional |
+| 4 | Export Path Optional: Save results to file path | `"EXPORT_PATH"` | string | - | Optional |
+| 4 | Unit Settings | `"UNIT"` | object | System | Optional |
+| 4 | Number Format | `"STYLES"` | object | System | Optional |
+| 4 | Components · Haunched Beam Number: "HCBM" · Section Property Name: "Section" · Width at I-end of Member: "Bc-I" · Height at I-end of Member: "Hc-I" · Width at J-end of Member: "Bc-J" · Height at J-end of Member: "Hc-J" · Automatic Design Positions (I, M, J): "POS" · Maximum Factored Negative Moment: "N(-)Mu" · Load Combination for Negative Moment: "LCB_NegMu" · Area of Required Top Rebars: "AsTop" · Top Rebar Configuration (Rebar(AsTop)): "Rebar_Top" · Maximum Factored Positive Moment: "P(+)Mu" · Load Combination for Positive Moment: "LCB_PosMu" · Area of Required Bottom Rebars: "AsBot" · Bottom Rebar Configuration (Rebar(AsBot)): "Rebar_Bot" · Maximum Factored Shear Force: "Vu" · Load Combination for Shear: "LCB_Vu" · Shear Reinforcing Steel Area (LengthUnit²/LengthUnit × 100): "AsV" · Required Stirrup Spacing: "Stirrup" · Status of Design Results: "CHK" | `"COMPONENTS"` | Array [string] | - | Optional |
 
 **응답 `HEAD` 열 설명** (20개 열)
 
@@ -9590,8 +9618,11 @@ print(res.json())   # {"message": "success"}
 | 3 | Result View Option · All: "0" · OK: "1" · NG: "2" | `"RESULT"` | Integer (oneOf) | `0` | Optional |
 | 4 | Table Name Output table title in response | `"TABLE_NAME"` | String | `"RC Beam Checking Result"` | Optional |
 | 5 | Table Type · MEMB: "MEMB" · PROP: "PROP" | `"TABLE_TYPE"` | String (enum) | — | **Required** |
-| 6 | 대상 요소 (ELEMS / SECTIONS 중 하나) | `"ELEMS"` / `"SECTIONS"` | Object / Array | — | 조건부 |
-| 7.1 | 개별 ID / ID 범위 / 구조그룹 | `"KEYS"` / `"TO"` / `"STRUCTURE_GROUP_NAME"` | Array\[Int] / String / String | — | 선택 |
+| 6 | Element Numbers Use either ELEMS or SECTIONS, not both. | `"ELEMS"` | object | - | Optional |
+| 6 | Section Numbers Use either ELEMS or SECTIONS, not both. | `"SECTIONS"` | Array [integer] | - | Optional |
+| 7.1 | Specify Each ID | `"KEYS"` | Array [integer] | - | Optional |
+| 7.1 | Specify ID Range | `"TO"` | string | - | Optional |
+| 7.1 | Structure Group Name | `"STRUCTURE_GROUP_NAME"` | string | - | Optional |
 | 8 | Export Path Optional: Save results to file path | `"EXPORT_PATH"` | String | — | Optional |
 | 9 | Unit Settings | `"UNIT"` | Object | System | Optional |
 | 10 | Number Format | `"STYLES"` | Object | System | Optional |
@@ -10040,8 +10071,11 @@ for row in table["DATA"]:
 | 2 | [General] Table Type · MEMB: "MEMB" · PROP: "PROP" | `"REPORT_TYPE"` | String (enum) | — | **Required** |
 | 3 | [When "REPORT_TYPE" is MEMB] Report Mode · Graphic (JPG image): "Graphic" · Detail (DOC document): "Detail" · Summary (TXT text): "Summary" | `"CURRENT_MODE_MEMB"` | String (oneOf) | — | **Required** |
 | 4 | [When "REPORT_TYPE" is PROP] Report Mode · Graphic (JPG image): "Graphic" · Summary (TXT text): "Summary" | `"CURRENT_MODE_PROP"` | String (oneOf) | — | **Required** |
-| 5 | 대상 요소 (ELEMS / SECTIONS 중 하나) | `"ELEMS"` / `"SECTIONS"` | Object / Array | — | 조건부 |
-| 5.1 | 개별 ID / ID 범위 / 구조그룹 | `"KEYS"` / `"TO"` / `"STRUCTURE_GROUP_NAME"` | Array\[Int] / String / String | — | 선택 |
+| 5 | Element Numbers Use either ELEMS or SECTIONS, not both. | `"ELEMS"` | object | - | Optional |
+| 5 | Section Numbers Use either ELEMS or SECTIONS, not both. | `"SECTIONS"` | Array [integer] | - | Optional |
+| 5.1 | Specify Each ID | `"KEYS"` | Array [integer] | - | Optional |
+| 5.1 | Specify ID Range | `"TO"` | string | - | Optional |
+| 5.1 | Structure Group Name | `"STRUCTURE_GROUP_NAME"` | string | - | Optional |
 | 6 | [When "REPORT_TYPE" is MEMB, "CURRENT_MODE_MEMB" is Detail] Option for Detail Print Position | `"DETAIL_POSITIONS"` | Object | — | Optional |
 | 7 | Export Path e.g. C:\MIDAS\Report\ | `"EXPORT_PATH"` | String | — | **Required** |
 | 8 | Output File Name | `"OUTPUT_NAME"` | String | — | **Required** |
@@ -10430,8 +10464,11 @@ print(res.json())   # {"message": "success"}
 | 3 | Result View Option · All: "0" · OK: "1" · NG: "2" | `"RESULT"` | Integer (oneOf) | `0` | Optional |
 | 4 | Table Name Output table title in response | `"TABLE_NAME"` | String | `"RC Column Checking Result"` | Optional |
 | 5 | Table Type · MEMB: "MEMB" · PROP: "PROP" | `"TABLE_TYPE"` | String (enum) | — | **Required** |
-| 6 | 대상 요소 (ELEMS / SECTIONS 중 하나) | `"ELEMS"` / `"SECTIONS"` | Object / Array | — | 조건부 |
-| 6.1 | 개별 ID / ID 범위 / 구조그룹 | `"KEYS"` / `"TO"` / `"STRUCTURE_GROUP_NAME"` | Array\[Int] / String / String | — | 선택 |
+| 6 | Element Numbers Use either ELEMS or SECTIONS, not both. | `"ELEMS"` | object | - | Optional |
+| 6 | Section Numbers Use either ELEMS or SECTIONS, not both. | `"SECTIONS"` | Array [integer] | - | Optional |
+| 6.1 | Specify Each ID | `"KEYS"` | Array [integer] | - | Optional |
+| 6.1 | Specify ID Range | `"TO"` | string | - | Optional |
+| 6.1 | Structure Group Name | `"STRUCTURE_GROUP_NAME"` | string | - | Optional |
 | 7 | Export Path Optional: Save results to file path | `"EXPORT_PATH"` | String | — | Optional |
 | 8 | Unit Settings | `"UNIT"` | Object | System | Optional |
 | 9 | Number Format | `"STYLES"` | Object | System | Optional |
@@ -10859,8 +10896,11 @@ for row in table["DATA"]:
 | 2 | [General] Table Type · MEMB: "MEMB" · PROP: "PROP" | `"REPORT_TYPE"` | String (enum) | — | **Required** |
 | 3 | [When "REPORT_TYPE" is MEMB] Report Mode · Graphic (JPG image): "Graphic" · Detail (DOC document): "Detail" · Summary (TXT text): "Summary" · PM Curve (JPG image): "PMCurve" | `"CURRENT_MODE_MEMB"` | String (oneOf) | — | **Required** |
 | 4 | [When "REPORT_TYPE" is PROP] Report Mode · Graphic (JPG image): "Graphic" · Summary (TXT text): "Summary" | `"CURRENT_MODE_PROP"` | String (oneOf) | — | **Required** |
-| 5 | 대상 요소 (ELEMS / SECTIONS 중 하나) | `"ELEMS"` / `"SECTIONS"` | Object / Array | — | 조건부 |
-| 5.1 | 개별 ID / ID 범위 / 구조그룹 | `"KEYS"` / `"TO"` / `"STRUCTURE_GROUP_NAME"` | Array\[Int] / String / String | — | 선택 |
+| 5 | Element Numbers Use either ELEMS or SECTIONS, not both. | `"ELEMS"` | object | - | Optional |
+| 5 | Section Numbers Use either ELEMS or SECTIONS, not both. | `"SECTIONS"` | Array [integer] | - | Optional |
+| 5.1 | Specify Each ID | `"KEYS"` | Array [integer] | - | Optional |
+| 5.1 | Specify ID Range | `"TO"` | string | - | Optional |
+| 5.1 | Structure Group Name | `"STRUCTURE_GROUP_NAME"` | string | - | Optional |
 | 6 | Detail 출력 위치 (`END_I`,`MID`,`END_J`) | `"DETAIL_POSITIONS"` | Object | — | 선택 |
 | 7 | Export Path e.g. C:\MIDAS\Report\ | `"EXPORT_PATH"` | String | — | **Required** |
 | 8 | Output File Name | `"OUTPUT_NAME"` | String | — | **Required** |
@@ -11243,8 +11283,11 @@ print(res.json())   # {"message": "success"}
 | 3 | [General] Result View Option · All: "0" · OK: "1" · NG: "2" | `"RESULT"` | Integer (oneOf) | `0` | Optional |
 | 4 | [General] Table Name Output table title in response | `"TABLE_NAME"` | String | `"RC Brace Checking Result"` | Optional |
 | 5 | [General] Table Type · MEMB: "MEMB" · PROP: "PROP" | `"TABLE_TYPE"` | String (enum) | — | **Required** |
-| 6 | 대상 요소 (ELEMS / SECTIONS 중 하나) | `"ELEMS"` / `"SECTIONS"` | Object / Array | — | 조건부 |
-| 6.1 | 개별 ID / ID 범위 / 구조그룹 | `"KEYS"` / `"TO"` / `"STRUCTURE_GROUP_NAME"` | Array\[Int] / String / String | — | 선택 |
+| 6 | Element Numbers Use either ELEMS or SECTIONS, not both. | `"ELEMS"` | object | - | Optional |
+| 6 | Section Numbers Use either ELEMS or SECTIONS, not both. | `"SECTIONS"` | Array [integer] | - | Optional |
+| 6.1 | Specify Each ID | `"KEYS"` | Array [integer] | - | Optional |
+| 6.1 | Specify ID Range | `"TO"` | string | - | Optional |
+| 6.1 | Structure Group Name | `"STRUCTURE_GROUP_NAME"` | string | - | Optional |
 | 7 | Export Path Optional: Save results to file path | `"EXPORT_PATH"` | String | — | Optional |
 | 8 | Unit Settings | `"UNIT"` | Object | System | Optional |
 | 9 | Number Format | `"STYLES"` | Object | System | Optional |
@@ -11627,8 +11670,11 @@ for row in table["DATA"]:
 | 2 | [General] Table Type · MEMB: "MEMB" · PROP: "PROP" | `"REPORT_TYPE"` | String (enum) | — | **Required** |
 | 3 | [When "REPORT_TYPE" is MEMB] Report Mode · Graphic (JPG image): "Graphic" · Detail (DOC document): "Detail" · Summary (TXT text): "Summary" · PM Curve (JPG image): "PMCurve" | `"CURRENT_MODE_MEMB"` | String (oneOf) | — | Optional |
 | 4 | [When "REPORT_TYPE" is PROP] Report Mode · Graphic (JPG image): "Graphic" · Summary (TXT text): "Summary" | `"CURRENT_MODE_PROP"` | String (oneOf) | — | Optional |
-| 5 | 대상 요소 (ELEMS / SECTIONS 중 하나) | `"ELEMS"` / `"SECTIONS"` | Object / Array | — | 조건부 |
-| 5.1 | 개별 ID / ID 범위 / 구조그룹 | `"KEYS"` / `"TO"` / `"STRUCTURE_GROUP_NAME"` | Array\[Int] / String / String | — | 선택 |
+| 5 | Element Numbers Use either ELEMS or SECTIONS, not both. | `"ELEMS"` | object | - | Optional |
+| 5 | Section Numbers Use either ELEMS or SECTIONS, not both. | `"SECTIONS"` | Array [integer] | - | Optional |
+| 5.1 | Specify Each ID | `"KEYS"` | Array [integer] | - | Optional |
+| 5.1 | Specify ID Range | `"TO"` | string | - | Optional |
+| 5.1 | Structure Group Name | `"STRUCTURE_GROUP_NAME"` | string | - | Optional |
 | 6 | Detail 출력 위치 (`END_I`,`MID`,`END_J`) | `"DETAIL_POSITIONS"` | Object | — | 선택 |
 | 7 | Export Path e.g. C:\MIDAS\Report\ | `"EXPORT_PATH"` | String | — | **Required** |
 | 8 | Output File Name | `"OUTPUT_NAME"` | String | — | **Required** |
@@ -12845,10 +12891,13 @@ print(res.json())   # {"SUCCESS": true, "FILE_PATH": "...", "MESSAGE": ""}
 | 5 | [General] Image Height's Pixel Size Constraints: · Value Range: >= 100, <= 10000 | `"HEIGHT"` | Integer | `1000` | Optional |
 | 6 | [General] Construction Stage Name | `"STAGE_NAME"` | String | — | Optional |
 | 7 | [General] Hidden Option | `"SET_HIDDEN"` | Boolean | `false` | Optional |
-| 8 | 화면 Active/Angle/Display 설정 | `"ACTIVE"`/`"ANGLE"`/`"DISPLAY"` | Object | — | 선택 |
+| 8 | [General] Active *) | `"ACTIVE"` | object | - | Optional |
+| 8 | Angle *) | `"ANGLE"` | object | - | Optional |
+| 8 | Display Settings *) | `"DISPLAY"` | object | - | Optional |
 | 9 | [General] Perspective | `"PERSPECTIVE"` | Boolean | `false` | Optional |
 | 10 | [General] Zoom Level Constraints: · Value Range: >= 25, <= 200 | `"ZOOM_LEVEL"` | Number | `100` | Optional |
-| 11 | 배경색 상/하단 (RGB) | `"BGCOLOR_TOP"`/`"BGCOLOR_BOTTOM"` | Object | — | 선택 |
+| 11 | [General] Background Color Top | `"BGCOLOR_TOP"` | object | - | Optional |
+| 11 | Background Color Bottom | `"BGCOLOR_BOTTOM"` | object | - | Optional |
 | 12 | [General] Result Graphic | `"RESULT_GRAPHIC"` | Object | — | **Required** |
 | 12.1 | [General] Load Cases/Combinations | `"LOAD_CASE_COMB"` | Object | — | **Required** |
 | 12.2 | [General] Ratio by Components | `"COMPONENTS"` | String (oneOf) | `"Combined"` | Optional |

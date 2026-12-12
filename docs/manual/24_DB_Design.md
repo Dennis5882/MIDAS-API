@@ -396,15 +396,15 @@ print("현재 강재 코드:", requests.get(f"{BASE_URL}/db/DSTL", headers=HEADE
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
 | (1) | [When Member Type is Beam] Longitudinal Rebar · Insert the data as an object · [I, J, M] | `"vMAIN"` | Array[Object] | — | **Required** |
-| i | 구간 · I단: `"I"` / J단: `"J"` / 중앙: `"M"` | `"SECTOR"` | String | — | **Required** |
-| ii | 상단 레이어 정보¹⁾ | `"POS_TOP_LAYERS"` | Array[Object] | — | **Required** |
-| iii | 하단 레이어 정보¹⁾ | `"POS_BOT_LAYERS"` | Array[Object] | — | **Required** |
+| i | [When Member Type is Beam] Sector · I-End: "I" · J-End: "J" · Mid: "M" | `"SECTOR"` | String | — | **Required** |
+| ii | [When Member Type is Beam] Top Layer ¹⁾ · Rebar Information for Top Surface¹⁾ | `"POS_TOP_LAYERS"` | Array[Object] | — | **Required** |
+| iii | [When Member Type is Beam] Bottom Layer ¹⁾ · Rebar Information for Top Surface¹⁾ | `"POS_BOT_LAYERS"` | Array[Object] | — | **Required** |
 | (2) | [When Member Type is Beam] Transverse Rebar · Insert the data as an Obejct · [I, J, M] | `"vSUB_BAR"` | Array[Object] | — | **Required** |
-| i | 구간 · `"I"` / `"J"` / `"M"` | `"SECTOR"` | String | — | **Required** |
+| i | [When Member Type is Beam] Sector · I-End: "I" · J-End: "J" · Mid: "M" | `"SECTOR"` | String | — | **Required** |
 | ii | [When Member Type is Beam] Number of Rebars | `"dSUB_BARNUM"` | Integer | — | **Required** |
 | iii | [When Member Type is Beam] Rebar Size | `"SUB_BARNAME"` | String | — | **Required** |
 | iv | [When Member Type is Beam] Spacing of Rebars | `"dSUB_BARDIST"` | Number | — | **Required** |
-| v | 부재와의 각도 | `"dSUB_BARANGLE"` | Number | — | **Required** |
+| v | [When Member Type is Beam] Angle with Member | `"dSUB_BARANGLE"` | Number | — | **Required** |
 | vi | 비틀림 철근 사용 여부 | `"bTORSIONAL_BAR"` | Boolean | — | Optional |
 | vii | 비틀림 철근 규격 | `"sTRTORBARNA"` | String | — | Optional |
 | viii | 비틀림 철근 간격 | `"dTORBAR_SPACING"` | Number | — | Optional |
@@ -432,7 +432,7 @@ print("현재 강재 코드:", requests.get(f"{BASE_URL}/db/DSTL", headers=HEADE
 | (1) | [When Member Type is Column] Longitudinal Rebar · Insert the data as an object | `"vLAYER"` | Array[Object] | — | **Required** |
 | i | [When Member Type is Column] Index of Layers · 1 to 5 | `"INDEX"` | Integer | — | **Required** |
 | ii | [When Member Type is Column] Cover Distance from Surface to Center of Rebars | `"dDc"` | Number | — | **Required** |
-| iii | 철근 레이어(위치별)²⁾ | `"vPOSITION"` | Array[Object] | — | **Required** |
+| iii | [When Member Type is Column] Rebar Layer ²⁾ | `"vPOSITION"` | Array[Object] | — | **Required** |
 | (2) | [When Member Type is Column] Transverse Rebar · Insert the data as an Obejct | `"SUB_BAR"` | Object | — | **Required** |
 | i | [When Member Type is Column] Rebar Size | `"SUBBAR_NAME"` | String | — | **Required** |
 | ii | [When Member Type is Column] Rebar Spacing | `"SUBBAR_DIST"` | Number | — | **Required** |
@@ -776,8 +776,8 @@ print(requests.get(f"{BASE_URL}/db/LENG", headers=HEADERS).json())
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 1 | 설계 부재로 묶을 요소 번호 목록 | `"AELEM"` | Array[Integer] | — | **Required** |
-| 2 | 국부좌표 방향 반전 | `"bREVERSE"` | Boolean | `false` | Optional |
+| 1 | Element Lists | `"AELEM"` | Array[Integer] | — | **Required** |
+| 2 | Reverse Local Direction | `"bREVERSE"` | Boolean | `false` | Optional |
 
 ### Request / Response JSON
 
@@ -1276,11 +1276,11 @@ print(requests.get(f"{BASE_URL}/db/WMAK", headers=HEADERS).json())
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
 | 1 | [Root Object] Keyed object (dictionary). Each property name is a section number string (e.g., "1"). | `"Assign"` | Object | — | **Required** |
-| 2 | 보 철근 항목 목록 | `"ITEMS"` | Array[Object] | — | **Required** |
-| 3 | 서브 구간 ID (읽기 전용) | `"ID"` | Integer | — | Required |
-| 4 | I단 구간 철근 | `"BAR_SECTOR_I"` | Object | — | **Required** |
-| 5 | 중앙(M) 구간 철근 | `"BAR_SECTOR_M"` | Object | — | **Required** |
-| 6 | J단 구간 철근 | `"BAR_SECTOR_J"` | Object | — | **Required** |
+| 2 | Concrete Beam Rebar Items | `"ITEMS"` | Array[Object] | — | **Required** |
+| 3 | ID (Sub Section number) | `"ID"` | Integer | — | Required |
+| 4 | Bar Sector-I (1 or 2 layers for Top & Bot rebar) | `"BAR_SECTOR_I"` | Object | — | **Required** |
+| 5 | Bar Sector-M (1 or 2 layers for Top & Bot rebar) | `"BAR_SECTOR_M"` | Object | — | **Required** |
+| 6 | Bar Sector-J (1 or 2 layers for Top & Bot rebar) | `"BAR_SECTOR_J"` | Object | — | **Required** |
 | 7 | Dc Top : Top bar center~conc. face(Top) | `"MAIN_BAR_DC_TOP"` | Number | — | **Required** |
 | 8 | Dc Bottom : Bottom bar center~conc. face(bottom) | `"MAIN_BAR_DC_BOT"` | Number | — | **Required** |
 | 9 | Same Main Bar Size at Top & Bottom (check box option) | `"bSAME_SIZE_TOP_BOT"` | Boolean | — | **Required** |
@@ -1291,26 +1291,26 @@ print(requests.get(f"{BASE_URL}/db/WMAK", headers=HEADERS).json())
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| a | 상단 주철근 목록 (1~2줄) | `"vMAIN_BAR_TOP"` | Array[Object] | — | **Required** |
-| b | 하단 주철근 목록 (1~2줄) | `"vMAIN_BAR_BOT"` | Array[Object] | — | **Required** |
-| c | 전단철근 | `"SHEAR_BAR"` | Object | — | **Required** |
-| d | 표피철근 규격 | `"SKIN_BAR_NAME"` | String | — | **Required** |
-| e | 표피철근 개수 | `"SKIN_BAR_NUM"` | Integer | — | **Required** |
+| a | Top rebar list | `"vMAIN_BAR_TOP"` | Array[Object] | — | **Required** |
+| b | Bottom rebar list | `"vMAIN_BAR_BOT"` | Array[Object] | — | **Required** |
+| c | Shear rebar list | `"SHEAR_BAR"` | Object | — | **Required** |
+| d | Skin Bar Name | `"SKIN_BAR_NAME"` | String | — | **Required** |
+| e | Number of Skin Bar | `"SKIN_BAR_NUM"` | Integer | — | **Required** |
 
 **주철근 목록 원소 (`vMAIN_BAR_TOP` / `vMAIN_BAR_BOT`)**
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| i | 철근 규격 · `D4`~`D57` | `"NAME"` | String | — | **Required** |
-| ii | 철근 개수 | `"NUM"` | Integer | — | **Required** |
+| i | Rebar size (name) | `"NAME"` | String | — | **Required** |
+| ii | Number of rebar | `"NUM"` | Integer | — | **Required** |
 
 **`SHEAR_BAR` 객체**
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| i | 철근 규격 · `D4`~`D57` | `"NAME"` | String | — | **Required** |
-| ii | 다리(leg) 개수 | `"LEG"` | Integer | — | **Required** |
-| iii | 철근 간격 @ | `"DIST"` | Number | — | **Required** |
+| i | Rebar size (name) | `"NAME"` | String | — | **Required** |
+| ii | Number of leg | `"LEG"` | Integer | — | **Required** |
+| iii | distance between rebars | `"DIST"` | Number | — | **Required** |
 
 > ⚠️ **공식 표기 불일치 (2026-10-04 확인).** 공식 Specifications 표는 `DIST`를 Integer로, 표피철근 개수 키를 `"SKIN_BAR"NUM"`(따옴표 오기)으로 적었으나, 공식 JSON Schema와 예제는 `DIST`를 number(예: `0.15`), 키를 `SKIN_BAR_NUM`으로 쓴다. 위 표는 스키마·예제를 따랐다.
 >
@@ -1513,12 +1513,12 @@ print(requests.get(f"{BASE_URL}/db/REBB", headers=HEADERS).json())
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
 | 1 | [Root Object] Keyed object (dictionary). Each property name is a section number string (e.g., "1"). | `"Assign"` | Object | — | **Required** |
-| 2 | 기둥 철근 항목 목록 | `"ITEMS"` | Array[Object] | — | **Required** |
-| 3 | 서브 구간 ID (읽기 전용) | `"ID"` | Integer | — | **Required** |
-| 4 | 주철근 목록 | `"vMAIN_BAR"` | Array[Object] | — | **Required** |
-| 5 | 단부 전단철근 | `"SHEAR_BAR_END"` | Object | — | **Required** |
-| 6 | 중앙부 전단철근 | `"SHEAR_BAR_CEN"` | Object | — | **Required** |
-| 7 | 띠철근 형식 · `1`: Tied / `2`: Spiral | `"HOOP_TYPE"` | Integer (enum) | — | **Required** |
+| 2 | Concrete Column Rebar Items | `"ITEMS"` | Array[Object] | — | **Required** |
+| 3 | ID (Sub Section number) | `"ID"` | Integer | — | **Required** |
+| 4 | Main rebar list | `"vMAIN_BAR"` | Array[Object] | — | **Required** |
+| 5 | Shear rebar list for End Part | `"SHEAR_BAR_END"` | Object | — | **Required** |
+| 6 | Shear rebar list for Center Part | `"SHEAR_BAR_CEN"` | Object | — | **Required** |
+| 7 | [When "USE_CORNER" is true] Type of Hoop Rebar · Ties: "Ties" · Spirals: "Spirals" | `"HOOP_TYPE"` | Integer (enum) | — | **Required** |
 | 8 | Same Rebar Spaces at End and Center (check box option) | `"bSAME_SPACE_END_CEN"` | Boolean | — | **Required** |
 | 9 | Number of Rebars for Beam-Column Joint (for specific design code + Special seismic provisions) · Eurocode2:04 · ACI318-14 / ACI318M-14 · ACI318-19 / ACI318M-19 · NSR-10 · NSCP 2015 · KDS41 30 : 2018 · KDS41 20 : 2022 · IS456:2000 | `"NUM_BAR_BC_JOINT"` | Integer | — | **Required** |
 
@@ -1526,21 +1526,21 @@ print(requests.get(f"{BASE_URL}/db/REBB", headers=HEADERS).json())
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| a | 주철근 규격 · `D4`~`D57` | `"NAME"` | String | — | **Required** |
-| b | 철근 총 개수 | `"NUM"` | Integer | — | **Required** |
-| c | 기둥 열(row) 수 | `"ROW"` | Integer | — | **Required** |
-| d | 콘크리트면~철근 중심 거리 | `"D0"` | Number | — | **Required** |
+| a | Rebar size (name) | `"NAME"` | String | — | **Required** |
+| b | Total number of rebar | `"NUM"` | Integer | — | **Required** |
+| c | Number of column row for rebar | `"ROW"` | Integer | — | **Required** |
+| d | Distance from Concrete Face to Center of Rebar | `"D0"` | Number | — | **Required** |
 | e | Use Corner rebar | `"bUSE_CORNER"` | Boolean | — | **Required** |
-| f | 코너 철근 규격 | `"NAME_CORNER"` | String | — | **Required** |
+| f | Corner rebar name | `"NAME_CORNER"` | String | — | **Required** |
 
 **`SHEAR_BAR_END` / `SHEAR_BAR_CEN` 객체 (공통 구조)**
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| a | 후프 철근 규격 · `D4`~`D57` | `"NAME"` | String | — | **Required** |
-| b | 다리 개수 (local Y 방향) | `"LEG_Y"` | Integer | — | **Required** |
-| c | 다리 개수 (local Z 방향) | `"LEG_Z"` | Integer | — | **Required** |
-| d | 철근 간격 @ | `"DIST"` | Number | — | **Required** |
+| a | Rebar size (name) | `"NAME"` | String | — | **Required** |
+| b | Number of Leg (local Y dir.) | `"LEG_Y"` | Integer | — | **Required** |
+| c | Number of Leg (local Z dir.) | `"LEG_Z"` | Integer | — | **Required** |
+| d | Distance between rebars | `"DIST"` | Number | — | **Required** |
 
 > ⚠️ **공식 표기 불일치 (2026-10-04 확인).** 공식 표는 콘크리트면 거리 키를 `"DO"`(영문 O), 띠철근 형식 키를 `"HOOP TYPE"`(공백)으로 적었으나, 공식 JSON Schema와 예제는 `"D0"`(숫자 0, `vMAIN_BAR` 원소 안)와 `"HOOP_TYPE"`을 쓴다. 위 표는 스키마·예제를 따랐다.
 >
@@ -1702,12 +1702,12 @@ print(requests.get(f"{BASE_URL}/db/REBC", headers=HEADERS).json())
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
 | 1 | [Root Object] Keyed object (dictionary). Each property name is a wall ID string (e.g., "1"). | `"Assign"` | Object | — | **Required** |
-| 2 | 벽체 철근 항목 목록 | `"ITEMS"` | Array[Object] | — | **Required** |
+| 2 | [General] Wall rebar items. Constraints: · Items: min 1 | `"ITEMS"` | Array[Object] | — | **Required** |
 | 3 | ID (Sub Section number) | `"ID"` | Integer | — | **Required** |
 | 4 | Use Model Thickness | `"bUSE_MODEL_THICK"` | Boolean | — | **Required** |
 | 5 | Thickness (Input check-off Use Model Thickness) | `"THICK"` | Number | — | **Required** |
-| 6 | 콘크리트면~철근 중심 거리 (면외, dw) | `"DW"` | Number | — | **Required** |
-| 7 | 콘크리트면~철근 중심 거리 (면내, de) | `"DE"` | Number | — | **Required** |
+| 6 | Distance from concrete Face to Rebar Center (out of plane) | `"DW"` | Number | — | **Required** |
+| 7 | Distance from concrete Face to Rebar Center (In plane) | `"DE"` | Number | — | **Required** |
 | 8 | Vertical rebar list | `"VER_BAR"` | Object | — | **Required** |
 | 9 | Horizontal rebar list | `"HOR_BAR"` | Object | — | **Required** |
 | 10 | End rebar list | `"END_BAR"` | Object | — | **Required** |
@@ -1922,7 +1922,7 @@ print(requests.get(f"{BASE_URL}/db/REBW", headers=HEADERS).json())
 | 1 | [General] Concrete brace rebar items. Constraints: · Items: min 1 | `"ITEMS"` | Array[Object] | — | **Required** |
 | (1) | [General] Create Sub Section | `"CREATE_SUB_SECTION"` | Boolean | `false` | Optional |
 | (2) | [General] Main Rebar | `"MAIN_BAR"` | Object | — | **Required** |
-| (2)a | 규격 · `D4`~`D57` | `"NAME"` | String | — | **Required** |
+| (2)a | [General] Main Rebar Size · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"NAME"` | String | — | **Required** |
 | (2)b | [General] Numbers | `"NUM"` | Integer | — | **Required** |
 | (2)c | [General] Rows | `"ROW"` | Integer | — | **Required** |
 | (3) | [General] Shear Bar End | `"SHEAR_BAR_END"` | Object | — | **Required** |
@@ -1934,10 +1934,10 @@ print(requests.get(f"{BASE_URL}/db/REBW", headers=HEADERS).json())
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| a | 후프 철근 규격 · `D4`~`D57` | `"NAME"` | String | — | **Required** |
-| b | 다리 개수 (local Y) | `"LEG_Y"` | Integer | — | **Required** |
-| c | 다리 개수 (local Z) | `"LEG_Z"` | Integer | — | **Required** |
-| d | 철근 간격 @ | `"DIST"` | Number | — | **Required** |
+| a | [General] End Hoop Rebar Size / Center Hoop Rebar Size · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"NAME"` | String | — | **Required** |
+| b | [General] End(I & J) y / Center(M) y | `"LEG_Y"` | Integer | — | **Required** |
+| c | [General] End(I & J) z / Center(M) z | `"LEG_Z"` | Integer | — | **Required** |
+| d | [General] Distance between rebars End(I & J) @ / Distance between rebars. Center(M) @ | `"DIST"` | Number | — | **Required** |
 
 **`CREATE_SUB_SECTION == true` 일 때 — `ELEMS` (KEYS / TO / STRUCTURE_GROUP_NAME 중 택1)**
 

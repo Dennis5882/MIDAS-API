@@ -48,18 +48,18 @@
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 1 | 응답 테이블 제목 | `"TABLE_NAME"` | String | Empty | Optional |
-| 2 | 결과 테이블 타입 (테이블별 고정값, 각 절 참조) | `"TABLE_TYPE"` | String | — | **Required** |
-| 3 | 결과 테이블 저장 경로 | `"EXPORT_PATH"` | String | — | Optional |
-| 4 | 응답 단위 설정 | `"UNIT"` | Object | System | Optional |
+| 1 | Table Name | `"TABLE_NAME"` | String | Empty | Optional |
+| 2 | Result Table Type | `"TABLE_TYPE"` | String | — | **Required** |
+| 3 | Result Table Save Path | `"EXPORT_PATH"` | String | — | Optional |
+| 4 | Response Unit Setting | `"UNIT"` | Object | System | Optional |
 | 4-1 | └ 힘(Force) | `UNIT.FORCE` | String | — | Optional |
 | 4-2 | └ 길이(Length) | `UNIT.DIST` | String | — | Optional |
-| 5 | 응답 숫자 형식 | `"STYLES"` | Object | System | Optional |
+| 5 | Response Number Format | `"STYLES"` | Object | System | Optional |
 | 5-1 | └ 숫자 형식 · `"Default"` / `"Fixed"` / `"Scientific"` / `"General"` | `STYLES.FORMAT` | String | — | Optional |
 | 5-2 | └ 소수 자릿수 (0~15) | `STYLES.PLACE` | Integer | — | Optional |
-| 6 | 부재 위치(단부) 지정 · `"PartI"` / `"PartJ"` 등 | `"PARTS"` | Array [String] | All | Optional |
-| 7 | 결과 테이블 표시 열 | `"COMPONENTS"` | Array [String] | All | Optional |
-| 8 | 요소/부재 지정 (아래 3방식 중 하나) | `"NODE_ELEMS"` | Object | All | Optional |
+| 6 | Element Part Number | `"PARTS"` | Array [String] | All | Optional |
+| 7 | Components of Result Table | `"COMPONENTS"` | Array [String] | All | Optional |
+| 8 | Node / Element No. Input | `"NODE_ELEMS"` | Object | All | Optional |
 | 8-1 | 방식1: ID 각각 지정 (예: `[1, 2, 3]`) | `NODE_ELEMS.KEYS` | Array [Integer] | — | Optional |
 | 8-2 | 방식2: ID 범위 지정 (예: `"1 to 5"`) | `NODE_ELEMS.TO` | String | — | Optional |
 | 8-3 | 방식3: 구조 그룹명 지정 (예: `"SG1"`) | `NODE_ELEMS.STRUCTURE_GROUP_NAME` | String | — | Optional |

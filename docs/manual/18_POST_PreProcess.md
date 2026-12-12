@@ -39,9 +39,9 @@
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 1 | 응답 테이블 제목(Response Table Title) | `"TABLE_NAME"` | String | Empty | Optional |
-| 2 | 결과 테이블 타입 (엔드포인트별 값 상이) | `"TABLE_TYPE"` | String | — | **Required** |
-| 3 | 결과 테이블 저장 경로(JSON) | `"EXPORT_PATH"` | String | — | Optional |
+| 1 | Table Name (Output Title) | `"TABLE_NAME"` | String | Empty | Optional |
+| 2 | Result Table Type | `"TABLE_TYPE"` | String | — | **Required** |
+| 3 | Result Table Save Path (JSON Format) | `"EXPORT_PATH"` | String | — | Optional |
 
 > **참고:** 일부 테이블(예: `NODALBODYFORCE`가 아닌 `ELEMENTWEIGHT` 등)은 `NODE_ELEMS`로 대상 범위를 지정할 수 있으며, Story 계열 테이블은 `UNIT`·`STYLES`·`COMPONENTS`를 추가로 지원합니다. 상세는 각 절을 참조하세요.
 
@@ -917,9 +917,9 @@ for row in table.get("DATA", []):
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 테이블 이름 | `"TABLE_NAME"` | String | Empty | Optional |
-| 2 | 결과 테이블 타입 · X방향: `"STORY_LOAD_SUMMARY_X"` / Y방향: `"STORY_LOAD_SUMMARY_Y"` / Z방향: `"STORY_LOAD_SUMMARY_Z"` | `"TABLE_TYPE"` | String | — | **Required** |
-| 3 | 결과 테이블 저장 경로 | `"EXPORT_PATH"` | String | — | Optional |
+| 1 | Table Name (Output Title) | `"TABLE_NAME"` | String | Empty | Optional |
+| 2 | Result Table Type | `"TABLE_TYPE"` | String | — | **Required** |
+| 3 | Result Table Save Path (JSON Format) | `"EXPORT_PATH"` | String | — | Optional |
 
 ### Request / Response JSON
 
@@ -1017,7 +1017,7 @@ for direction in ["X", "Y", "Z"]:
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
 | 1 | Table Name (Output Title) | `"TABLE_NAME"` | String | Empty | Optional |
-| 2 | 결과 테이블 타입 · `"STORYWEIGHT"` | `"TABLE_TYPE"` | String | — | **Required** |
+| 2 | Result Table Type | `"TABLE_TYPE"` | String | — | **Required** |
 | 3 | Result Table Save Path (JSON Format) | `"EXPORT_PATH"` | String | — | Optional |
 | 4 | 응답 단위 설정 | `"UNIT"` | Object | System | Optional |
 | 4-1 | └ 힘 단위 | `UNIT.FORCE` | String | — | Optional |

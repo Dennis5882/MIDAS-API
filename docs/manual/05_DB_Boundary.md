@@ -182,15 +182,15 @@ midas_api("DELETE", "/db/CONS", {"Assign": {"10": {}}})
 | --- | --- | --- | --- | --- | --- |
 | (5) | Stiffness | `"STIFF"` | Number | — | Required |
 | (6) | Direction · Dx(+):0 / Dx(–):1 / Dy(+):2 / Dy(–):3 / Dz(+):4 / Dz(–):5 / Vector:6 | `"DIR"` | Integer | — | Required |
-| (7) | Normal Vector(`DIR`=6일 때) | `"DV"` | Array[Number,3] | 0 | Optional |
+| (7) | Normal Vector · When "DIR" is 6 | `"DV"` | Array[Number,3] | 0 | Optional |
 
 #### MULTI(Multi-Linear) 전용
 
 | No. | 설명 | 키 | 타입 | 기본값 | 필수 |
 | --- | --- | --- | --- | --- | --- |
-| (5) | Force-Deformation 함수 ID(`/db/MLFC`에서 정의) | `"FUNCTION"` | Integer | — | Required |
+| (5) | [Multi-Linear Type] Defined Forces-Deformation Function ID Number | `"FUNCTION"` | Integer | — | Required |
 | (6) | Direction · Dx(+):0 / Dx(–):1 / Dy(+):2 / Dy(–):3 / Dz(+):4 / Dz(–):5 / Vector:6 | `"DIR"` | Integer | — | Required |
-| (7) | Normal Vector(`DIR`=6일 때) | `"DV"` | Array[Number,3] | 0 | Optional |
+| (7) | Normal Vector · When "DIR" is 6 | `"DV"` | Array[Number,3] | 0 | Optional |
 
 #### By Surface Spring Function 전용(`FormType`=1일 때 공통 추가)
 

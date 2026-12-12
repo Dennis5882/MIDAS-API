@@ -11304,7 +11304,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:13"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:14"
        ]
       }
      ],
@@ -11424,7 +11424,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:14"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:15"
        ]
       }
      ],
@@ -11566,7 +11566,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:11"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:12"
        ]
       }
      ],
@@ -11647,7 +11647,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:15"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:16"
        ]
       }
      ],
@@ -11921,7 +11921,8 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:10"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:10",
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:11"
        ]
       }
      ],
@@ -12012,7 +12013,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:16"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:17"
        ]
       }
      ],
@@ -16734,7 +16735,8 @@
        "kind": "section",
        "chunk_ids": [
         "24_DB_Design:13-dbrebr--modify-brace-rebar-data-가새-철근-데이터-수정:0",
-        "24_DB_Design:13-dbrebr--modify-brace-rebar-data-가새-철근-데이터-수정:1"
+        "24_DB_Design:13-dbrebr--modify-brace-rebar-data-가새-철근-데이터-수정:1",
+        "24_DB_Design:13-dbrebr--modify-brace-rebar-data-가새-철근-데이터-수정:2"
        ]
       }
      ],
@@ -23753,7 +23755,8 @@
        "ref": "02_DB_Project_Structure.md#3-dbstyp--structure-type",
        "kind": "section",
        "chunk_ids": [
-        "02_DB_Project_Structure:3-dbstyp--structure-type:0"
+        "02_DB_Project_Structure:3-dbstyp--structure-type:0",
+        "02_DB_Project_Structure:3-dbstyp--structure-type:1"
        ]
       }
      ],
@@ -44472,7 +44475,8 @@
        "kind": "section",
        "chunk_ids": [
         "26_Design_RC_KDS41202022:46-designrckds-41-20-2022brd-table--rc-brace-design-table-rc-가새-설계-테이블:0",
-        "26_Design_RC_KDS41202022:46-designrckds-41-20-2022brd-table--rc-brace-design-table-rc-가새-설계-테이블:1"
+        "26_Design_RC_KDS41202022:46-designrckds-41-20-2022brd-table--rc-brace-design-table-rc-가새-설계-테이블:1",
+        "26_Design_RC_KDS41202022:46-designrckds-41-20-2022brd-table--rc-brace-design-table-rc-가새-설계-테이블:2"
        ]
       }
      ],
@@ -44991,7 +44995,8 @@
        "kind": "section",
        "chunk_ids": [
         "26_Design_RC_KDS41202022:43-designrckds-41-20-2022cd-table--rc-column-design-table-rc-기둥-설계-테이블:0",
-        "26_Design_RC_KDS41202022:43-designrckds-41-20-2022cd-table--rc-column-design-table-rc-기둥-설계-테이블:1"
+        "26_Design_RC_KDS41202022:43-designrckds-41-20-2022cd-table--rc-column-design-table-rc-기둥-설계-테이블:1",
+        "26_Design_RC_KDS41202022:43-designrckds-41-20-2022cd-table--rc-column-design-table-rc-기둥-설계-테이블:2"
        ]
       }
      ],
@@ -45487,7 +45492,8 @@
         "26_Design_RC_KDS41202022:33-designrckds-41-20-2022dcre--design-criteria-for-rebar-철근-설계기준:2",
         "26_Design_RC_KDS41202022:33-designrckds-41-20-2022dcre--design-criteria-for-rebar-철근-설계기준:3",
         "26_Design_RC_KDS41202022:33-designrckds-41-20-2022dcre--design-criteria-for-rebar-철근-설계기준:4",
-        "26_Design_RC_KDS41202022:33-designrckds-41-20-2022dcre--design-criteria-for-rebar-철근-설계기준:5"
+        "26_Design_RC_KDS41202022:33-designrckds-41-20-2022dcre--design-criteria-for-rebar-철근-설계기준:5",
+        "26_Design_RC_KDS41202022:33-designrckds-41-20-2022dcre--design-criteria-for-rebar-철근-설계기준:6"
        ]
       }
      ],
@@ -47387,7 +47393,8 @@
         "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:0",
         "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:1",
         "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:2",
-        "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:3"
+        "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:3",
+        "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:4"
        ]
       }
      ],
@@ -47717,7 +47724,8 @@
        "chunk_ids": [
         "26_Design_RC_KDS41202022:38-designrckds-41-20-2022rebr--modify-brace-rebar-data-가새-철근-데이터-수정:0",
         "26_Design_RC_KDS41202022:38-designrckds-41-20-2022rebr--modify-brace-rebar-data-가새-철근-데이터-수정:1",
-        "26_Design_RC_KDS41202022:38-designrckds-41-20-2022rebr--modify-brace-rebar-data-가새-철근-데이터-수정:2"
+        "26_Design_RC_KDS41202022:38-designrckds-41-20-2022rebr--modify-brace-rebar-data-가새-철근-데이터-수정:2",
+        "26_Design_RC_KDS41202022:38-designrckds-41-20-2022rebr--modify-brace-rebar-data-가새-철근-데이터-수정:3"
        ]
       }
      ],

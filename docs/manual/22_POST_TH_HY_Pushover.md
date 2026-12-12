@@ -94,7 +94,7 @@
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 1 | 결과 텍스트 타입 (엔드포인트별 enum, 각 절 참조) | `"TEXT_TYPE"` | String | — | **Required** |
+| 1 | Result Text Type | `"TEXT_TYPE"` | String | — | **Required** |
 | 2 | Result Table Save Path | `"EXPORT_PATH"` | String | — | Optional |
 | 3 | Response Unit Setting | `"UNIT"` | Object | System | Optional |
 | 3-1 | └ 힘(Force) | `UNIT.FORCE` | String | — | Optional |
@@ -105,19 +105,19 @@
 | 4-1 | └ 숫자 형식 · `"Fixed"` / `"Exponential"` | `STYLES.FORMAT` | String | — | Optional |
 | 4-2 | └ 소수 자릿수 (0~15) | `STYLES.PLACE` | Integer | — | Optional |
 | 5 | Components of Result Table | `"COMPONENTS"` | Array [String] | All | Optional |
-| 6 | 노드/요소 지정 (아래 방식 중 하나) | `"NODE_ELEMS"` | Object | — | **Required** |
+| 6 | Node / Element No. Input · Use Only One of the Two Methods | `"NODE_ELEMS"` | Object | — | **Required** |
 | 6-1 | 방식1: ID 각각 지정 (예: `[101, 102, 103]`) | `NODE_ELEMS.KEYS` | Array [Integer] | — | Optional |
 | 6-2 | 방식2: ID 범위 지정 (예: `"101 to 105"`) | `NODE_ELEMS.TO` | String | — | Optional |
 | 6-3 | 방식3: 구조 그룹명 지정 (예: `"SG1"`) | `NODE_ELEMS.STRUCTURE_GROUP_NAME` | String | — | Optional |
-| 7 | 요소 결과 출력 위치 (요소 결과 전용) | `"PARTS"` | Array [String] | — | Optional |
-| 8 | **시간이력 하중케이스** (TH 결과 전용) | `"TH_CASE_NAME"` | Array [String] | — | **Required** |
-| 9 | **푸시오버 하중케이스** (Pushover 결과 전용) | `"PO_CASE_NAME"` | Array [String] | — | **Required** |
-| 10 | 출력 스텝 지정 | `"STEP"` | Object | — | **Required** |
+| 7 | Element Part | `"PARTS"` | Array [String] | — | Optional |
+| 8 | Time History Load Case | `"TH_CASE_NAME"` | Array [String] | — | **Required** |
+| 9 | Pushover Load Case | `"PO_CASE_NAME"` | Array [String] | — | **Required** |
+| 10 | Output Time Step | `"STEP"` | Object | — | **Required** |
 | 10-1 | └ 시작 시간/스텝 | `STEP.FROM` | Number | — | Required |
 | 10-2 | └ 종료 시간/스텝 | `STEP.TO` | Number | — | Required |
 | 10-3 | └ 시간 간격/스텝 간격 | `STEP.STEPS` | Integer | — | Required |
-| 11 | 기준점(방식1) · `"Ground"` / `"AddGroundMotion"` | `"REF_PT"` | String | `"Ground"` | Optional |
-| 12 | 기준점(방식2) · 다른 노드 지정 | `"ANR_NODE"` | Integer | — | Optional |
+| 11 | [Reference Point: Method 1] Reference Point · "Ground" · "Add Ground Motion" | `"REF_PT"` | String | `"Ground"` | Optional |
+| 12 | [Reference Point: Method 2] Reference Point · Another Node | `"ANR_NODE"` | Integer | — | Optional |
 
 > **참고**
 > - **`TH_CASE_NAME` vs `PO_CASE_NAME`:** 시간이력 결과(A-1~A-5)는 `TH_CASE_NAME`, 푸시오버 결과(A-6~A-10)는 `PO_CASE_NAME`을 사용합니다.
@@ -1033,7 +1033,7 @@ print("HEAD:", res["PO_ELINKDEFORM"]["HEAD"])
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
 | 1 | Table Name · Response Table Title | `"TABLE_NAME"` | String | Empty | Optional |
-| 2 | 결과 테이블 타입 (각 절 참조) | `"TABLE_TYPE"` | String | — | **Required** |
+| 2 | Result Table Type | `"TABLE_TYPE"` | String | — | **Required** |
 | 3 | Result Table Save Path | `"EXPORT_PATH"` | String | — | Optional |
 | 4 | Response Unit Setting | `"UNIT"` | Object | System | Optional |
 | 5 | Response Number Format | `"STYLES"` | Object | System | Optional |
@@ -2286,9 +2286,9 @@ print(res.json())
 | 2 | 요소 타입 · Beam: `0` / Truss: `1` / Wall: `2` | `"TYPE_ELEMENT"` | Integer | — | **Required** |
 | 3 | Element No. | `"PROPERTY_KEY"` | Integer | — | **Required** |
 | 4 | 층 이름 (`TYPE_ELEMENT`가 `2`(Wall)일 때) | `"STORY_NAME"` | String | Blank | Optional |
-| 5 | 결과 타입 · Force: `0` | `"TYPE_RES"` | Integer | `0` | Optional |
+| 5 | Type of Result · Force: 0 | `"TYPE_RES"` | Integer | `0` | Optional |
 | 6 | Location · I-end/Top: 0 · J-end/Bottom : 1 | `"LOCATION"` | Integer | `0` | Optional |
-| 7 | 성분 · Axial: `0` / Shear-y: `1` / Shear-z: `2` / Torsion: `3` / Moment-y: `4` / Moment-z: `5` | `"COMP"` | Integer | `0` | Optional |
+| 7 | Component · Axial: 0 · Shear-y: 1 · Shear-z: 2 · Torsion: 3 · Moment-y: 4 · Moment-z: 5 | `"COMP"` | Integer | `0` | Optional |
 
 #### Request / Response JSON
 
@@ -2382,9 +2382,9 @@ requests.delete(f"{BASE_URL}/db/THRE/1", headers=HEADERS)
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
 | 1 | Name | `"THIS_NAME"` | String | — | **Required** |
-| 2 | 결과 타입 · Force-Deformation: `0` / Force: `1` / Deformation: `2` | `"TYPE_RES"` | Integer | `0` | Optional |
+| 2 | Type of Result · Force-Deformation: 0 · Force: 1 · Deformation: 2 | `"TYPE_RES"` | Integer | `0` | Optional |
 | 3 | Location · i-end: 0 · j-end: 1 | `"LOCATION"` | Integer | `0` | Optional |
-| 4 | 성분 (Force-Deformation/Force/Deformation) · Fx-Dx/Fx/Dx: `0` / Fy-Dy/Fy/Dy: `1` / Fz-Dz/Fz/Dz: `2` / Mx-Rx/Mx/Rx: `3` / My-Ry/My/Ry: `4` / Mz-Rz/Mz/Rz: `5` | `"COMP"` | Integer | `0` | Optional |
+| 4 | Component · Force-Deformation/Force/Deformation / Fx-Dx / Fx / Dx: 0 / Fy-Dy / Fy / Dy: 1 / Fz-Dz / Fz / Dz: 2 / Mx-Rx / Mx / Rx: 3 / My-Ry / My / Ry: 4 / Mz-Rz / Mz / Rz: 5 | `"COMP"` | Integer | `0` | Optional |
 | 5 | General Link Number | `"GENERAL_LINK"` | Integer | — | **Required** |
 
 > ⚠️ 2026-08-26 확인 (article id `35992341376025`): 공식 Specifications 표는 `COMP` enum을
@@ -2492,9 +2492,9 @@ print(requests.get(f"{BASE_URL}/db/THRG/1", headers=HEADERS).json())
 | 2 | Type of Element · Beam: 0 · Truss: 1 · General Link: 3 | `"TYPE_ELEMENT"` | Integer | `0` | Optional |
 | 3 | Select Element | `"PROPERTY_KEY"` | Integer | — | **Required** |
 | 4 | Name of Story | `"STORY_NAME"` | String | Blank | Optional |
-| 5 | 결과 타입 · Force-Deformation: `0` / Force: `1` / Deformation: `2` | `"TYPE_RES"` | Integer | `0` | Optional |
+| 5 | Type of Result · Force-Deformation: 0 · Force: 1 · Deformation: 2 | `"TYPE_RES"` | Integer | `0` | Optional |
 | 6 | Location · 1-Pos: 0 · 2-Pos: 1 · 3-Pos: 2 | `"LOCATION"` | Integer | `0` | Optional |
-| 7 | 성분 (Force-Deformation/Force/Deformation) · Fx-Dx/Fx/Dx: `0` / Fy-Dy/Fy/Dy: `1` / Fz-Dz/Fz/Dz: `2` / Mx-Rx/Mx/Rx: `3` / My-Ry/My/Ry: `4` / Mz-Rz/Mz/Rz: `5` | `"COMP"` | Integer | `0` | Optional |
+| 7 | Component · Force-Deformation/Force/Deformation / Fx-Dx / Fx / Dx: 0 / Fy-Dy / Fy / Dy: 1 / Fz-Dz / Fz / Dz: 2 / Mx-Rx / Mx / Rx: 3 / My-Ry / My / Ry: 4 / Mz-Rz / Mz / Rz: 5 | `"COMP"` | Integer | `0` | Optional |
 
 #### Request / Response JSON
 
@@ -2598,9 +2598,9 @@ print("정의된 힌지 그래프 개수:", len(res.get("THRI", {})))
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 1 | 이름(시간이력 하중케이스명) | `"THIS_NAME"` | String | — | **Required** |
-| 2 | 결과 타입 · Force-Deformation: `0` / Force: `2` / Deformation: `3` / Ductility Factor: `5` / Energy: `7` | `"TYPE_RES"` | Integer | `0` | Optional |
-| 3 | 성분 | `"COMP"` | Integer | `0` | Optional |
+| 1 | Name | `"THIS_NAME"` | String | — | **Required** |
+| 2 | Type of Result · Force-Deformation: 0 · Force: 2 · Deformation: 3 · Ductility Factor: 5 · Energy: 7 | `"TYPE_RES"` | Integer | `0` | Optional |
+| 3 | Component | `"COMP"` | Integer | `0` | Optional |
 | 4 | General Link Number | `"GENERAL_LINK"` | Integer | — | **Required** |
 
 > ⚠️ 2026-08-26 확인 (article id `35992460196121`): 공식 Request 예제의 3번째 레코드는

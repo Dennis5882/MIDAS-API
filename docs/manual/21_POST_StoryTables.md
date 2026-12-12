@@ -31,25 +31,25 @@
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 1 | 응답 테이블 제목 | `"TABLE_NAME"` | String | Empty | Optional |
-| 2 | 결과 테이블 타입 (테이블별 enum, 각 절 참조) | `"TABLE_TYPE"` | String | — | **Required** |
-| 3 | 결과 테이블 저장 경로 | `"EXPORT_PATH"` | String | — | Optional |
-| 4 | 응답 단위 설정 | `"UNIT"` | Object | System | Optional |
+| 1 | Table Name | `"TABLE_NAME"` | String | Empty | Optional |
+| 2 | Result Table Type | `"TABLE_TYPE"` | String | — | **Required** |
+| 3 | Result Table Save Path | `"EXPORT_PATH"` | String | — | Optional |
+| 4 | Response Unit Setting | `"UNIT"` | Object | System | Optional |
 | 4-1 | └ 힘(Force) | `UNIT.FORCE` | String | — | Optional |
 | 4-2 | └ 길이(Length) | `UNIT.DIST` | String | — | Optional |
 | 4-3 | └ 열(Heat) | `UNIT.HEAT` | String | — | Optional |
 | 4-4 | └ 온도(Temperature) | `UNIT.TEMP` | String | — | Optional |
-| 5 | 응답 숫자 형식 | `"STYLES"` | Object | System | Optional |
+| 5 | Response Number Format | `"STYLES"` | Object | System | Optional |
 | 5-1 | └ 숫자 형식 · `"Default"` / `"Fixed"` / `"Scientific"` / `"General"` | `STYLES.FORMAT` | String | — | Optional |
 | 5-2 | └ 소수 자릿수 (0~15) | `STYLES.PLACE` | Integer | — | Optional |
-| 6 | 결과 테이블 표시 열 | `"COMPONENTS"` | Array [String] | All | Optional |
-| 7 | 노드/요소 지정 (아래 3방식 중 하나) | `"NODE_ELEMS"` | Object | All | Optional |
+| 6 | Components of Result Table | `"COMPONENTS"` | Array [String] | All | Optional |
+| 7 | Node / Element No. Input | `"NODE_ELEMS"` | Object | All | Optional |
 | 7-1 | 방식1: ID 각각 지정 (예: `[101, 102, 103]`) | `NODE_ELEMS.KEYS` | Array [Integer] | — | Optional |
 | 7-2 | 방식2: ID 범위 지정 (예: `"101 to 105"`) | `NODE_ELEMS.TO` | String | — | Optional |
 | 7-3 | 방식3: 구조 그룹명 지정 (예: `"SG1"`) | `NODE_ELEMS.STRUCTURE_GROUP_NAME` | String | — | Optional |
-| 8 | 하중 이름 & 타입 (아래 접미사 규칙) | `"LOAD_CASE_NAMES"` | Array [String] | All | Optional |
-| 9 | 시공단계 스텝 활성화 (아래 ⚠️ — 값별 동작이 다름) | `"OPT_CS"` | Boolean | `false`(표기상) | Optional |
-| 10 | 시공단계 스텝 이름 | `"STAGE_STEP"` | Array [String] | All | Optional |
+| 8 | Load Name & Type | `"LOAD_CASE_NAMES"` | Array [String] | All | Optional |
+| 9 | Activation - Construction Stage Step | `"OPT_CS"` | Boolean | `false`(표기상) | Optional |
+| 10 | Stage Step Name | `"STAGE_STEP"` | Array [String] | All | Optional |
 
 > ⚠️ **`OPT_CS`는 3상태다 — 생략과 `false`가 서로 다르게 동작한다 (2026-09-15 확인).**
 > `true`는 Construction Stage(첫 단계)로 전환해 CS 결과를, `false`는 PostCS(최종 단계)로 전환해

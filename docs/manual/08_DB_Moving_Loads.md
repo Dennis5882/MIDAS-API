@@ -1170,11 +1170,11 @@ Taiwan(`MVLD_CODE: 4`)은 `VEH_DEFAULT`를 씁니다. 표준 차량은 `STANDARD
 | 1 | Moving Load Code (Integer) | `"MVLD_CODE"` | Integer | – | Required |
 | 2 | Vehicular Load Name | `"VEHICLE_LOAD_NAME"` | String | – | **Required** |
 | 3 | Vehicular Load Number | `"VEHICLE_LOAD_NUM"` | Integer | – | Required |
-| 4 | Vehicular Type Name (기본 차량 이름) | `"VEHICLE_TYPE_NAME"` | String | – | Required |
+| 4 | Vehicular Type Name | `"VEHICLE_TYPE_NAME"` | String | – | Required |
 | 5 | Standard Code ¹⁾ | `"STANDARD_CODE"` | String | – | Required |
-| 6 | User Load Type (사용자 정의 시) | `"USER_LOAD_TYPE"` | String | – | Optional |
+| 6 | User Defined Load Type | `"USER_LOAD_TYPE"` | String | – | Optional |
 | 7 | Default Parameters | `"VEH_DEFAULT"` | Object | – | Required |
-| 8 | Load Items (사용자 정의 축하중 배열) | `"LOAD_ITEMS"` | Array[Object] | – | Optional |
+| 8 | Axle Load · Insert the data as an object | `"LOAD_ITEMS"` | Array[Object] | – | Optional |
 
 > ¹⁾ STANDARD_CODE 주요 값: `"AASHTO-STD"`, `"AASHTO-LRFD"`, `"KS-RB"`, `"KS2005"`, `"KSCE-LSD15"`, `"BS"`, `"EUROCODE"`, `"CANADA"`, `"AUSTRALIA"`, `"CHINA"`, `"INDIA"`, `"CNS"`(Taiwan), `"POLAND"`, `"RUSSIA"`, `"SOUTH_AFRICA"`
 
@@ -1207,7 +1207,7 @@ Taiwan(`MVLD_CODE: 4`)은 `VEH_DEFAULT`를 씁니다. 표준 차량은 `STANDARD
 | No. | Description | Key | Value 타입 | 기본값 | 필수 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [For Standard Vehicle] Load Type · Only for "KL-510LNE" / 75% of Design Load: 0 / 25% of Design Load: 1 ¹⁾ | `"LOAD_TYPE"` | Integer | `0` | Optional |
-| 2 | Lane Loaded Length (User Defined Truck/Lane 전용) | `"LOADED_LENGTH"` | Number | `60` | Optional |
+| 2 | Lane Loaded Length | `"LOADED_LENGTH"` | Number | `60` | Optional |
 | 3 | Distribution Load Not Exceeding Loaded Length | `"W1"` | Number | `12.7` | Optional |
 | 4 | Distribution Load Exceeding Loaded Length | `"W2"` | Number | `12.7` | Optional |
 | 5 | [For User Defined Vehicle - Train] Spacing - dD1 | `"D1"` | Number | `0` | Optional |
@@ -1215,13 +1215,13 @@ Taiwan(`MVLD_CODE: 4`)은 `VEH_DEFAULT`를 씁니다. 표준 차량은 `STANDARD
 | 7 | Exponent to Calculate Distribution Load of W2 | `"EXP"` | Number | `0.1` | Optional |
 | 8 | Dynamic Load Allowance (%) | `"DYN_LOAD_ALLOWANCE"` | Number | `0` | Optional |
 | 9 | Length of Lane Load · `0`=1st Model / `1`=2nd Model | `"LENGTH_LANE"` | Integer | — | Required |
-| 10 | Length of Lane Load(User) — `LENGTH_LANE: 0`일 때 | `"LENGTH_LANE_USER"` | Number | `0` | Optional |
+| 10 | [For Standard Vehicle] Length of Lane Load (User) · if "LENGTH_LANE": 0 | `"LENGTH_LANE_USER"` | Number | `0` | Optional |
 | 11 | Convert Point Load to Distributed Load | `"CONVERT_DIST_LOAD"` | Boolean | `false` | Optional |
 | 12 | [For User Defined Vehicle - Lane] Number of Uniform Load · N: N-1 | `"UNIFORM_LOAD_NUM"` | Number | `0` | Optional |
 | 13 | [For User Defined Vehicle - Lane] Distance | `"UNIFORM_LOAD_DIST"` | Number | `0` | Optional |
 | 14 | [For User Defined Vehicle - Lane] Uniform Load | `"UNIFORM_LOAD_W"` | Number | — | **Required** |
 | 15 | [For User Defined Vehicle - Lane] Uniform Load Length | `"UNIFORM_LOAD_LOAD_LENGTH_L"` | Number | — | **Required** |
-| 16 | 축하중 배열 | `"POINT_ITEMS"` | Array [Object] | — | Required |
+| 16 | Define Axle Load · Insert data as object | `"POINT_ITEMS"` | Array [Object] | — | Required |
 | 16-1 | └ 하중(Load) | `POINT_ITEMS[].POINT_LOAD` | Number | — | Required |
 | 16-2 | └ 간격(Spacing) | `POINT_ITEMS[].POINT_DIST` | Number | — | Required |
 | 16-3 | └ 등분포 환산 길이 — `CONVERT_DIST_LOAD: true`일 때 | `POINT_ITEMS[].POINT_DIST2` | Number | `0` | Optional |
@@ -1302,12 +1302,12 @@ Taiwan(`MVLD_CODE: 4`)은 `VEH_DEFAULT`를 씁니다. 표준 차량은 `STANDARD
 | --- | --- | --- | --- | --- | --- |
 | 표준 차량 공통 | | | | | |
 | 1 | Dynamic Load Allowance Option · Auto:`0` · User:`1` | `"DYNA_FACTOR"`(`DYNA` 하위) | Integer | `0` | Optional |
-| 2 | Dynamic Load Factor — 1축만 사용 | `"DYNA_FACT_1_AXLE"`(`DYNA` 하위) | Number | 0 | Optional |
-| 3 | Dynamic Load Factor — 2축 또는 1·2·3축 사용 | `"DYNA_FACT_2_AXLE"`(`DYNA` 하위) | Number | 0 | Optional |
-| 4 | Dynamic Load Factor — 3축(1·2·3축 조합 제외) 이상 사용 | `"DYNA_FACT_3_AXLE"`(`DYNA` 하위) | Number | 0 | Optional |
+| 2 | Dynamic Load Factor · Only one axle of the CL-W Truck is used | `"DYNA_FACT_1_AXLE"`(`DYNA` 하위) | Number | 0 | Optional |
+| 3 | Dynamic Load Factor · Any two axle, or axles 1, 2 and 3 are used | `"DYNA_FACT_2_AXLE"`(`DYNA` 하위) | Number | 0 | Optional |
+| 4 | Dynamic Load Factor · Three axles except for axles 1,2, and 3 or more than three axles are used | `"DYNA_FACT_3_AXLE"`(`DYNA` 하위) | Number | 0 | Optional |
 | User Defined Vehicle - Truck/Lane 추가 | | | | | |
 | 5 | Uniform Distribution Load | `"UNIFORM_LOAD"` | Number | 0 | Optional |
-| 6 | Axle Load 배열 · `POINT_LOAD`/`POINT_DIST` | `"LOAD_ITEMS"` | Array [Object] | - | Optional |
+| 6 | [For User Defined Vehicle - Truck/Lane] Axle Load · Insert the data as an object | `"LOAD_ITEMS"` | Array [Object] | - | Optional |
 | User Defined Vehicle - Permit Truck 추가 | | | | | |
 | 7 | Permit Load | `"PERMIT_LOAD"` | Object | - | Required |
 | (1) | └ Impact Factor | `PERMIT_LOAD.IMPACT_FACTOR` | Number | 0 | Optional |
@@ -1334,25 +1334,25 @@ result = mv_post("MVHL", {
 | --- | --- | --- | --- | --- | --- |
 | AS 5100.2 - Road Traffic | | | | | |
 | 1 | Dynamic Load Allowance | `"DYN_LOAD_ALLOWANCE"` | Number | 0 | Optional |
-| 2 | Fatigue Option (`"M1600 without UDL"` 전용) | `"FATIGUE"` | Boolean | `false` | Optional |
+| 2 | [For Standard Vehicle - AS 5100.2 - Road Traffic] Fatigue Option · Only for "M1600 without UDL" | `"FATIGUE"` | Boolean | `false` | Optional |
 | AS 5100.2 - Rail Traffic Load | | | | | |
 | 3 | Dynamic Load Allowance — Bending Moment | `"DYN_LOAD_ALLOWANCE"` | Number | 0 | Optional |
 | 4 | Dynamic Load Allowance — All Other Effects | `"DYN_LOAD_ALLOWANCE2"` | Number | 0 | Optional |
 | 5 | Increment of Distance | `"INCRE_LENGTH"` | Number | - | Required |
 | AS 5100.2 - Heavy Load Platform & Rating Vehicles | | | | | |
-| 6 | Uniform Distribution Load(`"L44 Lane Load"`, 재하길이 150m 초과 시) | `"W2"` | Number | 0 | Optional |
+| 6 | [For Standard Vehicle - AS 5100.2 - Heavy Load Platform & Rating Vehicles] Uniform Distribution Load · Loaded Length is Exceeding 150m · Only for "L44 Lane Load" | `"W2"` | Number | 0 | Optional |
 | User Defined - Truck/Lane | | | | | |
 | 7 | Variable Spacing(D6~D7) Option | `"VAR_SPACING"` | Boolean | `false` | Optional |
 | 8 | Fatigue Option | `"FATIGUE"` | Boolean | `false` | Optional |
-| 9 | Uniform Distribution Load(`FATIGUE`=true 시) | `"UNIFORM_LOAD"` | Number | 0 | Optional |
-| 10 | Axle Load 배열 · `POINT_LOAD`/`POINT_DIST` | `"LOAD_ITEMS"` | Array [Object] | - | Optional |
+| 9 | [For User Defined Vehicle - Truck/Lane] Uniform Distribution Load · if "FATIGUE": true | `"UNIFORM_LOAD"` | Number | 0 | Optional |
+| 10 | Axle Load · Insert the data as an object | `"LOAD_ITEMS"` | Array [Object] | - | Optional |
 | User Defined - Train | | | | | |
 | 11 | Uniform Distribution Load | `"W1"` | Number | 0 | Optional |
 | 12 | Loaded Length | `"D1"` | Number | 0 | Optional |
 | User Defined - Rail Traffic Load | | | | | |
 | 13 | Group Number | `"GROUP_NUM"` | Integer | - | Required |
 | User Defined - Permit Truck | | | | | |
-| 14 | Permit Load(구조는 VEH_CA와 동일) | `"PERMIT_LOAD"` | Object | - | Required |
+| 14 | [For User Defined Vehicle - Permit Truck] Permit Load | `"PERMIT_LOAD"` | Object | - | Required |
 
 ```python
 # Australia AS 5100.2 Road Traffic (M1600)
@@ -1376,13 +1376,13 @@ result = mv_post("MVHL", {
 | 1 | Unit Length for Loaded Length Increment Option | `"INCRE_LENGTH"` | Boolean | `false` | Optional |
 | 2 | Increment Length | `"INCRE_LENGTH_VALUE"` | Number | 0 | Optional |
 | NB Type | | | | | |
-| 3 | Number of Unit (36 또는 24) | `"UNIT_NUM"` | Number | - | **Required** |
+| 3 | [For Standard Vehicle - NB Type] Number of Unit · 36 or 24 | `"UNIT_NUM"` | Number | - | **Required** |
 | NC Type | | | | | |
 | 4 | Consider Load Area Giving Opposite Contribution | `"OPPOSITE"` | Boolean | `false` | Optional |
 | User Defined - NA Type 추가 | | | | | |
-| 5 | Uniform Distribution Load(재하길이 이하) | `"W1"` | Number | - | Required |
-| 6 | Uniform Distribution Load(재하길이 초과) | `"W2"` | Number | - | Required |
-| 7 | Uniform Distribution Load(재하길이 초과, 추가) | `"W3"` | Number | - | Required |
+| 5 | [For User Defined Vehicle - NA Type] Uniform Distribution Load · Not Exceeding Loaded Length | `"W1"` | Number | - | Required |
+| 6 | [For User Defined Vehicle - NA Type] Uniform Distribution Load · Exceeding Loaded Length | `"W2"` | Number | - | Required |
+| 7 | [For User Defined Vehicle - NA Type] Uniform Distribution Load · Exceeding Loaded Length | `"W3"` | Number | - | Required |
 | 8 | Loaded Length | `"LOADED_LENGTH"` | Number | - | Required |
 | 9 | Axle Load(Pa) | `"PA"` | Number | 0 | Optional |
 | User Defined - NB Type 추가 | | | | | |
@@ -1395,7 +1395,7 @@ result = mv_post("MVHL", {
 | 15 | [For User Defined Vehicle - NC Type] Number of Load · [a, b, c] | `"NUM_LOAD_ARRAY"` | Array [Integer, 3] | - | **Required** |
 | 16 | [For User Defined Vehicle - NC Type] Different Discreate Lengths | `"POINT_DIST_ARRAY"` | Array [Object, 3] | - | **Required** |
 | User Defined - Permit Truck 추가 | | | | | |
-| 17 | Permit Load(구조는 VEH_CA와 동일) | `"PERMIT_LOAD"` | Object | - | Required |
+| 17 | [For User Defined Vehicle - Permit Truck] Permit Load | `"PERMIT_LOAD"` | Object | - | Required |
 
 ```python
 # South Africa NA Type 표준 차량
@@ -1421,24 +1421,29 @@ result = mv_post("MVHL", {
 | 3 | Distance Between Center of Vehicles | `"DD"` | Number | 0 | Optional |
 | User Defined - Truck/Lane 공통 | | | | | |
 | 4 | Truck/Lane Type · Crawler:`1` · Lane1:`0` · GC:`2` · Lane2:`5` | `"TRUCK_TYPE"` | Integer | - | Required |
-| 5 | Axle Load(P), Lane1 전용 | `"P_"` | Number | 0 | Optional |
+| 5 | [For User Defined Vehicle - Truck/Lane: Lane Load 1] Axle Load (P) | `"P_"` | Number | 0 | Optional |
 | 6 | [For User Defined Vehicle - Truck/Lane: Lane Load 1] Distribution Load 1 (Qm) | `"QM"` | Number | 0 | Optional |
 | 7 | Distribution Load 2(Qq)/Uniform Load(qk), Lane1·2 | `"QQ"` | Number | 0 | Optional |
-| 8 | Axle Load(Pk) L≤, Lane2 전용 | `"PA"` | Number | 0 | Optional |
-| 9 | Loaded Length(L≤), Lane2 전용 | `"D1"` | Number | 0 | Optional |
-| 10 | Axle Load(Pk) L≥, Lane2 전용 | `"PB"` | Number | 0 | Optional |
-| 11 | Loaded Length(L≥), Lane2 전용 | `"D2"` | Number | 0 | Optional |
+| 8 | [For User Defined Vehicle - Truck/Lane: Lane Load 2] Axle Load (Pk) | `"PA"` | Number | 0 | Optional |
+| 9 | [For User Defined Vehicle - Truck/Lane: Lane Load 2] Loaded Length (L <=) | `"D1"` | Number | 0 | Optional |
+| 10 | [For User Defined Vehicle - Truck/Lane: Lane Load 2] Axle Load (Pk) | `"PB"` | Number | 0 | Optional |
+| 11 | [For User Defined Vehicle - Truck/Lane: Lane Load 2] Loaded Length (L >=) | `"D2"` | Number | 0 | Optional |
 | 12 | [For User Defined Vehicle - Truck/Lane: Crawler Type Load] Uniform Distribution Load (dW1) | `"W_TRAILER"` | Number | 0 | Optional |
-| 13 | Loaded Length(dD1), Crawler 전용 | `"D_TRAILER"` | Number | 0 | Optional |
-| 14 | Axle Load 배열 · `POINT_LOAD`/`POINT_DIST` | `"LOAD_ITEMS"` | Array [Object] | - | Optional |
+| 13 | [For User Defined Vehicle - Truck/Lane: Crawler Type Load] Loaded Length (dD1) | `"D_TRAILER"` | Number | 0 | Optional |
+| 14 | Axle Load · Insert the data as an object | `"LOAD_ITEMS"` | Array [Object] | - | Optional |
 | User Defined - Train/Exceptional | | | | | |
 | 15 | Train/Exceptional Type · Type1:`1` · Type2:`2` · Type3:`3` · Subway:`4` | `"TRAIN_TYPE"` | Integer | - | Required |
-| 16 | Distribution Load dW1/dW2, Type1·3 전용 | `"W1"`/`"W2"` | Number | 0 | Optional |
-| 17 | Spacing dD1/dD2, Type1·3 전용 | `"D1"`/`"D2"` | Number | 0 | Optional |
-| 18 | Distance to Front/Rear of Heavy Vehicle, Type2 전용 | `"FD"`/`"BD"` | Number | 0 | Optional |
-| 19 | Impact Factor Reduction Coefficient, Subway 전용 | `"IMPACT_COEF"` | Number | 0 | Optional |
-| 20 | Axle Load[P1~P4]/Distance[D1~D3], Subway 전용 | `"P_SUBWAY"`/`"D_SUBWAY"` | Array [Number,4]/[Number,3] | 0 | Optional |
-| 21 | Distance between Carriages(dD)/Number of Carriage(1~15), Subway 전용 | `"CARRIAGE_DIST"`/`"NUM_CARRIAGE"` | Number/Integer | 0/- | Optional/Required |
+| 16 | [For User Defined Vehicle - Train/Exceptional: Type 1 & Type 3] Distribution Load - dW1 | `"W1"` | Number | 0 | Optional |
+| 16 | Distribution Load - dW2 | `"W2"` | Number | 0 | Optional |
+| 17 | [For User Defined Vehicle - Train/Exceptional: Type 1 & Type 3] Spacing - dD1 | `"D1"` | Number | 0 | Optional |
+| 17 | Spacing - dD2 | `"D2"` | Number | 0 | Optional |
+| 18 | [For User Defined Vehicle - Train/Exceptional: Type 2] Distance Between Main Vehicle and Front of Heavy Vehicle | `"FD"` | Number | 0 | Optional |
+| 18 | Distance Between Main Vehicle and Real of Heavy Vehicle | `"BD"` | Number | 0 | Optional |
+| 19 | [For User Defined Vehicle - Train/Exceptional: Subway] Impact Factor Reduction Coefficient (IFR) | `"IMPACT_COEF"` | Number | 0 | Optional |
+| 20 | [For User Defined Vehicle - Train/Exceptional: Subway] Axle Load · [P1, P2, P3, P4] | `"P_SUBWAY"` | Array [Number,4] | 0 | Optional |
+| 20 | Distance · [D1, D2, D3] | `"D_SUBWAY"` | Array [Number,3] | 0 | Optional |
+| 21 | [For User Defined Vehicle - Train/Exceptional: Subway] Distance between Carriages (dD) | `"CARRIAGE_DIST"` | Number | 0 | Optional |
+| 21 | Number of Carriage (n) · 1 to 15 | `"NUM_CARRIAGE"` | Integer | - | **Required** |
 | 22 | [For User Defined Vehicle - Train/Exceptional: Subway] Axle load for Negative Influence Line (Po) | `"P_OPPOSITE"` | Number | 0 | Optional |
 | 23 | [For User Defined Vehicle - Train/Exceptional: Type 2] Axle Load of Heavy Vehicles · Insert the data as an object | `"LOAD_ITEMS2"` | Array [Object] | - | Optional |
 | User Defined - Crowd | | | | | |
@@ -1466,20 +1471,22 @@ result = mv_post("MVHL", {
 | --- | --- | --- | --- | --- | --- |
 | PN-85/S-10030 Road Bridge & User Truck/Lane 공통 | | | | | |
 | 1 | Select Vehicle / Load Type · Vehicle S:`0` · K:`1` · 2S:`2` · Walkway:`3` | `"SEL_VEHICLE"`(표준)/`"SUB_TYPE"`(User) | String/Integer | - | Required |
-| 2 | Uniform Distribution Pressure Load(K·S 차량용) | `"PRESSURE_LOAD"` | Number | -(표준,Read Only)/0(User) | - |
-| 3 | Horizontal Distance(2S 차량 전용) | `"DSPACE"` | Number | -(표준,Read Only)/0(User) | - |
+| 2 | Uniform Distribution Pressure Load · For Vehicle K and Vehicle S | `"PRESSURE_LOAD"` | Number | -(표준,Read Only)/0(User) | - |
+| 3 | Horizontal Distance · Only for Vehicle 2S | `"DSPACE"` | Number | -(표준,Read Only)/0(User) | - |
 | 4 | Dynamic Amplification Factor Option | `"DYNAMIC_AMP_FACTOR"` | Boolean | `false` | Optional |
 | 5 | Factor Type · Auto:`false` · User Input:`true` | `"USER_INPUT"` | Boolean | `false` | Optional |
 | 6 | Factor Value | `"AMP"` | Number | 0 | Optional |
-| 7 | Axle Load 배열 · `POINT_LOAD`/`POINT_DIST` | `"LOAD_ITEMS"` | Array [Object] | - | Optional |
+| 7 | Axle Load · Insert the data as an object | `"LOAD_ITEMS"` | Array [Object] | - | Optional |
 | Military Load Class 공통 | | | | | |
-| 8 | Select Vehicle(표준) / Load Type(User: Tracked=`0`, Wheeled=`1`) | `"SEL_VEHICLE"`/`"SUB_TYPE"` | String/Integer | - | Required |
+| 8 | Select Vehicle | `"SEL_VEHICLE"` | String | - | **Required** |
+| 8 | Load Type · Tracked Vehicle: 0 · Wheeled Vehicle: 1 | `"SUB_TYPE"` | Integer | - | **Required** |
 | 9 | Nose to Tail Distance | `"NOSE_TAIL_DIST"` | Number | 0 | Optional |
 | 10 | Number of Vehicle | `"NUM_VEHICLE"` | Integer/Number | 0 | Optional |
-| 11 | Total Load(P)/Tracked Length(D), Tracked Vehicle 전용 | `"TOTAL_LOAD"`/`"TRACKED_LENGTH"` | Number | 0 | Optional |
+| 11 | [For User Defined Vehicle - Military Load (Tracked Vehicle)] Total Load (P) | `"TOTAL_LOAD"` | Number | 0 | Optional |
+| 11 | Tracked Length (D) | `"TRACKED_LENGTH"` | Number | 0 | Optional |
 | 12 | Wheel Spacing | `"WHEEL_SPACING"` | Number | 0 | Optional |
 | User Defined - Permit Truck | | | | | |
-| 13 | Permit Load(구조는 VEH_CA와 동일) | `"PERMIT_LOAD"` | Object | - | Required |
+| 13 | [For User Defined Vehicle - Permit Truck] Permit Load | `"PERMIT_LOAD"` | Object | - | Required |
 
 ```python
 # Poland 표준 Vehicle K (PN-85/S-10030 Road Bridge)
