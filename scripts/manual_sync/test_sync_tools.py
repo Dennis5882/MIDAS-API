@@ -16,6 +16,8 @@ import check_diff
 import check_fields as cf
 import eval_retrieval
 import fill_fields
+import lookup
+from spec_source import load_json
 
 BODY = ('<h3>Specifications</h3><table><tr><td>1</td><td>Name</td><td>"NAME"</td>'
         '<td>String</td><td>-</td><td>Required</td></tr></table>')
@@ -164,6 +166,83 @@ class AnchorTests(unittest.TestCase):
                        for n, line in enumerate(lines) if line.startswith("##") and n != 5]
             build_index._ANCHORS.clear()
         self.assertEqual(anchors, ["input", "input-1", "input-2"])
+
+
+class GeneratedIndexTests(unittest.TestCase):
+    def test_json_fences_in_generated_chunks_parse(self):
+        path = Path(build_index.OUT) / "chunks.jsonl"
+        checked, errors = 0, []
+        with path.open(encoding="utf-8") as stream:
+            for chunk in map(json.loads, stream):
+                block = None
+                for line in chunk["text"].splitlines():
+                    if block is None:
+                        if build_index.JSON_FENCE.match(line):
+                            block = []
+                    elif line.rstrip() == "```":
+                        checked += 1
+                        raw = "\n".join(block)
+                        try:
+                            json.loads(raw)
+                        except json.JSONDecodeError as error:
+                            # Copied EXPORT_PATH examples can contain literal Windows separators.
+                            value, note = load_json(raw) if '"EXPORT_PATH"' in raw else (None, "")
+                            if value is None or note != "불법 역슬래시 복구":
+                                errors.append((chunk["id"], str(error)))
+                        block = None
+                    else:
+                        block.append(line)
+                if block is not None:
+                    errors.append((chunk["id"], "unclosed JSON fence"))
+        self.assertGreater(checked, 0)
+        self.assertEqual(errors, [])
+
+    def test_generated_chunks_fit_size_limit(self):
+        path = Path(build_index.OUT) / "chunks.jsonl"
+        with path.open(encoding="utf-8") as stream:
+            oversize = [(c["id"], len(c["text"])) for c in map(json.loads, stream)
+                        if len(c["text"]) > 2 * build_index.MAX_CHARS]
+        self.assertEqual(oversize, [])
+
+    def test_fragments_preserve_wrappers_labels_and_values(self):
+        records = {str(i): {"NAME": "value with spaces", "X": i} for i in range(30)}
+        rows = [[i, f"Name {i}"] for i in range(30)]
+        head = ["Index", "Name"]
+        examples = [({"Assign": records}, "Assign", records), ({"Result": {"HEAD": head, "DATA": rows}}, "Result", rows)]
+        for original, wrapper, expected in examples:
+            with self.subTest(wrapper=wrapper):
+                text = f"```json\n{json.dumps(original, indent=2)}\n```"
+                parts = build_index.split_text(text.splitlines(), limit=105)
+                self.assertGreater(len(parts), 1)
+                members = []
+                for i, part in enumerate(parts, 1):
+                    self.assertLessEqual(len(part), 210)
+                    self.assertTrue(part.startswith(f"(일부: {i}/{len(parts)})\n"))
+                    fragment = json.loads(build_index.JSON_BLOCK.search(part)["body"])[wrapper]
+                    if wrapper == "Result":
+                        self.assertEqual(fragment["HEAD"], head)
+                        self.assertTrue(fragment["DATA"])
+                        members.extend(fragment["DATA"])
+                    else:
+                        members.extend(fragment.items())
+                self.assertEqual(members, expected if wrapper == "Result" else list(expected.items()))
+
+    def test_articles_with_candidates_have_confirmed_chunks(self):
+        index_dir = Path(build_index.OUT)
+        index = json.loads((index_dir / "endpoints.json").read_text(encoding="utf-8"))
+        records = [a for endpoint in index["endpoints"] for a in endpoint["articles"]]
+        self.assertEqual([a["id"] for a in records if a.get("doc_candidates") and not a["locations"]], [])
+        articles = {a["id"]: a for a in records}
+        legacy = {"49510398353945": "44613910309401", "57871845685401": "59236057502873",
+                  "57871862778009": "59236057502873"}
+        for aid, source in {"35958367637273": "35958367637273", **legacy}.items():
+            with self.subTest(article=aid):
+                article = articles[aid]
+                self.assertTrue(article["locations"])
+                self.assertEqual({loc.get("source_article_id", aid) for loc in article["locations"]}, {source})
+                chunks = lookup.selected_chunks(index_dir / "chunks.jsonl", article)
+                self.assertTrue(chunks)
+                self.assertTrue(all(source in chunk["articles"] for chunk in chunks))
 
 
 class LlmsTests(unittest.TestCase):

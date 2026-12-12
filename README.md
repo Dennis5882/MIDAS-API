@@ -31,7 +31,7 @@
 | 교량 설계·평가 (2026-12-03 공식 목차 갱신) | [RC AASHTO-LRFD24/20 102건](./docs/manual/28_Design_RC_AASHTO_LRFD.md) · [PSC AASHTO-LRFD24 설계 42건](./docs/manual/29_Design_PSC_AASHTO_LRFD24.md) · [PSC AASHTO-LRFR19 평가 34건](./docs/manual/30_Rating_PSC_AASHTO_LRFR19.md) · [RC KDS 24 14 21:2021 설계 19건](./docs/manual/31_Design_RC_KDS241421.md) · [PSC KDS 24 14 21:2021 설계 37건](./docs/manual/32_Design_PSC_KDS241421.md) |
 | 필드 단위 완전성 | 문서화된 공식 글 852건의 요청 Key 13,614개에서 누락 0건 |
 | 글별 스펙 대조 | 기본값·Value 타입·필수·Response HEAD 29,792개 비교. 실제 차이 0건, 등록 보류 91건, 모호 1,006건 |
-| AI 검색용 색인 | `docs/index/`의 엔드포인트 582개 모두 문서화. 청크 2,531개. 검색 시험(BM25) hit@5는 엔드포인트 92%, Key 73.3% |
+| AI 검색용 색인 | `docs/index/`의 엔드포인트 583개, 문서화 583개, 청크 2,623개. 최신 검색 시험은 [llms.txt](./llms.txt) 참고 |
 
 ## 문서 읽는 법
 
@@ -101,24 +101,24 @@ MidasAPI("POST", "/db/node", node_json)
 
 AI 에이전트는 루트의 [llms.txt](./llms.txt)부터 읽으면 됩니다. 찾는 순서, 인용해도 되는 출처, 챕터별 URI 지도가 한 파일에 있습니다 (`build_index.py`가 자동 생성). 이 저장소를 고치는 코딩 에이전트(Codex 등)는 [AGENTS.md](./AGENTS.md)를 읽습니다.
 
-`docs/index/`의 URI 색인과 청크는 `build_index.py`로 생성합니다. 평가 질문은 재현을 위해 파일에 고정해 둡니다.
+`docs/index/`의 URI 색인과 청크는 `build_index.py`로 생성합니다. `validate_manual.py`는 위 색인 수치를 생성 결과와 비교합니다. 평가 질문은 재현을 위해 파일에 고정해 둡니다.
 
 | 파일 | 내용 |
 | --- | --- |
 | `endpoints.json` | `schema_version: 2`. URI별 메서드·Key는 `current`와 `unlinked`를 합산하고 `legacy_methods`·`legacy_keys`에 이전 글 전용 값을 기록합니다. 글별 상태·판별 값·메서드·Key·공식 URL·문서 위치 및 청크 ID, URI별 JP 전용 여부와 문서화 여부를 확인할 수 있습니다. |
-| `chunks.jsonl` | 엔드포인트 섹션 단위 청크(URI·메서드·표·요청 예제를 출처가 같은 범위에서 묶음, 기준 약 3,500자). 각 청크에 파일, 제목 경로, 엔드포인트, 공식 글 출처(`articles`), 콘텐츠 출처 유형(`source`)을 기록합니다. 출처 후보는 `candidate_articles`에 표시합니다. |
+| `chunks.jsonl` | 엔드포인트 섹션 단위 청크(목표 약 3,500자). 큰 JSON 블록은 객체 항목이나 배열 원소 경계에서 나누고 `(일부: N/M)`으로 표시합니다. 각 청크에 파일, 제목 경로, 엔드포인트, 공식 글 출처(`articles`), 콘텐츠 출처 유형(`source`)을 기록합니다. 출처 후보는 `candidate_articles`에 표시합니다. |
 | `eval_questions.json` | 공식 영문 제목과 설명을 바탕으로 만든 고정 질문 250개 |
 | `eval_tasks_ko.json` | 공식 글에서 정답을 확인한 한국어 실무 질문 50개 |
 
-청크의 `source` 값으로 무엇을 근거로 삼을지 고르세요.
+청크의 `source` 값으로 무엇을 근거로 삼을지 고르세요. 출처 유형별 최신 청크 수는 [llms.txt](./llms.txt)에 있습니다.
 
-| `source` | 청크 수 | 내용 |
-| --- | --- | --- |
-| `om` | 1,584 | 공식 글을 정리한 본문. 파라미터 설명은 공식 원문을 따르며, 보존한 번역이나 ⚠️ 주석을 포함할 수 있음 |
-| `om-verbatim` | 126 | "OM 원문 추가 필드" 블록. 공식 표를 그대로 옮긴 것 |
-| `repo-example` | 764 | 이 저장소가 작성한 Python 예제·워크플로. **공식 내용이 아니므로 근거로 인용하지 말 것** |
+| `source` | 내용 |
+| --- | --- |
+| `om` | 공식 글을 정리한 본문. 파라미터 설명은 공식 원문을 따르며, 보존한 번역이나 ⚠️ 주석을 포함할 수 있음 |
+| `om-verbatim` | "OM 원문 추가 필드" 블록. 공식 표를 그대로 옮긴 것 |
+| `repo-example` | 이 저장소가 작성한 Python 예제·워크플로. **공식 내용이 아니므로 근거로 인용하지 말 것** |
 
-검색 시험은 `python -X utf8 scripts/manual_sync/eval_retrieval.py`로 다시 잴 수 있습니다. 아래 수치는 현재 색인(2026-12-02, 2026-11-30 공식 개정 반영)에서 측정했습니다.
+검색 시험은 `python -X utf8 scripts/manual_sync/eval_retrieval.py`로 다시 잴 수 있습니다. 아래 수치는 2026-12-02 색인(2026-11-30 공식 개정 반영)의 측정 결과입니다.
 
 | 질문 | 건수 | hit@1 / @5 / @10 | 정확 출처 hit@1 / @5 / @10 | 오인용률@1 | URI lookup 정답 |
 | --- | ---: | --- | --- | ---: | ---: |

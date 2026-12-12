@@ -107,6 +107,8 @@ def render(rows, index_text, endpoints, chunks, benchmark=None):
         "`not_listed` when no method was extracted from the non-legacy articles. For an API request, "
         "use the selected article's `methods`, `keys`, `variants` and official `url`. `locations` identifies "
         "chapter anchors and exact chunks, including generated blocks that share an anchor with the main text.",
+        "   A `legacy-reference` location points to the successor's documentation. Its `source_article_id` "
+        "identifies the source to cite for those chunks.",
         "",
         "2. **You know the task, not the URI**: search `docs/index/chunks.jsonl` (one JSON object per line: "
         "`file`, `heading`, `anchor`, `source`, `endpoints`, `articles`, `jp_only`, `text`), "
@@ -157,7 +159,8 @@ def render(rows, index_text, endpoints, chunks, benchmark=None):
         f"- [AGENTS.md]({RAW}AGENTS.md): rules for agents that edit or maintain this repository (not needed to use it).",
         f"- [docs/index/endpoints.json]({RAW}docs/index/endpoints.json): URI summaries and per-article "
         "status, selectors, methods, request keys and source locations.",
-        f"- [docs/index/chunks.jsonl]({RAW}docs/index/chunks.jsonl): retrieval chunks (≈3,500 characters max).",
+        f"- [docs/index/chunks.jsonl]({RAW}docs/index/chunks.jsonl): retrieval chunks (≈3,500 characters target; "
+        "oversized JSON is split at object members or array elements).",
         f"- [docs/plugin/INDEX.md]({RAW}docs/plugin/INDEX.md): MIDAS Plug-in tools built on this API "
         "(GUI walkthroughs, separate from the endpoint manual).",
         f"- [examples/]({'https://github.com/Dennis5882/MIDAS-API/tree/main/examples'}): "

@@ -82,8 +82,9 @@ def lookup(index, uri, selectors, aid=None):
 
 
 def selected_chunks(path, article):
-    ids = {cid for location in article["locations"] for cid in location["chunk_ids"]}
-    if not ids:
+    sources = {(cid, location.get("source_article_id", article["id"]))
+               for location in article["locations"] for cid in location["chunk_ids"]}
+    if not sources:
         return []
     chunks = []
     with path.open(encoding="utf-8") as stream:
@@ -91,7 +92,7 @@ def selected_chunks(path, article):
             if not line.strip():
                 continue
             chunk = json.loads(line)
-            if chunk["id"] in ids and article["id"] in chunk["articles"] and chunk["source"] != "repo-example":
+            if chunk["source"] != "repo-example" and any((chunk["id"], aid) in sources for aid in chunk["articles"]):
                 chunks.append(chunk)
     return chunks
 
@@ -119,7 +120,8 @@ def print_result(result):
         print(f"  Methods  {rendered_list(article['methods'])}")
         print(f"  Keys  {rendered_list(article['keys'])}")
         for location in article["locations"]:
-            print(f"  {location['kind']}  {location['ref']}  ({rendered_list(location['chunk_ids'])})")
+            source = f" [source article {location['source_article_id']}]" if "source_article_id" in location else ""
+            print(f"  {location['kind']}  {location['ref']}  ({rendered_list(location['chunk_ids'])}){source}")
         if not article["locations"]:
             print("  No confirmed document location.")
         for diff in article.get("legacy_differences", []):

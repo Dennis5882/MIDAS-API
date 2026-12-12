@@ -1,5 +1,4 @@
-"""Validate docs/manual/*.md and docs/plugin/**/*.md: every ```json block must parse, and
-every TOC link must resolve to a real GitHub-generated heading anchor. No AI involved — run
+"""Validate manual JSON, heading anchors, internal links and README index counts. No AI involved — run
 after any AI-assisted patch to catch mistakes before committing.
 
 Exit code 0 -> all clean. Exit code 1 -> problems found (printed to stdout).
@@ -7,6 +6,7 @@ Exit code 0 -> all clean. Exit code 1 -> problems found (printed to stdout).
 import glob
 import json
 import os
+from pathlib import Path
 import re
 import subprocess
 import sys
@@ -106,6 +106,26 @@ def broken_links():
     return bad
 
 
+def index_count_error(root):
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    match = re.search(r"^\| AI 검색용 색인 \| .*?엔드포인트 ([\d,]+)개, 문서화 ([\d,]+)개, 청크 ([\d,]+)개",
+                      readme, re.M)
+    if not match:
+        return "README.md is missing the AI index counts row."
+    index_dir = root / "docs/index"
+    try:
+        endpoints = json.loads((index_dir / "endpoints.json").read_text(encoding="utf-8"))["endpoints"]
+        with (index_dir / "chunks.jsonl").open(encoding="utf-8") as stream:
+            chunk_count = sum(1 for line in stream if line.strip())
+    except (OSError, ValueError, KeyError) as error:
+        return f"Cannot read generated index counts: {error}"
+    expected = len(endpoints), sum(record["documented"] for record in endpoints), chunk_count
+    actual = tuple(int(value.replace(",", "")) for value in match.groups())
+    if actual != expected:
+        return f"README.md index counts (endpoints, documented, chunks): {actual}; generated index: {expected}."
+    return None
+
+
 def main():
     files = []
     for d in TARGET_DIRS:
@@ -134,7 +154,9 @@ def main():
     for source, target, why in links:
         print(f"   broken link ({why}): {source} -> {target}")
     print("TOTAL broken cross-file links:", len(links))
-    sys.exit(1 if (total_bad or total_missing or links) else 0)
+    counts_error = index_count_error(Path(REPO_ROOT))
+    print(f"README index counts: {counts_error or 'OK'}")
+    sys.exit(1 if (total_bad or total_missing or links or counts_error) else 0)
 
 
 if __name__ == "__main__":

@@ -1202,7 +1202,9 @@ Taiwan(`MVLD_CODE: 4`)은 `VEH_DEFAULT`를 씁니다. 표준 차량은 `STANDARD
 
 ### Parameters – VEH_KSCE_LSD15 (`STANDARD_CODE: "KSCE-LSD15"` 전용)
 
-> ℹ️ **2026-07-30 반영.** `STANDARD_CODE`가 `"KSCE-LSD15"`일 때는 `VEH_DEFAULT` 대신 이 전용 객체를 사용합니다(공식 매뉴얼의 별도 아티클 ["Vehicles - KSCE-LSD15"](https://support.midasuser.com/hc/en-us/articles/35958367637273-Vehicles-KSCE-LSD15)에만 문서화되어 있어 이전 버전에는 누락돼 있었습니다). 공식 Specifications 표는 표준 차량(Standard)·사용자 정의 Truck/Lane(1st·2nd Model)·Train·Lane 5가지 상황별로 필수/선택 여부가 달라지므로, 아래 표는 JSON Schema 기준으로 전체 필드를 통합해 실었습니다 — 실제 필수 여부는 `USER_LOAD_TYPE`/`LENGTH_LANE` 조합에 따라 달라지니 예제를 참고하십시오.
+- **Source**: [Vehicles - KSCE-LSD15](https://support.midasuser.com/hc/en-us/articles/35958367637273-Vehicles-KSCE-LSD15)
+
+> ℹ️ **2026-07-30 반영.** `STANDARD_CODE`가 `"KSCE-LSD15"`일 때는 `VEH_DEFAULT` 대신 이 전용 객체를 사용합니다(공식 매뉴얼의 별도 아티클 "Vehicles - KSCE-LSD15"에만 문서화되어 있어 이전 버전에는 누락돼 있었습니다). 공식 Specifications 표는 표준 차량(Standard)·사용자 정의 Truck/Lane(1st·2nd Model)·Train·Lane 5가지 상황별로 필수/선택 여부가 달라지므로, 아래 표는 JSON Schema 기준으로 전체 필드를 통합해 실었습니다 — 실제 필수 여부는 `USER_LOAD_TYPE`/`LENGTH_LANE` 조합에 따라 달라지니 예제를 참고하십시오.
 
 | No. | Description | Key | Value 타입 | 기본값 | 필수 |
 | --- | --- | --- | --- | --- | --- |

@@ -21,6 +21,7 @@ import check_fields as cf
 import index_articles as ia
 from check_coverage import fetch_bodies, fetch_top_toc_ko, shared_uri
 from common import load_manifest
+from spec_source import load_json
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 OUT = os.path.join(ROOT, "docs", "index")
@@ -63,18 +64,132 @@ def anchor(section):
 
 
 TABLE_SEP = re.compile(r"^\|\s*:?-{3,}")
+JSON_FENCE = re.compile(r"^```[ \t]*json(?:\s|$)", re.I)
+JSON_BLOCK = re.compile(r"^(?P<fence>```[ \t]*json\b[^\n]*)\n(?P<body>.*?)^```[ \t]*$", re.I | re.M | re.S)
+JSON_DECODER = json.JSONDecoder()
+JSON_SPACE = re.compile(r'("(?:\\.|[^"\\])*")|\s+')
+SPACE = re.compile(r"\s*")
 
 
-def split_text(lines, limit=MAX_CHARS):
-    """Greedy split on blank lines outside code fences. A fenced block larger than twice the limit is
-    cut by lines and every piece is re-wrapped in its own fence. A Markdown table larger than the
-    limit is cut by rows and every piece repeats the table header."""
+def json_members(raw):
+    """Read immediate members as source slices so numbers, strings and duplicate keys survive."""
+    object_ = raw.startswith("{")
+    pos = 1
+    while True:
+        start = SPACE.match(raw, pos).end()
+        if raw[start] in "}]":
+            break
+        key, value_start = None, start
+        if object_:
+            key, key_end = JSON_DECODER.raw_decode(raw, start)
+            value_start = SPACE.match(raw, raw.index(":", key_end) + 1).end()
+        _, end = JSON_DECODER.raw_decode(raw, value_start)
+        indent = raw[raw.rfind("\n", 0, start) + 1:start]
+        lead = (indent if not indent.strip() else "  ") + raw[start:value_start]
+        yield key, lead, raw[value_start:end]
+        pos = SPACE.match(raw, end).end()
+        if raw[pos] != ",":
+            break
+        pos += 1
+
+
+def partition_json(raw, limit):
+    """Group adjacent object members or array elements under the original enclosing keys."""
+    if len(raw) <= limit or raw[0] not in "{[":
+        return [raw]
+    members = list(json_members(raw))
+    if not members:
+        return [raw[0] + raw[-1]]
+    closing_indent = raw.rsplit("\n", 1)[-1][:-1]
+    opening = raw[0] + "\n"
+    closing = "\n" + (closing_indent if not closing_indent.strip() else "") + raw[-1]
+
+    # Every group of DATA rows needs the column labels from the same table.
+    head = next((lead + value for key, lead, value in members if key == "HEAD"), "")
+    parts, group = [], []
+
+    def render(items):
+        labels = [head] if head and any(key == "DATA" for key, _ in items) and not any(
+            key == "HEAD" for key, _ in items) else []
+        return opening + ",\n".join(labels + [text for _, text in items]) + closing
+
+    for key, lead, value in members:
+        # Split a large child only after accounting for its entire enclosing structure.
+        room = limit - len(render([(key, lead)]))
+        if key is None:
+            # An array element is indivisible. In particular, a DATA row must keep all its columns.
+            pieces = [value if len(value) <= room else JSON_SPACE.sub(lambda m: m[1] or "", value)]
+        else:
+            pieces = partition_json(value, room)
+        for part_number, piece in enumerate(pieces):
+            member = (key, lead + piece)
+            if group and (part_number or len(render([*group, member])) > limit):
+                parts.append(render(group))
+                group = []
+            group.append(member)
+    if group:
+        parts.append(render(group))
+    return [part if len(part) <= limit else JSON_SPACE.sub(lambda m: m[1] or "", part) for part in parts]
+
+
+def split_oversized_chunk(text, limit):
+    """Split around JSON fences, then split any individual fence that exceeds the limit."""
+    if len(text) <= limit:
+        yield text
+        return
+    pending, cursor = "", 0
+    for match in JSON_BLOCK.finditer(text):
+        pending += text[cursor:match.start()]
+        cursor = match.end()
+        block = match[0]
+        if len(pending) + len(block) <= limit:
+            pending += block
+            continue
+        if len(block) <= limit:
+            # Keep nearby specifications and captions with an intact JSON example if it fits
+            # after removing indentation. The content of each JSON line stays the same.
+            compact = "\n".join(line.lstrip(" \t") for line in block.split("\n"))
+            if len(pending) + len(compact) <= limit:
+                pending += compact
+                continue
+        if pending.strip():
+            yield pending.strip("\n")
+        pending = ""
+        if len(block) <= limit:
+            pending = block
+            continue
+        raw = match["body"].strip()
+        try:
+            json.loads(raw)
+        except json.JSONDecodeError:
+            value, note = load_json(raw)
+            if value is None:
+                raise ValueError(f"Cannot split JSON block ({note})") from None
+            raw = json.dumps(value, ensure_ascii=False, indent=2)
+        fence = match["fence"]
+        # Reserve space for both fences, newlines and the largest possible part label.
+        digits = len(str(len(raw)))
+        overhead = len(f"(일부: {'9' * digits}/{'9' * digits})\n\n{fence}\n\n```")
+        pieces = partition_json(raw, limit - overhead)
+        for number, piece in enumerate(pieces, 1):
+            yield f"(일부: {number}/{len(pieces)})\n\n{fence}\n{piece}\n```"
+    pending += text[cursor:]
+    if pending.strip():
+        yield pending.strip("\n")
+
+
+def split_text(lines, limit=MAX_CHARS, *, split_json=True):
+    """Split at blank lines and repeat the header of split tables.
+
+    Split large JSON at member boundaries. Other fenced blocks can be split by line
+    after twice the target size, with a fence around each piece.
+    """
     parts, cur, size, fenced, fence_open, header = [], [], 0, False, "", []
     for line in lines:
         if line.startswith("```"):
             fenced = not fenced
             fence_open = line if fenced else ""
-        elif fenced and size >= limit * 2:
+        elif fenced and size >= limit * 2 and not JSON_FENCE.match(fence_open):
             parts.append("\n".join(cur + ["```"]).strip("\n"))
             cur, size = [fence_open], 0
         elif not fenced and line.startswith("|"):
@@ -92,7 +207,7 @@ def split_text(lines, limit=MAX_CHARS):
             cur, size = [], 0
     if "".join(cur).strip():
         parts.append("\n".join(cur).strip("\n"))
-    return parts
+    return [chunk for part in parts for chunk in split_oversized_chunk(part, limit * 2)] if split_json else parts
 
 
 # subsection headings that never name an endpoint ("### Request Example"); matched at the start only,
@@ -157,17 +272,19 @@ def pack(raw, locations, limit=MAX_CHARS):
             out.append(dict(p))
     counter, final = collections.Counter(), []
     for c in out:
-        n = counter[(c["file"], c["_slug"])]
-        counter[(c["file"], c["_slug"])] += 1
-        cid = f"{c['file'][:-3]}:{c['_slug']}:{n}"
-        record = {"id": cid, **{k: c[k] for k in FIELDS}}
-        if c["candidate_articles"]:
-            record["candidate_articles"] = c["candidate_articles"]
-        if c["source"] != "repo-example":
-            for aid in c["articles"]:
-                for ref, kind in sorted(c["_refs"]):
-                    locations[aid][ref, kind].append(cid)
-        final.append(record)
+        # Pack first to retain the original context and boundaries of normal-sized chunks.
+        for part in split_oversized_chunk(c["text"], limit * 2):
+            n = counter[(c["file"], c["_slug"])]
+            counter[(c["file"], c["_slug"])] += 1
+            cid = f"{c['file'][:-3]}:{c['_slug']}:{n}"
+            record = {"id": cid, **{k: c[k] for k in FIELDS}, "text": part}
+            if c["candidate_articles"]:
+                record["candidate_articles"] = c["candidate_articles"]
+            if c["source"] != "repo-example":
+                for aid in c["articles"]:
+                    for ref, kind in sorted(c["_refs"]):
+                        locations[aid][ref, kind].append(cid)
+            final.append(record)
     return final
 
 
@@ -337,7 +454,7 @@ def document_chunks(sections, mapping, metadata, by_uri, jp_endpoints):
             pieces.append((f"{host_slug}/om-fields-{aid}", f"{host_trail} > OM 원문 추가 필드",
                            {aid}, set(), "om-verbatim", blk, {(f"{s['file']}#{anchor(host)}", "om-fields")}))
         for pslug, ptrail, pids, pending, psource, ptext, refs in pieces:
-            for part in split_text(ptext.split("\n")):
+            for part in split_text(ptext.split("\n"), split_json=False):
                 if trivial(part):
                     continue
                 raw.append({
@@ -349,6 +466,18 @@ def document_chunks(sections, mapping, metadata, by_uri, jp_endpoints):
                 })
     locations = collections.defaultdict(lambda: collections.defaultdict(list))
     return pack(raw, locations), locations, candidates
+
+
+def article_locations(article, locations):
+    aid = article["id"]
+    source = aid
+    if not locations[aid] and len(article.get("legacy_of", ())) == 1:
+        # A successor's documentation is a navigation target for the legacy
+        # article. Its chunks retain their original citation.
+        source = article["legacy_of"][0]
+    return [{"ref": ref, "kind": kind, "chunk_ids": ids} if source == aid else
+            {"ref": ref, "kind": "legacy-reference", "chunk_ids": ids, "source_article_id": source}
+            for (ref, kind), ids in sorted(locations[source].items())]
 
 
 def main():
@@ -374,8 +503,7 @@ def main():
     for uri, entries in sorted(by_uri.items()):
         for article in entries:
             aid = article["id"]
-            article["locations"] = [{"ref": ref, "kind": kind, "chunk_ids": ids}
-                                    for (ref, kind), ids in sorted(locations[aid].items())]
+            article["locations"] = article_locations(article, locations)
             article["doc"] = sorted({loc["ref"] for loc in article["locations"]})
             pending = candidates[aid] - set(article["doc"])
             if pending:

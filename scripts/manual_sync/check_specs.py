@@ -190,6 +190,8 @@ class Sources:
                 if prefix == ["DESIGN", "RC", "DRC"]:
                     self.bridge_codes[aid].update(article["variants"].get("DGNCODE", ()))
                 for location in article["locations"]:
+                    if location.get("source_article_id", aid) != aid:
+                        continue  # A legacy cross-reference is not evidence for the older article.
                     for cid in location["chunk_ids"]:
                         chunk_locations[cid].add((aid, location["ref"]))
         self.lines = defaultdict(set)

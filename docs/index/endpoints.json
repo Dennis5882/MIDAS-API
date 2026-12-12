@@ -3981,8 +3981,19 @@
       "44613910309401"
      ],
      "legacy_reason": "Reviewed duplicate of the element stiffness scale factor article (ESSF); same body.",
-     "locations": [],
-     "doc": []
+     "locations": [
+      {
+       "ref": "04_DB_Properties.md#31-dbessf",
+       "kind": "legacy-reference",
+       "chunk_ids": [
+        "04_DB_Properties:31-dbessf:0"
+       ],
+       "source_article_id": "44613910309401"
+      }
+     ],
+     "doc": [
+      "04_DB_Properties.md#31-dbessf"
+     ]
     }
    ],
    "keys": [
@@ -11204,7 +11215,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:7"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:8"
        ]
       }
      ],
@@ -11304,7 +11315,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:14"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:15"
        ]
       }
      ],
@@ -11424,7 +11435,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:15"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:16"
        ]
       }
      ],
@@ -11493,7 +11504,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:8"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:9"
        ]
       }
      ],
@@ -11566,7 +11577,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:12"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:13"
        ]
       }
      ],
@@ -11647,7 +11658,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:16"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:17"
        ]
       }
      ],
@@ -11721,7 +11732,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:9"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:10"
        ]
       }
      ],
@@ -11846,9 +11857,17 @@
       }
      ],
      "status": "current",
-     "locations": [],
-     "doc": [],
-     "doc_candidates": [
+     "locations": [
+      {
+       "ref": "08_DB_Moving_Loads.md#10-dbmvhl--vehicles",
+       "kind": "section",
+       "chunk_ids": [
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:5",
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:6"
+       ]
+      }
+     ],
+     "doc": [
       "08_DB_Moving_Loads.md#10-dbmvhl--vehicles"
      ]
     },
@@ -11921,8 +11940,8 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:10",
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:11"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:11",
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:12"
        ]
       }
      ],
@@ -12013,7 +12032,7 @@
        "ref": "08_DB_Moving_Loads.md#parameters--국가별-전용-veh_xx-객체",
        "kind": "supplement",
        "chunk_ids": [
-        "08_DB_Moving_Loads:10-dbmvhl--vehicles:17"
+        "08_DB_Moving_Loads:10-dbmvhl--vehicles:18"
        ]
       }
      ],
@@ -14962,7 +14981,8 @@
         "14_DB_Pushover:1-dbpogd--pushover-analysis-control-data:2",
         "14_DB_Pushover:1-dbpogd--pushover-analysis-control-data:3",
         "14_DB_Pushover:1-dbpogd--pushover-analysis-control-data:4",
-        "14_DB_Pushover:1-dbpogd--pushover-analysis-control-data:5"
+        "14_DB_Pushover:1-dbpogd--pushover-analysis-control-data:5",
+        "14_DB_Pushover:1-dbpogd--pushover-analysis-control-data:6"
        ]
       }
      ],
@@ -15158,7 +15178,8 @@
         "14_DB_Pushover:2-dbpogd-m1--pushover-global-control-hyper-s:5",
         "14_DB_Pushover:2-dbpogd-m1--pushover-global-control-hyper-s:6",
         "14_DB_Pushover:2-dbpogd-m1--pushover-global-control-hyper-s:7",
-        "14_DB_Pushover:2-dbpogd-m1--pushover-global-control-hyper-s:8"
+        "14_DB_Pushover:2-dbpogd-m1--pushover-global-control-hyper-s:8",
+        "14_DB_Pushover:2-dbpogd-m1--pushover-global-control-hyper-s:9"
        ]
       }
      ],
@@ -28042,8 +28063,7 @@
        "ref": "29_Design_PSC_AASHTO_LRFD24.md#이전-한국어-원문-1",
        "kind": "supplement",
        "chunk_ids": [
-        "29_Design_PSC_AASHTO_LRFD24:1-dpsc--design-code-option:3",
-        "29_Design_PSC_AASHTO_LRFD24:1-dpsc--design-code-option:4"
+        "29_Design_PSC_AASHTO_LRFD24:1-dpsc--design-code-option:3"
        ]
       }
      ],
@@ -28246,8 +28266,7 @@
        "ref": "29_Design_PSC_AASHTO_LRFD24.md#이전-한국어-원문-4",
        "kind": "supplement",
        "chunk_ids": [
-        "29_Design_PSC_AASHTO_LRFD24:4-infs--interface-shear:3",
-        "29_Design_PSC_AASHTO_LRFD24:4-infs--interface-shear:4"
+        "29_Design_PSC_AASHTO_LRFD24:4-infs--interface-shear:3"
        ]
       }
      ],
@@ -28371,8 +28390,7 @@
        "ref": "29_Design_PSC_AASHTO_LRFD24.md#이전-한국어-원문-9",
        "kind": "supplement",
        "chunk_ids": [
-        "29_Design_PSC_AASHTO_LRFD24:25-infs-vbeam--interface-shear---virtual-beam:3",
-        "29_Design_PSC_AASHTO_LRFD24:25-infs-vbeam--interface-shear---virtual-beam:4"
+        "29_Design_PSC_AASHTO_LRFD24:25-infs-vbeam--interface-shear---virtual-beam:3"
        ]
       }
      ],
@@ -28481,7 +28499,10 @@
         "29_Design_PSC_AASHTO_LRFD24:5-matd--modify-material:19",
         "29_Design_PSC_AASHTO_LRFD24:5-matd--modify-material:20",
         "29_Design_PSC_AASHTO_LRFD24:5-matd--modify-material:21",
-        "29_Design_PSC_AASHTO_LRFD24:5-matd--modify-material:53"
+        "29_Design_PSC_AASHTO_LRFD24:5-matd--modify-material:22",
+        "29_Design_PSC_AASHTO_LRFD24:5-matd--modify-material:23",
+        "29_Design_PSC_AASHTO_LRFD24:5-matd--modify-material:24",
+        "29_Design_PSC_AASHTO_LRFD24:5-matd--modify-material:59"
        ]
       }
      ],
@@ -28966,7 +28987,9 @@
         "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:2",
         "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:3",
         "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:4",
-        "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:5"
+        "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:5",
+        "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:6",
+        "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:7"
        ]
       }
      ],
@@ -29044,10 +29067,12 @@
        "ref": "29_Design_PSC_AASHTO_LRFD24.md#이전-한국어-원문-5",
        "kind": "supplement",
        "chunk_ids": [
-        "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:6",
-        "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:7",
         "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:8",
-        "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:9"
+        "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:9",
+        "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:10",
+        "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:11",
+        "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:12",
+        "29_Design_PSC_AASHTO_LRFD24:6-rpsc--longitudinal-rebar-reinforcements:13"
        ]
       }
      ],
@@ -29191,7 +29216,9 @@
         "29_Design_PSC_AASHTO_LRFD24:26-rpsc-vbeam--longitudinal-rebar-reinforcements---virtual-beam:2",
         "29_Design_PSC_AASHTO_LRFD24:26-rpsc-vbeam--longitudinal-rebar-reinforcements---virtual-beam:3",
         "29_Design_PSC_AASHTO_LRFD24:26-rpsc-vbeam--longitudinal-rebar-reinforcements---virtual-beam:4",
-        "29_Design_PSC_AASHTO_LRFD24:26-rpsc-vbeam--longitudinal-rebar-reinforcements---virtual-beam:5"
+        "29_Design_PSC_AASHTO_LRFD24:26-rpsc-vbeam--longitudinal-rebar-reinforcements---virtual-beam:5",
+        "29_Design_PSC_AASHTO_LRFD24:26-rpsc-vbeam--longitudinal-rebar-reinforcements---virtual-beam:6",
+        "29_Design_PSC_AASHTO_LRFD24:26-rpsc-vbeam--longitudinal-rebar-reinforcements---virtual-beam:7"
        ]
       }
      ],
@@ -29673,7 +29700,8 @@
         "29_Design_PSC_AASHTO_LRFD24:20-table--psc_flexure--check-flexure-strength:2",
         "29_Design_PSC_AASHTO_LRFD24:20-table--psc_flexure--check-flexure-strength:3",
         "29_Design_PSC_AASHTO_LRFD24:20-table--psc_flexure--check-flexure-strength:4",
-        "29_Design_PSC_AASHTO_LRFD24:20-table--psc_flexure--check-flexure-strength:5"
+        "29_Design_PSC_AASHTO_LRFD24:20-table--psc_flexure--check-flexure-strength:5",
+        "29_Design_PSC_AASHTO_LRFD24:20-table--psc_flexure--check-flexure-strength:6"
        ]
       }
      ],
@@ -29749,7 +29777,8 @@
         "29_Design_PSC_AASHTO_LRFD24:12-table--psc_dgn_force--design-forces:7",
         "29_Design_PSC_AASHTO_LRFD24:12-table--psc_dgn_force--design-forces:8",
         "29_Design_PSC_AASHTO_LRFD24:12-table--psc_dgn_force--design-forces:9",
-        "29_Design_PSC_AASHTO_LRFD24:12-table--psc_dgn_force--design-forces:10"
+        "29_Design_PSC_AASHTO_LRFD24:12-table--psc_dgn_force--design-forces:10",
+        "29_Design_PSC_AASHTO_LRFD24:12-table--psc_dgn_force--design-forces:11"
        ]
       }
      ],
@@ -29910,7 +29939,9 @@
         "29_Design_PSC_AASHTO_LRFD24:22-table--psc_shear_torsion--check-combined-shear-and-torsion-strength:4",
         "29_Design_PSC_AASHTO_LRFD24:22-table--psc_shear_torsion--check-combined-shear-and-torsion-strength:5",
         "29_Design_PSC_AASHTO_LRFD24:22-table--psc_shear_torsion--check-combined-shear-and-torsion-strength:6",
-        "29_Design_PSC_AASHTO_LRFD24:22-table--psc_shear_torsion--check-combined-shear-and-torsion-strength:7"
+        "29_Design_PSC_AASHTO_LRFD24:22-table--psc_shear_torsion--check-combined-shear-and-torsion-strength:7",
+        "29_Design_PSC_AASHTO_LRFD24:22-table--psc_shear_torsion--check-combined-shear-and-torsion-strength:8",
+        "29_Design_PSC_AASHTO_LRFD24:22-table--psc_shear_torsion--check-combined-shear-and-torsion-strength:9"
        ]
       }
      ],
@@ -31073,7 +31104,9 @@
         "32_Design_PSC_KDS241421:1-dpsc--design-code-option:2",
         "32_Design_PSC_KDS241421:1-dpsc--design-code-option:3",
         "32_Design_PSC_KDS241421:1-dpsc--design-code-option:4",
-        "32_Design_PSC_KDS241421:1-dpsc--design-code-option:5"
+        "32_Design_PSC_KDS241421:1-dpsc--design-code-option:5",
+        "32_Design_PSC_KDS241421:1-dpsc--design-code-option:6",
+        "32_Design_PSC_KDS241421:1-dpsc--design-code-option:7"
        ]
       }
      ],
@@ -31233,7 +31266,9 @@
         "32_Design_PSC_KDS241421:20-dresult--psc-result-diagram:2",
         "32_Design_PSC_KDS241421:20-dresult--psc-result-diagram:3",
         "32_Design_PSC_KDS241421:20-dresult--psc-result-diagram:4",
-        "32_Design_PSC_KDS241421:20-dresult--psc-result-diagram:5"
+        "32_Design_PSC_KDS241421:20-dresult--psc-result-diagram:5",
+        "32_Design_PSC_KDS241421:20-dresult--psc-result-diagram:6",
+        "32_Design_PSC_KDS241421:20-dresult--psc-result-diagram:7"
        ]
       }
      ],
@@ -31361,7 +31396,8 @@
         "32_Design_PSC_KDS241421:4-matd--modify-material:2",
         "32_Design_PSC_KDS241421:4-matd--modify-material:3",
         "32_Design_PSC_KDS241421:4-matd--modify-material:4",
-        "32_Design_PSC_KDS241421:4-matd--modify-material:5"
+        "32_Design_PSC_KDS241421:4-matd--modify-material:5",
+        "32_Design_PSC_KDS241421:4-matd--modify-material:6"
        ]
       }
      ],
@@ -31887,7 +31923,8 @@
         "32_Design_PSC_KDS241421:33-rpsc--longitudinal-rebar---reinforcements:1",
         "32_Design_PSC_KDS241421:33-rpsc--longitudinal-rebar---reinforcements:2",
         "32_Design_PSC_KDS241421:33-rpsc--longitudinal-rebar---reinforcements:3",
-        "32_Design_PSC_KDS241421:33-rpsc--longitudinal-rebar---reinforcements:4"
+        "32_Design_PSC_KDS241421:33-rpsc--longitudinal-rebar---reinforcements:4",
+        "32_Design_PSC_KDS241421:33-rpsc--longitudinal-rebar---reinforcements:5"
        ]
       }
      ],
@@ -32021,7 +32058,8 @@
         "32_Design_PSC_KDS241421:36-rpsc-vbeam--longitudinal-rebar---reinforcements---virtual-beam:1",
         "32_Design_PSC_KDS241421:36-rpsc-vbeam--longitudinal-rebar---reinforcements---virtual-beam:2",
         "32_Design_PSC_KDS241421:36-rpsc-vbeam--longitudinal-rebar---reinforcements---virtual-beam:3",
-        "32_Design_PSC_KDS241421:36-rpsc-vbeam--longitudinal-rebar---reinforcements---virtual-beam:4"
+        "32_Design_PSC_KDS241421:36-rpsc-vbeam--longitudinal-rebar---reinforcements---virtual-beam:4",
+        "32_Design_PSC_KDS241421:36-rpsc-vbeam--longitudinal-rebar---reinforcements---virtual-beam:5"
        ]
       }
      ],
@@ -32388,7 +32426,8 @@
         "32_Design_PSC_KDS241421:11-table--psc_flexure--check-flexure-strength:1",
         "32_Design_PSC_KDS241421:11-table--psc_flexure--check-flexure-strength:2",
         "32_Design_PSC_KDS241421:11-table--psc_flexure--check-flexure-strength:3",
-        "32_Design_PSC_KDS241421:11-table--psc_flexure--check-flexure-strength:4"
+        "32_Design_PSC_KDS241421:11-table--psc_flexure--check-flexure-strength:4",
+        "32_Design_PSC_KDS241421:11-table--psc_flexure--check-flexure-strength:5"
        ]
       }
      ],
@@ -32870,7 +32909,8 @@
         "32_Design_PSC_KDS241421:9-table--psc_shear_torsion--check-combined-shear-and-torsion-strength:1",
         "32_Design_PSC_KDS241421:9-table--psc_shear_torsion--check-combined-shear-and-torsion-strength:2",
         "32_Design_PSC_KDS241421:9-table--psc_shear_torsion--check-combined-shear-and-torsion-strength:3",
-        "32_Design_PSC_KDS241421:9-table--psc_shear_torsion--check-combined-shear-and-torsion-strength:4"
+        "32_Design_PSC_KDS241421:9-table--psc_shear_torsion--check-combined-shear-and-torsion-strength:4",
+        "32_Design_PSC_KDS241421:9-table--psc_shear_torsion--check-combined-shear-and-torsion-strength:5"
        ]
       }
      ],
@@ -33352,7 +33392,8 @@
         "32_Design_PSC_KDS241421:13-table--psc_stress_cs--check-stress-for-cross-section-at-a-construction-stage:1",
         "32_Design_PSC_KDS241421:13-table--psc_stress_cs--check-stress-for-cross-section-at-a-construction-stage:2",
         "32_Design_PSC_KDS241421:13-table--psc_stress_cs--check-stress-for-cross-section-at-a-construction-stage:3",
-        "32_Design_PSC_KDS241421:13-table--psc_stress_cs--check-stress-for-cross-section-at-a-construction-stage:4"
+        "32_Design_PSC_KDS241421:13-table--psc_stress_cs--check-stress-for-cross-section-at-a-construction-stage:4",
+        "32_Design_PSC_KDS241421:13-table--psc_stress_cs--check-stress-for-cross-section-at-a-construction-stage:5"
        ]
       }
      ],
@@ -33422,7 +33463,8 @@
         "32_Design_PSC_KDS241421:16-table--psc_dgn_force--design-forces:1",
         "32_Design_PSC_KDS241421:16-table--psc_dgn_force--design-forces:2",
         "32_Design_PSC_KDS241421:16-table--psc_dgn_force--design-forces:3",
-        "32_Design_PSC_KDS241421:16-table--psc_dgn_force--design-forces:4"
+        "32_Design_PSC_KDS241421:16-table--psc_dgn_force--design-forces:4",
+        "32_Design_PSC_KDS241421:16-table--psc_dgn_force--design-forces:5"
        ]
       }
      ],
@@ -35486,7 +35528,9 @@
        "chunk_ids": [
         "28_Design_RC_AASHTO_LRFD:7-matd--modify-rc-materials:0",
         "28_Design_RC_AASHTO_LRFD:7-matd--modify-rc-materials:1",
-        "28_Design_RC_AASHTO_LRFD:7-matd--modify-rc-materials:2"
+        "28_Design_RC_AASHTO_LRFD:7-matd--modify-rc-materials:2",
+        "28_Design_RC_AASHTO_LRFD:7-matd--modify-rc-materials:3",
+        "28_Design_RC_AASHTO_LRFD:7-matd--modify-rc-materials:4"
        ]
       }
      ],
@@ -37059,7 +37103,9 @@
         "28_Design_RC_AASHTO_LRFD:19-rchk--rebar-input-for-checking-beam-column-section:3",
         "28_Design_RC_AASHTO_LRFD:19-rchk--rebar-input-for-checking-beam-column-section:4",
         "28_Design_RC_AASHTO_LRFD:19-rchk--rebar-input-for-checking-beam-column-section:5",
-        "28_Design_RC_AASHTO_LRFD:19-rchk--rebar-input-for-checking-beam-column-section:6"
+        "28_Design_RC_AASHTO_LRFD:19-rchk--rebar-input-for-checking-beam-column-section:6",
+        "28_Design_RC_AASHTO_LRFD:19-rchk--rebar-input-for-checking-beam-column-section:7",
+        "28_Design_RC_AASHTO_LRFD:19-rchk--rebar-input-for-checking-beam-column-section:8"
        ]
       }
      ],
@@ -37331,7 +37377,8 @@
         "28_Design_RC_AASHTO_LRFD:21-ripb--rebar-input-for-plate-beam:0",
         "28_Design_RC_AASHTO_LRFD:21-ripb--rebar-input-for-plate-beam:1",
         "28_Design_RC_AASHTO_LRFD:21-ripb--rebar-input-for-plate-beam:2",
-        "28_Design_RC_AASHTO_LRFD:21-ripb--rebar-input-for-plate-beam:3"
+        "28_Design_RC_AASHTO_LRFD:21-ripb--rebar-input-for-plate-beam:3",
+        "28_Design_RC_AASHTO_LRFD:21-ripb--rebar-input-for-plate-beam:4"
        ]
       }
      ],
@@ -37428,7 +37475,8 @@
         "28_Design_RC_AASHTO_LRFD:22-ripc--rebar-input-for-plate-column:0",
         "28_Design_RC_AASHTO_LRFD:22-ripc--rebar-input-for-plate-column:1",
         "28_Design_RC_AASHTO_LRFD:22-ripc--rebar-input-for-plate-column:2",
-        "28_Design_RC_AASHTO_LRFD:22-ripc--rebar-input-for-plate-column:3"
+        "28_Design_RC_AASHTO_LRFD:22-ripc--rebar-input-for-plate-column:3",
+        "28_Design_RC_AASHTO_LRFD:22-ripc--rebar-input-for-plate-column:4"
        ]
       }
      ],
@@ -39601,7 +39649,9 @@
        "chunk_ids": [
         "28_Design_RC_AASHTO_LRFD:7-matd--modify-rc-materials:0",
         "28_Design_RC_AASHTO_LRFD:7-matd--modify-rc-materials:1",
-        "28_Design_RC_AASHTO_LRFD:7-matd--modify-rc-materials:2"
+        "28_Design_RC_AASHTO_LRFD:7-matd--modify-rc-materials:2",
+        "28_Design_RC_AASHTO_LRFD:7-matd--modify-rc-materials:3",
+        "28_Design_RC_AASHTO_LRFD:7-matd--modify-rc-materials:4"
        ]
       }
      ],
@@ -41174,7 +41224,9 @@
         "28_Design_RC_AASHTO_LRFD:19-rchk--rebar-input-for-checking-beam-column-section:3",
         "28_Design_RC_AASHTO_LRFD:19-rchk--rebar-input-for-checking-beam-column-section:4",
         "28_Design_RC_AASHTO_LRFD:19-rchk--rebar-input-for-checking-beam-column-section:5",
-        "28_Design_RC_AASHTO_LRFD:19-rchk--rebar-input-for-checking-beam-column-section:6"
+        "28_Design_RC_AASHTO_LRFD:19-rchk--rebar-input-for-checking-beam-column-section:6",
+        "28_Design_RC_AASHTO_LRFD:19-rchk--rebar-input-for-checking-beam-column-section:7",
+        "28_Design_RC_AASHTO_LRFD:19-rchk--rebar-input-for-checking-beam-column-section:8"
        ]
       }
      ],
@@ -41446,7 +41498,8 @@
         "28_Design_RC_AASHTO_LRFD:21-ripb--rebar-input-for-plate-beam:0",
         "28_Design_RC_AASHTO_LRFD:21-ripb--rebar-input-for-plate-beam:1",
         "28_Design_RC_AASHTO_LRFD:21-ripb--rebar-input-for-plate-beam:2",
-        "28_Design_RC_AASHTO_LRFD:21-ripb--rebar-input-for-plate-beam:3"
+        "28_Design_RC_AASHTO_LRFD:21-ripb--rebar-input-for-plate-beam:3",
+        "28_Design_RC_AASHTO_LRFD:21-ripb--rebar-input-for-plate-beam:4"
        ]
       }
      ],
@@ -41543,7 +41596,8 @@
         "28_Design_RC_AASHTO_LRFD:22-ripc--rebar-input-for-plate-column:0",
         "28_Design_RC_AASHTO_LRFD:22-ripc--rebar-input-for-plate-column:1",
         "28_Design_RC_AASHTO_LRFD:22-ripc--rebar-input-for-plate-column:2",
-        "28_Design_RC_AASHTO_LRFD:22-ripc--rebar-input-for-plate-column:3"
+        "28_Design_RC_AASHTO_LRFD:22-ripc--rebar-input-for-plate-column:3",
+        "28_Design_RC_AASHTO_LRFD:22-ripc--rebar-input-for-plate-column:4"
        ]
       }
      ],
@@ -43171,7 +43225,9 @@
        "chunk_ids": [
         "31_Design_RC_KDS241421:16-rebt--column-general-section-rebar:0",
         "31_Design_RC_KDS241421:16-rebt--column-general-section-rebar:1",
-        "31_Design_RC_KDS241421:16-rebt--column-general-section-rebar:2"
+        "31_Design_RC_KDS241421:16-rebt--column-general-section-rebar:2",
+        "31_Design_RC_KDS241421:16-rebt--column-general-section-rebar:3",
+        "31_Design_RC_KDS241421:16-rebt--column-general-section-rebar:4"
        ]
       }
      ],
@@ -43279,7 +43335,9 @@
         "31_Design_RC_KDS241421:17-ribc--rebar-input-beam-column-section:3",
         "31_Design_RC_KDS241421:17-ribc--rebar-input-beam-column-section:4",
         "31_Design_RC_KDS241421:17-ribc--rebar-input-beam-column-section:5",
-        "31_Design_RC_KDS241421:17-ribc--rebar-input-beam-column-section:6"
+        "31_Design_RC_KDS241421:17-ribc--rebar-input-beam-column-section:6",
+        "31_Design_RC_KDS241421:17-ribc--rebar-input-beam-column-section:7",
+        "31_Design_RC_KDS241421:17-ribc--rebar-input-beam-column-section:8"
        ]
       }
      ],
@@ -45357,7 +45415,9 @@
         "26_Design_RC_KDS41202022:1-designrckds-41-20-2022dco--concrete-design-code-option-콘크리트-설계-코드-옵션:1",
         "26_Design_RC_KDS41202022:1-designrckds-41-20-2022dco--concrete-design-code-option-콘크리트-설계-코드-옵션:2",
         "26_Design_RC_KDS41202022:1-designrckds-41-20-2022dco--concrete-design-code-option-콘크리트-설계-코드-옵션:3",
-        "26_Design_RC_KDS41202022:1-designrckds-41-20-2022dco--concrete-design-code-option-콘크리트-설계-코드-옵션:4"
+        "26_Design_RC_KDS41202022:1-designrckds-41-20-2022dco--concrete-design-code-option-콘크리트-설계-코드-옵션:4",
+        "26_Design_RC_KDS41202022:1-designrckds-41-20-2022dco--concrete-design-code-option-콘크리트-설계-코드-옵션:5",
+        "26_Design_RC_KDS41202022:1-designrckds-41-20-2022dco--concrete-design-code-option-콘크리트-설계-코드-옵션:6"
        ]
       }
      ],
@@ -45493,7 +45553,8 @@
         "26_Design_RC_KDS41202022:33-designrckds-41-20-2022dcre--design-criteria-for-rebar-철근-설계기준:3",
         "26_Design_RC_KDS41202022:33-designrckds-41-20-2022dcre--design-criteria-for-rebar-철근-설계기준:4",
         "26_Design_RC_KDS41202022:33-designrckds-41-20-2022dcre--design-criteria-for-rebar-철근-설계기준:5",
-        "26_Design_RC_KDS41202022:33-designrckds-41-20-2022dcre--design-criteria-for-rebar-철근-설계기준:6"
+        "26_Design_RC_KDS41202022:33-designrckds-41-20-2022dcre--design-criteria-for-rebar-철근-설계기준:6",
+        "26_Design_RC_KDS41202022:33-designrckds-41-20-2022dcre--design-criteria-for-rebar-철근-설계기준:7"
        ]
       }
      ],
@@ -46909,7 +46970,8 @@
         "26_Design_RC_KDS41202022:13-designrckds-41-20-2022matd--modify-concrete-material-콘크리트-재료-수정:1",
         "26_Design_RC_KDS41202022:13-designrckds-41-20-2022matd--modify-concrete-material-콘크리트-재료-수정:2",
         "26_Design_RC_KDS41202022:13-designrckds-41-20-2022matd--modify-concrete-material-콘크리트-재료-수정:3",
-        "26_Design_RC_KDS41202022:13-designrckds-41-20-2022matd--modify-concrete-material-콘크리트-재료-수정:4"
+        "26_Design_RC_KDS41202022:13-designrckds-41-20-2022matd--modify-concrete-material-콘크리트-재료-수정:4",
+        "26_Design_RC_KDS41202022:13-designrckds-41-20-2022matd--modify-concrete-material-콘크리트-재료-수정:5"
        ]
       }
      ],
@@ -47456,8 +47518,23 @@
       "59236057502873"
      ],
      "legacy_reason": "Reviewed older beam rebar article (REBB, en-us); same keys, older row numbering.",
-     "locations": [],
-     "doc": []
+     "locations": [
+      {
+       "ref": "26_Design_RC_KDS41202022.md#35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정",
+       "kind": "legacy-reference",
+       "chunk_ids": [
+        "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:0",
+        "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:1",
+        "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:2",
+        "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:3",
+        "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:4"
+       ],
+       "source_article_id": "59236057502873"
+      }
+     ],
+     "doc": [
+      "26_Design_RC_KDS41202022.md#35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정"
+     ]
     },
     {
      "id": "57871862778009",
@@ -47513,8 +47590,23 @@
       "59236057502873"
      ],
      "legacy_reason": "Reviewed older beam rebar article (REBB, ko); same keys, older row numbering.",
-     "locations": [],
-     "doc": []
+     "locations": [
+      {
+       "ref": "26_Design_RC_KDS41202022.md#35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정",
+       "kind": "legacy-reference",
+       "chunk_ids": [
+        "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:0",
+        "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:1",
+        "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:2",
+        "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:3",
+        "26_Design_RC_KDS41202022:35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정:4"
+       ],
+       "source_article_id": "59236057502873"
+      }
+     ],
+     "doc": [
+      "26_Design_RC_KDS41202022.md#35-designrckds-41-20-2022rebb--modify-beam-rebar-data-보-철근-데이터-수정"
+     ]
     }
    ],
    "keys": [
@@ -50626,7 +50718,9 @@
         "27_Design_SRC_AIKSRC2K:24-designsrcaik-src2kmatd--modify-src-material-src-재료-수정:1",
         "27_Design_SRC_AIKSRC2K:24-designsrcaik-src2kmatd--modify-src-material-src-재료-수정:2",
         "27_Design_SRC_AIKSRC2K:24-designsrcaik-src2kmatd--modify-src-material-src-재료-수정:3",
-        "27_Design_SRC_AIKSRC2K:24-designsrcaik-src2kmatd--modify-src-material-src-재료-수정:4"
+        "27_Design_SRC_AIKSRC2K:24-designsrcaik-src2kmatd--modify-src-material-src-재료-수정:4",
+        "27_Design_SRC_AIKSRC2K:24-designsrcaik-src2kmatd--modify-src-material-src-재료-수정:5",
+        "27_Design_SRC_AIKSRC2K:24-designsrcaik-src2kmatd--modify-src-material-src-재료-수정:6"
        ]
       }
      ],
@@ -50988,7 +51082,10 @@
         "27_Design_SRC_AIKSRC2K:27-designsrcaik-src2kmrbd--modify-src-beam-section-data-src-보-단면-데이터-수정:4",
         "27_Design_SRC_AIKSRC2K:27-designsrcaik-src2kmrbd--modify-src-beam-section-data-src-보-단면-데이터-수정:5",
         "27_Design_SRC_AIKSRC2K:27-designsrcaik-src2kmrbd--modify-src-beam-section-data-src-보-단면-데이터-수정:6",
-        "27_Design_SRC_AIKSRC2K:27-designsrcaik-src2kmrbd--modify-src-beam-section-data-src-보-단면-데이터-수정:7"
+        "27_Design_SRC_AIKSRC2K:27-designsrcaik-src2kmrbd--modify-src-beam-section-data-src-보-단면-데이터-수정:7",
+        "27_Design_SRC_AIKSRC2K:27-designsrcaik-src2kmrbd--modify-src-beam-section-data-src-보-단면-데이터-수정:8",
+        "27_Design_SRC_AIKSRC2K:27-designsrcaik-src2kmrbd--modify-src-beam-section-data-src-보-단면-데이터-수정:9",
+        "27_Design_SRC_AIKSRC2K:27-designsrcaik-src2kmrbd--modify-src-beam-section-data-src-보-단면-데이터-수정:10"
        ]
       }
      ],
@@ -51087,7 +51184,8 @@
         "27_Design_SRC_AIKSRC2K:21-designsrcaik-src2kocheck--src-optimal-design-src-최적-설계:0",
         "27_Design_SRC_AIKSRC2K:21-designsrcaik-src2kocheck--src-optimal-design-src-최적-설계:1",
         "27_Design_SRC_AIKSRC2K:21-designsrcaik-src2kocheck--src-optimal-design-src-최적-설계:2",
-        "27_Design_SRC_AIKSRC2K:21-designsrcaik-src2kocheck--src-optimal-design-src-최적-설계:3"
+        "27_Design_SRC_AIKSRC2K:21-designsrcaik-src2kocheck--src-optimal-design-src-최적-설계:3",
+        "27_Design_SRC_AIKSRC2K:21-designsrcaik-src2kocheck--src-optimal-design-src-최적-설계:4"
        ]
       }
      ],
@@ -52200,7 +52298,8 @@
         "25_Design_Steel_KDS41302022:26-designsteelkds-41-30-2022dreult--steel-design-result-강재-설계-결과-이미지:2",
         "25_Design_Steel_KDS41302022:26-designsteelkds-41-30-2022dreult--steel-design-result-강재-설계-결과-이미지:3",
         "25_Design_Steel_KDS41302022:26-designsteelkds-41-30-2022dreult--steel-design-result-강재-설계-결과-이미지:4",
-        "25_Design_Steel_KDS41302022:26-designsteelkds-41-30-2022dreult--steel-design-result-강재-설계-결과-이미지:5"
+        "25_Design_Steel_KDS41302022:26-designsteelkds-41-30-2022dreult--steel-design-result-강재-설계-결과-이미지:5",
+        "25_Design_Steel_KDS41302022:26-designsteelkds-41-30-2022dreult--steel-design-result-강재-설계-결과-이미지:6"
        ]
       }
      ],
@@ -53420,7 +53519,9 @@
         "25_Design_Steel_KDS41302022:22-designsteelkds-41-30-2022smodi--modify-steel-material-강재-재질-수정:1",
         "25_Design_Steel_KDS41302022:22-designsteelkds-41-30-2022smodi--modify-steel-material-강재-재질-수정:2",
         "25_Design_Steel_KDS41302022:22-designsteelkds-41-30-2022smodi--modify-steel-material-강재-재질-수정:3",
-        "25_Design_Steel_KDS41302022:22-designsteelkds-41-30-2022smodi--modify-steel-material-강재-재질-수정:4"
+        "25_Design_Steel_KDS41302022:22-designsteelkds-41-30-2022smodi--modify-steel-material-강재-재질-수정:4",
+        "25_Design_Steel_KDS41302022:22-designsteelkds-41-30-2022smodi--modify-steel-material-강재-재질-수정:5",
+        "25_Design_Steel_KDS41302022:22-designsteelkds-41-30-2022smodi--modify-steel-material-강재-재질-수정:6"
        ]
       }
      ],
@@ -66480,7 +66581,10 @@
         "30_Rating_PSC_AASHTO_LRFR19:12-dfrc--define-rating-case:3",
         "30_Rating_PSC_AASHTO_LRFR19:12-dfrc--define-rating-case:4",
         "30_Rating_PSC_AASHTO_LRFR19:12-dfrc--define-rating-case:5",
-        "30_Rating_PSC_AASHTO_LRFR19:12-dfrc--define-rating-case:6"
+        "30_Rating_PSC_AASHTO_LRFR19:12-dfrc--define-rating-case:6",
+        "30_Rating_PSC_AASHTO_LRFR19:12-dfrc--define-rating-case:7",
+        "30_Rating_PSC_AASHTO_LRFR19:12-dfrc--define-rating-case:8",
+        "30_Rating_PSC_AASHTO_LRFR19:12-dfrc--define-rating-case:9"
        ]
       }
      ],
@@ -66869,7 +66973,9 @@
         "30_Rating_PSC_AASHTO_LRFR19:11-matd--modify-material:21",
         "30_Rating_PSC_AASHTO_LRFR19:11-matd--modify-material:22",
         "30_Rating_PSC_AASHTO_LRFR19:11-matd--modify-material:23",
-        "30_Rating_PSC_AASHTO_LRFR19:11-matd--modify-material:24"
+        "30_Rating_PSC_AASHTO_LRFR19:11-matd--modify-material:24",
+        "30_Rating_PSC_AASHTO_LRFR19:11-matd--modify-material:25",
+        "30_Rating_PSC_AASHTO_LRFR19:11-matd--modify-material:26"
        ]
       }
      ],
@@ -67401,7 +67507,9 @@
         "30_Rating_PSC_AASHTO_LRFR19:9-rpsc--reinforcement-information:3",
         "30_Rating_PSC_AASHTO_LRFR19:9-rpsc--reinforcement-information:4",
         "30_Rating_PSC_AASHTO_LRFR19:9-rpsc--reinforcement-information:5",
-        "30_Rating_PSC_AASHTO_LRFR19:9-rpsc--reinforcement-information:6"
+        "30_Rating_PSC_AASHTO_LRFR19:9-rpsc--reinforcement-information:6",
+        "30_Rating_PSC_AASHTO_LRFR19:9-rpsc--reinforcement-information:7",
+        "30_Rating_PSC_AASHTO_LRFR19:9-rpsc--reinforcement-information:8"
        ]
       }
      ],
@@ -67593,7 +67701,9 @@
         "30_Rating_PSC_AASHTO_LRFR19:31-rpsc-vbeam--reinforcement-information---virtual-beam:3",
         "30_Rating_PSC_AASHTO_LRFR19:31-rpsc-vbeam--reinforcement-information---virtual-beam:4",
         "30_Rating_PSC_AASHTO_LRFR19:31-rpsc-vbeam--reinforcement-information---virtual-beam:5",
-        "30_Rating_PSC_AASHTO_LRFR19:31-rpsc-vbeam--reinforcement-information---virtual-beam:6"
+        "30_Rating_PSC_AASHTO_LRFR19:31-rpsc-vbeam--reinforcement-information---virtual-beam:6",
+        "30_Rating_PSC_AASHTO_LRFR19:31-rpsc-vbeam--reinforcement-information---virtual-beam:7",
+        "30_Rating_PSC_AASHTO_LRFR19:31-rpsc-vbeam--reinforcement-information---virtual-beam:8"
        ]
       }
      ],
@@ -68166,7 +68276,8 @@
         "30_Rating_PSC_AASHTO_LRFR19:22-table--psc_rating_flexure--flexural-strength-rating-factor:2",
         "30_Rating_PSC_AASHTO_LRFR19:22-table--psc_rating_flexure--flexural-strength-rating-factor:3",
         "30_Rating_PSC_AASHTO_LRFR19:22-table--psc_rating_flexure--flexural-strength-rating-factor:4",
-        "30_Rating_PSC_AASHTO_LRFR19:22-table--psc_rating_flexure--flexural-strength-rating-factor:5"
+        "30_Rating_PSC_AASHTO_LRFR19:22-table--psc_rating_flexure--flexural-strength-rating-factor:5",
+        "30_Rating_PSC_AASHTO_LRFR19:22-table--psc_rating_flexure--flexural-strength-rating-factor:6"
        ]
       }
      ],
@@ -68244,8 +68355,7 @@
         "30_Rating_PSC_AASHTO_LRFR19:23-table--psc_rating_shear--shear-strength-rating-factor:0",
         "30_Rating_PSC_AASHTO_LRFR19:23-table--psc_rating_shear--shear-strength-rating-factor:1",
         "30_Rating_PSC_AASHTO_LRFR19:23-table--psc_rating_shear--shear-strength-rating-factor:2",
-        "30_Rating_PSC_AASHTO_LRFR19:23-table--psc_rating_shear--shear-strength-rating-factor:3",
-        "30_Rating_PSC_AASHTO_LRFR19:23-table--psc_rating_shear--shear-strength-rating-factor:4"
+        "30_Rating_PSC_AASHTO_LRFR19:23-table--psc_rating_shear--shear-strength-rating-factor:3"
        ]
       }
      ],
@@ -68328,7 +68438,10 @@
         "30_Rating_PSC_AASHTO_LRFR19:25-table--psc_rating_stress_detail_per--stress-rating-detailpermit:4",
         "30_Rating_PSC_AASHTO_LRFR19:25-table--psc_rating_stress_detail_per--stress-rating-detailpermit:5",
         "30_Rating_PSC_AASHTO_LRFR19:25-table--psc_rating_stress_detail_per--stress-rating-detailpermit:6",
-        "30_Rating_PSC_AASHTO_LRFR19:25-table--psc_rating_stress_detail_per--stress-rating-detailpermit:7"
+        "30_Rating_PSC_AASHTO_LRFR19:25-table--psc_rating_stress_detail_per--stress-rating-detailpermit:7",
+        "30_Rating_PSC_AASHTO_LRFR19:25-table--psc_rating_stress_detail_per--stress-rating-detailpermit:8",
+        "30_Rating_PSC_AASHTO_LRFR19:25-table--psc_rating_stress_detail_per--stress-rating-detailpermit:9",
+        "30_Rating_PSC_AASHTO_LRFR19:25-table--psc_rating_stress_detail_per--stress-rating-detailpermit:10"
        ]
       }
      ],
@@ -68674,7 +68787,11 @@
         "30_Rating_PSC_AASHTO_LRFR19:27-table--psc_rating_shear_detail--shear-strength-rating-detail:21",
         "30_Rating_PSC_AASHTO_LRFR19:27-table--psc_rating_shear_detail--shear-strength-rating-detail:22",
         "30_Rating_PSC_AASHTO_LRFR19:27-table--psc_rating_shear_detail--shear-strength-rating-detail:23",
-        "30_Rating_PSC_AASHTO_LRFR19:27-table--psc_rating_shear_detail--shear-strength-rating-detail:24"
+        "30_Rating_PSC_AASHTO_LRFR19:27-table--psc_rating_shear_detail--shear-strength-rating-detail:24",
+        "30_Rating_PSC_AASHTO_LRFR19:27-table--psc_rating_shear_detail--shear-strength-rating-detail:25",
+        "30_Rating_PSC_AASHTO_LRFR19:27-table--psc_rating_shear_detail--shear-strength-rating-detail:26",
+        "30_Rating_PSC_AASHTO_LRFR19:27-table--psc_rating_shear_detail--shear-strength-rating-detail:27",
+        "30_Rating_PSC_AASHTO_LRFR19:27-table--psc_rating_shear_detail--shear-strength-rating-detail:28"
        ]
       }
      ],
@@ -68788,7 +68905,15 @@
         "30_Rating_PSC_AASHTO_LRFR19:24-table--psc_rating_stress_detail_dgn--stress-rating-detaildesign-live-legal:17",
         "30_Rating_PSC_AASHTO_LRFR19:24-table--psc_rating_stress_detail_dgn--stress-rating-detaildesign-live-legal:18",
         "30_Rating_PSC_AASHTO_LRFR19:24-table--psc_rating_stress_detail_dgn--stress-rating-detaildesign-live-legal:19",
-        "30_Rating_PSC_AASHTO_LRFR19:24-table--psc_rating_stress_detail_dgn--stress-rating-detaildesign-live-legal:20"
+        "30_Rating_PSC_AASHTO_LRFR19:24-table--psc_rating_stress_detail_dgn--stress-rating-detaildesign-live-legal:20",
+        "30_Rating_PSC_AASHTO_LRFR19:24-table--psc_rating_stress_detail_dgn--stress-rating-detaildesign-live-legal:21",
+        "30_Rating_PSC_AASHTO_LRFR19:24-table--psc_rating_stress_detail_dgn--stress-rating-detaildesign-live-legal:22",
+        "30_Rating_PSC_AASHTO_LRFR19:24-table--psc_rating_stress_detail_dgn--stress-rating-detaildesign-live-legal:23",
+        "30_Rating_PSC_AASHTO_LRFR19:24-table--psc_rating_stress_detail_dgn--stress-rating-detaildesign-live-legal:24",
+        "30_Rating_PSC_AASHTO_LRFR19:24-table--psc_rating_stress_detail_dgn--stress-rating-detaildesign-live-legal:25",
+        "30_Rating_PSC_AASHTO_LRFR19:24-table--psc_rating_stress_detail_dgn--stress-rating-detaildesign-live-legal:26",
+        "30_Rating_PSC_AASHTO_LRFR19:24-table--psc_rating_stress_detail_dgn--stress-rating-detaildesign-live-legal:27",
+        "30_Rating_PSC_AASHTO_LRFR19:24-table--psc_rating_stress_detail_dgn--stress-rating-detaildesign-live-legal:28"
        ]
       }
      ],
@@ -68878,7 +69003,10 @@
         "30_Rating_PSC_AASHTO_LRFR19:26-table--psc_rating_flexure_detail--flexural-strength-rating-detail:12",
         "30_Rating_PSC_AASHTO_LRFR19:26-table--psc_rating_flexure_detail--flexural-strength-rating-detail:13",
         "30_Rating_PSC_AASHTO_LRFR19:26-table--psc_rating_flexure_detail--flexural-strength-rating-detail:14",
-        "30_Rating_PSC_AASHTO_LRFR19:26-table--psc_rating_flexure_detail--flexural-strength-rating-detail:15"
+        "30_Rating_PSC_AASHTO_LRFR19:26-table--psc_rating_flexure_detail--flexural-strength-rating-detail:15",
+        "30_Rating_PSC_AASHTO_LRFR19:26-table--psc_rating_flexure_detail--flexural-strength-rating-detail:16",
+        "30_Rating_PSC_AASHTO_LRFR19:26-table--psc_rating_flexure_detail--flexural-strength-rating-detail:17",
+        "30_Rating_PSC_AASHTO_LRFR19:26-table--psc_rating_flexure_detail--flexural-strength-rating-detail:18"
        ]
       }
      ],
@@ -69481,7 +69609,9 @@
         "16_VIEW:6-viewdisplay--display:4",
         "16_VIEW:6-viewdisplay--display:5",
         "16_VIEW:6-viewdisplay--display:6",
-        "16_VIEW:6-viewdisplay--display:7"
+        "16_VIEW:6-viewdisplay--display:7",
+        "16_VIEW:6-viewdisplay--display:8",
+        "16_VIEW:6-viewdisplay--display:9"
        ]
       }
      ],
@@ -69889,7 +70019,10 @@
         "16_VIEW:7-viewresultgraphic--result-graphic:4",
         "16_VIEW:7-viewresultgraphic--result-graphic:5",
         "16_VIEW:7-viewresultgraphic--result-graphic:6",
-        "16_VIEW:7-viewresultgraphic--result-graphic:7"
+        "16_VIEW:7-viewresultgraphic--result-graphic:7",
+        "16_VIEW:7-viewresultgraphic--result-graphic:8",
+        "16_VIEW:7-viewresultgraphic--result-graphic:9",
+        "16_VIEW:7-viewresultgraphic--result-graphic:10"
        ]
       }
      ],
