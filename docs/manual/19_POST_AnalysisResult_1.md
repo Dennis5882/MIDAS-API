@@ -348,7 +348,7 @@ for row in table.get("DATA", []):
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
 | 1 | 시공단계 스텝 활성화 (값별 동작은 [공통 파라미터 표](#공통-request-구조-및-파라미터) ⚠️ 참조) | `"OPT_CS"` | Boolean | `false`(표기상) | Optional |
-| 2 | 시공단계 스텝 이름 목록 | `"STAGE_STEP"` | Array [String] | All | Optional |
+| 2 | [Construction Stage] Stage Step Name | `"STAGE_STEP"` | Array [String] | All | Optional |
 | 3 | 변위 표시 방식 · 누적: `"Accumulative"` / 현재: `"Current"` / 실제: `"Real"` | `"DISP_OPT"` | String | `"Accumulative"` | Optional |
 
 > ⚠️ 2026-08-26 확인 (article id `36009638400281`): `DISP_OPT`는 이전 버전 문서에 누락되어 있었음
@@ -928,11 +928,12 @@ for row in table.get("DATA", []):
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 11 | 부재 위치 · I단: `"PartI"` / 1/4점: `"Part1/4"` / 2/4점: `"Part2/4"` / 3/4점: `"Part3/4"` / J단: `"PartJ"` | `"PARTS"` | Array [String] | All | Optional |
+| 11 | Element Part Number · "Part I" · "Part 1/4" · "Part 2/4" · "Part 3/4" · "Part J" | `"PARTS"` | Array [String] | All | Optional |
 
 > ⚠️ 2026-08-26 확인: 공식 Specifications 표는 값 표기를 `"Part I"`/`"Part J"`처럼 공백 포함으로
 > 적었고, JSON Schema의 `enum`은 `"Part1"`(자릿수 1, I가 아님)처럼 표기했으나, 실제 Request
-> Example은 둘 다와 다른 공백 없는 `"PartI"`/`"PartJ"`를 사용한다. 예제 기준으로 채택.
+> Example은 둘 다와 다른 공백 없는 `"PartI"`/`"PartJ"`를 사용한다. 위 표는 공식 표의 표기를 그대로
+> 옮겼고, 아래 예제는 공식 예제의 표기를 따른다.
 
 ### Response HEAD
 

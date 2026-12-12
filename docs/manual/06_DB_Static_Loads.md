@@ -1939,14 +1939,14 @@ midas_api("DELETE", "/db/SWIND", {"Assign": {"1": {}}})
 | --- | --- | --- | --- | --- | --- |
 | 1 | Wind load code. | `"WIND_CODE"` | string (enum) | - | **Required** |
 | 2 | Optional description. | `"DESC"` | string | `""` | Optional |
-| 3 | Wind Eccentricity Option X (0=Positive / 1=Negative / 2=None) | `"WIND_ECCEN_X"` | integer (enum) | `2` | Optional |
-| 4 | Wind Eccentricity Option Y (0=Positive / 1=Negative / 2=None) | `"WIND_ECCEN_Y"` | integer (enum) | `2` | Optional |
+| 3 | Wind eccentricity option for X direction. · 0 : Positive · 1 : Negative · 2 : None | `"WIND_ECCEN_X"` | integer (enum) | `2` | Optional |
+| 4 | Wind eccentricity option for Y direction. · 0 : Positive · 1 : Negative · 2 : None | `"WIND_ECCEN_Y"` | integer (enum) | `2` | Optional |
 | 5 | Scale factor for X direction. | `"SCALE_FACTOR_X"` | number | - | **Required** |
 | 6 | Scale factor for Y direction. | `"SCALE_FACTOR_Y"` | number | - | **Required** |
-| 7 | User-defined Story-level Wind Pressure | `"STORY_WIND_PRESSURE"` | array [object] | - | Required |
+| 7 | User-defined story-level wind pressure list. | `"STORY_WIND_PRESSURE"` | array [object] | - | **Required** |
 | (1) | Story name. | `"STORY_NAME"` | string | - | **Required** |
-| (2) | Wind Pressure X | `"PRESS_X"` | number | - | Required |
-| (3) | Wind Pressure Y | `"PRESS_Y"` | number | - | Required |
+| (2) | User-defined wind pressure in X direction. | `"PRESS_X"` | number | - | **Required** |
+| (3) | User-defined wind pressure in Y direction. | `"PRESS_Y"` | number | - | **Required** |
 | 8 | Additional story-level wind load list. | `"ADDITIONAL_LOAD"` | array [object] | - | Optional |
 | (1) | Story name. | `"STORY_NAME"` | string | - | **Required** |
 | (2) | Additional along-wind load in X direction. | `"ALONG_X"` | number | - | Optional |
@@ -2764,8 +2764,8 @@ midas_api("DELETE", "/db/SSEIS", {"Assign": {"2": {}}})
 | 8 | Consider Inherent Torsion | `"INHERENT_TORSION"` | boolean | `false` | Optional |
 | 9 | User-defined Story-level Seismic Force | `"SEISMIC_FORCE"` | array [object] | - | Required |
 | (1) | Story name. | `"STORY_NAME"` | string | - | **Required** |
-| (2) | Seismic Force X | `"FORCE_X"` | number | - | Required |
-| (3) | Seismic Force Y | `"FORCE_Y"` | number | - | Required |
+| (2) | User-defined seismic force in X direction. | `"FORCE_X"` | number | - | **Required** |
+| (3) | User-defined seismic force in Y direction. | `"FORCE_Y"` | number | - | **Required** |
 | 10 | Additional story-level seismic load. | `"ADDITIONAL_LOAD"` | object | - | Optional |
 | (1) | Story name. | `"STORY_NAME"` | string | - | **Required** |
 | (2) | Additional seismic load in X direction. | `"ALONG_X"` | number | - | **Required** |

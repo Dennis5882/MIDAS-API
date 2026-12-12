@@ -5869,20 +5869,20 @@ print("GET:", requests.get(URI, headers=HEADERS).json())   # 최상위 키 "DCRM
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
-| 1 | 인덱스 문자열 1개만 갖는 전역 설정 맵 | `"Assign"` | Object | — | **Required** |
-| 2 | 보 철근 기준 | `"BEAM"` | Object | — | Optional |
-| 3 | 기둥 철근 기준 | `"COLUMN"` | Object | — | Optional |
-| 4 | 가새 철근 기준 | `"BRACE"` | Object | — | Optional |
-| 5 | 벽체 철근 기준 | `"WALL"` | Object | — | Optional |
+| 1 | [Root Object] Keyed object (dictionary). Each property name is an ID string (e.g., "1"). | `"Assign"` | Object | — | **Required** |
+| 2 | [General] Beam rebar specification and layout | `"BEAM"` | Object | — | Optional |
+| 3 | [General] Column rebar specification and layout | `"COLUMN"` | Object | — | Optional |
+| 4 | [General] Brace rebar specification and layout | `"BRACE"` | Object | — | Optional |
+| 5 | [General] Shear wall rebar specification and layout | `"WALL"` | Object | — | Optional |
 
 **`BEAM` 객체 (기둥/가새는 유사, `DCRM-*` 참조)**
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
 | a | 주철근 규격 배열 (최대 5종) · 항목은 19종 (D4 ~ D57) | `"MAIN_REBAR"` | Array[String] | `["D22"]` | Optional |
-| b | 스터럽 규격 · 19종 | `"STIRRUPS"` | String (enum) | `"D10"` | Optional |
-| c | 스터럽 다리 수 · 2 ~ 20 | `"STIRRUP_ARRANGEMENT"` | Integer (enum) | `2` | Optional |
-| d | 측면철근 규격 · 19종 | `"SIDE_BAR"` | String (enum) | `"D13"` | Optional |
+| b | [General] Stirrups · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"STIRRUPS"` | String (enum) | `"D10"` | Optional |
+| c | [General] Stirrup leg count · 2: "2" · 3: "3" · 4: "4" · 5: "5" · 6: "6" · 7: "7" · 8: "8" · 9: "9" · 10: "10" · 11: "11" · 12: "12" · 13: "13" · 14: "14" · 15: "15" · 16: "16" · 17: "17" · 18: "18" · 19: "19" · 20: "20" | `"STIRRUP_ARRANGEMENT"` | Integer (enum) | `2` | Optional |
+| d | [General] Side Bar · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"SIDE_BAR"` | String (enum) | `"D13"` | Optional |
 | e | 상단/하단 피복 | `"DT"` / `"DB"` | Number | `0` | 선택 |
 | f | 복철근 설계 / k 계수 | `"DOUBLY_REBAR"` / `"DOUBLY_K"` | Boolean / Number | `true` / `1` | 선택 |
 | g | 간격 제한 고려 | `"SPACING_LIMIT"` | Boolean | `true` | Optional |
@@ -5902,19 +5902,19 @@ print("GET:", requests.get(URI, headers=HEADERS).json())   # 최상위 키 "DCRM
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
-| a | 수직 철근 규격 배열 (다중 선택) · 19종 | `"VERTICAL_REBAR"` | Array[String] | `["D13"]` | Optional |
+| a | [General] Vertical Rebar · D4: "D4" · D5: "D5" · D6: "D6" · D7: "D7" · D8: "D8" · D10: "D10" · D13: "D13" · D16: "D16" · D19: "D19" · D22: "D22" · D25: "D25" · D29: "D29" · D32: "D32" · D35: "D35" · D38: "D38" · D41: "D41" · D43: "D43" · D51: "D51" · D57: "D57" | `"VERTICAL_REBAR"` | Array[String] | `["D13"]` | Optional |
 | b | 수평 / 단부 / 경계요소 수평 철근 규격 · 19종 | `"HORIZONTAL_REBAR"` / `"END_REBAR"` / `"BE_HORZ_REBAR"` | String (enum) | `"D10"` | 선택 |
 | c | 경계요소 수평 / 수직 간격 | `"BE_HORZ_SPACE"` / `"BE_VERT_SPACE"` | Number | `0.2` / `0.1` | 선택 |
 | d | 단부 첫 수직철근까지 거리 / 벽면 피복 | `"DE"` / `"DW"` | Number | `0` | 선택 |
-| e | 직경별 재질 사용 | `"MATERIAL_BY_DIAMETER"` | Boolean | `false` | Optional |
+| e | [General] Material by Rebar Diameter | `"MATERIAL_BY_DIAMETER"` | Boolean | `false` | Optional |
 | f | 직경별 재질 입력 (사용 시) | `"MATERIAL_BY_DIAMETER_INPUT"` | Object | — | 조건부 |
-| g | 벽체 추가 데이터 | `"ADDITIONAL_WALL_DATA"` | Object | — | Optional |
+| g | [General] Additional Wall Data | `"ADDITIONAL_WALL_DATA"` | Object | — | Optional |
 
 **`MATERIAL_BY_DIAMETER_INPUT` 객체** — `VERTICAL_END_REBAR`·`HORIZONTAL_REBAR` 두 배열이 동일한 항목 구조를 가집니다.
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
-| a | 수직/단부 철근 재질 매핑 배열 | `"VERTICAL_END_REBAR"` | Array[Object] | — | Optional |
+| a | [When "MATERIAL_BY_DIAMETER" is true] Vertical/end rebar material mapping | `"VERTICAL_END_REBAR"` | Array[Object] | — | Optional |
 | b | 수평 철근 재질 매핑 배열 | `"HORIZONTAL_REBAR"` | Array[Object] | — | Optional |
 | a→ | 철근 직경 · 19종 (D4 ~ D57) | `"REBAR_DIAMETER"` | String (enum) | — | Optional |
 | a→ | 재질 등급 · `None`,`SD300`,`SD400`,`SD500`,`SD600`,`SD700`,`SD400S`,`SD500S`,`SD600S` | `"MATERIAL"` | String (enum) | — | Optional |
@@ -5923,10 +5923,10 @@ print("GET:", requests.get(URI, headers=HEADERS).json())   # 최상위 키 "DCRM
 
 | No. | 설명 | Key | 타입 | 기본값 | 필수 |
 |-----|------|-----|------|--------|------|
-| a | 면외 휨 설계 | `"OUT_OF_PLANE_BENDING"` | Boolean | `false` | Optional |
+| a | [General] Design of Out-of-plane Bending | `"OUT_OF_PLANE_BENDING"` | Boolean | `false` | Optional |
 | b | 수직 철근 간격 설정 (`UNIT`: `mm`/`in`, `LIST_FOR_DESIGN`: 간격 값 배열) | `"VERTICAL_REBAR_SPACING"` | Object | `{"UNIT":"mm","LIST_FOR_DESIGN":[100,150]}` | Optional |
-| c | 수평 철근 간격(from) | `"HORIZONTAL_REBAR_SPACING_FROM"` | Number | `0.05` | Optional |
-| d | 단부 철근 설계 방법 (`1`=Method-1 … `4`=Method-4) | `"END_REBAR_METHOD"` | Integer (enum) | `1` | Optional |
+| c | [General] Spacing of Horizontal Rebars (From) - default 0.05 m (auto-converted) | `"HORIZONTAL_REBAR_SPACING_FROM"` | Number | `0.05` | Optional |
+| d | [General] End Rebar Design Method · Method-1: "1" · Method-2: "2" · Method-3: "3" · Method-4: "4" | `"END_REBAR_METHOD"` | Integer (enum) | `1` | Optional |
 | e | 단부 철근 배근 간격 (4개 / 6개 / 8개 이상) | `"DIST1"` / `"DIST2"` / `"DIST3"` | Number | `0.3` / `0.15` / `0.1` | 선택 |
 
 > ⚠️ **예제 표기 차이:** 아래 Request 예제는 `SPLICED_BARS` 를 정수(`1`)로, `VERTICAL_REBAR_SPACING` 을 `["@100", "@150", …]` 문자열 배열로 전송합니다. 스키마 정의(`SPLICED_BARS` = `"50%"` 등 문자열 enum, `VERTICAL_REBAR_SPACING` = 객체)와 표기 방식이 다르므로, 실제 전송 시에는 아래 예제 형식을 그대로 따르는 것이 안전합니다.

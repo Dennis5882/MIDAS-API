@@ -1032,14 +1032,14 @@ print("HEAD:", res["PO_ELINKDEFORM"]["HEAD"])
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
-| 1 | 결과 테이블 제목 | `"TABLE_NAME"` | String | Empty | Optional |
+| 1 | Table Name · Response Table Title | `"TABLE_NAME"` | String | Empty | Optional |
 | 2 | 결과 테이블 타입 (각 절 참조) | `"TABLE_TYPE"` | String | — | **Required** |
-| 3 | 저장 경로 | `"EXPORT_PATH"` | String | — | Optional |
-| 4 | 단위 (`FORCE`/`DIST`) | `"UNIT"` | Object | System | Optional |
-| 5 | 숫자 형식 (`FORMAT`/`PLACE`) | `"STYLES"` | Object | System | Optional |
-| 6 | 표시 열 | `"COMPONENTS"` | Array [String] | All | Optional |
-| 7 | 요소 지정 (`KEYS`/`TO`/`STRUCTURE_GROUP_NAME`) | `"NODE_ELEMS"` | Object | All | Optional |
-| 8 | **시간이력 하중케이스명** | `"TH_LOAD_CASE_NAMES"` | Array [String] | All | Optional |
+| 3 | Result Table Save Path | `"EXPORT_PATH"` | String | — | Optional |
+| 4 | Response Unit Setting | `"UNIT"` | Object | System | Optional |
+| 5 | Response Number Format | `"STYLES"` | Object | System | Optional |
+| 6 | Components of Result Table | `"COMPONENTS"` | Array [String] | All | Optional |
+| 7 | Node / Element No. Input · Use Only One of the Three Methods | `"NODE_ELEMS"` | Object | All | Optional |
+| 8 | Time History Load Case Name · NAME · NAME + "(TH:all)" · NAME + "(TH:max)" · NAME + "(TH:min)" | `"TH_LOAD_CASE_NAMES"` | Array [String] | All | Optional |
 
 > **`TH_LOAD_CASE_NAMES` 접미사 규칙:** `NAME(all)`(전체 스텝), `NAME(TH:max)`(최대 포락), `NAME(TH:min)`(최소 포락), `NAME(max)` / `NAME(min)` 형태를 사용합니다.
 

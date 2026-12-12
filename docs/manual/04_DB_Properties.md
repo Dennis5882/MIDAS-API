@@ -3805,8 +3805,8 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `ASSIGN
 
 | No. | Description | Key | Value Type | Default | Required |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Strain Energy Proportional 사용 여부 | `"bExistStrain"` | Boolean | - | **Required** |
-| 2 | Damping Ratio Items(재료/구조군/경계군별 감쇠비) | `"STRAIN_GROUP_ITEMS"` | Array[Object] | - | **Required** |
+| 1 | Strain Energy Proportional | `"bExistStrain"` | Boolean | - | **Required** |
+| 2 | [Strain Energy Proportional] Damping Ratio for Specified Elements and Boundaries · Insert the data as an object | `"STRAIN_GROUP_ITEMS"` | Array[Object] | - | **Required** |
 | (1) | Damping Ratio Type · Material: `"MATERIAL"` / Structure Group: `"STRUCTURE"` / Boundary: `"BOUNDARY"` | `"GROUP_TYPE"` | String | - | **Required** |
 | (2) | Damping Ratio Name(재료는 ID, 구조군/경계군은 이름) | `"GROUP_NAME"` | String | - | **Required** |
 | (3) | Damping Ratio | `"DAMPING_RATIO"` | Number | - | **Required** |
@@ -3818,13 +3818,13 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `ASSIGN
 
 | No. | Description | Key | Value Type | Default | Required |
 | --- | --- | --- | --- | --- | --- |
-| 6 | Element Mass & Stiffness Proportional 사용 여부 | `"bExistElement"` | Boolean | - | **Required** |
-| 7 | (미지정 요소) Mass Proportional 옵션 | `"OPT_MASS_PROP_DEFAULT"` | Boolean | `false` | Optional |
-| 8 | (미지정 요소) Stiffness Proportional 옵션 | `"OPT_STIFF_PROP_DEFAULT"` | Boolean | `false` | Optional |
-| 9 | 직접 입력/모드 기반 산정 · Direct: `0` / Calculate from Modal Damping: `1` | `"DIRECT_CALC_MODE_DEFAULT"` | Integer | - | **Required** |
-| 10 | Mass Proportional 값 | `"MASS_COEF_DEFAULT"` | Number | - | **Required** |
-| 11 | Stiffness Proportional 값 | `"STIFF_COEF_DEFAULT"` | Number | - | **Required** |
-| 12 | 계수 산정 기준 · Frequency: `0` / Period: `1` | `"FREQ_PERIOD_MODE_DEFAULT"` | Integer | - | **Required** |
+| 6 | Element Mass & Stiffness Proportional | `"bExistElement"` | Boolean | - | **Required** |
+| 7 | [Element Mass & Stiffness Proportional] Unspecified Nodes, Elements and Boundaries · Mass Proportional Option | `"OPT_MASS_PROP_DEFAULT"` | Boolean | `false` | Optional |
+| 8 | [Element Mass & Stiffness Proportional] Unspecified Nodes, Elements and Boundaries · Stiffness Proportional | `"OPT_STIFF_PROP_DEFAULT"` | Boolean | `false` | Optional |
+| 9 | [Element Mass & Stiffness Proportional] Calculate from Modal Damping · Direct Specification: 0 · Calculate from Modal Damping: 1 | `"DIRECT_CALC_MODE_DEFAULT"` | Integer | - | **Required** |
+| 10 | [Element Mass & Stiffness Proportional] Mass Proportional Value · Direct Specification: User Input · Calculate from Modal Damping: Auto-Calculation | `"MASS_COEF_DEFAULT"` | Number | - | **Required** |
+| 11 | [Element Mass & Stiffness Proportional] Stiffness Proportional Value · Direct Specification: User Input · Calculate from Modal Damping: Auto-Calculation | `"STIFF_COEF_DEFAULT"` | Number | - | **Required** |
+| 12 | [Element Mass & Stiffness Proportional] Coefficients Calculation · Frequency: 0 · Period: 1 | `"FREQ_PERIOD_MODE_DEFAULT"` | Integer | - | **Required** |
 | 13 | Frequency Mode 1 Value | `"FREQ_MODE_1_DEFAULT"` | Number | - | **Required** |
 | 14 | Frequency Mode 2 Value | `"FREQ_MODE_2_DEFAULT"` | Number | - | **Required** |
 | 15 | Period Mode 1 Value | `"PERIOD_MODE_1_DEFAULT"` | Number | - | **Required** |
@@ -3832,8 +3832,8 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `ASSIGN
 | 17 | Damping Ratio Mode 1 value | `"DAMPING_MODE_1_DEFAULT"` | Number | - | **Required** |
 | 18 | Damping Ratio Mode 2 | `"DAMPING_MODE_2_DEFAULT"` | Number | - | **Required** |
 | 19 | 그룹별 Rayleigh 감쇠 오버라이드 | `"GROUP_DAMPING_ITEMS"` | Array[Object] | - | **Required** |
-| 20 | Priority: Material Data vs Structure Group(요소 쪽) | `"ELEM_GROUP_PRIORITY"` | Integer | - | **Required** |
-| 21 | Priority between Structure Groups(요소 쪽) | `"ELEM_VALUE_PRIORITY"` | Integer | - | **Required** |
+| 20 | [Element Mass & Stiffness Proportional] Priority between Material Data and Structure Group · Material Data: 0 · Structure Group: 1 | `"ELEM_GROUP_PRIORITY"` | Integer | - | **Required** |
+| 21 | [Element Mass & Stiffness Proportional] Priority between Structure Groups · Smallest Damping Ratio: 0 · Largest Damping Ratio: 1 | `"ELEM_VALUE_PRIORITY"` | Integer | - | **Required** |
 
 > ⚠️ **18번 `DAMPING_MODE_2_DEFAULT` 설명:** 공식 Specifications 표 원문은 `Damping Ratio Mode 2 value6`으로,
 > 끝에 숫자 `6`이 붙어 있다. 오타로 보고 저장소 표기를 유지한다.
