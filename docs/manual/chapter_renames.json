@@ -1,5 +1,5 @@
 {
- "_note": "Chapter files were renamed on 2026-12-17 from two-digit numbers to three-digit area codes (001 DOC, 1xx DB, 2xx OPE, 3xx VIEW, 4xx POST, 5xx Design/Rating, 6xx other). Section anchors did not change.",
+ "_note": "Chapter files were renamed on 2026-12-17 from two-digit numbers to three-digit area codes (001 DOC, 1xx DB, 2xx OPE, 3xx VIEW, 4xx POST, 5xx Design/Rating, 6xx other). Anchors are unchanged for sections that only changed file. Sections that were moved to another chapter or relabelled (e.g. 405 F/G/H to C/D/E) are listed with their old and new anchors in section_moves.json.",
  "renames": {
   "01_DOC.md": "001_DOC.md",
   "02_DB_Project_Structure.md": "101_DB_Project_Structure.md",

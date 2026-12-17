@@ -32,10 +32,6 @@ STANDARD_REQUIRED = re.compile(
 )
 HOLD_STATUSES = ("보류", "보류 — 원문 변경")
 RETAINED_GROUPS = {
-    ("405_POST_TH_HY_Pushover.md", "39236753314073"): (
-        {"STORY_NAME"},
-        "원문 설명의 THIS_ELEMENT 참조가 기존 TYPE_ELEMENT 표기와 충돌하며, 복원 시 om-fields 블록이 사라짐",
-    ),
     ("502_Design_RC_KDS41202022.md", "57426948142105"): (
         {"UNIT", "STYLES"},
         "공식 설명으로 바꾸면 HEAT/TEMP/FORMAT/PLACE의 문서 내 유일한 언급이 사라짐",

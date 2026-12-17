@@ -22,11 +22,11 @@
 - `docs/AUTHENTICATION.md` — 인증, GET/PUT 워크플로, 방화벽 가이드 등 Quick Tips.
 - `examples/` — Python/VBA/JavaScript/curl/기타 언어 예제.
 - `llms.txt` — 이 저장소를 가져다 쓰는 AI용 진입점(찾는 순서, 인용 가능한 출처, 챕터 지도).
+  `build_index.py`가 `scripts/manual_sync/build_llms.py`로 자동 생성하므로 손으로 고치지 않는다.
 - `index.html` — GitHub Pages 랜딩 페이지(https://dennis5882.github.io/MIDAS-API/). 소개 문구는
   ko/en/zh-TW/zh-CN 전환, 엔드포인트 검색은 영어 고정. 수치와 검색 데이터는 `build_index.py`가
   `build_site.py`로 만드는 `docs/index/site.json`에서 읽으므로 페이지에 숫자를 적지 않는다.
   `.nojekyll`로 Jekyll 변환을 끈다.
-  `build_index.py`가 `scripts/manual_sync/build_llms.py`로 자동 생성하므로 손으로 고치지 않는다.
 - `AGENTS.md` — Codex 등 코딩 에이전트의 진입점. 이 파일의 규칙을 요약하고 이 파일을 가리킨다.
   이 파일의 규칙(실행 환경, 점검 명령, 금지 사항)을 바꾸면 `AGENTS.md` 요약도 함께 맞춘다.
 - `scripts/manual_sync/` — 공식 사이트와의 정기 동기화 도구, `docs/manual`·`docs/plugin` 둘 다

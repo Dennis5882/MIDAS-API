@@ -161,7 +161,7 @@ footer .wrap { display: grid; gap: 10px; }
       <button class="chip" data-prefix="DOC" aria-pressed="false">DOC</button>
       <button class="chip" data-prefix="POST" aria-pressed="false">POST</button>
       <button class="chip" data-prefix="VIEW" aria-pressed="false">VIEW</button>
-      <button class="chip" data-prefix="DESIGN" aria-pressed="false">DESIGN</button>
+      <button class="chip" data-prefix="DESIGN RATING" aria-pressed="false">DESIGN</button>
       <label><input type="checkbox" id="legacy"> show legacy articles</label>
     </div>
     <div class="meta" id="meta">Loading index…</div>
@@ -170,7 +170,7 @@ footer .wrap { display: grid; gap: 10px; }
 
   <section class="block" id="chapters-section">
     <h2 data-i18n="toc.title"></h2>
-    <p class="sub" data-i18n-html="toc.sub"></p>
+    <p class="sub" id="toc-sub"></p>
     <div class="chapters" id="chapters"></div>
   </section>
 
@@ -221,7 +221,7 @@ const I18N = {
   ko: {
     "toc.group.OTHER": "기타",
     "toc.group.DOC": "DOC — 문서·해석 실행", "toc.group.DB": "DB — 모델 데이터", "toc.group.OPE": "OPE — 작업 명령", "toc.group.VIEW": "VIEW — 화면 표시", "toc.group.POST": "POST — 결과 테이블", "toc.group.DESIGN": "설계·평가 (교량 포함)",
-    "nav.toc": "목차", "toc.title": "챕터 목록", "toc.sub": "공식 매뉴얼을 기능별 33개 챕터로 나눴습니다. 챕터를 누르면 GitHub의 해당 문서가 열립니다. 설계코드별 표가 있는 상세 목차는 <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>에 있습니다.", "toc.count": "공식 글 {n}건",
+    "nav.toc": "목차", "toc.title": "챕터 목록", "toc.sub": "공식 매뉴얼을 기능별 {chapters}개 챕터로 나눴습니다. 챕터를 누르면 GitHub의 해당 문서가 열립니다. 설계코드별 표가 있는 상세 목차는 <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>에 있습니다.", "toc.count": "공식 글 {n}건",
     "nav.search": "엔드포인트 검색", "nav.about": "소개", "nav.ai": "AI에서 쓰기", "nav.sync": "동기화",
     "hero.title": "MIDAS NX Open API JSON 매뉴얼 참조본",
     "hero.lead": "MIDAS Gen NX · Civil NX의 공식 온라인 매뉴얼을 빠짐없이, 원문에 충실하게, 개발자와 AI가 읽기 좋게 옮겼습니다. 모든 항목은 공식 글 번호로 출처를 추적합니다.",
@@ -252,7 +252,7 @@ const I18N = {
   en: {
     "toc.group.OTHER": "Other",
     "toc.group.DOC": "DOC — documents & analysis", "toc.group.DB": "DB — model data", "toc.group.OPE": "OPE — operations", "toc.group.VIEW": "VIEW — display", "toc.group.POST": "POST — result tables", "toc.group.DESIGN": "Design & rating (incl. bridges)",
-    "nav.toc": "Chapters", "toc.title": "Chapters", "toc.sub": "The official manual is organised into 33 chapters by function. Each chapter opens its document on GitHub. The detailed index with design-code tables is in <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>.", "toc.count": "{n} articles",
+    "nav.toc": "Chapters", "toc.title": "Chapters", "toc.sub": "The official manual is organised into {chapters} chapters by function. Each chapter opens its document on GitHub. The detailed index with design-code tables is in <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>.", "toc.count": "{n} articles",
     "nav.search": "Endpoint search", "nav.about": "About", "nav.ai": "Use with AI", "nav.sync": "Sync",
     "hero.title": "MIDAS NX Open API JSON Manual Reference",
     "hero.lead": "A complete, source-faithful copy of the official MIDAS Gen NX · Civil NX online manual, structured for developers and AI tools. Every entry is traced to its official article.",
@@ -283,7 +283,7 @@ const I18N = {
   "zh-TW": {
     "toc.group.OTHER": "其他",
     "toc.group.DOC": "DOC — 文件與分析執行", "toc.group.DB": "DB — 模型資料", "toc.group.OPE": "OPE — 操作指令", "toc.group.VIEW": "VIEW — 畫面顯示", "toc.group.POST": "POST — 結果表格", "toc.group.DESIGN": "設計與評估（含橋梁）",
-    "nav.toc": "目錄", "toc.title": "章節目錄", "toc.sub": "官方手冊依功能分為 33 個章節，點選章節會開啟 GitHub 上的對應文件。含各設計規範表格的詳細目錄請見 <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>。", "toc.count": "{n} 篇官方文章",
+    "nav.toc": "目錄", "toc.title": "章節目錄", "toc.sub": "官方手冊依功能分為 {chapters} 個章節，點選章節會開啟 GitHub 上的對應文件。含各設計規範表格的詳細目錄請見 <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>。", "toc.count": "{n} 篇官方文章",
     "nav.search": "端點搜尋", "nav.about": "簡介", "nav.ai": "搭配 AI 使用", "nav.sync": "同步",
     "hero.title": "MIDAS NX Open API JSON 手冊參考版",
     "hero.lead": "完整且忠於原文地整理 MIDAS Gen NX · Civil NX 官方線上手冊，方便開發者與 AI 工具閱讀。每個項目都能以官方文章編號追溯出處。",
@@ -314,7 +314,7 @@ const I18N = {
   "zh-CN": {
     "toc.group.OTHER": "其他",
     "toc.group.DOC": "DOC — 文档与分析执行", "toc.group.DB": "DB — 模型数据", "toc.group.OPE": "OPE — 操作命令", "toc.group.VIEW": "VIEW — 视图显示", "toc.group.POST": "POST — 结果表格", "toc.group.DESIGN": "设计与评估（含桥梁）",
-    "nav.toc": "目录", "toc.title": "章节目录", "toc.sub": "官方手册按功能分为 33 个章节，点击章节会打开 GitHub 上的对应文档。含各设计规范表格的详细目录见 <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>。", "toc.count": "{n} 篇官方文章",
+    "nav.toc": "目录", "toc.title": "章节目录", "toc.sub": "官方手册按功能分为 {chapters} 个章节，点击章节会打开 GitHub 上的对应文档。含各设计规范表格的详细目录见 <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>。", "toc.count": "{n} 篇官方文章",
     "nav.search": "端点搜索", "nav.about": "简介", "nav.ai": "配合 AI 使用", "nav.sync": "同步",
     "hero.title": "MIDAS NX Open API JSON 手册参考版",
     "hero.lead": "完整、忠实地整理 MIDAS Gen NX · Civil NX 官方在线手册，便于开发者和 AI 工具阅读。每个条目都可通过官方文章编号追溯出处。",
@@ -348,10 +348,15 @@ let LANG = "ko", DATA = null;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (n) => (n == null ? "–" : Number(n).toLocaleString("en-US"));
+// localStorage throws when site data is blocked; the page must still work without it.
+const store = {
+  get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* not saved */ } },
+};
 const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => fmt(vars[k]));
 
 function pickLang() {
-  const asked = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang");
+  const asked = new URLSearchParams(location.search).get("lang") || store.get("lang");
   if (asked && I18N[asked]) return asked;
   const nav = (navigator.language || "ko").toLowerCase();
   if (nav.startsWith("ko")) return "ko";
@@ -417,12 +422,18 @@ function score(ep, terms, raw) {
 const showLegacy = () => $("legacy").checked;
 
 function highlight(text, terms) {
-  let out = esc(text);
-  for (const term of terms) {
-    if (term.length < 2) continue;
-    out = out.replace(new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), (m) => `<mark>${m}</mark>`);
+  // Match all terms in one pass on the raw text, then escape each piece, so a later term
+  // cannot match inside an earlier <mark> or an HTML entity.
+  const parts = terms.filter((t) => t.length >= 2).sort((a, b) => b.length - a.length)
+    .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!parts.length) return esc(text);
+  const re = new RegExp(parts.join("|"), "gi");
+  let out = "", last = 0;
+  for (const m of String(text).matchAll(re)) {
+    out += esc(text.slice(last, m.index)) + `<mark>${esc(m[0])}</mark>`;
+    last = m.index + m[0].length;
   }
-  return out;
+  return out + esc(String(text).slice(last));
 }
 
 function articleHtml(a, terms) {
@@ -472,6 +483,7 @@ function search() {
 }
 
 function renderChapters() {
+  $("toc-sub").innerHTML = fill(I18N[LANG]["toc.sub"], { chapters: DATA ? DATA.stats.chapters : null });
   if (!DATA) return;
   const counts = {};
   // Count official articles, not endpoints: one /post/TABLE endpoint carries many result tables.
@@ -504,10 +516,11 @@ $("filters").addEventListener("click", (e) => {
   if (!b) return;
   const on = b.getAttribute("aria-pressed") !== "true";
   b.setAttribute("aria-pressed", on);
-  on ? prefixes.add(b.dataset.prefix) : prefixes.delete(b.dataset.prefix);
+  // One chip may cover several first segments, e.g. DESIGN also covers RATING (design and rating chapters).
+  b.dataset.prefix.split(" ").forEach((p) => (on ? prefixes.add(p) : prefixes.delete(p)));
   search();
 });
-$("lang").addEventListener("change", (e) => { localStorage.setItem("lang", e.target.value); applyLang(e.target.value); });
+$("lang").addEventListener("change", (e) => { store.set("lang", e.target.value); applyLang(e.target.value); });
 
 applyLang(pickLang());
 const initial = new URLSearchParams(location.search).get("q");
