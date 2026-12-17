@@ -46,7 +46,7 @@ Time History Function을 선택하는 것만으로 상관계수를 빠르게 검
 Plug-in이 대상으로 삼는 Civil의 "Time History Functions"는 `docs/manual`의 다음 엔드포인트와
 대응된다.
 
-- [`/db/THFC` — Time History Functions](../../manual/09_DB_Dynamic_Loads.md)
+- [`/db/THFC` — Time History Functions](../../manual/108_DB_Dynamic_Loads.md)
 
 ## 결론 (원문)
 

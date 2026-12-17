@@ -10,41 +10,46 @@
 
 공식 글 874건(en-us 800 + ko 전용 74)을 기준으로 관리하는 참조 챕터는 33개입니다.
 
+파일 번호는 API 영역을 나타냅니다: `001` DOC · `1xx` DB · `2xx` OPE · `3xx` VIEW · `4xx` POST ·
+`5xx` 설계·평가 · `6xx` 기타(예약). 2026-12-17에 2자리 번호에서 바뀌었으며, 옛 파일명과의 대응은
+[chapter_renames.json](./chapter_renames.json)에 있습니다. 같은 날 공식 목차 분류에 맞춰 옮긴 섹션의 옛·새 위치는
+[section_moves.json](./section_moves.json)에 있습니다.
+
 | 파일 | 섹션 | 설명 |
 |------|------|------|
-| [01_DOC.md](./01_DOC.md) | DOC | 문서 생성·열기·저장·닫기·해석 실행 (11개) |
-| [02_DB_Project_Structure.md](./02_DB_Project_Structure.md) | DB – Project / Structure | 프로젝트 정보·단위·구조타입·그룹·층 데이터 (15개) |
-| [03_DB_Node_Element.md](./03_DB_Node_Element.md) | DB – Node / Element | 노드·요소·로컬축·도메인 (6개) |
-| [04_DB_Properties.md](./04_DB_Properties.md) | DB – Properties | 재료·단면·두께·힌지·섬유단면 (35개) |
-| [05_DB_Boundary.md](./05_DB_Boundary.md) | DB – Boundary | 지지·스프링·링크·해제·내진장치 (24개) |
-| [06_DB_Static_Loads.md](./06_DB_Static_Loads.md) | DB – Static Loads | 정적하중케이스·자중·보하중·바닥하중·풍하중·지진하중 (21개) |
-| [07_DB_Temperature_Prestress.md](./07_DB_Temperature_Prestress.md) | DB – Temperature / Prestress | 온도·텐던·PS 하중 (12개) |
-| [08_DB_Moving_Loads.md](./08_DB_Moving_Loads.md) | DB – Moving Loads | 이동하중 (교량 전용, 31개) |
-| [09_DB_Dynamic_Loads.md](./09_DB_Dynamic_Loads.md) | DB – Dynamic Loads | 응답스펙트럼·시간이력 (12개) |
-| [10_DB_Construction_Stage.md](./10_DB_Construction_Stage.md) | DB – Construction Stage / Hydration | 시공단계·수화열 (15개) |
-| [11_DB_Settlement_Misc_Loads.md](./11_DB_Settlement_Misc_Loads.md) | DB – Settlement / Misc Loads | 침하·파도·비선형 초기하중·격자 해석 하중 등 (10개) |
-| [12_DB_Analysis_Control.md](./12_DB_Analysis_Control.md) | DB – Analysis Control | 해석 제어 데이터 (21개) |
-| [13_DB_Load_Combinations.md](./13_DB_Load_Combinations.md) | DB – Load Combinations / Results | 하중조합·결과 설정 (8개) |
-| [14_DB_Pushover.md](./14_DB_Pushover.md) | DB – Pushover | 푸시오버 해석 제어·힌지·하중 (6개) |
-| [15_OPE.md](./15_OPE.md) | OPE | GUI 연동 운영 함수 (19개) |
-| [16_VIEW.md](./16_VIEW.md) | VIEW | 뷰 제어·캡처·결과 표시 (7개) |
-| [16_2_VIEW_ResultGraphic.md](./16_2_VIEW_ResultGraphic.md) | VIEW – Result Graphic | 결과 모드별 표시 요청 (28개) |
-| [17_DB_Bridge.md](./17_DB_Bridge.md) | DB – Bridge Specialization | 거더·캠버·케이블 결과 설정 (5개) |
-| [18_POST_PreProcess.md](./18_POST_PreProcess.md) | POST – Pre-Process Tables | 중량·질량·하중·재료·단면·층 요약 (~10개) |
-| [19_POST_AnalysisResult_1.md](./19_POST_AnalysisResult_1.md) | POST – Analysis Result Tables Part 1 | 반력·변위·트러스·케이블·보 결과 (14개) |
-| [20_POST_AnalysisResult_2.md](./20_POST_AnalysisResult_2.md) | POST – Analysis Result Tables Part 2 | 판·평면·축대칭·솔리드·링크·모드·텐던·시공단계·벽체·합력·Lack of Fit 등 (49개) |
-| [21_POST_StoryTables.md](./21_POST_StoryTables.md) | POST – Analysis Story Tables | 층변위·층전단·층비틀림·불규칙 검토 (17개) |
-| [22_POST_TH_HY_Pushover.md](./22_POST_TH_HY_Pushover.md) | POST – TH / HY / Pushover Result Tables | 시간이력·수화열·푸시오버 결과 (43개) |
-| [23_POST_Design.md](./23_POST_Design.md) | POST – Design Tables | P-M·Steel·RC·SRC·냉간성형 설계 결과 (~10개) |
-| [24_DB_Design.md](./24_DB_Design.md) | DB – Design | RC·Steel 설계 코드·부재·비지지 길이 (14개) |
-| [25_Design_Steel_KDS41302022.md](./25_Design_Steel_KDS41302022.md) | Design Code – STEEL KDS 41 30:2022 | 강재 설계 코드 설정·부재·비지지길이·좌굴·설계검토 (29개) |
-| [26_Design_RC_KDS41202022.md](./26_Design_RC_KDS41202022.md) | Design Code – RC KDS 41 20:2022 | RC 설계 코드 설정·보·기둥·벽체·슬래브 설계 (70개) |
-| [27_Design_SRC_AIKSRC2K.md](./27_Design_SRC_AIKSRC2K.md) | Design Code – SRC AIK-SRC2K | SRC 합성부재 설계 코드 설정·보·기둥 설계 (27개) |
-| [28_Design_RC_AASHTO_LRFD.md](./28_Design_RC_AASHTO_LRFD.md) | Design Code – RC AASHTO-LRFD24 / LRFD20 | 교량 RC 설계·검토 (50개 코드 + 공용 DRC 1개) |
-| [29_Design_PSC_AASHTO_LRFD24.md](./29_Design_PSC_AASHTO_LRFD24.md) | Design Code – PSC AASHTO-LRFD24 | 교량 PSC 설계·결과 표·Excel 보고서 (URI 19개, 29절) |
-| [30_Rating_PSC_AASHTO_LRFR19.md](./30_Rating_PSC_AASHTO_LRFR19.md) | Rating – PSC AASHTO-LRFR19 | PSC 교량 내하력 평가·결과 표·보고서 (URI 23개, 34절) |
-| [31_Design_RC_KDS241421.md](./31_Design_RC_KDS241421.md) | Design Code – RC KDS 24 14 21:2021 | 교량 RC 설계 설정·실행 (URI 19개, 19절) |
-| [32_Design_PSC_KDS241421.md](./32_Design_PSC_KDS241421.md) | Design Code – PSC KDS 24 14 21:2021 | 교량 PSC 설계 설정·실행·결과 표 (URI 20개, 37절) |
+| [001_DOC.md](./001_DOC.md) | DOC | 문서 생성·열기·저장·닫기·해석 실행 (11개) |
+| [101_DB_Project_Structure.md](./101_DB_Project_Structure.md) | DB – Project / Structure | 프로젝트 정보·단위·구조타입·그룹·층 데이터 (15개) |
+| [102_DB_Node_Element.md](./102_DB_Node_Element.md) | DB – Node / Element | 노드·요소·로컬축·도메인 (6개) |
+| [103_DB_Properties.md](./103_DB_Properties.md) | DB – Properties | 재료·단면·두께·힌지·섬유단면 (35개) |
+| [104_DB_Boundary.md](./104_DB_Boundary.md) | DB – Boundary | 지지·스프링·링크·해제·내진장치 (24개) |
+| [105_DB_Static_Loads.md](./105_DB_Static_Loads.md) | DB – Static Loads | 정적하중케이스·자중·보하중·바닥하중·풍하중·지진하중 (21개) |
+| [106_DB_Temperature_Prestress.md](./106_DB_Temperature_Prestress.md) | DB – Temperature / Prestress | 온도·텐던·PS 하중 (12개) |
+| [107_DB_Moving_Loads.md](./107_DB_Moving_Loads.md) | DB – Moving Loads | 이동하중 (교량 전용, 31개) |
+| [108_DB_Dynamic_Loads.md](./108_DB_Dynamic_Loads.md) | DB – Dynamic Loads | 응답스펙트럼·시간이력 (12개) |
+| [109_DB_Construction_Stage.md](./109_DB_Construction_Stage.md) | DB – Construction Stage / Hydration | 시공단계·수화열 (15개) |
+| [110_DB_Settlement_Misc_Loads.md](./110_DB_Settlement_Misc_Loads.md) | DB – Settlement / Misc Loads | 침하·파도·비선형 초기하중·격자 해석 하중 등 (10개) |
+| [111_DB_Analysis_Control.md](./111_DB_Analysis_Control.md) | DB – Analysis Control | 해석 제어 데이터 (21개) |
+| [112_DB_Load_Combinations.md](./112_DB_Load_Combinations.md) | DB – Load Combinations / Results | 하중조합·결과 설정 (8개) |
+| [113_DB_Pushover.md](./113_DB_Pushover.md) | DB – Pushover | 푸시오버 해석 제어·힌지·하중 (6개) |
+| [114_DB_Bridge.md](./114_DB_Bridge.md) | DB – Bridge Specialization | 거더·캠버·케이블·시간이력 스마트 그래프·수화열 결과 그래프 설정 (9개) |
+| [115_DB_Design.md](./115_DB_Design.md) | DB – Design | RC·Steel 설계 코드·부재·비지지 길이 (14개) |
+| [201_OPE.md](./201_OPE.md) | OPE | GUI 연동 운영 함수 (19개) |
+| [301_VIEW.md](./301_VIEW.md) | VIEW | 뷰 제어·캡처·결과 표시 (7개) |
+| [302_VIEW_ResultGraphic.md](./302_VIEW_ResultGraphic.md) | VIEW – Result Graphic | 결과 모드별 표시 요청 (수화열 5개 포함, 33개) |
+| [401_POST_PreProcess.md](./401_POST_PreProcess.md) | POST – Pre-Process Tables | 중량·질량·하중·재료·단면·층 요약 (~10개) |
+| [402_POST_AnalysisResult_1.md](./402_POST_AnalysisResult_1.md) | POST – Analysis Result Tables Part 1 | 반력·변위·트러스·케이블·보 결과 (14개) |
+| [403_POST_AnalysisResult_2.md](./403_POST_AnalysisResult_2.md) | POST – Analysis Result Tables Part 2 | 판·평면·축대칭·솔리드·링크·모드·텐던·시공단계·벽체·합력·Lack of Fit 등 (49개) |
+| [404_POST_StoryTables.md](./404_POST_StoryTables.md) | POST – Analysis Story Tables | 층변위·층전단·층비틀림·불규칙 검토 (17개) |
+| [405_POST_TH_HY_Pushover.md](./405_POST_TH_HY_Pushover.md) | POST – TH / HY / Pushover Result Tables | 시간이력·수화열·푸시오버 결과 텍스트·테이블 (33개) |
+| [406_POST_Design.md](./406_POST_Design.md) | POST – Design Tables | P-M·Steel·RC·SRC·냉간성형 설계 결과 (~10개) |
+| [501_Design_Steel_KDS41302022.md](./501_Design_Steel_KDS41302022.md) | Design Code – STEEL KDS 41 30:2022 | 강재 설계 코드 설정·부재·비지지길이·좌굴·설계검토 (29개) |
+| [502_Design_RC_KDS41202022.md](./502_Design_RC_KDS41202022.md) | Design Code – RC KDS 41 20:2022 | RC 설계 코드 설정·보·기둥·벽체·슬래브 설계 (70개) |
+| [503_Design_SRC_AIKSRC2K.md](./503_Design_SRC_AIKSRC2K.md) | Design Code – SRC AIK-SRC2K | SRC 합성부재 설계 코드 설정·보·기둥 설계 (27개) |
+| [504_Design_RC_AASHTO_LRFD.md](./504_Design_RC_AASHTO_LRFD.md) | Design Code – RC AASHTO-LRFD24 / LRFD20 | 교량 RC 설계·검토 (50개 코드 + 공용 DRC 1개) |
+| [505_Design_PSC_AASHTO_LRFD24.md](./505_Design_PSC_AASHTO_LRFD24.md) | Design Code – PSC AASHTO-LRFD24 | 교량 PSC 설계·결과 표·Excel 보고서 (URI 19개, 29절) |
+| [506_Rating_PSC_AASHTO_LRFR19.md](./506_Rating_PSC_AASHTO_LRFR19.md) | Rating – PSC AASHTO-LRFR19 | PSC 교량 내하력 평가·결과 표·보고서 (URI 23개, 34절) |
+| [507_Design_RC_KDS241421.md](./507_Design_RC_KDS241421.md) | Design Code – RC KDS 24 14 21:2021 | 교량 RC 설계 설정·실행 (URI 19개, 19절) |
+| [508_Design_PSC_KDS241421.md](./508_Design_PSC_KDS241421.md) | Design Code – PSC KDS 24 14 21:2021 | 교량 PSC 설계 설정·실행·결과 표 (URI 20개, 37절) |
 
 ---
 
@@ -408,6 +413,16 @@ MIDAS NX 파일에 저장되는 데이터. MCT/MGT 기능과 동일한 역할.
 | 3 | `/db/CAMB` | FCM Camber Control |
 | 4 | `/db/ULFC` | Cable Control – Unknown Load Factor Constraints |
 
+공식 목차의 하위 묶음 **Time History Analysis Results**와 **Heat of Hydration Results**도 같은 장([114장 5~9절](./114_DB_Bridge.md#시간이력-스마트-그래프-공통-사항-58절))에 있습니다.
+
+| No. | Endpoint | 기능 |
+|-----|----------|------|
+| 5 | `/db/THRE` | Time History Graph – Element Force Smart Graph |
+| 6 | `/db/THRG` | Time History Graph – General Link Smart Graph |
+| 7 | `/db/THRI` | Time History Graph – Inelastic Hinge Smart Graph |
+| 8 | `/db/THRS` | Time History Graph – Seismic Devices Smart Graph |
+| 9 | `/db/HHND` | Heat of Hydration Result Graph |
+
 ### Pushover
 
 | No. | Endpoint | 기능 |
@@ -480,7 +495,7 @@ GUI 또는 사전처리 계산값 제어 함수. DB에 저장되지 않는 데�
 | 4 | `/view/ANGLE` | Viewpoint |
 | 5 | `/view/ACTIVE` | Active |
 | 6 | `/view/DISPLAY` | Display |
-| 7 | `/view/RESULTGRAPHIC` | Type of Display / 반력·변위·트러스·보·판·응력 등 결과 표시 ([모드별 상세](./16_2_VIEW_ResultGraphic.md)) |
+| 7 | `/view/RESULTGRAPHIC` | Type of Display / 반력·변위·트러스·보·판·응력 등 결과 표시 ([모드별 상세](./302_VIEW_ResultGraphic.md)) |
 
 ---
 
@@ -505,17 +520,11 @@ GUI 또는 사전처리 계산값 제어 함수. DB에 저장되지 않는 데�
 
 ### Analysis Result Table (주요)
 
-반력·변위·트러스·케이블·보·판·솔리드·Elastic Link·General Link·진동모드·좌굴모드·텐던 등 ([19장](./19_POST_AnalysisResult_1.md) · [20장](./20_POST_AnalysisResult_2.md), 합력·Lack of Fit 등 포함). 시간이력·수화열·Fiber Section 테이블은 [22장](./22_POST_TH_HY_Pushover.md)
+반력·변위·트러스·케이블·보·판·솔리드·Elastic Link·General Link·진동모드·좌굴모드·텐던 등 ([402장](./402_POST_AnalysisResult_1.md) · [403장](./403_POST_AnalysisResult_2.md), 합력·Lack of Fit 등 포함). 시간이력·수화열·Fiber Section 테이블은 [405장](./405_POST_TH_HY_Pushover.md)
 
 ### Analysis Story Table
 
 층간변위·층변위·층전단력·층모드형상·비틀림·전도모멘트·축력합·안정계수·불규칙 검토 등 16종
-
-### Heat of Hydration Results (DB)
-
-| No. | Endpoint | 기능 |
-| --- | --- | --- |
-| 1 | `/db/HHND` | Heat of Hydration Result Graph |
 
 ### Design (POST)
 
@@ -547,15 +556,15 @@ GUI 또는 사전처리 계산값 제어 함수. DB에 저장되지 않는 데�
 | Code | 상세 |
 |------|------|
 | `KDS-41-20-2022` | KDS 41 20 : 2022 |
-| `AASHTO-LRFD24` · `AASHTO-LRFD20` | [28장 RC 교량 설계](./28_Design_RC_AASHTO_LRFD.md) |
-| `KDS-24-14-21-2021` | [31장 RC 교량 설계](./31_Design_RC_KDS241421.md) |
+| `AASHTO-LRFD24` · `AASHTO-LRFD20` | [504장 RC 교량 설계](./504_Design_RC_AASHTO_LRFD.md) |
+| `KDS-24-14-21-2021` | [507장 RC 교량 설계](./507_Design_RC_KDS241421.md) |
 
 ### PSC
 
 | Code | 상세 |
 | --- | --- |
-| `AASHTO-LRFD24` | [29장 PSC 교량 설계](./29_Design_PSC_AASHTO_LRFD24.md) |
-| `KDS-24-14-21-2021` | [32장 PSC 교량 설계](./32_Design_PSC_KDS241421.md) |
+| `AASHTO-LRFD24` | [505장 PSC 교량 설계](./505_Design_PSC_AASHTO_LRFD24.md) |
+| `KDS-24-14-21-2021` | [508장 PSC 교량 설계](./508_Design_PSC_KDS241421.md) |
 
 ### SRC
 | Code | 상세 |
@@ -566,7 +575,7 @@ GUI 또는 사전처리 계산값 제어 함수. DB에 저장되지 않는 데�
 
 | Code | 상세 |
 | --- | --- |
-| `AASHTO-LRFR19` | [30장 PSC 교량 내하력 평가](./30_Rating_PSC_AASHTO_LRFR19.md) |
+| `AASHTO-LRFR19` | [506장 PSC 교량 내하력 평가](./506_Rating_PSC_AASHTO_LRFR19.md) |
 
 ---
 

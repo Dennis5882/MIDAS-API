@@ -142,7 +142,7 @@ class CheckSpecsTests(unittest.TestCase):
             self.assertEqual(results["LIMIT", "required"]["status"], "실제 차이")
 
     def test_lrfd_shared_section_compares_both_sources(self):
-        name, section = "28_Design_RC_AASHTO_LRFD.md", "## 1. Shared Bridge Code"
+        name, section = "504_Design_RC_AASHTO_LRFD.md", "## 1. Shared Bridge Code"
         md = (section + '\n\n| No. | Description | Key | Value Type | Default | Required |\n'
               '| -- | -- | -- | -- | -- | -- |\n'
               '| 1 | A | `"A"` | String | 1 | O |\n')

@@ -12,7 +12,7 @@
 ## 저장소 성격
 
 - MIDAS NX Open API 공식 온라인 매뉴얼(JSON Manual)을 원문에 충실하게 옮긴 **공개 문서 저장소**입니다. 코드 라이브러리가 아닙니다.
-- 문서: `docs/manual/` (엔드포인트 챕터, 목차는 `INDEX.md`), `docs/plugin/` (Plug-in 툴), `docs/AUTHENTICATION.md`.
+- 문서: `docs/manual/` (엔드포인트 챕터, 목차는 `INDEX.md`. 파일 번호는 영역 코드: `001` DOC · `1xx` DB · `2xx` OPE · `3xx` VIEW · `4xx` POST · `5xx` 설계·평가. 옛 2자리 이름은 `chapter_renames.json`), `docs/plugin/` (Plug-in 툴), `docs/AUTHENTICATION.md`.
 - 도구: `scripts/manual_sync/` (공식 사이트 동기화와 점검).
 - 자동 생성물: `docs/index/`, `llms.txt`, 문서 안의 `<!-- om-fields -->` 블록. **손으로 고치지 않습니다.**
 
@@ -39,7 +39,7 @@ python -X utf8 validate_manual.py                     # JSON 블록, 목차 앵�
 python -X utf8 check_coverage.py                      # 공식 글 ↔ 문서 섹션 누락
 python -X utf8 check_fields.py                        # 필드(Key) 단위 누락
 python -X utf8 restore_descriptions.py --dry-run --english   # 설명이 원문과 다른 행
-python -X utf8 build_index.py                         # docs/index/, llms.txt, README 색인 수치 다시 생성
+python -X utf8 build_index.py                         # docs/index/(site.json 포함), llms.txt, README 색인 수치 다시 생성
 python -X utf8 check_specs.py                          # 기본값·타입·필수·Response HEAD 원문 대조
 python -X utf8 -m unittest discover -p 'test*.py'
 ```

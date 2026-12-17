@@ -1,6 +1,6 @@
 {
   "_readme": "docs/manual 전체 재검증(전수 대조) 작업 중 확정한 '챕터 절 → 공식 Zendesk 아티클' 매핑. 제목만으로 후보를 찾은 뒤 실제 본문(Input URI/Active Methods/파라미터)까지 대조해 확정된 것만 기록한다. updated_at은 확정 당시 관측값 — 이후 .sync_manifest.json과 달라지면 재대조 대상.",
-  "01_DOC.md": {
+  "001_DOC.md": {
     "1. /doc/NEW — New Project": {
       "article_id": "35994078198681",
       "article_title": "New Project",
@@ -68,7 +68,7 @@
       "verified_at": "2026-08-25"
     }
   },
-  "02_DB_Project_Structure.md": {
+  "101_DB_Project_Structure.md": {
     "1. /db/PJCF — Project Information": {
       "article_id": "35801869341337",
       "article_title": "Project Information",
@@ -160,7 +160,7 @@
       "verified_at": "2026-08-25"
     }
   },
-  "03_DB_Node_Element.md": {
+  "102_DB_Node_Element.md": {
     "1. /db/NODE": {
       "article_id": "35806845654169",
       "article_title": "Node",
@@ -198,7 +198,7 @@
       "verified_at": "2026-08-25"
     }
   },
-  "04_DB_Properties.md": {
+  "103_DB_Properties.md": {
     "_status": "1~32절 전체 검증 완료 (2026-08-25).",
     "1. /db/MATL": {
       "article_id": "35807411331993",
@@ -435,7 +435,7 @@
       "verified_at": "2026-09-06"
     }
   },
-  "05_DB_Boundary.md": {
+  "104_DB_Boundary.md": {
     "1. /db/CONS": {
       "article_id": "35944759597337",
       "article_title": "Constraint Support",
@@ -581,7 +581,7 @@
       "verified_at": "2026-08-25"
     }
   },
-  "06_DB_Static_Loads.md": {
+  "105_DB_Static_Loads.md": {
     "_status": "1~21절 전체 검증 완료 (2026-08-25).",
     "1. /db/STLD": {
       "article_id": "35952651947801",
@@ -722,7 +722,7 @@
       "verified_at": "2026-09-06"
     }
   },
-  "07_DB_Temperature_Prestress.md": {
+  "106_DB_Temperature_Prestress.md": {
     "1. /db/ETMP — Element Temperature": {
       "article_id": "35954097233561",
       "article_title": "Element Temperature",
@@ -796,7 +796,7 @@
       "verified_at": "2026-08-25"
     }
   },
-  "08_DB_Moving_Loads.md": {
+  "107_DB_Moving_Loads.md": {
     "1. /db/MVCD — Moving Load Code": {
       "article_id": "35955076795929",
       "article_title": "Moving Load Code",
@@ -966,7 +966,7 @@
       "verified_at": "2026-08-25"
     }
   },
-  "09_DB_Dynamic_Loads.md": {
+  "108_DB_Dynamic_Loads.md": {
     "1. /db/SPFC — Response Spectrum Functions (User Type/Korea/US/Eurocode)": {
       "article_id": "35963686253593,39235144118297,39235469691033,39235490544281",
       "article_title": "Response Spectrum Functions - User Type/Korea/US/Eurocode",
@@ -1046,7 +1046,7 @@
       "verified_at": "2026-08-25"
     }
   },
-  "10_DB_Construction_Stage.md": {
+  "109_DB_Construction_Stage.md": {
     "1. /db/STAG — Define Construction Stage": {
       "article_id": "35987578396697",
       "article_title": "Define Construction Stage",
@@ -1132,7 +1132,7 @@
       "verified_at": "2026-08-25"
     }
   },
-  "11_DB_Settlement_Misc_Loads.md": {
+  "110_DB_Settlement_Misc_Loads.md": {
     "1. /db/SMPT — Settlement Group": {
       "article_id": "35988516836633",
       "article_title": "Settlement Group",
@@ -1188,7 +1188,7 @@
       "verified_at": "2026-09-06"
     }
   },
-  "12_DB_Analysis_Control.md": {
+  "111_DB_Analysis_Control.md": {
     "1. /db/ACTL — Main Control Data": {
       "article_id": "35409287717657",
       "article_title": "Main Control Data",
@@ -1296,7 +1296,7 @@
       "verified_at": "2026-08-26"
     }
   },
-  "13_DB_Load_Combinations.md": {
+  "112_DB_Load_Combinations.md": {
     "1. /db/LCOM-GEN — Load Combinations - General": {
       "article_id": "35990806887065",
       "article_title": "Load Combinations - General",
@@ -1338,7 +1338,7 @@
       "verified_at": "2026-08-26"
     }
   },
-  "14_DB_Pushover.md": {
+  "113_DB_Pushover.md": {
     "1. /db/POGD — Pushover Analysis Control Data": {
       "article_id": "35992664632601",
       "article_title": "Pushover Analysis Control Data",
@@ -1370,7 +1370,7 @@
       "verified_at": "2026-08-26"
     }
   },
-  "15_OPE.md": {
+  "201_OPE.md": {
     "1. /ope/PROJECTSTATUS — Project Status": {
       "article_id": "35994678976281",
       "article_title": "Project Status",
@@ -1479,7 +1479,7 @@
       "updated_at": "2026-09-01T01:28:35Z"
     }
   },
-  "16_VIEW.md": {
+  "301_VIEW.md": {
     "1. /view/SELECT — Select": {
       "article_id": "35995942911257",
       "article_title": "Select",
@@ -1516,7 +1516,7 @@
       "verified_at": "2026-08-26"
     }
   },
-  "17_DB_Bridge.md": {
+  "114_DB_Bridge.md": {
     "1. /db/GSBG — Bridge Girder Diagrams": {
       "article_id": "35991591178265",
       "article_title": "Bridge Girder Diagrams",
@@ -1538,14 +1538,28 @@
       "article_title": "Cable Control - Unknown Load Factor Constraints",
       "verified_at": "2026-08-26"
     },
-    "5. /ope/GSBG — Bridge Girder Diagram Image Generation": {
-      "article_id": "59870138081177",
-      "article_title": "Bridge Girder Diagrams",
-      "updated_at": "2026-09-01T01:28:35Z",
-      "verified_at": "2026-09-06"
+    "5. /db/THRE — Element Force Smart Graph": {
+      "article_id": "39236753314073",
+      "verified_at": "2026-08-26",
+      "updated_at": "2025-11-04T00:20:00Z"
+    },
+    "6. /db/THRG — General Link Smart Graph": {
+      "article_id": "35992341376025",
+      "verified_at": "2026-08-26",
+      "updated_at": "2025-03-07T08:22:40Z"
+    },
+    "7. /db/THRI — Inelastic Hinge Smart Graph": {
+      "article_id": "35992399685017",
+      "verified_at": "2026-08-26",
+      "updated_at": "2025-11-04T00:19:08Z"
+    },
+    "8. /db/THRS — Seismic Devices Smart Graph": {
+      "article_id": "35992460196121",
+      "verified_at": "2026-08-26",
+      "updated_at": "2025-03-07T08:25:51Z"
     }
   },
-  "18_POST_PreProcess.md": {
+  "401_POST_PreProcess.md": {
     "1. Element Weight Table": {
       "article_id": "36007474964249",
       "article_title": "Element Weight Table",
@@ -1599,7 +1613,7 @@
       "verified_at": "2026-08-25"
     }
   },
-  "19_POST_AnalysisResult_1.md": {
+  "402_POST_AnalysisResult_1.md": {
     "1. Reaction": {
       "article_id": "36009349748249",
       "article_title": "Reaction - Analysis Result Table",
@@ -1668,7 +1682,7 @@
       "verified_at": "2026-08-26"
     }
   },
-  "20_POST_AnalysisResult_2.md": {
+  "403_POST_AnalysisResult_2.md": {
     "1. Plate Force (Local)": {
       "article_id": "36012451576985",
       "verified_at": "2026-08-26"
@@ -1826,7 +1840,7 @@
       "verified_at": "2026-08-26"
     }
   },
-  "21_POST_StoryTables.md": {
+  "404_POST_StoryTables.md": {
     "1. Story Drift": {
       "article_id": "49511531295257",
       "verified_at": "2026-08-26",
@@ -1913,7 +1927,7 @@
       "updated_at": "2026-07-24T07:14:15Z"
     }
   },
-  "22_POST_TH_HY_Pushover.md": {
+  "405_POST_TH_HY_Pushover.md": {
     "A-1. Time History Text - Node Results": {
       "article_id": "36704969941913",
       "verified_at": "2026-08-26",
@@ -2008,54 +2022,9 @@
       "article_id": "36020877017497",
       "verified_at": "2026-08-26",
       "updated_at": "2025-04-27T07:16:33Z"
-    },
-    "C-1. Stress - Heat of Hydration": {
-      "article_id": "36006059687449",
-      "verified_at": "2026-08-26",
-      "updated_at": "2025-03-31T04:28:15Z"
-    },
-    "C-2. Temperature - Heat of Hydration": {
-      "article_id": "36006173505433",
-      "verified_at": "2026-08-26",
-      "updated_at": "2025-03-31T04:30:09Z"
-    },
-    "C-3. Displacements - Heat of Hydration": {
-      "article_id": "36006239859225",
-      "verified_at": "2026-08-26",
-      "updated_at": "2025-03-31T04:32:24Z"
-    },
-    "C-4. Allowable Tensile Stress - Heat of Hydration": {
-      "article_id": "36006326138521",
-      "verified_at": "2026-08-26",
-      "updated_at": "2025-03-31T04:34:40Z"
-    },
-    "C-5. Crack Ratio - Heat of Hydration": {
-      "article_id": "36006358418713",
-      "verified_at": "2026-08-26",
-      "updated_at": "2025-03-31T04:36:50Z"
-    },
-    "D-1. Element Force Smart Graph - db/THRE": {
-      "article_id": "39236753314073",
-      "verified_at": "2026-08-26",
-      "updated_at": "2025-11-04T00:20:00Z"
-    },
-    "D-2. General Link Smart Graph - db/THRG": {
-      "article_id": "35992341376025",
-      "verified_at": "2026-08-26",
-      "updated_at": "2025-03-07T08:22:40Z"
-    },
-    "D-3. Inelastic Hinge Smart Graph - db/THRI": {
-      "article_id": "35992399685017",
-      "verified_at": "2026-08-26",
-      "updated_at": "2025-11-04T00:19:08Z"
-    },
-    "D-4. Seismic Devices Smart Graph - db/THRS": {
-      "article_id": "35992460196121",
-      "verified_at": "2026-08-26",
-      "updated_at": "2025-03-07T08:25:51Z"
     }
   },
-  "23_POST_Design.md": {
+  "406_POST_Design.md": {
     "1. P-M Interaction Diagram": {
       "article_id": "36021337973017",
       "verified_at": "2026-08-26",
@@ -2107,7 +2076,7 @@
       "updated_at": "2026-08-05T06:58:52Z"
     }
   },
-  "24_DB_Design.md": {
+  "115_DB_Design.md": {
     "1. /db/DCON - RC 설계 코드": {
       "article_id": "35993633394969",
       "verified_at": "2026-08-26",
@@ -2174,7 +2143,7 @@
       "updated_at": "2026-08-11T23:59:34Z"
     }
   },
-  "25_Design_Steel_KDS41302022.md": {
+  "501_Design_Steel_KDS41302022.md": {
     "0. DSTL": {
       "article_id": "57568269363737",
       "article_title": "Design Code",
@@ -2290,7 +2259,7 @@
       "verified_at": "2026-08-26"
     }
   },
-  "26_Design_RC_KDS41202022.md": {
+  "502_Design_RC_KDS41202022.md": {
     "0. DRC": {
       "article_id": "59120800558361",
       "verified_at": "2026-08-27"
@@ -2572,7 +2541,7 @@
       "verified_at": "2026-08-27"
     }
   },
-  "27_Design_SRC_AIKSRC2K.md": {
+  "503_Design_SRC_AIKSRC2K.md": {
     "1. DSRC": {
       "article_id": "57465267608345",
       "verified_at": "2026-08-27"
@@ -2680,6 +2649,33 @@
     "27. MRBD": {
       "article_id": "59472130238873",
       "verified_at": "2026-08-27"
+    }
+  },
+  "302_VIEW_ResultGraphic.md": {
+    "29. Stress (Heat of Hydration Display)": {
+      "article_id": "36006059687449",
+      "verified_at": "2026-08-26",
+      "updated_at": "2025-03-31T04:28:15Z"
+    },
+    "30. Temperature (Heat of Hydration Display)": {
+      "article_id": "36006173505433",
+      "verified_at": "2026-08-26",
+      "updated_at": "2025-03-31T04:30:09Z"
+    },
+    "31. Displacements (Heat of Hydration Display)": {
+      "article_id": "36006239859225",
+      "verified_at": "2026-08-26",
+      "updated_at": "2025-03-31T04:32:24Z"
+    },
+    "32. Allowable Tensile Stress (Heat of Hydration Display)": {
+      "article_id": "36006326138521",
+      "verified_at": "2026-08-26",
+      "updated_at": "2025-03-31T04:34:40Z"
+    },
+    "33. Crack Ratio (Heat of Hydration Display)": {
+      "article_id": "36006358418713",
+      "verified_at": "2026-08-26",
+      "updated_at": "2025-03-31T04:36:50Z"
     }
   }
 }

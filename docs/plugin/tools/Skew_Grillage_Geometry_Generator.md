@@ -63,10 +63,10 @@
 
 Plug-in이 생성하는 절점·보 요소·재료·단면은 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/NODE` — Node](../../manual/03_DB_Node_Element.md#1-dbnode)
-- [`/db/ELEM` — Element](../../manual/03_DB_Node_Element.md#2-dbelem) *(보 요소)*
-- [`/db/MATL` — Material Properties](../../manual/04_DB_Properties.md#1-dbmatl) *(누락 시 자동 생성)*
-- [`/db/SECT` — Section Properties](../../manual/04_DB_Properties.md#12-dbsect) *(누락 시 자동 생성)*
+- [`/db/NODE` — Node](../../manual/102_DB_Node_Element.md#1-dbnode)
+- [`/db/ELEM` — Element](../../manual/102_DB_Node_Element.md#2-dbelem) *(보 요소)*
+- [`/db/MATL` — Material Properties](../../manual/103_DB_Properties.md#1-dbmatl) *(누락 시 자동 생성)*
+- [`/db/SECT` — Section Properties](../../manual/103_DB_Properties.md#12-dbsect) *(누락 시 자동 생성)*
 
 ## 결론 (원문)
 

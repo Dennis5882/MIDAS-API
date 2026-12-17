@@ -7,7 +7,12 @@
 **MIDAS NX Open API**(MIDAS Gen NX / Civil NX)에 대한 사람이 직접 큐레이션한 **JSON 스키마 매뉴얼**
 저장소입니다. 코드 라이브러리가 아니라 문서 저장소입니다.
 
-- `docs/manual/01_DOC.md` ~ `32_Design_PSC_KDS241421.md` + `16_2_VIEW_ResultGraphic.md` — 33개 파일.
+- `docs/manual/001_DOC.md` ~ `508_Design_PSC_KDS241421.md` — 33개 챕터 파일. 파일 번호는 API 영역 코드다:
+  `001` DOC · `1xx` DB · `2xx` OPE · `3xx` VIEW · `4xx` POST · `5xx` 설계·평가 · `6xx` 기타(예약).
+  새 챕터는 해당 영역의 다음 번호를 쓰고 INDEX.md 목차 표에 같은 순서로 넣는다. 2026-12-17 이전의
+  2자리 파일명과의 대응은 `docs/manual/chapter_renames.json`에, 같은 날 공식 목차 분류에 맞춰 옮긴
+  섹션(405장 수화열 표시 → 302장, 405장 `db/THR*`·`db/HHND` → 114장 등)의 옛·새 위치는
+  `docs/manual/section_moves.json`에 있다(형제 SDK가 이 두 표로 출처를 옮긴다).
   공식 상위 목차의 276개 경로와 교량 설계·평가 하위 목차의 고유 URI 181개 등을
   MIDAS 공식 Zendesk 온라인 매뉴얼 기준으로 문서화. `docs/manual/INDEX.md`가 전체 목차/개수 색인.
 - `docs/plugin/` — MIDAS Plug-in(MIDAS API + Python으로 만든, GUI에 내장된 완성형 자동화 도구)
@@ -17,6 +22,10 @@
 - `docs/AUTHENTICATION.md` — 인증, GET/PUT 워크플로, 방화벽 가이드 등 Quick Tips.
 - `examples/` — Python/VBA/JavaScript/curl/기타 언어 예제.
 - `llms.txt` — 이 저장소를 가져다 쓰는 AI용 진입점(찾는 순서, 인용 가능한 출처, 챕터 지도).
+- `index.html` — GitHub Pages 랜딩 페이지(https://dennis5882.github.io/MIDAS-API/). 소개 문구는
+  ko/en/zh-TW/zh-CN 전환, 엔드포인트 검색은 영어 고정. 수치와 검색 데이터는 `build_index.py`가
+  `build_site.py`로 만드는 `docs/index/site.json`에서 읽으므로 페이지에 숫자를 적지 않는다.
+  `.nojekyll`로 Jekyll 변환을 끈다.
   `build_index.py`가 `scripts/manual_sync/build_llms.py`로 자동 생성하므로 손으로 고치지 않는다.
 - `AGENTS.md` — Codex 등 코딩 에이전트의 진입점. 이 파일의 규칙을 요약하고 이 파일을 가리킨다.
   이 파일의 규칙(실행 환경, 점검 명령, 금지 사항)을 바꾸면 `AGENTS.md` 요약도 함께 맞춘다.
@@ -44,7 +53,7 @@ python check_coverage.py                  # 누락 점검 (변경 여부와 무�
 python check_fields.py                    # 필드(Key) 단위 누락 점검 (exit 1=빠진 Key 있음)
 python fill_fields.py                     # 빠진 Key를 공식 표에서 그대로 옮겨 섹션 끝에 추가 (추가만, 재실행 안전)
 python restore_descriptions.py --dry-run  # 지원하는 파라미터 표의 설명·필수 표기 원문 대조
-python build_index.py                     # docs/index/ (endpoints.json, chunks.jsonl), llms.txt, README 색인 수치 자동 생성
+python build_index.py                     # docs/index/ (endpoints.json, chunks.jsonl, site.json), llms.txt, README 색인 수치 자동 생성
 python check_specs.py                      # 글별 기본값·타입·필수·Response HEAD 대조 (exit 1=실제 차이)
 python eval_retrieval.py                  # 색인 검색 시험 (BM25)
 ```
@@ -137,7 +146,7 @@ python eval_retrieval.py                  # 색인 검색 시험 (BM25)
   10·13·17절 아티클이 각각 다른 위치에 오타를 냈고, 17절만 온전했다.
 - **원문과 다르게 적었다면 그 자리에 근거를 ⚠️ 주석으로 남긴다.** 안 남기면 다음 동기화에서
   "원문과 다르다"며 오타로 되돌려 놓게 된다. 실제로 그 사고가 한 번 있었다.
-- 반대로 표기가 애매해 판단을 보류한 경우도 주석으로 명시한다 (예: 20장 Wall Force의
+- 반대로 표기가 애매해 판단을 보류한 경우도 주석으로 명시한다 (예: 403장 Wall Force의
   `SECT_POSITION`·`PARTS` 는 공식 Specifications 표에 설명이 없어 추정임을 밝혀 둠).
 
 ## 공개 범위
@@ -178,11 +187,11 @@ Specifications 행과 짝이 확인된 한글·영어 설명을 원문으로 복
 compact(`|---|---|`)는 MD060 린트에 걸린다. **단, 기존에 이미 있던 compact 스타일 표는 건드리지
 않는다** — 이미 걸려 있지 않고, 이번 작업 범위가 아니다.
 
-MD024(중복 헤딩)/MD036(강조를 헤딩처럼 사용) 경고는 `20_POST_AnalysisResult_2.md`,
-`21_POST_StoryTables.md`, `26_Design_RC_KDS41202022.md` 등 기존 챕터 전체에 이미 깔린 파일 전역
+MD024(중복 헤딩)/MD036(강조를 헤딩처럼 사용) 경고는 `403_POST_AnalysisResult_2.md`,
+`404_POST_StoryTables.md`, `502_Design_RC_KDS41202022.md` 등 기존 챕터 전체에 이미 깔린 파일 전역
 컨벤션이다. 새 섹션이 같은 패턴을 따라가면서 같은 경고가 나는 것은 정상 — "고쳐야 할 것"이 아니다.
 
-**새 섹션(`## N. …`)을 추가하면 챕터 상단의 목록 표(예: 20장 "테이블 목록")에 해당 행도 반드시
+**새 섹션(`## N. …`)을 추가하면 챕터 상단의 목록 표(예: 403장 "테이블 목록")에 해당 행도 반드시
 추가한다.** `validate_manual.py`는 *TOC 링크 → 헤딩* 방향만 검사하므로, 목록 표에서 빠진 헤딩은
 검증을 통과해 버린다. 섹션 개수와 목록 표 행 수가 일치하는지 직접 확인할 것.
 

@@ -51,11 +51,11 @@ Load" 설정 기준) 형태로 생성된다. 기존에 입력된 nodal body forc
 
 Plug-in이 생성한다고 명시한 데이터는 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/STLD` — Static Load Cases](../../manual/06_DB_Static_Loads.md)
-- [`/db/NBOF` — Nodal Body Force](../../manual/06_DB_Static_Loads.md)
-- [`/db/THIS` — Time History Load Cases](../../manual/09_DB_Dynamic_Loads.md)
-- [`/db/THFC` — Time History Functions](../../manual/09_DB_Dynamic_Loads.md)
-- [`/db/THSL` — Time Varying Static Loads](../../manual/09_DB_Dynamic_Loads.md)
+- [`/db/STLD` — Static Load Cases](../../manual/105_DB_Static_Loads.md)
+- [`/db/NBOF` — Nodal Body Force](../../manual/105_DB_Static_Loads.md)
+- [`/db/THIS` — Time History Load Cases](../../manual/108_DB_Dynamic_Loads.md)
+- [`/db/THFC` — Time History Functions](../../manual/108_DB_Dynamic_Loads.md)
+- [`/db/THSL` — Time Varying Static Loads](../../manual/108_DB_Dynamic_Loads.md)
 
 ## 결론 (원문)
 

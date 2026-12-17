@@ -47,8 +47,8 @@ Spring 모델을 지원하며, Spring 모델은 요소의 단면 크기를 고�
 
 Plug-in이 생성하는 노드·탄성링크는 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/NODE` — Node](../../manual/03_DB_Node_Element.md)
-- [`/db/ELNK` — Elastic Link](../../manual/05_DB_Boundary.md)
+- [`/db/NODE` — Node](../../manual/102_DB_Node_Element.md)
+- [`/db/ELNK` — Elastic Link](../../manual/104_DB_Boundary.md)
 
 ## 결론 (원문)
 

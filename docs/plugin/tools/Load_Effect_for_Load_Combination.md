@@ -39,8 +39,8 @@
 
 Plug-in이 다루는 하중조합·부재력 결과는 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/LCOM-GEN` — Load Combinations (General)](../../manual/13_DB_Load_Combinations.md)
-- [`POST 8. Beam Force`](../../manual/19_POST_AnalysisResult_1.md)
+- [`/db/LCOM-GEN` — Load Combinations (General)](../../manual/112_DB_Load_Combinations.md)
+- [`POST 8. Beam Force`](../../manual/402_POST_AnalysisResult_1.md)
 
 ## 결론 (원문)
 

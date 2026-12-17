@@ -42,7 +42,7 @@ Traffic Lane Generator는 Civil NX에서 차선 정의 과정을 단순화한다
 
 Plug-in이 생성하는 차선은 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/LLAN` — Traffic Line Lanes](../../manual/08_DB_Moving_Loads.md)
+- [`/db/LLAN` — Traffic Line Lanes](../../manual/107_DB_Moving_Loads.md)
 
 ## 원문 링크
 

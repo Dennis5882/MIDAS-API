@@ -46,7 +46,7 @@
 
 Plug-in이 다루는 노드 좌표는 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/NODE` — Node](../../manual/03_DB_Node_Element.md)
+- [`/db/NODE` — Node](../../manual/102_DB_Node_Element.md)
 
 ## 결론 (원문)
 

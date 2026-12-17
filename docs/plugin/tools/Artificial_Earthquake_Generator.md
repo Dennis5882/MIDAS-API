@@ -69,8 +69,8 @@ TimeHistory Functions**를 클릭하면 Civil NX의 **TimeHistory Functions**로
 원문에서 결과를 가져오는 대상으로 명시한 Civil NX의 "RS Functions"·"TimeHistory Functions"는
 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/SPFC` — Response Spectrum Functions](../../manual/09_DB_Dynamic_Loads.md)
-- [`/db/THFC` — Time History Functions](../../manual/09_DB_Dynamic_Loads.md)
+- [`/db/SPFC` — Response Spectrum Functions](../../manual/108_DB_Dynamic_Loads.md)
+- [`/db/THFC` — Time History Functions](../../manual/108_DB_Dynamic_Loads.md)
 
 ## 결론 (원문)
 

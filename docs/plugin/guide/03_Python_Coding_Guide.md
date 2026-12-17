@@ -54,7 +54,7 @@ def getNodeX4CompDropList():
 ```
 
 > `MidasAPI(...).dbRead("NODE")`는 이 Python 래퍼를 통해 JSON Manual의
-> [`GET /db/NODE`](../../manual/03_DB_Node_Element.md) 엔드포인트를 호출하는 것으로 보인다.
+> [`GET /db/NODE`](../../manual/102_DB_Node_Element.md) 엔드포인트를 호출하는 것으로 보인다.
 > Plug-in 개발 시 `dbRead`/`dbWrite` 등에 넘기는 테이블 코드(`"NODE"`, `"ELEM"` 등)는
 > `docs/manual/`에 정리된 `/db/*` 엔드포인트의 URI 코드와 대응되므로, Plug-in 코드를 읽을 때
 > 해당 엔드포인트 문서를 함께 참고하면 스키마를 빠르게 파악할 수 있다.

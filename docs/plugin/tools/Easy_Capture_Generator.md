@@ -63,9 +63,9 @@
 Plug-in이 다루는 View/Type of Display/Active 설정은 `docs/manual`의 다음 엔드포인트와
 대응된다.
 
-- [`/view/CAPTURE` — Capture](../../manual/16_VIEW.md)
-- [`/view/DISPLAY` — Display](../../manual/16_VIEW.md)
-- [`/view/ACTIVE` — Active](../../manual/16_VIEW.md)
+- [`/view/CAPTURE` — Capture](../../manual/301_VIEW.md)
+- [`/view/DISPLAY` — Display](../../manual/301_VIEW.md)
+- [`/view/ACTIVE` — Active](../../manual/301_VIEW.md)
 
 ## 결론 (원문)
 

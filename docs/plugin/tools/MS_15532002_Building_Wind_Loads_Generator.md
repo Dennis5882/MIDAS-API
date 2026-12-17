@@ -76,7 +76,7 @@ Plug-in이 계산 결과를 "구조 모델에 직접 적용"한다고 설명하�
 User Type 기준으로 기술되어 있어 MS 1553:2002 코드와의 정확한 필드 대응은 확인되지 않았다 —
 참고용으로만 링크한다.
 
-- [`/db/SWIND` — Static Wind Load](../../manual/06_DB_Static_Loads.md) *(코드별 필드 대응 미확인)*
+- [`/db/SWIND` — Static Wind Load](../../manual/105_DB_Static_Loads.md) *(코드별 필드 대응 미확인)*
 
 ## 결론 (원문)
 

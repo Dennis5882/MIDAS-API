@@ -42,8 +42,8 @@
 
 Plug-in이 다루는 "Floor Load" 지정은 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/FBLD` — Define Floor Load Type](../../manual/06_DB_Static_Loads.md)
-- [`/db/FBLA` — Assign Floor Loads](../../manual/06_DB_Static_Loads.md)
+- [`/db/FBLD` — Define Floor Load Type](../../manual/105_DB_Static_Loads.md)
+- [`/db/FBLA` — Assign Floor Loads](../../manual/105_DB_Static_Loads.md)
 
 ## 원문 링크
 

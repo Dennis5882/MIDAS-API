@@ -42,7 +42,7 @@ midas Civil에서 Rigid Link를 만들려면 마스터 노드를 선택한 뒤 �
 
 Plug-in이 생성하는 Rigid Link는 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/RIGD` — Rigid Link](../../manual/05_DB_Boundary.md)
+- [`/db/RIGD` — Rigid Link](../../manual/104_DB_Boundary.md)
 
 ## 원문 링크
 

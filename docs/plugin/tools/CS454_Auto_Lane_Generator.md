@@ -83,7 +83,7 @@ C/nn(nn은 Equation 5.18로 산출하되 7.5 m 이하 구간은 표의 예외값
 
 Plug-in이 최종적으로 기록하는 교통차선은 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/LLAN` — Traffic Line Lanes](../../manual/08_DB_Moving_Loads.md)
+- [`/db/LLAN` — Traffic Line Lanes](../../manual/107_DB_Moving_Loads.md)
 
 ## 결론 (원문)
 

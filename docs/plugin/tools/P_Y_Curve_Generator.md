@@ -92,8 +92,8 @@ Plug-in이 "Generate Boundary Condition Modelling"으로 생성한다고 설명�
 정확히 어느 엔드포인트(General Link vs Point Spring 등)를 쓰는지 명시되어 있지 않아
 참고용으로만 링크한다.
 
-- [`/db/MLFC` — Force-Deformation Function](../../manual/05_DB_Boundary.md) *(대응 미확인)*
-- [`/db/NLNK` — General Link](../../manual/05_DB_Boundary.md) *(대응 미확인)*
+- [`/db/MLFC` — Force-Deformation Function](../../manual/104_DB_Boundary.md) *(대응 미확인)*
+- [`/db/NLNK` — General Link](../../manual/104_DB_Boundary.md) *(대응 미확인)*
 
 ## 원문 링크
 

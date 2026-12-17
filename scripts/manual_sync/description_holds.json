@@ -2,7 +2,7 @@
   "_doc": "공식 원문과 다르게 유지한 파라미터 설명과 필수 값. restore_descriptions.py가 원문 변경을 감지할 때 사용한다.",
   "holds": [
     {
-      "file": "03_DB_Node_Element.md",
+      "file": "102_DB_Node_Element.md",
       "no": "11",
       "keys": [
         "REFTYPE"
@@ -13,7 +13,7 @@
       "article_id": "35807178748569"
     },
     {
-      "file": "04_DB_Properties.md",
+      "file": "103_DB_Properties.md",
       "no": "1",
       "keys": [
         "TYPE"
@@ -24,7 +24,7 @@
       "article_id": "35807411331993"
     },
     {
-      "file": "04_DB_Properties.md",
+      "file": "103_DB_Properties.md",
       "no": "7",
       "keys": [
         "MAINREBAR_B_FY"
@@ -35,7 +35,7 @@
       "article_id": "35993732216985"
     },
     {
-      "file": "04_DB_Properties.md",
+      "file": "103_DB_Properties.md",
       "no": "8",
       "keys": [
         "SUBREBAR_B_FY"
@@ -46,7 +46,7 @@
       "article_id": "35993732216985"
     },
     {
-      "file": "04_DB_Properties.md",
+      "file": "103_DB_Properties.md",
       "no": "18",
       "keys": [
         "DAMPING_MODE_2_DEFAULT"
@@ -57,7 +57,7 @@
       "article_id": "35944577940633"
     },
     {
-      "file": "05_DB_Boundary.md",
+      "file": "104_DB_Boundary.md",
       "no": "3",
       "keys": [
         "NODE2"
@@ -68,7 +68,7 @@
       "article_id": "56511465190937"
     },
     {
-      "file": "06_DB_Static_Loads.md",
+      "file": "105_DB_Static_Loads.md",
       "no": "8",
       "keys": [
         "FV"
@@ -79,7 +79,7 @@
       "article_id": "49511410691609"
     },
     {
-      "file": "06_DB_Static_Loads.md",
+      "file": "105_DB_Static_Loads.md",
       "no": "9",
       "keys": [
         "SDS"
@@ -90,7 +90,7 @@
       "article_id": "49511410691609"
     },
     {
-      "file": "06_DB_Static_Loads.md",
+      "file": "105_DB_Static_Loads.md",
       "no": "10",
       "keys": [
         "SD1"
@@ -101,7 +101,7 @@
       "article_id": "49511410691609"
     },
     {
-      "file": "06_DB_Static_Loads.md",
+      "file": "105_DB_Static_Loads.md",
       "no": "11",
       "keys": [
         "USER_GROUP"
@@ -112,7 +112,7 @@
       "article_id": "49511410691609"
     },
     {
-      "file": "06_DB_Static_Loads.md",
+      "file": "105_DB_Static_Loads.md",
       "no": "12",
       "keys": [
         "IF"
@@ -123,7 +123,7 @@
       "article_id": "49511410691609"
     },
     {
-      "file": "06_DB_Static_Loads.md",
+      "file": "105_DB_Static_Loads.md",
       "no": "13",
       "keys": [
         "RMF"
@@ -134,7 +134,7 @@
       "article_id": "49511410691609"
     },
     {
-      "file": "07_DB_Temperature_Prestress.md",
+      "file": "106_DB_Temperature_Prestress.md",
       "no": "2",
       "keys": [
         "TYPE"
@@ -145,7 +145,7 @@
       "article_id": "35954451663513"
     },
     {
-      "file": "08_DB_Moving_Loads.md",
+      "file": "107_DB_Moving_Loads.md",
       "no": "8",
       "keys": [
         "MARGIN"
@@ -156,7 +156,7 @@
       "article_id": "35956982840473"
     },
     {
-      "file": "08_DB_Moving_Loads.md",
+      "file": "107_DB_Moving_Loads.md",
       "no": "9",
       "keys": [
         "SUB_LOAD_ITEMS"
@@ -167,7 +167,7 @@
       "article_id": "35960417354649"
     },
     {
-      "file": "08_DB_Moving_Loads.md",
+      "file": "107_DB_Moving_Loads.md",
       "article_id": "35962967211545",
       "no": "1",
       "keys": [
@@ -178,7 +178,7 @@
       "reason": "기존 설명의 AutoInput/UserInput 값과 각주 ¹⁾ 연결이 OM 설명과 다름"
     },
     {
-      "file": "12_DB_Analysis_Control.md",
+      "file": "111_DB_Analysis_Control.md",
       "article_id": "35989838706969",
       "no": "14",
       "keys": [

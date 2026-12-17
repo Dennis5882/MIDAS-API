@@ -75,10 +75,10 @@ midas Civil NX에서 구조 설계용 하중조합을 생성·관리하는 과�
 "Generate Load Combinations In"에서 선택하는 4가지 탭은 `docs/manual`의 다음 엔드포인트와
 대응된다.
 
-- [`/db/LCOM-STEEL` — Load Combinations (Steel Design)](../../manual/13_DB_Load_Combinations.md)
-- [`/db/LCOM-CONC` — Load Combinations (Concrete Design)](../../manual/13_DB_Load_Combinations.md)
-- [`/db/LCOM-SRC` — Load Combinations (SRC Design)](../../manual/13_DB_Load_Combinations.md)
-- [`/db/LCOM-STLCOMP` — Load Combinations (Composite Steel Girder Design)](../../manual/13_DB_Load_Combinations.md)
+- [`/db/LCOM-STEEL` — Load Combinations (Steel Design)](../../manual/112_DB_Load_Combinations.md)
+- [`/db/LCOM-CONC` — Load Combinations (Concrete Design)](../../manual/112_DB_Load_Combinations.md)
+- [`/db/LCOM-SRC` — Load Combinations (SRC Design)](../../manual/112_DB_Load_Combinations.md)
+- [`/db/LCOM-STLCOMP` — Load Combinations (Composite Steel Girder Design)](../../manual/112_DB_Load_Combinations.md)
 
 ## 결론 (원문)
 

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIDAS-API — MIDAS NX Open API JSON Manual Reference</title>
+<meta name="description" content="Unofficial, source-faithful reference of the MIDAS NX Open API (MIDAS Gen NX · Civil NX) JSON manual, with endpoint search, source tracking and an AI-ready index.">
+<style>
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --ink: #1b1f24; --muted: #5b6470; --line: #e2e6eb;
+  --accent: #0b5cad; --accent-soft: #e8f1fb; --warn: #8a5a00; --warn-soft: #fff6e0;
+  --ok: #1f7a3f; --radius: 10px;
+  --sans: "Pretendard", "Noto Sans KR", "Noto Sans TC", "Noto Sans SC", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111418; --panel: #181c21; --ink: #e6e9ed; --muted: #9aa4af; --line: #2a3038;
+          --accent: #6cb0ff; --accent-soft: #16263a; --warn: #f0c36a; --warn-soft: #2a2212; --ok: #63c98a; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, .mono { font-family: var(--mono); font-size: .92em; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+.brand { font-weight: 700; font-size: 18px; color: var(--ink); }
+nav.links { display: flex; gap: 18px; flex: 1; font-size: 15px; }
+nav.links a { color: var(--muted); }
+nav.links a:hover { color: var(--ink); text-decoration: none; }
+select.lang { font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--panel); color: var(--ink); }
+
+.hero { padding: 64px 0 40px; }
+.hero h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.25; margin: 0 0 16px; letter-spacing: -.01em; }
+.hero p.lead { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 24px; }
+.notice { display: flex; gap: 12px; background: var(--warn-soft); color: var(--warn); border-radius: var(--radius);
+  padding: 14px 18px; max-width: 760px; font-size: 15px; }
+.notice strong { white-space: nowrap; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 15px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:hover { text-decoration: none; filter: brightness(.97); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 8px 0 56px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.stat .num { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.stat .num small { font-size: 16px; color: var(--muted); font-weight: 600; }
+.stat .label { color: var(--muted); font-size: 14px; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; margin-top: 10px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--accent); }
+
+section.block { padding: 48px 0; border-top: 1px solid var(--line); }
+section.block h2 { font-size: 24px; margin: 0 0 8px; }
+section.block .sub { color: var(--muted); margin: 0 0 24px; max-width: 760px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+.card h3 { margin: 0 0 10px; font-size: 17px; }
+.card ul { margin: 0; padding-left: 20px; }
+.card li { margin: 6px 0; }
+.card.no h3 { color: var(--muted); }
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
+  overflow-x: auto; font: 14px/1.6 var(--mono); margin: 12px 0 0; }
+
+/* Search (English UI) */
+#search .box { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+#q { flex: 1; min-width: 260px; font: 17px var(--mono); padding: 14px 16px; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--panel); color: var(--ink); }
+#q:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 6px; align-items: center; font-size: 14px; }
+.chip { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px;
+  padding: 4px 12px; cursor: pointer; font: 600 13px var(--mono); }
+.chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.filters label { color: var(--muted); display: inline-flex; gap: 6px; align-items: center; margin-left: 8px; }
+.meta { color: var(--muted); font-size: 14px; margin: 8px 0 14px; font-variant-numeric: tabular-nums; }
+.result { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 12px; }
+.result .head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.result .uri { font: 700 16px var(--mono); }
+.m { font: 600 11px var(--mono); padding: 2px 7px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); }
+.tag { font-size: 12px; padding: 2px 8px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); }
+.tag.jp { color: var(--warn); border-color: var(--warn); }
+.art { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 15px; }
+.art .t { font-weight: 600; }
+.art .links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; margin-top: 2px; }
+.keys { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.key { font: 12px var(--mono); padding: 1px 7px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); }
+.key.hit { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.more { font-size: 13px; color: var(--muted); }
+mark { background: transparent; color: var(--accent); font-weight: 700; }
+.empty { color: var(--muted); padding: 20px 0; }
+.chapters { column-gap: 32px; font-size: 15px; }
+.chapters .group { break-inside: avoid; margin-bottom: 22px; }
+.chapters h3 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+.chapters ul { margin: 0; padding: 0; list-style: none; }
+.chapters { columns: 2 340px; }
+.chapters li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.chapters .f { font-family: var(--mono); color: var(--muted); font-size: 12px; min-width: 2.6em; }
+.chapters a { flex: 1; }
+.chapters .n { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: grid; gap: 10px; }
+@media (max-width: 720px) { nav.links { display: none; } .hero { padding-top: 40px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">MIDAS-API</a>
+    <nav class="links">
+      <a href="#search" data-i18n="nav.search"></a>
+      <a href="#chapters-section" data-i18n="nav.toc"></a>
+      <a href="#about" data-i18n="nav.about"></a>
+      <a href="#ai" data-i18n="nav.ai"></a>
+      <a href="#sync" data-i18n="nav.sync"></a>
+      <a href="https://github.com/Dennis5882/MIDAS-API">GitHub</a>
+    </nav>
+    <select class="lang" id="lang" aria-label="Language">
+      <option value="ko">한국어</option>
+      <option value="en">English</option>
+      <option value="zh-TW">繁體中文</option>
+      <option value="zh-CN">简体中文</option>
+    </select>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="hero.title"></h1>
+    <p class="lead" data-i18n="hero.lead"></p>
+    <div class="notice"><strong data-i18n="hero.noticeTitle"></strong><span data-i18n-html="hero.notice"></span></div>
+    <div class="cta">
+      <a class="btn primary" href="#search" data-i18n="cta.search"></a>
+      <a class="btn" href="#chapters-section" data-i18n="cta.browse"></a>
+      <a class="btn" href="https://github.com/Dennis5882/MIDAS-API" data-i18n="cta.github"></a>
+    </div>
+  </section>
+
+  <div class="stats" id="stats" aria-live="polite">
+    <div class="stat"><div class="num" id="s-articles">–</div><div class="label" data-i18n="stat.articles"></div></div>
+    <div class="stat"><div class="num" id="s-endpoints">–</div><div class="label" data-i18n="stat.endpoints"></div></div>
+    <div class="stat"><div class="num" id="s-chapters">–</div><div class="label" data-i18n="stat.chapters"></div></div>
+    <div class="stat"><div class="num" id="s-plugin">–</div><div class="label" data-i18n="stat.plugin"></div><div class="bar"><span id="s-plugin-bar" style="width:0"></span></div></div>
+  </div>
+
+  <!-- Endpoint search: English UI on purpose (URIs, keys and official titles are English). -->
+  <section class="block" id="search" lang="en">
+    <h2>Endpoint search</h2>
+    <p class="sub">Search by URI, key or official article title, e.g. <code>db/NODE</code>, <code>ELEM</code>, <code>BEAMFORCE</code>, <code>moving load</code>. Results link to the chapter section in this repository and to the official article.</p>
+    <div class="box">
+      <input id="q" type="search" placeholder="URI, key or title…" autocomplete="off" spellcheck="false" aria-label="Search endpoints">
+    </div>
+    <div class="filters" id="filters">
+      <button class="chip" data-prefix="DB" aria-pressed="false">DB</button>
+      <button class="chip" data-prefix="OPE" aria-pressed="false">OPE</button>
+      <button class="chip" data-prefix="DOC" aria-pressed="false">DOC</button>
+      <button class="chip" data-prefix="POST" aria-pressed="false">POST</button>
+      <button class="chip" data-prefix="VIEW" aria-pressed="false">VIEW</button>
+      <button class="chip" data-prefix="DESIGN" aria-pressed="false">DESIGN</button>
+      <label><input type="checkbox" id="legacy"> show legacy articles</label>
+    </div>
+    <div class="meta" id="meta">Loading index…</div>
+    <div id="results"></div>
+  </section>
+
+  <section class="block" id="chapters-section">
+    <h2 data-i18n="toc.title"></h2>
+    <p class="sub" data-i18n-html="toc.sub"></p>
+    <div class="chapters" id="chapters"></div>
+  </section>
+
+  <section class="block" id="about">
+    <h2 data-i18n="about.title"></h2>
+    <p class="sub" data-i18n="about.sub"></p>
+    <div class="grid2">
+      <div class="card"><h3 data-i18n="about.yesTitle"></h3><ul data-i18n-list="about.yes"></ul></div>
+      <div class="card no"><h3 data-i18n="about.noTitle"></h3><ul data-i18n-list="about.no"></ul></div>
+    </div>
+    <h2 style="margin-top:40px" data-i18n="read.title"></h2>
+    <div class="card" style="margin-top:12px"><ul data-i18n-list="read.items"></ul></div>
+  </section>
+
+  <section class="block" id="ai">
+    <h2 data-i18n="ai.title"></h2>
+    <p class="sub" data-i18n-html="ai.sub"></p>
+    <div class="grid2">
+      <div class="card"><h3>llms.txt</h3><p data-i18n="ai.llms"></p><a href="https://github.com/Dennis5882/MIDAS-API/blob/main/llms.txt">llms.txt →</a></div>
+      <div class="card"><h3>lookup.py</h3><p data-i18n="ai.lookup"></p>
+<pre>python -X utf8 scripts/manual_sync/lookup.py \
+  /post/TABLE --table-type BEAMFORCE --json</pre></div>
+      <div class="card"><h3>docs/index/</h3><p data-i18n-html="ai.index"></p></div>
+    </div>
+  </section>
+
+  <section class="block" id="sync">
+    <h2 data-i18n="sync.title"></h2>
+    <p class="sub" data-i18n="sync.sub"></p>
+    <div class="card"><ul data-i18n-list="sync.items"></ul></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div data-i18n-html="footer.official"></div>
+    <div data-i18n="footer.rights"></div>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const REPO = "https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/";
+const SUPPORT = "https://support.midasuser.com/hc/";
+const OFFICIAL = "https://support.midasuser.com/hc/en-us/articles/33016922742937-MIDAS-API-Online-Manual";
+
+const I18N = {
+  ko: {
+    "toc.group.OTHER": "기타",
+    "toc.group.DOC": "DOC — 문서·해석 실행", "toc.group.DB": "DB — 모델 데이터", "toc.group.OPE": "OPE — 작업 명령", "toc.group.VIEW": "VIEW — 화면 표시", "toc.group.POST": "POST — 결과 테이블", "toc.group.DESIGN": "설계·평가 (교량 포함)",
+    "nav.toc": "목차", "toc.title": "챕터 목록", "toc.sub": "공식 매뉴얼을 기능별 33개 챕터로 나눴습니다. 챕터를 누르면 GitHub의 해당 문서가 열립니다. 설계코드별 표가 있는 상세 목차는 <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>에 있습니다.", "toc.count": "공식 글 {n}건",
+    "nav.search": "엔드포인트 검색", "nav.about": "소개", "nav.ai": "AI에서 쓰기", "nav.sync": "동기화",
+    "hero.title": "MIDAS NX Open API JSON 매뉴얼 참조본",
+    "hero.lead": "MIDAS Gen NX · Civil NX의 공식 온라인 매뉴얼을 빠짐없이, 원문에 충실하게, 개발자와 AI가 읽기 좋게 옮겼습니다. 모든 항목은 공식 글 번호로 출처를 추적합니다.",
+    "hero.noticeTitle": "비공식 문서",
+    "hero.notice": `정본은 <a href="${OFFICIAL}">MIDAS API Online Manual</a>이며, 원문의 권리는 MIDASIT에 있습니다. 내용이 다르면 공식 매뉴얼이 우선합니다.`,
+    "cta.search": "엔드포인트 검색", "cta.browse": "전체 목차 보기", "cta.github": "GitHub 저장소",
+    "stat.articles": "공식 글 (en-us {en} + ko 전용 {ko})", "stat.endpoints": "문서화한 엔드포인트",
+    "stat.chapters": "참조 챕터", "stat.plugin": "Plug-in 문서 작성 (전체 {total}건)",
+    "about.title": "이 저장소가 하는 일",
+    "about.sub": "공식 매뉴얼에 공개된 내용만 다룹니다. 원문과 다르게 적은 곳에는 그 자리에 근거를 남깁니다.",
+    "about.yesTitle": "다루는 것",
+    "about.yes": ["공식 온라인 매뉴얼에 공개된 JSON 스키마 전체", "원문 충실성 — 원문과 다른 곳은 ⚠️와 근거 표시", "공식 글 번호(article id)로 출처 추적", "원문 안의 누락·오탈자·자기모순 표시", "MIDAS Plug-in 사용법 문서"],
+    "about.noTitle": "다루지 않는 것",
+    "about.no": ["공식 매뉴얼에 없는 내용", "실제 API 동작의 보증", "코드 라이브러리(SDK) 제공"],
+    "read.title": "문서 읽는 법",
+    "read.items": ["파라미터 설명은 원문 언어 그대로 옮깁니다(영문 원문은 영문, 한글 원문은 한글).", "⚠️ 표시는 원문의 오탈자·모순, 또는 원문과 다르게 적은 이유입니다.", "ᴶ⁾ 표시는 MIDAS Civil NX JP 버전 전용 항목입니다.", "JSON 예제는 원문에서 옮긴 것입니다. 챕터의 Python 예제는 원문 스키마를 바탕으로 이 저장소에서 작성했습니다."],
+    "ai.title": "AI에서 쓰기",
+    "ai.sub": "AI 도구가 이 저장소를 바로 읽을 수 있도록 진입점과 색인을 자동 생성합니다. 인용할 때는 각 항목의 공식 원문 링크를 쓰세요.",
+    "ai.llms": "AI용 진입점. 찾는 순서, 인용 가능한 출처, 챕터 지도를 담고 있습니다.",
+    "ai.lookup": "URI를 알 때 쓰는 오프라인 조회 도구. 메서드·Key·문서 위치·원문 청크를 돌려줍니다.",
+    "ai.index": "<code>endpoints.json</code>(엔드포인트별 메서드·Key·출처)과 <code>chunks.jsonl</code>(검색용 청크). RAG에 바로 넣을 수 있습니다.",
+    "sync.title": "공식 매뉴얼과의 동기화",
+    "sync.sub": "목록 비교와 점검은 AI 없이 스크립트로 하고, 실제로 바뀐 글만 사람이 원문과 대조해 반영합니다.",
+    "sync.items": ["GitHub Actions가 매주 공식 글의 추가·삭제·변경을 확인합니다.", "모든 글에 섹션이 있는지, 공식 목차와 어긋나지 않는지 점검합니다.", "공식 글의 요청 Key가 문서에 빠짐없이 있는지 필드 단위로 점검합니다.", "기본값·Value 타입·필수·Response HEAD를 공식 글마다 대조합니다."],
+    "footer.official": `공식 문서: <a href="${OFFICIAL}">MIDAS API Online Manual</a> · <a href="https://support.midasuser.com/hc/en-us/sections/30087500371097-JSON-Manual">JSON Manual 섹션</a>`,
+    "footer.rights": "이 사이트는 비공식 참조본입니다. 원문의 권리는 원 저작자(MIDASIT)에 있습니다."
+  },
+  en: {
+    "toc.group.OTHER": "Other",
+    "toc.group.DOC": "DOC — documents & analysis", "toc.group.DB": "DB — model data", "toc.group.OPE": "OPE — operations", "toc.group.VIEW": "VIEW — display", "toc.group.POST": "POST — result tables", "toc.group.DESIGN": "Design & rating (incl. bridges)",
+    "nav.toc": "Chapters", "toc.title": "Chapters", "toc.sub": "The official manual is organised into 33 chapters by function. Each chapter opens its document on GitHub. The detailed index with design-code tables is in <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>.", "toc.count": "{n} articles",
+    "nav.search": "Endpoint search", "nav.about": "About", "nav.ai": "Use with AI", "nav.sync": "Sync",
+    "hero.title": "MIDAS NX Open API JSON Manual Reference",
+    "hero.lead": "A complete, source-faithful copy of the official MIDAS Gen NX · Civil NX online manual, structured for developers and AI tools. Every entry is traced to its official article.",
+    "hero.noticeTitle": "Unofficial",
+    "hero.notice": `The source of truth is the <a href="${OFFICIAL}">MIDAS API Online Manual</a>; rights to the original belong to MIDASIT. Where they differ, the official manual prevails.`,
+    "cta.search": "Search endpoints", "cta.browse": "Browse the manual", "cta.github": "GitHub repository",
+    "stat.articles": "official articles (en-us {en} + ko-only {ko})", "stat.endpoints": "endpoints documented",
+    "stat.chapters": "reference chapters", "stat.plugin": "Plug-in guides written (of {total})",
+    "about.title": "What this repository does",
+    "about.sub": "It covers only what the official manual publishes. Where it departs from the source, the reason is noted in place.",
+    "about.yesTitle": "In scope",
+    "about.yes": ["The full JSON schema published in the official online manual", "Source fidelity: departures are marked ⚠️ with the reason", "Source tracking by official article ID", "Gaps, typos and contradictions found in the source", "MIDAS Plug-in user guides"],
+    "about.noTitle": "Out of scope",
+    "about.no": ["Anything not in the official manual", "Guarantees about actual API behaviour", "A code library (SDK)"],
+    "read.title": "How to read the docs",
+    "read.items": ["Parameter descriptions keep the source language (English or Korean, as published).", "⚠️ marks a typo or contradiction in the source, or why the text differs from it.", "ᴶ⁾ marks items for the MIDAS Civil NX JP version only.", "JSON examples come from the source. The Python examples in the chapters were written for this repository from the official schema."],
+    "ai.title": "Use with AI",
+    "ai.sub": "An entry point and index are generated so AI tools can read this repository directly. Cite the official article link of each entry.",
+    "ai.llms": "Entry point for AI: search order, citable sources and a chapter map.",
+    "ai.lookup": "Offline lookup when you know the URI. Returns methods, keys, document locations and source chunks.",
+    "ai.index": "<code>endpoints.json</code> (methods, keys and sources per endpoint) and <code>chunks.jsonl</code> (retrieval chunks), ready for RAG.",
+    "sync.title": "Keeping in sync with the official manual",
+    "sync.sub": "Scripts compare listings and run the checks without AI; only articles that actually changed are reviewed against the source by a person.",
+    "sync.items": ["GitHub Actions checks weekly for added, removed or changed official articles.", "Every article has a section, and the documents agree with the official table of contents.", "Every request key of an official article appears in the documents.", "Defaults, value types, required flags and Response HEAD are compared per article."],
+    "footer.official": `Official docs: <a href="${OFFICIAL}">MIDAS API Online Manual</a> · <a href="https://support.midasuser.com/hc/en-us/sections/30087500371097-JSON-Manual">JSON Manual section</a>`,
+    "footer.rights": "This site is an unofficial reference. Rights to the original content belong to MIDASIT."
+  },
+  "zh-TW": {
+    "toc.group.OTHER": "其他",
+    "toc.group.DOC": "DOC — 文件與分析執行", "toc.group.DB": "DB — 模型資料", "toc.group.OPE": "OPE — 操作指令", "toc.group.VIEW": "VIEW — 畫面顯示", "toc.group.POST": "POST — 結果表格", "toc.group.DESIGN": "設計與評估（含橋梁）",
+    "nav.toc": "目錄", "toc.title": "章節目錄", "toc.sub": "官方手冊依功能分為 33 個章節，點選章節會開啟 GitHub 上的對應文件。含各設計規範表格的詳細目錄請見 <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>。", "toc.count": "{n} 篇官方文章",
+    "nav.search": "端點搜尋", "nav.about": "簡介", "nav.ai": "搭配 AI 使用", "nav.sync": "同步",
+    "hero.title": "MIDAS NX Open API JSON 手冊參考版",
+    "hero.lead": "完整且忠於原文地整理 MIDAS Gen NX · Civil NX 官方線上手冊，方便開發者與 AI 工具閱讀。每個項目都能以官方文章編號追溯出處。",
+    "hero.noticeTitle": "非官方文件",
+    "hero.notice": `正式版本為 <a href="${OFFICIAL}">MIDAS API Online Manual</a>，原文權利屬於 MIDASIT。內容不一致時，以官方手冊為準。`,
+    "cta.search": "搜尋端點", "cta.browse": "瀏覽完整目錄", "cta.github": "GitHub 儲存庫",
+    "stat.articles": "篇官方文章（en-us {en} + 僅 ko {ko}）", "stat.endpoints": "個已整理端點",
+    "stat.chapters": "個參考章節", "stat.plugin": "Plug-in 文件已完成（共 {total} 篇）",
+    "about.title": "這個儲存庫做什麼",
+    "about.sub": "只收錄官方手冊公開的內容。與原文不同之處，會在該處註明依據。",
+    "about.yesTitle": "收錄範圍",
+    "about.yes": ["官方線上手冊公開的完整 JSON 結構描述", "忠於原文：與原文不同處以 ⚠️ 標示並說明依據", "以官方文章編號（article id）追溯出處", "標示原文中的遺漏、錯字與前後矛盾", "MIDAS Plug-in 使用說明"],
+    "about.noTitle": "不在範圍內",
+    "about.no": ["官方手冊未公開的內容", "實際 API 行為的保證", "程式庫（SDK）"],
+    "read.title": "閱讀方式",
+    "read.items": ["參數說明保留原文語言（英文原文為英文，韓文原文為韓文）。", "⚠️ 表示原文的錯字或矛盾，或與原文寫法不同的原因。", "ᴶ⁾ 表示僅適用於 MIDAS Civil NX JP 版本的項目。", "JSON 範例取自原文；章節中的 Python 範例是本儲存庫依官方結構描述撰寫的。"],
+    "ai.title": "搭配 AI 使用",
+    "ai.sub": "自動產生入口檔與索引，讓 AI 工具能直接讀取本儲存庫。引用時請使用各項目的官方原文連結。",
+    "ai.llms": "給 AI 的入口：搜尋順序、可引用的出處與章節地圖。",
+    "ai.lookup": "已知 URI 時使用的離線查詢工具，回傳方法、Key、文件位置與原文片段。",
+    "ai.index": "<code>endpoints.json</code>（各端點的方法、Key、出處）與 <code>chunks.jsonl</code>（檢索用片段），可直接用於 RAG。",
+    "sync.title": "與官方手冊同步",
+    "sync.sub": "清單比對與檢查都由腳本完成，不使用 AI；只有實際變更的文章才由人工對照原文更新。",
+    "sync.items": ["GitHub Actions 每週檢查官方文章的新增、刪除與變更。", "檢查每篇文章都有對應章節，且與官方目錄一致。", "逐欄位檢查官方文章的請求 Key 是否都已收錄。", "逐篇比對預設值、Value 型別、必填與 Response HEAD。"],
+    "footer.official": `官方文件：<a href="${OFFICIAL}">MIDAS API Online Manual</a> · <a href="https://support.midasuser.com/hc/en-us/sections/30087500371097-JSON-Manual">JSON Manual 區段</a>`,
+    "footer.rights": "本網站為非官方參考版，原文權利屬於原作者（MIDASIT）。"
+  },
+  "zh-CN": {
+    "toc.group.OTHER": "其他",
+    "toc.group.DOC": "DOC — 文档与分析执行", "toc.group.DB": "DB — 模型数据", "toc.group.OPE": "OPE — 操作命令", "toc.group.VIEW": "VIEW — 视图显示", "toc.group.POST": "POST — 结果表格", "toc.group.DESIGN": "设计与评估（含桥梁）",
+    "nav.toc": "目录", "toc.title": "章节目录", "toc.sub": "官方手册按功能分为 33 个章节，点击章节会打开 GitHub 上的对应文档。含各设计规范表格的详细目录见 <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>。", "toc.count": "{n} 篇官方文章",
+    "nav.search": "端点搜索", "nav.about": "简介", "nav.ai": "配合 AI 使用", "nav.sync": "同步",
+    "hero.title": "MIDAS NX Open API JSON 手册参考版",
+    "hero.lead": "完整、忠实地整理 MIDAS Gen NX · Civil NX 官方在线手册，便于开发者和 AI 工具阅读。每个条目都可通过官方文章编号追溯出处。",
+    "hero.noticeTitle": "非官方文档",
+    "hero.notice": `正式版本为 <a href="${OFFICIAL}">MIDAS API Online Manual</a>，原文权利归 MIDASIT 所有。内容不一致时，以官方手册为准。`,
+    "cta.search": "搜索端点", "cta.browse": "浏览完整目录", "cta.github": "GitHub 仓库",
+    "stat.articles": "篇官方文章（en-us {en} + 仅 ko {ko}）", "stat.endpoints": "个已整理端点",
+    "stat.chapters": "个参考章节", "stat.plugin": "Plug-in 文档已完成（共 {total} 篇）",
+    "about.title": "这个仓库做什么",
+    "about.sub": "只收录官方手册公开的内容。与原文不同之处，会在该处注明依据。",
+    "about.yesTitle": "收录范围",
+    "about.yes": ["官方在线手册公开的完整 JSON 结构定义", "忠实原文：与原文不同处用 ⚠️ 标注并说明依据", "用官方文章编号（article id）追溯出处", "标注原文中的遗漏、错别字和前后矛盾", "MIDAS Plug-in 使用说明"],
+    "about.noTitle": "不在范围内",
+    "about.no": ["官方手册未公开的内容", "实际 API 行为的保证", "代码库（SDK）"],
+    "read.title": "阅读方式",
+    "read.items": ["参数说明保留原文语言（英文原文为英文，韩文原文为韩文）。", "⚠️ 表示原文的错别字或矛盾，或与原文写法不同的原因。", "ᴶ⁾ 表示仅适用于 MIDAS Civil NX JP 版本的条目。", "JSON 示例取自原文；章节中的 Python 示例是本仓库根据官方结构定义编写的。"],
+    "ai.title": "配合 AI 使用",
+    "ai.sub": "自动生成入口文件和索引，使 AI 工具可以直接读取本仓库。引用时请使用各条目的官方原文链接。",
+    "ai.llms": "面向 AI 的入口：查找顺序、可引用的出处和章节地图。",
+    "ai.lookup": "已知 URI 时使用的离线查询工具，返回方法、Key、文档位置和原文片段。",
+    "ai.index": "<code>endpoints.json</code>（各端点的方法、Key、出处）和 <code>chunks.jsonl</code>（检索用片段），可直接用于 RAG。",
+    "sync.title": "与官方手册同步",
+    "sync.sub": "清单比对和检查都由脚本完成，不使用 AI；只有实际变更的文章才由人工对照原文更新。",
+    "sync.items": ["GitHub Actions 每周检查官方文章的新增、删除和变更。", "检查每篇文章都有对应章节，并与官方目录一致。", "逐字段检查官方文章的请求 Key 是否全部收录。", "逐篇比对默认值、Value 类型、必填和 Response HEAD。"],
+    "footer.official": `官方文档：<a href="${OFFICIAL}">MIDAS API Online Manual</a> · <a href="https://support.midasuser.com/hc/en-us/sections/30087500371097-JSON-Manual">JSON Manual 栏目</a>`,
+    "footer.rights": "本网站为非官方参考版，原文权利归原作者（MIDASIT）所有。"
+  }
+};
+
+let LANG = "ko", DATA = null;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n) => (n == null ? "–" : Number(n).toLocaleString("en-US"));
+const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => fmt(vars[k]));
+
+function pickLang() {
+  const asked = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang");
+  if (asked && I18N[asked]) return asked;
+  const nav = (navigator.language || "ko").toLowerCase();
+  if (nav.startsWith("ko")) return "ko";
+  if (/^zh-(tw|hk|mo|hant)/.test(nav)) return "zh-TW";
+  if (nav.startsWith("zh")) return "zh-CN";
+  return nav.startsWith("en") ? "en" : "ko";
+}
+
+function applyLang(lang) {
+  LANG = lang;
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  $("lang").value = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t[el.dataset.i18n] || ""; });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t[el.dataset.i18nHtml] || ""; });
+  document.querySelectorAll("[data-i18n-list]").forEach((el) => {
+    el.innerHTML = (t[el.dataset.i18nList] || []).map((x) => `<li>${esc(x)}</li>`).join("");
+  });
+  renderStats();
+  renderChapters();
+}
+
+function renderStats() {
+  const s = DATA ? DATA.stats : {}, t = I18N[LANG];
+  $("s-articles").textContent = fmt(s.articles);
+  $("s-endpoints").textContent = fmt(s.documented);
+  $("s-chapters").textContent = fmt(s.chapters);
+  document.querySelector('[data-i18n="stat.articles"]').textContent = fill(t["stat.articles"], { en: s.articles_en, ko: s.articles_ko });
+  if (!s.plugin) document.querySelector('[data-i18n="stat.plugin"]').textContent = fill(t["stat.plugin"], {});
+  else {
+    $("s-plugin").innerHTML = `${fmt(s.plugin.written)}<small> / ${fmt(s.plugin.total)}</small>`;
+    $("s-plugin-bar").style.width = `${Math.round((100 * s.plugin.written) / s.plugin.total)}%`;
+    document.querySelector('[data-i18n="stat.plugin"]').textContent = fill(t["stat.plugin"], { total: s.plugin.total });
+  }
+}
+
+/* ---------- search ---------- */
+const norm = (s) => String(s).toUpperCase().replace(/^\/+/, "").trim();
+const prefixes = new Set();
+
+function score(ep, terms, raw) {
+  const uri = ep.e.toUpperCase();
+  let total = 0;
+  for (const term of terms) {
+    let best = 0;
+    if (uri === term) best = 100;
+    else if (uri.endsWith("/" + term)) best = 80;
+    else if (uri.includes(term)) best = 50;
+    for (const a of ep.a) {
+      if (!showLegacy() && a.s === "legacy") continue;
+      if (a.k.some((k) => k.toUpperCase() === term)) best = Math.max(best, 40);
+      else if (term.length >= 3 && a.k.some((k) => k.toUpperCase().startsWith(term))) best = Math.max(best, 15);
+      if (a.t.toUpperCase().includes(term)) best = Math.max(best, 30);
+      if (a.v && Object.values(a.v).some((vals) => vals.some((v) => String(v).toUpperCase() === term))) best = Math.max(best, 60);
+    }
+    if (!best) return 0;
+    total += best;
+  }
+  for (const a of ep.a) if (a.t.toUpperCase().includes(raw)) { total += 25; break; }
+  return total;
+}
+
+const showLegacy = () => $("legacy").checked;
+
+function highlight(text, terms) {
+  let out = esc(text);
+  for (const term of terms) {
+    if (term.length < 2) continue;
+    out = out.replace(new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), (m) => `<mark>${m}</mark>`);
+  }
+  return out;
+}
+
+function articleHtml(a, terms) {
+  const url = a.u || `${SUPPORT}${a.l}/articles/${a.id}`;
+  const hits = a.k.filter((k) => terms.includes(k.toUpperCase()) || (terms.some((t) => t.length >= 3 && k.toUpperCase().startsWith(t))));
+  const rest = a.k.filter((k) => !hits.includes(k));
+  const shown = [...hits, ...rest.slice(0, Math.max(0, 12 - hits.length))];
+  const keys = shown.map((k) => `<span class="key${hits.includes(k) ? " hit" : ""}">${esc(k)}</span>`).join("");
+  const more = a.k.length > shown.length ? `<span class="more">+${a.k.length - shown.length} keys</span>` : "";
+  const docs = a.d.map((ref) => {
+    const [file, anchor] = ref.split("#");
+    return `<a href="${REPO}${encodeURI(file)}${anchor ? "#" + encodeURIComponent(anchor) : ""}">${esc(file.replace(/\.md$/, ""))}</a>`;
+  }).join(" · ");
+  const variants = a.v ? Object.entries(a.v).map(([k, vals]) =>
+    `<span class="key${vals.some((v) => terms.includes(String(v).toUpperCase())) ? " hit" : ""}">${esc(k)} = ${vals.map(esc).join(" | ")}</span>`).join("") : "";
+  const status = a.s === "legacy" ? ` <span class="tag">legacy</span>` : "";
+  const locale = a.l !== "en-us" ? ` <span class="tag">${esc(a.l)} only</span>` : "";
+  return `<div class="art"><span class="t">${highlight(a.t, terms)}</span>${locale}${status}
+    <div class="links"><a href="${esc(url)}">Official article ${esc(a.id)} ↗</a>${docs ? `<span>Docs: ${docs}</span>` : ""}</div>
+    ${variants ? `<div class="keys">${variants}</div>` : ""}
+    ${a.k.length ? `<div class="keys">${keys}${more}</div>` : ""}</div>`;
+}
+
+function search() {
+  if (!DATA) return;
+  const raw = norm($("q").value);
+  const terms = raw.split(/[\s,]+/).map(norm).filter(Boolean);
+  let list = DATA.endpoints.filter((ep) => !prefixes.size || prefixes.has(ep.e.split("/")[0].toUpperCase()));
+  if (terms.length) {
+    list = list.map((ep) => [score(ep, terms, raw), ep]).filter(([s]) => s > 0)
+      .sort((x, y) => y[0] - x[0] || x[1].e.localeCompare(y[1].e)).map(([, ep]) => ep);
+  } else {
+    list = list.slice().sort((x, y) => x.e.localeCompare(y.e));
+  }
+  const limit = 40;
+  $("meta").textContent = terms.length || prefixes.size
+    ? `${fmt(list.length)} endpoint${list.length === 1 ? "" : "s"}${list.length > limit ? ` · showing first ${limit}` : ""}`
+    : `${fmt(DATA.endpoints.length)} endpoints indexed. Type to search.`;
+  if (!terms.length && !prefixes.size) { $("results").innerHTML = ""; return; }
+  $("results").innerHTML = list.length ? list.slice(0, limit).map((ep) => {
+    const arts = ep.a.filter((a) => showLegacy() || a.s !== "legacy");
+    return `<div class="result"><div class="head"><span class="uri">/${highlight(ep.e, terms)}</span>
+      ${ep.m.map((m) => `<span class="m">${esc(m)}</span>`).join(" ")}
+      ${ep.jp ? `<span class="tag jp">JP version only</span>` : ""}</div>
+      ${arts.map((a) => articleHtml(a, terms)).join("")}</div>`;
+  }).join("") : `<div class="empty">No endpoint matches. Try a URI segment (e.g. <code>NODE</code>) or a key.</div>`;
+}
+
+function renderChapters() {
+  if (!DATA) return;
+  const counts = {};
+  // Count official articles, not endpoints: one /post/TABLE endpoint carries many result tables.
+  for (const ep of DATA.endpoints) {
+    for (const a of ep.a) {
+      if (a.s === "legacy") continue;
+      new Set(a.d.map((ref) => ref.split("#")[0])).forEach((f) => { counts[f] = (counts[f] || 0) + 1; });
+    }
+  }
+  const t = I18N[LANG], label = t["toc.count"];
+  // The first digit of a chapter file is its API area: 0 DOC, 1 DB, 2 OPE, 3 VIEW, 4 POST, 5 design, 6 other.
+  const groups = [["DOC", /^0/], ["DB", /^1/], ["OPE", /^2/], ["VIEW", /^3/], ["POST", /^4/], ["DESIGN", /^5/], ["OTHER", /^6/]];
+  const item = (c) => `<li><span class="f">${esc(c.file.slice(0, 3))}</span>` +
+    `<a href="${REPO}${encodeURI(c.file)}">${esc(c.name)}</a>` +
+    (counts[c.file] ? `<span class="n">${esc(fill(label, { n: counts[c.file] }))}</span>` : "") + `</li>`;
+  const used = new Set();
+  $("chapters").innerHTML = groups.map(([key, re]) => {
+    const list = DATA.chapters.filter((c) => !used.has(c.file) && re.test(c.file));
+    list.forEach((c) => used.add(c.file));
+    return list.length ? `<div class="group"><h3>${esc(t["toc.group." + key] || key)}</h3><ul>${list.map(item).join("")}</ul></div>` : "";
+  }).join("") + (DATA.chapters.some((c) => !used.has(c.file))
+    ? `<div class="group"><ul>${DATA.chapters.filter((c) => !used.has(c.file)).map(item).join("")}</ul></div>` : "");
+}
+
+let timer;
+$("q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 120); });
+$("legacy").addEventListener("change", search);
+$("filters").addEventListener("click", (e) => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  const on = b.getAttribute("aria-pressed") !== "true";
+  b.setAttribute("aria-pressed", on);
+  on ? prefixes.add(b.dataset.prefix) : prefixes.delete(b.dataset.prefix);
+  search();
+});
+$("lang").addEventListener("change", (e) => { localStorage.setItem("lang", e.target.value); applyLang(e.target.value); });
+
+applyLang(pickLang());
+const initial = new URLSearchParams(location.search).get("q");
+if (initial) $("q").value = initial;
+fetch("docs/index/site.json")
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then((d) => { DATA = d; renderStats(); renderChapters(); search(); })
+  .catch(() => { $("meta").textContent = "Could not load the index (docs/index/site.json)."; });
+</script>
+</body>
+</html>

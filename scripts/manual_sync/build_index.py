@@ -3,8 +3,9 @@
   docs/index/endpoints.json   one record per official endpoint: methods, article id/url, chapter and
                               section, Key list, JP-only flag
   docs/index/chunks.jsonl     docs/manual cut into retrieval chunks with the same metadata
+  docs/index/site.json        compact copy for the GitHub Pages landing page (build_site.py)
 
-Both are generated; do not edit by hand. Confirmed article sources are recorded per chunk.
+All are generated; do not edit by hand. Confirmed article sources are recorded per chunk.
 
   python build_index.py
 """
@@ -17,6 +18,7 @@ import re
 import sys
 
 import build_llms
+import build_site
 import check_fields as cf
 import index_articles as ia
 from check_coverage import fetch_bodies, fetch_top_toc_ko, shared_uri
@@ -567,6 +569,7 @@ def main():
     # folder (tests) keeps its llms.txt there instead of touching the repository root.
     default = os.path.abspath(OUT) == os.path.abspath(build_llms.INDEX_DIR)
     build_llms.main(index_dir=OUT, out=build_llms.OUT if default else os.path.join(OUT, "llms.txt"))
+    build_site.main(index_dir=OUT)
     if default:
         update_readme_counts(os.path.join(ROOT, "README.md"), len(records),
                              sum(r["documented"] for r in records), len(chunks))

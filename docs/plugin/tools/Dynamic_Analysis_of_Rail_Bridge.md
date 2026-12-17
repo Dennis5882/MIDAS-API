@@ -50,7 +50,7 @@
 
 Plug-in이 생성하는 시간이력 하중케이스는 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/THIS` — Time History Load Cases](../../manual/09_DB_Dynamic_Loads.md)
+- [`/db/THIS` — Time History Load Cases](../../manual/108_DB_Dynamic_Loads.md)
 
 ## 결론 (원문)
 

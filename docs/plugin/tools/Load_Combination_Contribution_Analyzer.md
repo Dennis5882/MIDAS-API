@@ -79,7 +79,7 @@ Plug-in이 조합 구조를 읽는 데 쓰는 엔드포인트는 `docs/manual`�
 보인다. 다만 결과 분해에 실제로 쓰이는 요소별 결과 테이블 엔드포인트(Beam/Plate/Solid 등
 다수 후보 존재)는 원문에 명시돼 있지 않아 추정해 링크하지 않았다.
 
-- [`/db/LCOM-GEN` — Load Combinations – General](../../manual/13_DB_Load_Combinations.md) *(조합 트리 조회 추정, 결과 분해 엔드포인트는 미확인)*
+- [`/db/LCOM-GEN` — Load Combinations – General](../../manual/112_DB_Load_Combinations.md) *(조합 트리 조회 추정, 결과 분해 엔드포인트는 미확인)*
 
 ## 결론 (원문)
 

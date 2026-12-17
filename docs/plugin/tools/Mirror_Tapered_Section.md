@@ -37,7 +37,7 @@ Mirror 기능은 변단면(Tapered Section)에만 적용 가능하다. Tapered V
 
 Plug-in이 생성하는 변단면은 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/SECT` — Section Properties (Tapered 포함)](../../manual/04_DB_Properties.md)
+- [`/db/SECT` — Section Properties (Tapered 포함)](../../manual/103_DB_Properties.md)
 
 ## 결론 (원문)
 

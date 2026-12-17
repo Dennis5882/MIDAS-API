@@ -50,7 +50,7 @@ Spline 버튼으로 Spline 간 차이를 시각적으로 확인할 수 있다.
 
 Plug-in이 적용하는 노드 로컬축은 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/SKEW` — Node Local Axis](../../manual/03_DB_Node_Element.md)
+- [`/db/SKEW` — Node Local Axis](../../manual/102_DB_Node_Element.md)
 
 ## 원문 링크
 

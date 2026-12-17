@@ -73,7 +73,7 @@ vehicle) 케이스와 같은 조합에 나타나지 않도록 서로 배타적�
 Plug-in이 최종적으로 CIVIL NX에 기록하는 하중조합은 `docs/manual`의 다음 엔드포인트와
 대응된다.
 
-- [`/db/LCOM-GEN` — Load Combinations – General](../../manual/13_DB_Load_Combinations.md)
+- [`/db/LCOM-GEN` — Load Combinations – General](../../manual/112_DB_Load_Combinations.md)
 
 ## 결론 (원문)
 

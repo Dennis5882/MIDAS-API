@@ -44,7 +44,7 @@ MIDAS CIVIL NX 모델의 명확한 단계별(stage-wise) 시공단계 보고서�
 
 Plug-in이 추출하는 시공단계 정의는 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/STAG` — Define Construction Stage](../../manual/10_DB_Construction_Stage.md)
+- [`/db/STAG` — Define Construction Stage](../../manual/109_DB_Construction_Stage.md)
 
 ## 결론 (원문)
 

@@ -78,8 +78,8 @@ Plug-in이다. 상부구조 내 균일온도 변화(uniform temperature change)�
 
 Plug-in이 다루는(또는 참고하는) 온도 하중은 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/ETMP` — Element Temperature](../../manual/07_DB_Temperature_Prestress.md) *(Uniform Bridge Temperature 제약조건에서 명시적으로 언급)*
-- [`/db/BTMP` — Beam Section Temperature](../../manual/07_DB_Temperature_Prestress.md) *(Temperature Differences 대응 추정)*
+- [`/db/ETMP` — Element Temperature](../../manual/106_DB_Temperature_Prestress.md) *(Uniform Bridge Temperature 제약조건에서 명시적으로 언급)*
+- [`/db/BTMP` — Beam Section Temperature](../../manual/106_DB_Temperature_Prestress.md) *(Temperature Differences 대응 추정)*
 
 ## 결론 (원문)
 

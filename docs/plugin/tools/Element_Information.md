@@ -58,7 +58,7 @@ Table이나 Element Detail Table로 이동하지 않고도 선택한 요소 정�
 
 Plug-in이 표시하는 요소 정보는 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/ELEM` — Element](../../manual/03_DB_Node_Element.md)
+- [`/db/ELEM` — Element](../../manual/102_DB_Node_Element.md)
 
 ## 결론 (원문)
 

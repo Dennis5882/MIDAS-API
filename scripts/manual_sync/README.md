@@ -81,7 +81,7 @@ python -X utf8 build_index.py
 python -X utf8 check_specs.py --json
 
 # 한 챕터의 영어 설명 복원 후보 확인 및 보고서 경로 지정
-python -X utf8 restore_descriptions.py --file 02_DB_Project_Structure.md --dry-run --english --report ../../work_orders/02_review.md
+python -X utf8 restore_descriptions.py --file 101_DB_Project_Structure.md --dry-run --english --report ../../work_orders/02_review.md
 ```
 
 `restore_descriptions.py --dry-run`은 따옴표로 묶인 Key가 있는 6열 파라미터 표를 대조하고
@@ -113,13 +113,13 @@ JP·⚠️ 보호 행도 원문과 대조하며 실제 차이는 의도적 차�
 
 ## 누락 점검 메모 (`check_coverage.py`)
 
-2026-11-27 기준 매뉴얼 33개 파일에 교량 설계·평가 28~32장을 포함합니다.
+2026-11-27 기준 매뉴얼 33개 파일에 교량 설계·평가 504~508장을 포함합니다.
 공식 글 838건의 요청 Key 13,359개에서 누락 0건이며, coverage의 NEW와 stale은 모두 0건입니다.
 
 - `check_diff.py`만으로는 **처음부터 빠진 글**을 찾지 못합니다. `/db/HHND`·`/db/GALD`·`/db/ULCT`는
   매니페스트에 등록돼 있었지만 섹션이 없었고, 글이 수정되지 않아 계속 통과했습니다(2026-11-26 추가).
 - **공식 목차 표에 행이 없는 엔드포인트**: `/db/REBB`, `/db/REBC`, `/db/REBR`, `/db/REBW`. 개별
-  글과 24장 섹션은 있으므로 "문서에만 있음"은 오류가 아닙니다. `/db/HHCT-M1`은 목차에 있지만
+  글과 115장 섹션은 있으므로 "문서에만 있음"은 오류가 아닙니다. `/db/HHCT-M1`은 목차에 있지만
   앞의 `/` 없이 `db/HHCT-M1`로 적혀 있어, `/`로 시작하는 행만 세면 누락으로 잘못 보입니다.
 - 목차의 주소가 글 본문과 다른 경우가 있습니다(`/db/ULCT`, 설계 부재력 `/post/…DESIGNFORCES`).
   글 본문 Input URI만 대조하면 놓치므로 목차 대조를 함께 봅니다.

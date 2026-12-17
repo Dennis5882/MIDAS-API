@@ -47,7 +47,7 @@ Plug-in이다. Element 텐던 프로파일을 Straight 텐던 프로파일로 �
 
 Plug-in이 변환하는 텐던 프로파일은 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/TDNA` — Tendon Profile](../../manual/07_DB_Temperature_Prestress.md)
+- [`/db/TDNA` — Tendon Profile](../../manual/106_DB_Temperature_Prestress.md)
 
 ## 원문 링크
 

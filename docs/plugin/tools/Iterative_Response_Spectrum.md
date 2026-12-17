@@ -58,8 +58,8 @@ Plug-in이 다루는 경계 그룹·응답스펙트럼 하중케이스는 `docs/
 대응된다. 다만 포인트 스프링 자체가 어느 엔드포인트(`/db/NSPR`, `/db/GSPR` 등)에 대응하는지는
 원문에 명시되어 있지 않아 링크하지 않았다.
 
-- [`/db/BNGR` — Boundary Group](../../manual/02_DB_Project_Structure.md)
-- [`/db/SPLC` — Response Spectrum Load Cases](../../manual/09_DB_Dynamic_Loads.md)
+- [`/db/BNGR` — Boundary Group](../../manual/101_DB_Project_Structure.md)
+- [`/db/SPLC` — Response Spectrum Load Cases](../../manual/108_DB_Dynamic_Loads.md)
 
 ## 결론 (원문)
 

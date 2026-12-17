@@ -59,7 +59,7 @@ MIDAS CIVIL은 정적(Static), 이동(Moving), 시공단계(Construction Stage),
 Plug-in이 다루는 하중조합은 `docs/manual`의 다음 엔드포인트와 대응된다. 다만 정확히 어느
 설계군(General/Concrete/Steel 등) 엔드포인트를 사용하는지는 원문에 명시되어 있지 않다.
 
-- [`/db/LCOM-GEN` — Load Combinations (General)](../../manual/13_DB_Load_Combinations.md)
+- [`/db/LCOM-GEN` — Load Combinations (General)](../../manual/112_DB_Load_Combinations.md)
 
 ## 결론 (원문)
 

@@ -3,6 +3,8 @@
 **MIDAS NX Open API**(MIDAS Gen NX · Civil NX) 공식 온라인 매뉴얼을 **빠짐없이, 원문에 충실하게,
 개발자와 AI가 읽기 좋게** 옮긴 참조본입니다.
 
+**웹 페이지:** <https://dennis5882.github.io/MIDAS-API/> — 소개(한국어·English·繁體中文·简体中文)와 엔드포인트 검색
+
 > **이 저장소는 공식 문서가 아닙니다.** 정본은
 > [MIDAS API Online Manual](https://support.midasuser.com/hc/en-us/articles/33016922742937-MIDAS-API-Online-Manual)이며,
 > 원문의 권리는 원 저작자(MIDASIT)에 있습니다. 내용이 다르면 공식 매뉴얼이 우선합니다.
@@ -24,19 +26,19 @@
 | --- | --- |
 | 공식 JSON Manual | 공식 글 874건(en-us 800 + ko 전용 74), 참조 챕터 33개 |
 | 공식 목차의 경로 281개 (`db` 234 · `ope` 19 · `doc` 11 · `post` 10 · `view` 7) | 모두 해당 섹션 있음 (표기가 목차와 다른 9건 포함) |
-| 교량 설계·평가 하위 목차 | 6개 목차의 고유 URI 181개를 28~32장에 반영 |
-| 설계·평가 챕터 | STEEL KDS 41 30:2022 · RC KDS 41 20:2022 · SRC AIK-SRC2K · 교량 설계·평가 28~32장 |
-| 결과 표시 모드 (`view/RESULTGRAPHIC`) | [16-2장](./docs/manual/16_2_VIEW_ResultGraphic.md)에 개별 글 28건 |
+| 교량 설계·평가 하위 목차 | 6개 목차의 고유 URI 181개를 504~508장에 반영 |
+| 설계·평가 챕터 | STEEL KDS 41 30:2022 · RC KDS 41 20:2022 · SRC AIK-SRC2K · 교량 설계·평가 504~508장 |
+| 결과 표시 모드 (`view/RESULTGRAPHIC`) | [302장](./docs/manual/302_VIEW_ResultGraphic.md)에 개별 글 33건 (수화열 결과 모드 5건 포함) |
 | Plug-in 문서 | 85건 중 63건 작성 ([목록](./docs/plugin/INDEX.md)) |
-| 교량 설계·평가 (2026-12-03 공식 목차 갱신) | [RC AASHTO-LRFD24/20 102건](./docs/manual/28_Design_RC_AASHTO_LRFD.md) · [PSC AASHTO-LRFD24 설계 42건](./docs/manual/29_Design_PSC_AASHTO_LRFD24.md) · [PSC AASHTO-LRFR19 평가 34건](./docs/manual/30_Rating_PSC_AASHTO_LRFR19.md) · [RC KDS 24 14 21:2021 설계 19건](./docs/manual/31_Design_RC_KDS241421.md) · [PSC KDS 24 14 21:2021 설계 37건](./docs/manual/32_Design_PSC_KDS241421.md) |
+| 교량 설계·평가 (2026-12-03 공식 목차 갱신) | [RC AASHTO-LRFD24/20 102건](./docs/manual/504_Design_RC_AASHTO_LRFD.md) · [PSC AASHTO-LRFD24 설계 42건](./docs/manual/505_Design_PSC_AASHTO_LRFD24.md) · [PSC AASHTO-LRFR19 평가 34건](./docs/manual/506_Rating_PSC_AASHTO_LRFR19.md) · [RC KDS 24 14 21:2021 설계 19건](./docs/manual/507_Design_RC_KDS241421.md) · [PSC KDS 24 14 21:2021 설계 37건](./docs/manual/508_Design_PSC_KDS241421.md) |
 | 필드 단위 완전성 | 문서화된 공식 글 852건의 요청 Key 13,614개에서 누락 0건 |
 | 글별 스펙 대조 | 기본값·Value 타입·필수·Response HEAD 29,792개 비교. 실제 차이 0건, 등록 보류 91건, 모호 1,006건 |
-| AI 검색용 색인 | `docs/index/`의 엔드포인트 583개, 문서화 583개, 청크 2,592개. 최신 검색 시험은 [llms.txt](./llms.txt) 참고 |
+| AI 검색용 색인 | `docs/index/`의 엔드포인트 583개, 문서화 583개, 청크 2,587개. 최신 검색 시험은 [llms.txt](./llms.txt) 참고 |
 
 ## 문서 읽는 법
 
-- [docs/manual/INDEX.md](./docs/manual/INDEX.md)가 전체 목차입니다.
-- **파라미터 설명**은 원문 언어 그대로 옮깁니다. 기존 표도 공식 Specifications 행과 짝이 확인된 설명을 복원했습니다. 보류 사유는 [description_holds.json](./scripts/manual_sync/description_holds.json)에서 확인할 수 있습니다. 09·10·27장의 별도 표에는 기존 번역이 남아 있습니다.
+- [docs/manual/INDEX.md](./docs/manual/INDEX.md)가 전체 목차입니다. 파일 번호는 API 영역 코드입니다(`001` DOC · `1xx` DB · `2xx` OPE · `3xx` VIEW · `4xx` POST · `5xx` 설계·평가). 2026-12-17 이전의 2자리 파일명은 [chapter_renames.json](./docs/manual/chapter_renames.json), 옮긴 섹션은 [section_moves.json](./docs/manual/section_moves.json)에서 찾을 수 있습니다.
+- **파라미터 설명**은 원문 언어 그대로 옮깁니다. 기존 표도 공식 Specifications 행과 짝이 확인된 설명을 복원했습니다. 보류 사유는 [description_holds.json](./scripts/manual_sync/description_holds.json)에서 확인할 수 있습니다. 108·109·503장의 별도 표에는 기존 번역이 남아 있습니다.
 - **⚠️ 표시**는 원문의 오탈자·모순, 또는 원문과 다르게 적은 이유입니다.
 - **`ᴶ⁾` 표시**는 MIDAS Civil NX JP 버전 전용입니다. 목록은 [jp_only.json](./docs/manual/jp_only.json)에 있습니다.
 - **예제의 출처:** JSON 예제는 원문을 옮긴 것이며 일부는 발췌·재구성했습니다. 매뉴얼 챕터의 **Python 예제는 원문에 없는 것으로, 원문 스키마를 바탕으로 이 저장소에서 작성**했습니다.
@@ -140,11 +142,12 @@ AI 에이전트는 루트의 [llms.txt](./llms.txt)부터 읽으면 됩니다. �
 
 ```text
 docs/
-├── manual/              # JSON Manual 참조본 (INDEX.md부터, 01~32장 + 16-2장)
+├── manual/              # JSON Manual 참조본 (INDEX.md부터, 33개 챕터: 001 DOC · 1xx DB · 2xx OPE · 3xx VIEW · 4xx POST · 5xx 설계·평가)
 ├── plugin/              # Plug-in 문서
-├── index/               # AI·RAG용 자동 생성 색인과 청크
+├── index/               # AI·RAG용 자동 생성 색인과 청크, 웹 페이지 데이터(site.json)
 └── AUTHENTICATION.md    # Base URL, MAPI-Key, 언어별 인증 예제
 examples/                # 예제 코드 (출처는 examples/README.md)
+index.html               # GitHub Pages 랜딩 페이지
 scripts/manual_sync/     # 공식 매뉴얼과의 동기화·점검 도구
 ```
 

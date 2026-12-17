@@ -62,7 +62,7 @@ Plug-in이 조정한다고 명시한 보 요소 강성계수는 `docs/manual`의
 벽체 강성계수(Wall Stiffness Factor)가 어느 엔드포인트에 대응하는지는 원문에 명시되어 있지
 않아 링크하지 않았다.
 
-- [`/db/ESSF` — Element Stiffness Scale Factor](../../manual/04_DB_Properties.md) *(보 요소 한정, 벽체 대응 미확인)*
+- [`/db/ESSF` — Element Stiffness Scale Factor](../../manual/103_DB_Properties.md) *(보 요소 한정, 벽체 대응 미확인)*
 
 ## 원문 링크
 

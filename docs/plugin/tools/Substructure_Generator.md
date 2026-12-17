@@ -58,7 +58,7 @@ Plug-in이 생성한다고 명시한 응답스펙트럼 함수는 `docs/manual`�
 대응된다. 정적/이동/풍/지진 하중이 정확히 어느 `/db/*` 엔드포인트로 기록되는지는 원문에
 명시되어 있지 않아 링크하지 않았다.
 
-- [`/db/SPFC` — Response Spectrum Functions](../../manual/09_DB_Dynamic_Loads.md) *(응답스펙트럼 함수 한정)*
+- [`/db/SPFC` — Response Spectrum Functions](../../manual/108_DB_Dynamic_Loads.md) *(응답스펙트럼 함수 한정)*
 
 ## 결론 (원문)
 

@@ -32,15 +32,15 @@ STANDARD_REQUIRED = re.compile(
 )
 HOLD_STATUSES = ("보류", "보류 — 원문 변경")
 RETAINED_GROUPS = {
-    ("22_POST_TH_HY_Pushover.md", "39236753314073"): (
+    ("405_POST_TH_HY_Pushover.md", "39236753314073"): (
         {"STORY_NAME"},
         "원문 설명의 THIS_ELEMENT 참조가 기존 TYPE_ELEMENT 표기와 충돌하며, 복원 시 om-fields 블록이 사라짐",
     ),
-    ("26_Design_RC_KDS41202022.md", "57426948142105"): (
+    ("502_Design_RC_KDS41202022.md", "57426948142105"): (
         {"UNIT", "STYLES"},
         "공식 설명으로 바꾸면 HEAT/TEMP/FORMAT/PLACE의 문서 내 유일한 언급이 사라짐",
     ),
-    ("26_Design_RC_KDS41202022.md", "57458836502553"): (
+    ("502_Design_RC_KDS41202022.md", "57458836502553"): (
         {"REINFORCEMENT", "REINFORCEMENT_TYPE", "DISPLAY_MEMBERS", "OUTPUT_COMPONENT",
          "COLUMN_SECTION_SIZE", "VALUE_OPTION"},
         "원문 조건의 COMP/CHECK 참조가 기존 om-fields 행을 재생성 시 삭제하게 함",

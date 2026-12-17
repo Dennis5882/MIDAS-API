@@ -63,8 +63,8 @@ Plug-in이다. 메시 밀도, 분할 방법, 변환된 판과 나머지 프레�
 
 Plug-in이 다루는 요소·강체 링크는 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/ELEM` — Element](../../manual/03_DB_Node_Element.md)
-- [`/db/RIGD` — Rigid Link](../../manual/05_DB_Boundary.md)
+- [`/db/ELEM` — Element](../../manual/102_DB_Node_Element.md)
+- [`/db/RIGD` — Rigid Link](../../manual/104_DB_Boundary.md)
 
 ## 결론 (원문)
 

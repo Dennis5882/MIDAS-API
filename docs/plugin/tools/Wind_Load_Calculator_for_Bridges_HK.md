@@ -77,8 +77,8 @@ Plug-in이 계산 결과를 적용하는 대상은 성격상 `docs/manual`의 �
 엔드포인트와 연동될 가능성이 높다. 다만 SDM 2013(홍콩) 코드와의 정확한 필드 대응은
 확인되지 않았다 — 참고용으로만 링크한다.
 
-- [`/db/STLD` — Static Load Cases](../../manual/06_DB_Static_Loads.md) *(적용 대상 하중케이스)*
-- [`/db/SWIND` — Static Wind Load](../../manual/06_DB_Static_Loads.md) *(코드별 필드 대응 미확인)*
+- [`/db/STLD` — Static Load Cases](../../manual/105_DB_Static_Loads.md) *(적용 대상 하중케이스)*
+- [`/db/SWIND` — Static Wind Load](../../manual/105_DB_Static_Loads.md) *(코드별 필드 대응 미확인)*
 
 ## 결론 (원문)
 

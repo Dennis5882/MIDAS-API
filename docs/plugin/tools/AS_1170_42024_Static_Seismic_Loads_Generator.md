@@ -85,8 +85,8 @@ Plug-in이 계산 결과를 적용하는 "Static Load Cases"는 `docs/manual`의
 대응된다. 다만 AS 1170.4 코드 자체와의 정확한 필드 대응(지진하중 전용 테이블 포함 여부)은
 확인되지 않았다 — 참고용으로만 링크한다.
 
-- [`/db/STLD` — Static Load Cases](../../manual/06_DB_Static_Loads.md) *(적용 대상 하중케이스)*
-- [`/db/SSEIS` — Static Seismic Load (KDS 41-17-00:2019 / User Type)](../../manual/06_DB_Static_Loads.md) *(코드별 필드 대응 미확인)*
+- [`/db/STLD` — Static Load Cases](../../manual/105_DB_Static_Loads.md) *(적용 대상 하중케이스)*
+- [`/db/SSEIS` — Static Seismic Load (KDS 41-17-00:2019 / User Type)](../../manual/105_DB_Static_Loads.md) *(코드별 필드 대응 미확인)*
 
 ## 원문 링크
 

@@ -82,8 +82,8 @@ Case로 이름·차선 배정·한계상태까지 지정해야 한다 — 그리
 Plug-in이 생성한다고 명시한 차량·이동하중 케이스는 `docs/manual`의 다음 엔드포인트와
 대응된다.
 
-- [`/db/MVHL` — Vehicles](../../manual/08_DB_Moving_Loads.md)
-- [`/db/MVLD` — Moving Load Cases](../../manual/08_DB_Moving_Loads.md)
+- [`/db/MVHL` — Vehicles](../../manual/107_DB_Moving_Loads.md)
+- [`/db/MVLD` — Moving Load Cases](../../manual/107_DB_Moving_Loads.md)
 
 ## 결론 (원문)
 

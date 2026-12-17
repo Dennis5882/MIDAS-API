@@ -51,7 +51,7 @@
 
 Plug-in이 기준으로 삼는 층 정보는 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/STOR` — Story Data](../../manual/02_DB_Project_Structure.md)
+- [`/db/STOR` — Story Data](../../manual/101_DB_Project_Structure.md)
 
 ## 결론 (원문)
 

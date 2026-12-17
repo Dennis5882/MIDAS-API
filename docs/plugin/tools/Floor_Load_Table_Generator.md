@@ -55,9 +55,9 @@
 
 Plug-in이 참조·기록하는 데이터는 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/STLD` — Static Load Cases](../../manual/06_DB_Static_Loads.md) *(DL/LL Case 매핑 대상)*
-- [`/db/FBLD` — Define Floor Load Type](../../manual/06_DB_Static_Loads.md#13-dbfbld--define-floor-load-type)
-- [`/db/FBLA` — Assign Floor Loads](../../manual/06_DB_Static_Loads.md#14-dbfbla--assign-floor-loads)
+- [`/db/STLD` — Static Load Cases](../../manual/105_DB_Static_Loads.md) *(DL/LL Case 매핑 대상)*
+- [`/db/FBLD` — Define Floor Load Type](../../manual/105_DB_Static_Loads.md#13-dbfbld--define-floor-load-type)
+- [`/db/FBLA` — Assign Floor Loads](../../manual/105_DB_Static_Loads.md#14-dbfbla--assign-floor-loads)
 
 ## 결론 (원문)
 

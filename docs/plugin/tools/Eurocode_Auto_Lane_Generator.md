@@ -74,7 +74,7 @@ Table 4.1이 차도폭에 따라 몇 개의 명목차선(notional lane)을 몇 m
 
 Plug-in이 최종적으로 기록하는 교통차선은 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/LLAN` — Traffic Line Lanes](../../manual/08_DB_Moving_Loads.md)
+- [`/db/LLAN` — Traffic Line Lanes](../../manual/107_DB_Moving_Loads.md)
 
 ## 결론 (원문)
 

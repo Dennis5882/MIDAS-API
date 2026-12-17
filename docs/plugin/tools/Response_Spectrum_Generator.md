@@ -60,7 +60,7 @@ Spectrum) 데이터를 자동 생성하는 Plug-in이다. 구조 해석용 정�
 
 Plug-in이 생성·할당하는 응답스펙트럼 함수는 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/SPFC` — Response Spectrum Functions](../../manual/09_DB_Dynamic_Loads.md)
+- [`/db/SPFC` — Response Spectrum Functions](../../manual/108_DB_Dynamic_Loads.md)
 
 ## 원문 링크
 

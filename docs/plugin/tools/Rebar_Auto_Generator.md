@@ -32,7 +32,7 @@
 
 Plug-in이 생성하는 단면 철근 정보는 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/RPSC` — Section Manager (Reinforcements)](../../manual/04_DB_Properties.md)
+- [`/db/RPSC` — Section Manager (Reinforcements)](../../manual/103_DB_Properties.md)
 
 ## 결론 (원문)
 

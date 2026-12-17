@@ -76,8 +76,8 @@ Load Generator**는 이 작업을 대신한다 — 열린 모델에서 교통차
 
 Plug-in이 생성하는 차량과 이동하중 케이스는 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/MVHL` — Vehicles](../../manual/08_DB_Moving_Loads.md)
-- [`/db/MVLDeu` — Moving Load Cases – Eurocode](../../manual/08_DB_Moving_Loads.md)
+- [`/db/MVHL` — Vehicles](../../manual/107_DB_Moving_Loads.md)
+- [`/db/MVLDeu` — Moving Load Cases – Eurocode](../../manual/107_DB_Moving_Loads.md)
 
 ## 결론 (원문)
 

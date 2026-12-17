@@ -13,6 +13,7 @@ from unittest.mock import patch
 
 import build_index
 import build_llms
+import build_site
 import check_diff
 import check_fields as cf
 import eval_retrieval
@@ -304,6 +305,31 @@ class GeneratedIndexTests(unittest.TestCase):
                 self.assertTrue(all(source in chunk["articles"] for chunk in chunks))
 
 
+class SiteTests(unittest.TestCase):
+    def test_site_data_matches_index(self):
+        index_dir = Path(build_index.OUT)
+        site = json.loads((index_dir / "site.json").read_text(encoding="utf-8"))
+        endpoints = json.loads((index_dir / "endpoints.json").read_text(encoding="utf-8"))["endpoints"]
+        self.assertEqual(site, json.loads(json.dumps(build_site.build(index_dir))))
+        self.assertEqual([e["e"] for e in site["endpoints"]], [e["endpoint"] for e in endpoints])
+        stats = site["stats"]
+        self.assertEqual(stats["endpoints"], len(endpoints))
+        self.assertEqual(stats["articles"], stats["articles_en"] + stats["articles_ko"])
+        self.assertLessEqual(stats["plugin"]["written"], stats["plugin"]["total"])
+        self.assertTrue(any("v" in a for e in site["endpoints"] for a in e["a"]))
+
+    def test_page_reads_every_field_it_needs(self):
+        page = (Path(build_index.ROOT) / "index.html").read_text(encoding="utf-8")
+        self.assertIn('fetch("docs/index/site.json")', page)
+        for lang in ("ko", "en", "zh-TW", "zh-CN"):
+            self.assertIn(f'value="{lang}"', page)
+        keys = re.findall(r'data-i18n(?:-html|-list)?="([^"]+)"', page)
+        for lang in ("ko", "en", '"zh-TW"', '"zh-CN"'):
+            block = page.split(f"  {lang}: {{", 1)[1].split("\n  }", 1)[0]
+            missing = [k for k in keys if f'"{k}"' not in block]
+            self.assertEqual(missing, [], lang)
+
+
 class LlmsTests(unittest.TestCase):
     def test_benchmark_summary_uses_the_given_index_and_questions(self):
         q = {"article": "1", "query": "절점"}
@@ -344,7 +370,7 @@ class LlmsTests(unittest.TestCase):
 
     def test_llms_reports_index_figures_and_chapter_map(self):
         endpoints = [dict(endpoint="DESIGN/RC/KDS-41-20-2022/DCO", documented=True,
-                          doc=["26_Design_RC_KDS41202022.md#1-dco"]),
+                          doc=["502_Design_RC_KDS41202022.md#1-dco"]),
                      dict(endpoint="DB/NODE", documented=False, doc=[])]
         chunks = [dict(source="om"), dict(source="om"), dict(source="repo-example")]
         with tempfile.TemporaryDirectory() as folder:
@@ -359,8 +385,8 @@ class LlmsTests(unittest.TestCase):
                 text = f.read()
         self.assertIn("2 endpoints indexed (1 documented), 3 retrieval chunks", text)
         self.assertIn("| `om` | 2 |", text)
-        self.assertRegex(text, r"\| \[26_Design_RC_KDS41202022\.md\]\(.*\) \|.*`DESIGN/RC/KDS-41-20-2022/` \|")
-        self.assertIn("[01_DOC.md]", text)
+        self.assertRegex(text, r"\| \[502_Design_RC_KDS41202022\.md\]\(.*\) \|.*`DESIGN/RC/KDS-41-20-2022/` \|")
+        self.assertIn("[001_DOC.md]", text)
 
 
 if __name__ == "__main__":

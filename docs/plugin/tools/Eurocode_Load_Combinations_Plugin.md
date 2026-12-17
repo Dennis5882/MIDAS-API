@@ -106,7 +106,7 @@ Load Combinations** Plug-in(버전 2.0.0)은 이 조립 과정을 모델에서 �
 
 Plug-in이 최종적으로 기록하는 하중조합은 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/LCOM-GEN` — Load Combinations – General](../../manual/13_DB_Load_Combinations.md)
+- [`/db/LCOM-GEN` — Load Combinations – General](../../manual/112_DB_Load_Combinations.md)
 
 ## 원문 링크
 

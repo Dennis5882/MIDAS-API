@@ -54,8 +54,8 @@ Series Load Plug-in은 MIDAS CIVIL NX의 연속 구조물에 일정 간격으로
 
 Plug-in이 생성하는 하중은 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/STLD` — Static Load Cases](../../manual/06_DB_Static_Loads.md)
-- [`/db/BMLD` — Beam Loads](../../manual/06_DB_Static_Loads.md)
+- [`/db/STLD` — Static Load Cases](../../manual/105_DB_Static_Loads.md)
+- [`/db/BMLD` — Beam Loads](../../manual/105_DB_Static_Loads.md)
 
 ## 원문 링크
 

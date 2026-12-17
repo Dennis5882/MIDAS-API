@@ -1,0 +1,284 @@
+{
+ "_note": "Sections moved or relabelled on 2026-12-17 so each chapter matches its API area and the official table of contents. File names here are the three-digit names (see chapter_renames.json); old_line is the heading line before the move.",
+ "moves": [
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "그룹 C. 수화열 해석 결과 표시 (`view/RESULTGRAPHIC`)",
+   "old_anchor": "그룹-c-수화열-해석-결과-표시-viewresultgraphic",
+   "old_line": 1800,
+   "new_file": "302_VIEW_ResultGraphic.md",
+   "new_heading": "수화열 결과 모드 공통 사항 (29~33절)",
+   "new_anchor": "수화열-결과-모드-공통-사항-2933절"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "C-1. Stress – Heat of Hydration",
+   "old_anchor": "c-1-stress--heat-of-hydration",
+   "old_line": 1844,
+   "new_file": "302_VIEW_ResultGraphic.md",
+   "new_heading": "29. Stress (Heat of Hydration Display)",
+   "new_anchor": "29-stress-heat-of-hydration-display"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "C-2. Temperature – Heat of Hydration",
+   "old_anchor": "c-2-temperature--heat-of-hydration",
+   "old_line": 1943,
+   "new_file": "302_VIEW_ResultGraphic.md",
+   "new_heading": "30. Temperature (Heat of Hydration Display)",
+   "new_anchor": "30-temperature-heat-of-hydration-display"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "C-3. Displacements – Heat of Hydration",
+   "old_anchor": "c-3-displacements--heat-of-hydration",
+   "old_line": 2005,
+   "new_file": "302_VIEW_ResultGraphic.md",
+   "new_heading": "31. Displacements (Heat of Hydration Display)",
+   "new_anchor": "31-displacements-heat-of-hydration-display"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "C-4. Allowable Tensile Stress – Heat of Hydration",
+   "old_anchor": "c-4-allowable-tensile-stress--heat-of-hydration",
+   "old_line": 2068,
+   "new_file": "302_VIEW_ResultGraphic.md",
+   "new_heading": "32. Allowable Tensile Stress (Heat of Hydration Display)",
+   "new_anchor": "32-allowable-tensile-stress-heat-of-hydration-display"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "C-5. Crack Ratio – Heat of Hydration",
+   "old_anchor": "c-5-crack-ratio--heat-of-hydration",
+   "old_line": 2128,
+   "new_file": "302_VIEW_ResultGraphic.md",
+   "new_heading": "33. Crack Ratio (Heat of Hydration Display)",
+   "new_anchor": "33-crack-ratio-heat-of-hydration-display"
+  },
+  {
+   "old_file": "114_DB_Bridge.md",
+   "old_heading": "5. `/ope/GSBG` — Bridge Girder Diagram Image Generation",
+   "old_anchor": "5-opegsbg--bridge-girder-diagram-image-generation",
+   "old_line": 585,
+   "new_file": "201_OPE.md",
+   "new_heading": "19. `/ope/GSBG` — Bridge Girder Diagram Image Generation",
+   "new_anchor": "19-opegsbg--bridge-girder-diagram-image-generation"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "그룹 D. 시간이력 스마트 그래프 DB (`db/THR*`)",
+   "old_anchor": "그룹-d-시간이력-스마트-그래프-db-dbthr",
+   "old_line": 2245,
+   "new_file": "114_DB_Bridge.md",
+   "new_heading": "시간이력 스마트 그래프 공통 사항 (5~8절)",
+   "new_anchor": "시간이력-스마트-그래프-공통-사항-58절"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "D-1. Element Force Smart Graph – `db/THRE`",
+   "old_anchor": "d-1-element-force-smart-graph--dbthre",
+   "old_line": 2267,
+   "new_file": "114_DB_Bridge.md",
+   "new_heading": "5. `/db/THRE` — Element Force Smart Graph",
+   "new_anchor": "5-dbthre--element-force-smart-graph"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "D-2. General Link Smart Graph – `db/THRG`",
+   "old_anchor": "d-2-general-link-smart-graph--dbthrg",
+   "old_line": 2366,
+   "new_file": "114_DB_Bridge.md",
+   "new_heading": "6. `/db/THRG` — General Link Smart Graph",
+   "new_anchor": "6-dbthrg--general-link-smart-graph"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "D-3. Inelastic Hinge Smart Graph – `db/THRI`",
+   "old_anchor": "d-3-inelastic-hinge-smart-graph--dbthri",
+   "old_line": 2473,
+   "new_file": "114_DB_Bridge.md",
+   "new_heading": "7. `/db/THRI` — Inelastic Hinge Smart Graph",
+   "new_anchor": "7-dbthri--inelastic-hinge-smart-graph"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "D-4. Seismic Devices Smart Graph – `db/THRS`",
+   "old_anchor": "d-4-seismic-devices-smart-graph--dbthrs",
+   "old_line": 2583,
+   "new_file": "114_DB_Bridge.md",
+   "new_heading": "8. `/db/THRS` — Seismic Devices Smart Graph",
+   "new_anchor": "8-dbthrs--seismic-devices-smart-graph"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "그룹 E. 수화열 해석 결과 그래프 DB (`db/HHND`)",
+   "old_anchor": "그룹-e-수화열-해석-결과-그래프-db-dbhhnd",
+   "old_line": 2693,
+   "new_file": "114_DB_Bridge.md",
+   "new_heading": "9. `/db/HHND` — Heat of Hydration Result Graph",
+   "new_anchor": "9-dbhhnd--heat-of-hydration-result-graph"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "E-1. Heat of Hydration Result Graph – `db/HHND`",
+   "old_anchor": "e-1-heat-of-hydration-result-graph--dbhhnd",
+   "old_line": 2695,
+   "new_file": "114_DB_Bridge.md",
+   "new_heading": "9. `/db/HHND` — Heat of Hydration Result Graph",
+   "new_anchor": "9-dbhhnd--heat-of-hydration-result-graph"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "그룹 F. 시간이력 결과 테이블 (`post/TABLE`)",
+   "old_anchor": "그룹-f-시간이력-결과-테이블-posttable",
+   "old_line": 2764,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "그룹 C. 시간이력 결과 테이블 (`post/TABLE`)",
+   "new_anchor": "그룹-c-시간이력-결과-테이블-posttable"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "F-1. Displacement / Velocity / Acceleration",
+   "old_anchor": "f-1-displacement--velocity--acceleration",
+   "old_line": 2787,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "C-1. Displacement / Velocity / Acceleration",
+   "new_anchor": "c-1-displacement--velocity--acceleration"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "F-2. Beam Force (Time History)",
+   "old_anchor": "f-2-beam-force-time-history",
+   "old_line": 2983,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "C-2. Beam Force (Time History)",
+   "new_anchor": "c-2-beam-force-time-history"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "F-3. Truss Force (Time History)",
+   "old_anchor": "f-3-truss-force-time-history",
+   "old_line": 3082,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "C-3. Truss Force (Time History)",
+   "new_anchor": "c-3-truss-force-time-history"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "F-4. General Link (Time History)",
+   "old_anchor": "f-4-general-link-time-history",
+   "old_line": 3174,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "C-4. General Link (Time History)",
+   "new_anchor": "c-4-general-link-time-history"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "그룹 G. Fiber Section 시간이력 결과 테이블 (`post/TABLE`)",
+   "old_anchor": "그룹-g-fiber-section-시간이력-결과-테이블-posttable",
+   "old_line": 3304,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "그룹 D. Fiber Section 시간이력 결과 테이블 (`post/TABLE`)",
+   "new_anchor": "그룹-d-fiber-section-시간이력-결과-테이블-posttable"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "G-1. Fiber Section Estimate Yield Strength",
+   "old_anchor": "g-1-fiber-section-estimate-yield-strength",
+   "old_line": 3327,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "D-1. Fiber Section Estimate Yield Strength",
+   "new_anchor": "d-1-fiber-section-estimate-yield-strength"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "G-2. Fiber Section Elastic Modulus Retention Rate",
+   "old_anchor": "g-2-fiber-section-elastic-modulus-retention-rate",
+   "old_line": 3426,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "D-2. Fiber Section Elastic Modulus Retention Rate",
+   "new_anchor": "d-2-fiber-section-elastic-modulus-retention-rate"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "G-3. Fiber Section Maximum Strain of The Cell",
+   "old_anchor": "g-3-fiber-section-maximum-strain-of-the-cell",
+   "old_line": 3519,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "D-3. Fiber Section Maximum Strain of The Cell",
+   "new_anchor": "d-3-fiber-section-maximum-strain-of-the-cell"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "G-4. Fiber Section Event Step",
+   "old_anchor": "g-4-fiber-section-event-step",
+   "old_line": 3623,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "D-4. Fiber Section Event Step",
+   "new_anchor": "d-4-fiber-section-event-step"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "G-5. Fiber Section Average Compression Strain",
+   "old_anchor": "g-5-fiber-section-average-compression-strain",
+   "old_line": 3723,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "D-5. Fiber Section Average Compression Strain",
+   "new_anchor": "d-5-fiber-section-average-compression-strain"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "그룹 H. 수화열 결과 테이블 (`post/TABLE`)",
+   "old_anchor": "그룹-h-수화열-결과-테이블-posttable",
+   "old_line": 3830,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "그룹 E. 수화열 결과 테이블 (`post/TABLE`)",
+   "new_anchor": "그룹-e-수화열-결과-테이블-posttable"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "H-1. Stress (Heat of Hydration Table)",
+   "old_anchor": "h-1-stress-heat-of-hydration-table",
+   "old_line": 3853,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "E-1. Stress (Heat of Hydration Table)",
+   "new_anchor": "e-1-stress-heat-of-hydration-table"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "H-2. Temperature (Heat of Hydration Table)",
+   "old_anchor": "h-2-temperature-heat-of-hydration-table",
+   "old_line": 3997,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "E-2. Temperature (Heat of Hydration Table)",
+   "new_anchor": "e-2-temperature-heat-of-hydration-table"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "H-3. Displacement (Heat of Hydration Table)",
+   "old_anchor": "h-3-displacement-heat-of-hydration-table",
+   "old_line": 4086,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "E-3. Displacement (Heat of Hydration Table)",
+   "new_anchor": "e-3-displacement-heat-of-hydration-table"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "H-4. Tensile Stress (Heat of Hydration Table)",
+   "old_anchor": "h-4-tensile-stress-heat-of-hydration-table",
+   "old_line": 4177,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "E-4. Tensile Stress (Heat of Hydration Table)",
+   "new_anchor": "e-4-tensile-stress-heat-of-hydration-table"
+  },
+  {
+   "old_file": "405_POST_TH_HY_Pushover.md",
+   "old_heading": "H-5. Pipe Cooling Nodal Temperature",
+   "old_anchor": "h-5-pipe-cooling-nodal-temperature",
+   "old_line": 4266,
+   "new_file": "405_POST_TH_HY_Pushover.md",
+   "new_heading": "E-5. Pipe Cooling Nodal Temperature",
+   "new_anchor": "e-5-pipe-cooling-nodal-temperature"
+  }
+ ]
+}

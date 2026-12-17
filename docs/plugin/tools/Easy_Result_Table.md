@@ -59,9 +59,9 @@ Table Processing Status에서 성공(OK)/출력 불가(NG) 확인 → `Download 
 
 Plug-in이 조회하는 후처리 결과 테이블은 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/post/table` — Reaction](../../manual/19_POST_AnalysisResult_1.md#1-reaction)
-- [`/post/table` — Vibration Mode Shape](../../manual/20_POST_AnalysisResult_2.md#28-vibration-mode-shape)
-- [`/post/table` — Story Drift 등 층 결과 테이블 전반](../../manual/21_POST_StoryTables.md) *(Story
+- [`/post/table` — Reaction](../../manual/402_POST_AnalysisResult_1.md#1-reaction)
+- [`/post/table` — Vibration Mode Shape](../../manual/403_POST_AnalysisResult_2.md#28-vibration-mode-shape)
+- [`/post/table` — Story Drift 등 층 결과 테이블 전반](../../manual/404_POST_StoryTables.md) *(Story
   Displacement, Story Shear, Story Eccentricity, Overturning Moment 등 목록 대부분이 이 챕터에
   해당)*
 

@@ -53,7 +53,7 @@ Temperature Loads > Temp. Gradient & Beam Section Temp.`)을 이미 알고 있�
 
 Plug-in이 다루는 보 단면 온도는 `docs/manual`의 다음 엔드포인트와 대응된다.
 
-- [`/db/BTMP` — Beam Section Temperature](../../manual/07_DB_Temperature_Prestress.md)
+- [`/db/BTMP` — Beam Section Temperature](../../manual/106_DB_Temperature_Prestress.md)
 
 ## 원문 링크
 
