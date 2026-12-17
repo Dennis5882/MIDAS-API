@@ -22,7 +22,7 @@ Manual과 같지만, 문서 성격은 다르다:
 | 대상 독자 | REST API를 직접 호출하는 개발자 | GUI에서 완성된 도구를 쓰는 엔지니어(+직접 Plug-in을 만들려는 개발자) |
 | 원문 성격 | 엔드포인트별 Key/Value 스키마 표 | 스크린샷 기반 GUI 사용법 워크스루 |
 | 문서 단위 | 챕터(엔드포인트 그룹) | 개별 Plug-in 툴 1개 = 파일 1개 |
-| Zendesk 섹션 | JSON Manual (874개 아티클, 2026-12-12 기준) | Plug-in (Introduction 4건 + Plug-in Item 78건) |
+| Zendesk 섹션 | JSON Manual (874개 아티클, 2026-12-12 기준) | Plug-in (Introduction 4건 + Plug-in Item 85건) |
 
 **따라서 `docs/manual`의 "TABLE_TYPE 표 → Response HEAD → Request/Response JSON → Python 예제"
 관례를 그대로 적용하지 않는다.** 대신 [아래 템플릿](#toolsmd-개별-문서-템플릿)을 따른다.
@@ -40,7 +40,7 @@ Manual과 같지만, 문서 성격은 다르다:
 쓰기 때문에 그대로 추적된다. 현재 폐기된 항목은 없다.
 
 - Guide: 4/4 작성 완료
-- Plug-in Item: 78건 등재(작성 완료 63 + 미작성 15, **폐기됨 0**). 연혁: 원문 53건 중 "Image
+- Plug-in Item: 85건 등재(작성 완료 63 + 미작성 22, **폐기됨 0**). 연혁: 원문 53건 중 "Image
   Capture Generator"는 "Easy Capture Generator"와 동일 URL의 별칭이라 1건으로 병합 +
   2026-08-06 신규 발견 4건 + 2026-08-15 신규 발견 2건 + 2026-08-24 신규 발견 5건 +
   2026-08-30 신규 발견 2건("Point to Patch Convertor"·"Model Report Builder") +
@@ -51,7 +51,7 @@ Manual과 같지만, 문서 성격은 다르다:
   코드별 별칭("[Peru E.030:2026]", "[SNZ TS 1170.5:2025]")으로 두 번 더 나열되나 동일
   아티클이라 건수에 포함하지 않음 — 해당 코드들은
   [Response_Spectrum_Generator.md](tools/Response_Spectrum_Generator.md)의 "적용 기준"에
-  이미 반영돼 있음) + 2026-10-11 신규 발견 1건("Stress Profile Generator") + 2026-11-16 신규 발견 2건("Ground Snow Load Map"·"Basic Wind Speed Map", 둘 다 ko 전용) + 2026-12-02 신규 발견 2건("Section Designer for MIDAS CIVIL NX", "Wind Exposure"(ko 전용)) + 2026-12-08 신규 발견 1건("Assign Floor Loads(v2)") + 2026-12-11 신규 발견 2건("Cracked Section Stiffness"(en-us 전용), "Flood Elevation Map"(ko 전용))
+  이미 반영돼 있음) + 2026-10-11 신규 발견 1건("Stress Profile Generator") + 2026-11-16 신규 발견 2건("Ground Snow Load Map"·"Basic Wind Speed Map", 둘 다 ko 전용) + 2026-12-02 신규 발견 2건("Section Designer for MIDAS CIVIL NX", "Wind Exposure"(ko 전용)) + 2026-12-08 신규 발견 1건("Assign Floor Loads(v2)") + 2026-12-11 신규 발견 2건("Cracked Section Stiffness"(en-us 전용), "Flood Elevation Map"(ko 전용)) + 2026-12-17 신규 발견 7건(TH 4건(en-us 전용), [SPE] 3건(ko 전용))
 
 ---
 
@@ -66,7 +66,7 @@ Manual과 같지만, 문서 성격은 다르다:
 
 ---
 
-## Plug-in Item — 개별 툴 (78건)
+## Plug-in Item — 개별 툴 (85건)
 
 원문 페이지는 하위 카테고리 없이 알파벳순 flat 목록이라, 이 표도 원문 순서를 그대로 따른다.
 파일명은 번호를 매기지 않고 툴 이름을 슬러그화한 것 — 신규 Plug-in이 추가돼도 기존 파일 재번호가
@@ -152,6 +152,13 @@ Manual과 같지만, 문서 성격은 다르다:
 | 76 | Assign Floor Loads(v2) | — | ⬜ 미작성 | [원문](https://support.midasuser.com/hc/en-us/articles/64876026002329-Assign-Floor-Loads-v2) |
 | 77 | Cracked Section Stiffness | — | ⬜ 미작성 (en-us 전용) | [원문](https://support.midasuser.com/hc/en-us/articles/65165646251417-Cracked-Section-Stiffness) |
 | 78 | Flood Elevation Map | — | ⬜ 미작성 (ko 전용) | [원문](https://support.midasuser.com/hc/ko/articles/64946078328729-Flood-Elevation-Map) |
+| 79 | Gen NX BOQ - By Section (TH) | — | ⬜ 미작성 (en-us 전용) | [원문](https://support.midasuser.com/hc/en-us/articles/65363969093017-Gen-NX-BOQ-By-Section-TH) |
+| 80 | General Steel Design AISC 360-LRFD16 (TH) | — | ⬜ 미작성 (en-us 전용) | [원문](https://support.midasuser.com/hc/en-us/articles/65363875349785-General-Steel-Design-AISC-360-LRFD16-TH) |
+| 81 | Plate Buckling Analysis (TH) | — | ⬜ 미작성 (en-us 전용) | [원문](https://support.midasuser.com/hc/en-us/articles/65362914258201-Plate-Buckling-Analysis-TH) |
+| 82 | RC Slab Design (TH) | — | ⬜ 미작성 (en-us 전용) | [원문](https://support.midasuser.com/hc/en-us/articles/65363697833369-RC-Slab-Design-TH) |
+| 83 | [SPE] Pushover Pattern | — | ⬜ 미작성 (ko 전용) | [원문](https://support.midasuser.com/hc/ko/articles/63531518979353--SPE-Pushover-Pattern) |
+| 84 | [SPE] QuickReinforceWall | — | ⬜ 미작성 (ko 전용) | [원문](https://support.midasuser.com/hc/ko/articles/63531567651737--SPE-QuickReinforceWall) |
+| 85 | [SPE] QuickReinforceBrace | — | ⬜ 미작성 (ko 전용) | [원문](https://support.midasuser.com/hc/ko/articles/63531575816345--SPE-QuickReinforceBrace) |
 
 [^1]: 원문 페이지에는 "Image Capture Generator"라는 이름으로도 한 번 더 나열되어 있으나 같은
     URL(`35639906272025-Easy-Capture-Generator`)을 가리키는 동일 아티클이다.
@@ -226,6 +233,14 @@ Manual과 같지만, 문서 성격은 다르다:
 > 엔드포인트가 en-us 전용 글에서 404를 내므로 en-us·ko 순 대체 조회를 추가했다.
 > `PLUGIN_ARTICLE_IDS`는 81개 → 83개가 됐다. No.76 "Assign Floor Loads(v2)"는 2026-12-09 본문이
 > 갱신됐으나 미작성 항목이라 반영할 문서가 없다.
+>
+> **2026-12-17 정기 점검(변경):** 랜딩 페이지 `updated_at` 갱신(2026-12-08 → 2026-12-16, en-us·ko)을
+> 계기로 두 로케일 링크를 각각 재스크래핑해 신규 7건을 발견했다. en-us 랜딩에 No.79~82 TH 4건
+> ("Gen NX BOQ - By Section (TH)", "General Steel Design AISC 360-LRFD16 (TH)", "Plate Buckling
+> Analysis (TH)", "RC Slab Design (TH)", 모두 2026-12-14 생성, **en-us 번역만 존재**)이 추가됐고,
+> ko 랜딩에 No.83~85 [SPE] 3건("[SPE] Pushover Pattern", "[SPE] QuickReinforceWall",
+> "[SPE] QuickReinforceBrace", 2026-10-23 생성·2026-12-16 갱신, **ko 번역만 존재**)이 추가됐다.
+> `PLUGIN_ARTICLE_IDS`는 83개 → 90개가 됐다.
 
 ---
 

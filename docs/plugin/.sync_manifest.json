@@ -1,10 +1,10 @@
 {
- "article_count": 83,
+ "article_count": 90,
  "articles": {
   "35639730101529": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/35639730101529-Plug-in-Online-Manual",
    "title": "Plug-in Online Manual",
-   "updated_at": "2026-12-08T06:32:51Z"
+   "updated_at": "2026-12-16T01:14:09Z"
   },
   "35639906272025": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/35639906272025-Easy-Capture-Generator",
@@ -381,6 +381,21 @@
    "title": "Stress Profile Generator",
    "updated_at": "2026-10-06T07:11:08Z"
   },
+  "63531518979353": {
+   "html_url": "https://support.midasuser.com/hc/ko/articles/63531518979353--SPE-Pushover-Pattern",
+   "title": "[SPE] Pushover Pattern",
+   "updated_at": "2026-12-16T01:29:21Z"
+  },
+  "63531567651737": {
+   "html_url": "https://support.midasuser.com/hc/ko/articles/63531567651737--SPE-QuickReinforceWall",
+   "title": "[SPE] QuickReinforceWall",
+   "updated_at": "2026-12-16T01:13:48Z"
+  },
+  "63531575816345": {
+   "html_url": "https://support.midasuser.com/hc/ko/articles/63531575816345--SPE-QuickReinforceBrace",
+   "title": "[SPE] QuickReinforceBrace",
+   "updated_at": "2026-12-16T01:13:33Z"
+  },
   "63531591309465": {
    "html_url": "https://support.midasuser.com/hc/ko/articles/63531591309465-Ground-Snow-Load-Map",
    "title": "Ground Snow Load Map",
@@ -415,6 +430,26 @@
    "html_url": "https://support.midasuser.com/hc/en-us/articles/65165646251417-Cracked-Section-Stiffness",
    "title": "Cracked Section Stiffness",
    "updated_at": "2026-12-08T07:30:18Z"
+  },
+  "65362914258201": {
+   "html_url": "https://support.midasuser.com/hc/en-us/articles/65362914258201-Plate-Buckling-Analysis-TH",
+   "title": "Plate Buckling Analysis (TH)",
+   "updated_at": "2026-12-14T01:31:39Z"
+  },
+  "65363697833369": {
+   "html_url": "https://support.midasuser.com/hc/en-us/articles/65363697833369-RC-Slab-Design-TH",
+   "title": "RC Slab Design (TH)",
+   "updated_at": "2026-12-14T01:37:56Z"
+  },
+  "65363875349785": {
+   "html_url": "https://support.midasuser.com/hc/en-us/articles/65363875349785-General-Steel-Design-AISC-360-LRFD16-TH",
+   "title": "General Steel Design AISC 360-LRFD16 (TH)",
+   "updated_at": "2026-12-14T01:41:00Z"
+  },
+  "65363969093017": {
+   "html_url": "https://support.midasuser.com/hc/en-us/articles/65363969093017-Gen-NX-BOQ-By-Section-TH",
+   "title": "Gen NX BOQ - By Section (TH)",
+   "updated_at": "2026-12-14T01:44:02Z"
   }
  },
  "section_id": "plugin"

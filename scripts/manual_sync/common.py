@@ -68,8 +68,12 @@ _PLUGIN_TOOL_IDS = [
     # 2026-12-11 정기 점검에서 랜딩 재스크래핑으로 발견: Cracked Section Stiffness (2026-12-08 생성,
     # en-us 전용, ko 404) + Flood Elevation Map (2026-12-02 생성, ko 전용, en-us 404)
     "65165646251417", "64946078328729",
+    # 2026-12-17 정기 점검에서 랜딩 재스크래핑으로 발견: TH 4건 (2026-12-14 생성, en-us 전용, ko 404)
+    # + [SPE] 3건 (2026-10-23 생성, 2026-12-16 ko 랜딩에 추가, ko 전용, en-us 404)
+    "65363969093017", "65363875349785", "65362914258201", "65363697833369",
+    "63531518979353", "63531567651737", "63531575816345",
 ]
-PLUGIN_ARTICLE_IDS = [_PLUGIN_LANDING_ID] + _PLUGIN_GUIDE_IDS + _PLUGIN_TOOL_IDS  # 83 ids
+PLUGIN_ARTICLE_IDS = [_PLUGIN_LANDING_ID] + _PLUGIN_GUIDE_IDS + _PLUGIN_TOOL_IDS  # 90 ids
 
 # Zendesk resources tracked by this repo. "manual" = JSON Manual section (REST endpoint
 # schema reference, docs/manual/*), "plugin" = Plug-in article-id allowlist (GUI-embedded
