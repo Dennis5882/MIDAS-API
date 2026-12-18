@@ -300,6 +300,14 @@ class TranslateTests(unittest.TestCase):
         self.assertIn("截面→斷面", tm.term_problems("zh-TW", "梁截面"))
         self.assertEqual(tm.term_problems("zh-TW", "`截面` 斷面"), [])   # inline code is not checked
 
+    def test_english_copy(self):
+        self.assertTrue(tm.already_target("en", "Beam End Release"))       # official English stays
+        self.assertTrue(tm.already_target("en", "Set `이름` here"))         # Hangul only inside code
+        self.assertFalse(tm.already_target("en", "보 하중"))
+        self.assertFalse(tm.already_target("zh-CN", "Beam End Release"))   # Chinese copies translate English too
+        self.assertEqual(tm.term_problems("en", "Beam loads"), [])
+        self.assertEqual(tm.term_problems("en", "보 loads"), ["Hangul left"])
+
 
 class GeneratedIndexTests(unittest.TestCase):
     def test_json_fences_in_generated_chunks_parse(self):

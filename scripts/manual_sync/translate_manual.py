@@ -69,6 +69,11 @@ def is_prose(text):
     return bool(HANGUL.search(bare) or re.search(r"[A-Za-z]{2,}", bare))
 
 
+def already_target(lang, text):
+    """English copies keep segments without Hangul outside code: they are the official English."""
+    return lang == "en" and not HANGUL.search(INLINE_CODE.sub(" ", text))
+
+
 def split_row(line):
     """Cells of a table row, keeping the outer pipes out. Inline code may hold escaped pipes."""
     body = line.strip()
@@ -190,8 +195,10 @@ def term_problems(lang, text):
     """Terms of the other Chinese variant inside a zh-CN / zh-TW translation (i18n_terms.json)."""
     with open(TERMS_PATH, encoding="utf-8") as f:
         terms = json.load(f)
-    table = {"zh-CN": terms["taiwan_terms_not_in_zh_CN"], "zh-TW": terms["mainland_terms_not_in_zh_TW"]}.get(lang, {})
     bare = INLINE_CODE.sub(" ", text)
+    if lang == "en":
+        return ["Hangul left"] if HANGUL.search(bare) else []
+    table = {"zh-CN": terms["taiwan_terms_not_in_zh_CN"], "zh-TW": terms["mainland_terms_not_in_zh_TW"]}.get(lang, {})
     return [f"{wrong}→{right}" for wrong, right in table.items() if wrong in bare]
 
 
@@ -271,7 +278,7 @@ def render(name, lang, tm, translated):
     dropped = set()
     for n, cell, prefix, text, suffix, cont in segments(lines):
         dropped |= set(cont)
-        dst = tm.get(text)
+        dst = text if already_target(lang, text) else tm.get(text)
         if dst is None:
             missing.append(text)
             dst = text
@@ -307,7 +314,7 @@ def cmd_missing(args):
     for name in files:
         lines, _ = read_lines(os.path.join(MANUAL, name))
         for _n, _c, _p, text, _s, _x in segments(lines):
-            if text not in tm:
+            if text not in tm and not already_target(args.lang, text):
                 todo.setdefault(text, "")
     print(f"{len(todo)} segment(s) without a {args.lang} translation in {', '.join(files) if args.file else 'all chapters'}")
     if args.out:

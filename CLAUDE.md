@@ -204,7 +204,7 @@ MD024(중복 헤딩)/MD036(강조를 헤딩처럼 사용) 경고는 `403_POST_An
 손으로 고치지 않고, 번역을 고칠 때는 메모리 항목을 고친 뒤 다시 만든다. 정본을 고친 뒤에는
 `translate_manual.py check`로 번역이 빠졌거나 다시 만들어야 하는 챕터를 확인한다. zh-TW 메모리는
 zh-CN에서 `translate_manual.py derive`(OpenCC `s2tw` + 대만 용어 치환, `i18n_terms.json`)로 만든 뒤
-검토한다. 용어는
+검토한다. en 번역본은 한글이 있는 조각만 번역하고 나머지(공식 영어 설명)는 그대로 둔다. 용어는
 [docs/manual/GLOSSARY.md](docs/manual/GLOSSARY.md)를 따른다. Key·URI·enum·코드 블록은 번역하지 않는다.
 
 **새 섹션(`## N. …`)을 추가하면 챕터 상단의 목록 표(예: 403장 "테이블 목록")에 해당 행도 반드시
