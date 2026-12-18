@@ -21,6 +21,7 @@
 | `fetch_manifest.py` | 현재 홈페이지 상태를 섹션별 `.sync_manifest.json`에 스냅샷으로 저장 (`--section` 생략 시 전체) | ✗ |
 | `check_diff.py` | 매니페스트와 현재 홈페이지 상태를 섹션별로 비교해 added/removed/changed article만 추출 (`--section` 생략 시 전체). changed 항목마다 **어느 로케일이 바뀌었는지** 판정해 `locale_note`로 표시 (`--no-locales`로 생략 가능) | ✗ |
 | `validate_manual.py` | `docs/manual/*.md` + `docs/plugin/**/*.md`의 JSON 코드블록 유효성 + TOC 앵커 정합성 검증. `##` 헤딩의 섹션 ID 누락·중복, 색인 링크가 섹션 ID를 쓰는지도 검사 | ✗ |
+| `translate_manual.py` | 정본 챕터와 번역 메모리(`docs/manual/<lang>/translation_memory.json`)로 번역본을 생성(`build`). 번역할 조각 추출(`missing`), 메모리 병합(`merge`, Key·링크·숫자 등 보호 요소 검사), 최신성 점검(`check`) | ✗ |
 | `assign_section_ids.py` | 챕터 헤딩 끝에 언어 중립 섹션 ID(`<a id="db-bmld"></a>`)를 붙이고, 헤딩 문구 앵커를 쓰던 링크를 ID로 바꿈. 기존 ID는 바꾸지 않고 재실행 안전(`--dry-run`) | ✗ |
 | `check_coverage.py` | 변경 여부와 무관한 누락 점검 — (A) manual 섹션의 모든 글이 `docs/manual`에 섹션을 갖는지, (B) 공식 목차 표와 `docs/manual`의 양방향 대조 및 목차↔글 본문 Input URI 대조 | ✗ |
 | `check_fields.py` | 필드 단위 누락 점검 — 공식 글의 Specifications 표 Key와 Schema·요청 예제의 JSON Key가 해당 문서 섹션(챕터 공통 표 포함)에 있는지 대조 | ✗ |

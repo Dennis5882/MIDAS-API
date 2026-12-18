@@ -4440,7 +4440,3 @@ midas_api("POST", "/db/THIK", {
 
 print("✓ 재료, 단면, 두께 정의 완료")
 ```
-
----
-
-*[103_DB_Properties.md] 작성 완료 — 다음 파일 [104_DB_Boundary.md] 진행 준비가 되었습니다.*

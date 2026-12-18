@@ -39,7 +39,7 @@ import sys
 from collections import Counter, defaultdict
 from urllib.parse import unquote
 
-from common import heading_id, strip_heading_id
+from common import heading_id, section_id_files, strip_heading_id
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MANUAL = os.path.join(ROOT, "docs", "manual")
@@ -279,7 +279,7 @@ def main():
 
     targets = link_targets()
     all_problems, total = [], 0
-    for path in sorted(glob.glob(os.path.join(MANUAL, "*.md"))):
+    for path in section_id_files(MANUAL):
         proposals, _, problems = plan_file(path, targets)
         all_problems += problems
         total += len(proposals)
@@ -290,7 +290,7 @@ def main():
         print(f"{len(all_problems)} heading(s) need a WORDS entry; nothing was linked to them.")
     # map every heading's GitHub anchor to its id (after writing), then rewrite links
     anchor_to_id = {}
-    for path in sorted(glob.glob(os.path.join(MANUAL, "*.md"))):
+    for path in section_id_files(MANUAL):
         _, heads = headings(path)
         slugs = slug_map(heads)
         for n, _, line in heads:

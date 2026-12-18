@@ -12,7 +12,7 @@ import subprocess
 import sys
 from urllib.parse import unquote
 
-from common import heading_id, strip_heading_id
+from common import heading_id, section_id_files, strip_heading_id
 
 REPO_ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 TARGET_DIRS = [
@@ -139,7 +139,7 @@ def missing_section_ids():
     """Level-2 headings of docs/manual chapters without a language-neutral id
     (run assign_section_ids.py), and index links that use a heading's text anchor instead."""
     missing = []
-    for path in sorted(glob.glob(os.path.join(REPO_ROOT, "docs", "manual", "*.md"))):
+    for path in section_id_files(os.path.join(REPO_ROOT, "docs", "manual")):
         fenced = False
         with open(path, encoding="utf-8") as f:
             for n, line in enumerate(f, 1):
@@ -151,7 +151,7 @@ def missing_section_ids():
     site = os.path.join(REPO_ROOT, "docs", "index", "site.json")
     if os.path.exists(site):
         ids = {}
-        for path in glob.glob(os.path.join(REPO_ROOT, "docs", "manual", "*.md")):
+        for path in section_id_files(os.path.join(REPO_ROOT, "docs", "manual")):
             with open(path, encoding="utf-8") as f:
                 ids[os.path.basename(path)] = {heading_id(l) for l in f if l.startswith("#") and heading_id(l)}
         with open(site, encoding="utf-8") as f:

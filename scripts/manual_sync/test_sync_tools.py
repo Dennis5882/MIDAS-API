@@ -20,6 +20,7 @@ import check_fields as cf
 import eval_retrieval
 import fill_fields
 import lookup
+import translate_manual as tm
 from spec_source import load_json
 
 BODY = ('<h3>Specifications</h3><table><tr><td>1</td><td>Name</td><td>"NAME"</td>'
@@ -224,6 +225,80 @@ class SectionIdTests(unittest.TestCase):
         self.assertEqual(problems, ["999_test.md:15 no id for heading: 이전",
                                     "999_test.md:17 no id for heading: 이전 한국어 원문"])
         self.assertEqual(len(ids), len(set(ids)))
+
+
+class TranslateTests(unittest.TestCase):
+    DOC = "\n".join([
+        "# 999. DB – Test",
+        "",
+        "## 1. /db/X — Thing<a id=\"db-x\"></a>",
+        "",
+        "> 첫 줄이",
+        "> 이어집니다.",
+        "",
+        "문단 첫 줄",
+        "둘째 줄 [링크](101_DB_Project_Structure.md#db-unit).",
+        "",
+        "| No. | 설명 | Key | Value 타입 | 기본값 | 필수 |",
+        "| --- | --- | --- | --- | --- | --- |",
+        "| 1 | Load Case Name | `\"NAME\"` | String | - | Required |",
+        "",
+        "```python",
+        "x = 1  # 주석",
+        "```",
+        "<!-- om-fields:1 -->",
+        "| No. | 설명 | Key |",
+        "| --- | --- | --- |",
+        "| (1) | Official text | `\"K\"` |",
+        "<!-- /om-fields -->",
+    ])
+
+    def test_segments(self):
+        texts = [s[3] for s in tm.segments(self.DOC.split("\n"))]
+        self.assertEqual(texts, ["DB – Test", "/db/X — Thing", "첫 줄이 이어집니다.",
+                                 "문단 첫 줄 둘째 줄 [링크](101_DB_Project_Structure.md#db-unit).",
+                                 "No.", "설명", "Key", "Value 타입", "기본값", "필수", "Load Case Name",
+                                 "No.", "설명", "Key"])
+
+    def test_render_keeps_structure(self):
+        memory = {s[3]: "译" + s[3] for s in tm.segments(self.DOC.split("\n"))}
+        with tempfile.TemporaryDirectory() as folder, patch.object(tm, "MANUAL", folder):
+            with open(os.path.join(folder, "999_DB_Test.md"), "w", encoding="utf-8") as f:
+                f.write(self.DOC)
+            text, missing = tm.render("999_DB_Test.md", "zh-CN", memory, {"999_DB_Test.md"})
+        self.assertEqual(missing, [])
+        self.assertIn('## 1. 译/db/X — Thing<a id="db-x"></a>', text)
+        self.assertIn("](../101_DB_Project_Structure.md#db-unit)", text)
+        self.assertIn("x = 1  # 주석", text)
+        self.assertIn("| (1) | Official text |", text)        # generated rows stay
+        self.assertIn('| 1 | 译Load Case Name | `"NAME"` | String | - | Required |', text)
+        self.assertIn("> 译첫 줄이 이어집니다.", text)
+        self.assertNotIn("이어집니다.\n> 이어", text)
+        self.assertIn("非官方参考译文", text)
+
+    def test_entry_problems(self):
+        self.assertEqual(tm.entry_problems("Use `A` 2 **x**", "使用 `A` 2 **x**"), [])
+        self.assertIn("code", tm.entry_problems("Use `A`", "使用 `B`"))
+        self.assertIn("numbers", tm.entry_problems("Zone 2", "Zone 3"))
+        self.assertIn("pipes", tm.entry_problems("a | b", "a b"))
+        self.assertIn("bold", tm.entry_problems("**a**", "a"))
+
+    def test_to_taiwan(self):
+        with open(tm.TERMS_PATH, encoding="utf-8") as f:
+            terms = json.load(f)
+        self.assertEqual(tm.to_taiwan("静力荷载工况", terms), "靜力載重狀況")
+        self.assertEqual(tm.to_taiwan("梁截面的刚度", terms), "梁斷面的勁度")
+        self.assertEqual(tm.to_taiwan("X 方向力系数", terms), "X 方向力係數")
+        # code, link targets and tags are not converted
+        self.assertEqual(tm.to_taiwan("见 `荷载` [说明](a.md#荷载) <a id=\"x\"></a>", terms),
+                         "見 `荷载` [說明](a.md#荷载) <a id=\"x\"></a>")
+
+    def test_variant_terms(self):
+        self.assertEqual(tm.term_problems("zh-CN", "静力荷载工况"), [])
+        self.assertEqual(tm.term_problems("zh-CN", "載重"), [])            # traditional text is not zh-CN's concern
+        self.assertIn("载重→荷载", tm.term_problems("zh-CN", "静力载重"))
+        self.assertIn("截面→斷面", tm.term_problems("zh-TW", "梁截面"))
+        self.assertEqual(tm.term_problems("zh-TW", "`截面` 斷面"), [])   # inline code is not checked
 
 
 class GeneratedIndexTests(unittest.TestCase):

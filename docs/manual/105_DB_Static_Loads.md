@@ -3626,7 +3626,3 @@ midas_api("POST", "/db/SWIND", {
 
 print("정적 하중 데이터 입력 완료")
 ```
-
----
-
-*[105_DB_Static_Loads.md] 작성 완료 — 다음 파일 [106_DB_Temperature_Prestress.md] 진행 준비가 되었습니다.*

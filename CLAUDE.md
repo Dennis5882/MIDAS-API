@@ -198,6 +198,14 @@ MD024(중복 헤딩)/MD036(강조를 헤딩처럼 사용) 경고는 `403_POST_An
 도구가 보고하므로 `WORDS`에 영어 ID를 추가한다. 이 `<a>` 태그가 내는 MD033(인라인 HTML) 경고는 정상이다.
 배경과 다국어 계획은 [docs/MULTILINGUAL_PLAN.md](docs/MULTILINGUAL_PLAN.md).
 
+**번역본(`docs/manual/<lang>/`)은 생성물이다.** 정본 챕터와 번역 메모리
+(`docs/manual/<lang>/translation_memory.json`)로 `translate_manual.py build`가 만든다. 번역본 `.md`를
+손으로 고치지 않고, 번역을 고칠 때는 메모리 항목을 고친 뒤 다시 만든다. 정본을 고친 뒤에는
+`translate_manual.py check`로 번역이 빠졌거나 다시 만들어야 하는 챕터를 확인한다. zh-TW 메모리는
+zh-CN에서 `translate_manual.py derive`(OpenCC `s2tw` + 대만 용어 치환, `i18n_terms.json`)로 만든 뒤
+검토한다. 용어는
+[docs/manual/GLOSSARY.md](docs/manual/GLOSSARY.md)를 따른다. Key·URI·enum·코드 블록은 번역하지 않는다.
+
 **새 섹션(`## N. …`)을 추가하면 챕터 상단의 목록 표(예: 403장 "테이블 목록")에 해당 행도 반드시
 추가한다.** `validate_manual.py`는 *TOC 링크 → 헤딩* 방향만 검사하므로, 목록 표에서 빠진 헤딩은
 검증을 통과해 버린다. 섹션 개수와 목록 표 행 수가 일치하는지 직접 확인할 것.

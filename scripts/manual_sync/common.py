@@ -21,6 +21,15 @@ def heading_id(line):
     return m.group(1) if m else None
 
 
+def section_id_files(manual_dir):
+    """Files whose headings carry section ids: the chapters and INDEX.md (not GLOSSARY.md or
+    the translated copies in language folders)."""
+    import glob
+    chapters = sorted(glob.glob(os.path.join(manual_dir, "[0-9]*.md")))
+    index = os.path.join(manual_dir, "INDEX.md")
+    return chapters + ([index] if os.path.exists(index) else [])
+
+
 def strip_heading_id(line):
     """The heading line without its explicit id tag (what GitHub shows and slugs)."""
     return HEADING_ID_RE.sub("", line)

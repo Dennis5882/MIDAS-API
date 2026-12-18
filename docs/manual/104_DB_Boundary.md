@@ -2312,7 +2312,3 @@ midas_api("POST", "/db/PZEF", {
 
 print("Boundary 설정 완료")
 ```
-
----
-
-> **[104_DB_Boundary.md] 작성 완료 — 다음 파일 [105_DB_Static_Loads.md] 진행 준비가 되었습니다.**
