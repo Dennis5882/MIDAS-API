@@ -79,7 +79,7 @@
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] PSC 评定规范 · AASHTO-LRFR19 | `"DGNCODE"` | string | - | **Required** |
+| 1 | [一般] PSC 评定规范 · AASHTO-LRFR19 | `"DGNCODE"` | string | - | **Required** |
 
 ### JSON Schema
 
@@ -207,27 +207,27 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 承载能力极限状态 - 受弯 | `"SLS_FLEX"` | boolean | true | Optional |
-| 2 | [General] 名义抗弯承载力类型 · 规范: 0 · 应变协调: 1 | `"NOMINAL_FLEX_RESIST"` | integer | 0 | Optional |
-| 3 | [General] 承载能力极限状态 - 受剪 | `"SLS_SHEAR"` | boolean | true | Optional |
-| 4 | [General] 承载能力极限状态受剪类型 · 非节段桥: 0 · 节段桥: 1 | `"SLS_SHEAR_TYPE"` | integer | 0 | Optional |
-| 5 | [General] 设计荷载应力 | `"DESIGN_LOAD_STRESS"` | boolean | true | Optional |
-| 6 | [General] 压应力 - 设计荷载 | `"COMP_STRESS_DESIGN"` | number | 0 | Optional |
-| 7 | [General] 拉应力 - 设计荷载 | `"TENSILE_STRESS_DESIGN"` | number | 0 | Optional |
-| 8 | [General] 组合截面（板）应力 - 设计荷载 | `"STRESS_COMPSITE_SECTION_DESIGN"` | boolean | false | Optional |
-| 9 | [General] 压应力（板）- 设计荷载 | `"COMP_STRESS_SLAB_DESIGN"` | number | 0 | Optional |
-| 10 | [General] 拉应力（板）- 设计荷载 | `"TENSILE_STRESS_SLAB_DESIGN"` | number | 0 | Optional |
-| 11 | [General] 法定荷载应力 | `"LEGAL_LOAD_STRESS"` | boolean | true | Optional |
-| 12 | [General] 压应力 - 法定荷载 | `"COMP_STRESS_LEGAL"` | number | 0 | Optional |
-| 13 | [General] 拉应力 - 法定荷载 | `"TENSILE_STRESS_LEGAL"` | number | 0 | Optional |
-| 14 | [General] 组合截面（板）应力 - 法定荷载 | `"STRESS_COMPSITE_SECTION_LEGAL"` | boolean | false | Optional |
-| 15 | [General] 压应力（板）- 法定荷载 | `"COMP_STRESS_SLAB_LEGAL"` | number | 0 | Optional |
-| 16 | [General] 拉应力（板）- 法定荷载 | `"TENSILE_STRESS_SLAB_LEGAL"` | number | 0 | Optional |
-| 17 | [General] 许可荷载应力 | `"PERMIT_LOAD_STRESS"` | boolean | true | Optional |
-| 18 | [General] 预应力钢筋应力 - 许可荷载 | `"PRESTRESSING_STEEL"` | number | 0 | Optional |
-| 19 | [General] 普通钢筋应力 - 许可荷载 | `"REINFORCEMENT"` | number | 0 | Optional |
-| 20 | [General] 荷载试验测量 · 应变: 0 · 位移: 1 | `"LOAD_TEST_MEASUREMENT"` | integer | 0 | Optional |
-| 21 | [General] 系统系数 · 最小值: 0 | `"SYSTEM_FACTOR"` | number | 1 | Optional |
+| 1 | [一般] 承载能力极限状态 - 受弯 | `"SLS_FLEX"` | boolean | true | Optional |
+| 2 | [一般] 名义抗弯承载力类型 · 规范: 0 · 应变协调: 1 | `"NOMINAL_FLEX_RESIST"` | integer | 0 | Optional |
+| 3 | [一般] 承载能力极限状态 - 受剪 | `"SLS_SHEAR"` | boolean | true | Optional |
+| 4 | [一般] 承载能力极限状态受剪类型 · 非节段桥: 0 · 节段桥: 1 | `"SLS_SHEAR_TYPE"` | integer | 0 | Optional |
+| 5 | [一般] 设计荷载应力 | `"DESIGN_LOAD_STRESS"` | boolean | true | Optional |
+| 6 | [一般] 压应力 - 设计荷载 | `"COMP_STRESS_DESIGN"` | number | 0 | Optional |
+| 7 | [一般] 拉应力 - 设计荷载 | `"TENSILE_STRESS_DESIGN"` | number | 0 | Optional |
+| 8 | [一般] 组合截面（板）应力 - 设计荷载 | `"STRESS_COMPSITE_SECTION_DESIGN"` | boolean | false | Optional |
+| 9 | [一般] 压应力（板）- 设计荷载 | `"COMP_STRESS_SLAB_DESIGN"` | number | 0 | Optional |
+| 10 | [一般] 拉应力（板）- 设计荷载 | `"TENSILE_STRESS_SLAB_DESIGN"` | number | 0 | Optional |
+| 11 | [一般] 法定荷载应力 | `"LEGAL_LOAD_STRESS"` | boolean | true | Optional |
+| 12 | [一般] 压应力 - 法定荷载 | `"COMP_STRESS_LEGAL"` | number | 0 | Optional |
+| 13 | [一般] 拉应力 - 法定荷载 | `"TENSILE_STRESS_LEGAL"` | number | 0 | Optional |
+| 14 | [一般] 组合截面（板）应力 - 法定荷载 | `"STRESS_COMPSITE_SECTION_LEGAL"` | boolean | false | Optional |
+| 15 | [一般] 压应力（板）- 法定荷载 | `"COMP_STRESS_SLAB_LEGAL"` | number | 0 | Optional |
+| 16 | [一般] 拉应力（板）- 法定荷载 | `"TENSILE_STRESS_SLAB_LEGAL"` | number | 0 | Optional |
+| 17 | [一般] 许可荷载应力 | `"PERMIT_LOAD_STRESS"` | boolean | true | Optional |
+| 18 | [一般] 预应力钢筋应力 - 许可荷载 | `"PRESTRESSING_STEEL"` | number | 0 | Optional |
+| 19 | [一般] 普通钢筋应力 - 许可荷载 | `"REINFORCEMENT"` | number | 0 | Optional |
+| 20 | [一般] 荷载试验测量 · 应变: 0 · 位移: 1 | `"LOAD_TEST_MEASUREMENT"` | integer | 0 | Optional |
+| 21 | [一般] 系统系数 · 最小值: 0 | `"SYSTEM_FACTOR"` | number | 1 | Optional |
 
 ### JSON Schema
 
@@ -525,10 +525,10 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 框架 X 方向 · Unbraced \| Sway："Unbraced Sway" · Braced \| Non-sway："Braced Non-sway" | `"FRAMEX"` | string | Braced Non-sway | Optional |
-| 2 | [General] 框架 Y 方向 · Unbraced \| Sway："Unbraced Sway" · Braced \| Non-sway："Braced Non-sway" | `"FRAMEY"` | string | Braced Non-sway | Optional |
-| 3 | [General] 自动计算计算长度系数 | `"bAUTOKF"` | boolean | false | Optional |
-| 4 | [General] 设计类型 · 3-D："3D" · X-Z 平面："XZ" · Y-Z 平面："YZ" · X-Y 平面："XY" | `"DT"` | string | 3D | Optional |
+| 1 | [一般] 框架 X 方向 · Unbraced \| Sway："Unbraced Sway" · Braced \| Non-sway："Braced Non-sway" | `"FRAMEX"` | string | Braced Non-sway | Optional |
+| 2 | [一般] 框架 Y 方向 · Unbraced \| Sway："Unbraced Sway" · Braced \| Non-sway："Braced Non-sway" | `"FRAMEY"` | string | Braced Non-sway | Optional |
+| 3 | [一般] 自动计算计算长度系数 | `"bAUTOKF"` | boolean | false | Optional |
+| 4 | [一般] 设计类型 · 3-D："3D" · X-Z 平面："XZ" · Y-Z 平面："YZ" · X-Y 平面："XY" | `"DT"` | string | 3D | Optional |
 
 ### JSON Schema
 
@@ -691,8 +691,8 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 单元列表。单元必须相互连接，且不得属于其他构件。 | `"AELEM"` | array | - | **Required** |
-| 2 | [General] 反转局部方向 | `"bREVERSE"` | boolean | false | Optional |
+| 1 | [一般] 单元列表。单元必须相互连接，且不得属于其他构件。 | `"AELEM"` | array | - | **Required** |
+| 2 | [一般] 反转局部方向 | `"bREVERSE"` | boolean | false | Optional |
 
 ### JSON Schema
 
@@ -924,10 +924,10 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 分配类型 · 手动: "MANUAL" · 自动: "AUTO" | `"ASSIGN_TYPE"` | string | - | **Required** |
-| 2 | [General] 选择类型 · 全部: "ALL" · 按选择: "SELECTION" | `"SELECTION_TYPE"` | string | SELECTION | Optional |
-| 3 | [General] 单元列表 | `"ELEM_LIST"` | array | - | Optional |
-| 4 | [General] 允许单个单元构成构件 | `"ALLOW_SINGLE"` | boolean | - | **Required** |
+| 1 | [一般] 分配类型 · 手动: "MANUAL" · 自动: "AUTO" | `"ASSIGN_TYPE"` | string | - | **Required** |
+| 2 | [一般] 选择类型 · 全部: "ALL" · 按选择: "SELECTION" | `"SELECTION_TYPE"` | string | SELECTION | Optional |
+| 3 | [一般] 单元列表 | `"ELEM_LIST"` | array | - | Optional |
+| 4 | [一般] 允许单个单元构成构件 | `"ALLOW_SINGLE"` | boolean | - | **Required** |
 
 ### JSON Schema
 
@@ -1223,10 +1223,10 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 无支撑长度 Ly · 最小值: 0 | `"LY"` | number | 0 | Optional |
-| 2 | [General] 无支撑长度 Lz · 最小值: 0 | `"LZ"` | number | 0 | Optional |
-| 3 | [General] 侧向无支撑长度。仅当 bNOTUSE 为 false 时使用。 · 最小值: 0 | `"LB"` | number | 0 | Optional |
-| 4 | [General] 不考虑侧向无支撑长度 | `"bNOTUSE"` | boolean | false | Optional |
+| 1 | [一般] 无支撑长度 Ly · 最小值: 0 | `"LY"` | number | 0 | Optional |
+| 2 | [一般] 无支撑长度 Lz · 最小值: 0 | `"LZ"` | number | 0 | Optional |
+| 3 | [一般] 侧向无支撑长度。仅当 bNOTUSE 为 false 时使用。 · 最小值: 0 | `"LB"` | number | 0 | Optional |
+| 4 | [一般] 不考虑侧向无支撑长度 | `"bNOTUSE"` | boolean | false | Optional |
 
 ### JSON Schema
 
@@ -1484,7 +1484,7 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 跨长 · 最小值: 0 | `"SPAN_LENGTH"` | number | 0 | Optional |
+| 1 | [一般] 跨长 · 最小值: 0 | `"SPAN_LENGTH"` | number | 0 | Optional |
 
 ### JSON Schema
 
@@ -1662,8 +1662,8 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] Ky · 最小值: 0 | `"Ky"` | number | 1 | Optional |
-| 2 | [General] Kz · 最小值: 0 | `"Kz"` | number | 1 | Optional |
+| 1 | [一般] Ky · 最小值: 0 | `"Ky"` | number | 1 | Optional |
+| 2 | [一般] Kz · 最小值: 0 | `"Kz"` | number | 1 | Optional |
 
 ### JSON Schema
 
@@ -1868,9 +1868,9 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 不验算长细比 | `"bNOTCHECK"` | boolean | false | Optional |
-| 2 | [General] 受压极限长细比。仅当 bNOTCHECK 为 false 时使用。 · 最小值: 0 | `"COMP"` | number | 200 | Optional |
-| 3 | [General] 受拉极限长细比。仅当 bNOTCHECK 为 false 时使用。 · 最小值: 0 | `"TENS"` | number | 300 | Optional |
+| 1 | [一般] 不验算长细比 | `"bNOTCHECK"` | boolean | false | Optional |
+| 2 | [一般] 受压极限长细比。仅当 bNOTCHECK 为 false 时使用。 · 最小值: 0 | `"COMP"` | number | 200 | Optional |
+| 3 | [一般] 受拉极限长细比。仅当 bNOTCHECK 为 false 时使用。 · 最小值: 0 | `"TENS"` | number | 300 | Optional |
 
 ### JSON Schema
 
@@ -2101,11 +2101,11 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] I/J 端纵向钢筋相同 | `"OPT_MBAR_J"` | boolean | - | **Required** |
-| 2 | [General] I/J 端抗剪钢筋相同 | `"OPT_SBAR_J"` | boolean | - | **Required** |
-| 3 | [General] 开裂截面 | `"OPT_CRACKED"` | boolean | - | Optional |
-| 4 | [General] 抗剪钢筋项 | `"SBAR_ITEMS"` | array [object] | - | **Required** |
-| 4.1 | └ [General] 斜向钢筋 | `"OPT_DR"` | boolean | false | Optional |
+| 1 | [一般] I/J 端纵向钢筋相同 | `"OPT_MBAR_J"` | boolean | - | **Required** |
+| 2 | [一般] I/J 端抗剪钢筋相同 | `"OPT_SBAR_J"` | boolean | - | **Required** |
+| 3 | [一般] 开裂截面 | `"OPT_CRACKED"` | boolean | - | Optional |
+| 4 | [一般] 抗剪钢筋项 | `"SBAR_ITEMS"` | array [object] | - | **Required** |
+| 4.1 | └ [一般] 斜向钢筋 | `"OPT_DR"` | boolean | false | Optional |
 | 4.2 | └ [当 OPT_DR = true 时] [DR] 间距 · 最小值: 0 | `"DR_PITCH"` | number | - | **Required** |
 | 4.3 | └ [当 OPT_DR = true 时] [DR] 角度 | `"DR_THETA"` | number | - | Optional |
 | 4.4 | └ [当 OPT_DR = true 时] [DR] 面积 · 最小值: 0 | `"DR_AW"` | number | - | **Required** |
@@ -2125,17 +2125,17 @@ print(response.json())
 | 4.18 | └ [当 OPT_SR = true 时] 封闭箍筋 | `"OPT_LBAR_FLG"` | boolean | false | Optional |
 | 4.19 | └ [当 OPT_LBAR_FLG = true 时] 保护层厚度 · 最小值: 0 | `"LBAR_THICK"` | number | - | **Required** |
 | 4.20 | └ [当 OPT_LBAR_FLG = true 时] 包含翼缘/悬臂 | `"LBAR_INC_FC"` | boolean | - | Optional |
-| 5 | [General] 纵向钢筋 | `"MBARS"` | array [object] | - | **Required** |
-| 5.1 | └ [General] 纵向钢筋项 | `"MBAR_ITEMS"` | array [object] | - | Optional |
-| 5.1.1 | 　　└ [General] 截面位置 - I / J · I · J | `"IJ"` | string | - | **Required** |
-| 5.1.2 | 　　└ [General] 钢筋名称 | `"NAME"` | string | - | **Required** |
-| 5.1.3 | 　　└ [General] 参考 Y · 形心: 0 · 左: 1 | `"REF_Y"` | integer | - | **Required** |
-| 5.1.4 | 　　└ [General] 距 Y 方向参考点的距离 | `"Y"` | number | 0 | Optional |
-| 5.1.5 | 　　└ [General] 参考 Z · 顶部: 0 · 底部: 1 | `"REF_Z"` | integer | - | **Required** |
-| 5.1.6 | 　　└ [General] 距 Z 方向参考点的距离 | `"Z"` | number | 0 | Optional |
-| 5.1.7 | 　　└ [General] 钢筋根数 · 最小值: 0 | `"NUM"` | integer | - | **Required** |
-| 5.1.8 | 　　└ [General] 间距 · 最小值: 0 | `"SPACING"` | number | 0 | Optional |
-| 5.1.9 | 　　└ [General] Part · 0 · 1 · 2 | `"PART"` | integer | - | **Required** |
+| 5 | [一般] 纵向钢筋 | `"MBARS"` | array [object] | - | **Required** |
+| 5.1 | └ [一般] 纵向钢筋项 | `"MBAR_ITEMS"` | array [object] | - | Optional |
+| 5.1.1 | 　　└ [一般] 截面位置 - I / J · I · J | `"IJ"` | string | - | **Required** |
+| 5.1.2 | 　　└ [一般] 钢筋名称 | `"NAME"` | string | - | **Required** |
+| 5.1.3 | 　　└ [一般] 参考 Y · 形心: 0 · 左: 1 | `"REF_Y"` | integer | - | **Required** |
+| 5.1.4 | 　　└ [一般] 距 Y 方向参考点的距离 | `"Y"` | number | 0 | Optional |
+| 5.1.5 | 　　└ [一般] 参考 Z · 顶部: 0 · 底部: 1 | `"REF_Z"` | integer | - | **Required** |
+| 5.1.6 | 　　└ [一般] 距 Z 方向参考点的距离 | `"Z"` | number | 0 | Optional |
+| 5.1.7 | 　　└ [一般] 钢筋根数 · 最小值: 0 | `"NUM"` | integer | - | **Required** |
+| 5.1.8 | 　　└ [一般] 间距 · 最小值: 0 | `"SPACING"` | number | 0 | Optional |
+| 5.1.9 | 　　└ [一般] Part · 0 · 1 · 2 | `"PART"` | integer | - | **Required** |
 
 ### JSON Schema
 
@@ -3209,12 +3209,12 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 位置类型 · I: 0 · J: 1 · I & J: 2 | `"POSITION"` | integer | 0 | **Required** |
-| 2 | [General] 荷载试验测量类型 · 自动计算: 0 · 用户输入: 1 | `"LTM_TYPE"` | integer | 0 | **Required** |
-| 3 | [General] 应变(I) | `"STRAIN_I"` | number | 1e-05 | Optional |
-| 4 | [General] 应变(J) | `"STRAIN_J"` | number | 1e-05 | Optional |
-| 5 | [General] Kb | `"KB"` | number | 1 | Optional |
-| 6 | [General] K | `"K"` | number | 1 | Optional |
+| 1 | [一般] 位置类型 · I: 0 · J: 1 · I & J: 2 | `"POSITION"` | integer | 0 | **Required** |
+| 2 | [一般] 荷载试验测量类型 · 自动计算: 0 · 用户输入: 1 | `"LTM_TYPE"` | integer | 0 | **Required** |
+| 3 | [一般] 应变(I) | `"STRAIN_I"` | number | 1e-05 | Optional |
+| 4 | [一般] 应变(J) | `"STRAIN_J"` | number | 1e-05 | Optional |
+| 5 | [一般] Kb | `"KB"` | number | 1 | Optional |
+| 6 | [一般] K | `"K"` | number | 1 | Optional |
 | 3 | [当 LTM_TYPE = "Auto Calculation"，POSITION 为 ["I", "I & J"] 之一时] 应变(I) · 最小值: 0 | `"STRAIN_I"` | number | 1e-05 | Optional |
 | 4 | [当 LTM_TYPE = "Auto Calculation"，POSITION 为 ["J", "I & J"] 之一时] 应变(J) · 最小值: 0 | `"STRAIN_J"` | number | 1e-05 | Optional |
 | 5 | [当 LTM_TYPE = "Auto Calculation" 时] Kb · 最小值: 0 | `"KB"` | number | 1 | Optional |
@@ -3442,8 +3442,8 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 主梁材料类型 | `"GIRDER_MATL_PROP"` | object | - | **Required** |
-| 1.1 | └ [General] 规范 · 无: "None" · ASTM19(RC): "ASTM19(RC)" · ASTM(RC): "ASTM(RC)" · U.S.C(US)(RC): "U.S.C(US)(RC)" · U.S.C(SI)(RC): "U.S.C(SI)(RC)" · NMX2023(RC): "NMX2023(RC)" · NMX2023(MKS)(RC): "NMX2023(MKS)(RC)" · NMX NTC-2017(RC): "NMX NTC-2017(RC)" · CSA(RC): "CSA(RC)" · BS(RC): "BS(RC)" · EN04(RC): "EN04(RC)" · EN(RC): "EN(RC)" · NTC08(RC): "NTC08(RC)" · NTC12(RC): "NTC12(RC)" · NTC18(RC): "NTC18(RC)" · UNI(RC): "UNI(RC)" · SS(RC): "SS(RC)" · GOST-SP(RC): "GOST-SP(RC)" · GOST-SNIP(RC): "GOST-SNIP(RC)" · JIS(RC): "JIS(RC)" · JIS-Civil(RC): "JIS-Civil(RC)" · JTJ023-85(RC): "JTJ023-85(RC)" · Q/CR 9300-18(RC): "Q/CR 9300-18(RC)" · GB 50917-13(RC): "GB 50917-13(RC)" · GB/T10(RC): "GB/T10(RC)" · GB(RC): "GB(RC)" · GB-Civil(RC): "GB-Civil(RC)" · TB10092-17(RC): "TB10092-17(RC)" · JTG3362-18(RC): "JTG3362-18(RC)" · JTG04(RC): "JTG04(RC)" · TB05(RC): "TB05(RC)" · KS19(RC): "KS19(RC)" · KS01(RC): "KS01(RC)" · KS(RC): "KS(RC)" · KSCE-LSD15(RC): "KSCE-LSD15(RC)" · KS01-Civil(RC): "KS01-Civil(RC)" · KS-Civil(RC): "KS-Civil(RC)" · PNS49(RC): "PNS49(RC)" · SNI(RC): "SNI(RC)" · TIS(RC): "TIS(RC)" · TIS(MKS)(RC): "TIS(MKS)(RC)" · IRC(RC): "IRC(RC)" · IRS(RC): "IRS(RC)" · IS(RC): "IS(RC)" · CNS560-18(RC): "CNS560-18(RC)" · CNS560(RC): "CNS560(RC)" · CNS(RC): "CNS(RC)" · AS17(RC): "AS17(RC)" · TMH7(RC): "TMH7(RC)" · SP63.2018(RC): "SP63.2018(RC)" · TS(RC): "TS(RC)" · NBR 6118(RC): "NBR 6118(RC)" · TCVN2018(RC): "TCVN2018(RC)" · CSA-S6-25(RC): "CSA-S6-25(RC)" | `"CODE"` | string | - | **Required** |
+| 1 | [一般] 主梁材料类型 | `"GIRDER_MATL_PROP"` | object | - | **Required** |
+| 1.1 | └ [一般] 规范 · 无: "None" · ASTM19(RC): "ASTM19(RC)" · ASTM(RC): "ASTM(RC)" · U.S.C(US)(RC): "U.S.C(US)(RC)" · U.S.C(SI)(RC): "U.S.C(SI)(RC)" · NMX2023(RC): "NMX2023(RC)" · NMX2023(MKS)(RC): "NMX2023(MKS)(RC)" · NMX NTC-2017(RC): "NMX NTC-2017(RC)" · CSA(RC): "CSA(RC)" · BS(RC): "BS(RC)" · EN04(RC): "EN04(RC)" · EN(RC): "EN(RC)" · NTC08(RC): "NTC08(RC)" · NTC12(RC): "NTC12(RC)" · NTC18(RC): "NTC18(RC)" · UNI(RC): "UNI(RC)" · SS(RC): "SS(RC)" · GOST-SP(RC): "GOST-SP(RC)" · GOST-SNIP(RC): "GOST-SNIP(RC)" · JIS(RC): "JIS(RC)" · JIS-Civil(RC): "JIS-Civil(RC)" · JTJ023-85(RC): "JTJ023-85(RC)" · Q/CR 9300-18(RC): "Q/CR 9300-18(RC)" · GB 50917-13(RC): "GB 50917-13(RC)" · GB/T10(RC): "GB/T10(RC)" · GB(RC): "GB(RC)" · GB-Civil(RC): "GB-Civil(RC)" · TB10092-17(RC): "TB10092-17(RC)" · JTG3362-18(RC): "JTG3362-18(RC)" · JTG04(RC): "JTG04(RC)" · TB05(RC): "TB05(RC)" · KS19(RC): "KS19(RC)" · KS01(RC): "KS01(RC)" · KS(RC): "KS(RC)" · KSCE-LSD15(RC): "KSCE-LSD15(RC)" · KS01-Civil(RC): "KS01-Civil(RC)" · KS-Civil(RC): "KS-Civil(RC)" · PNS49(RC): "PNS49(RC)" · SNI(RC): "SNI(RC)" · TIS(RC): "TIS(RC)" · TIS(MKS)(RC): "TIS(MKS)(RC)" · IRC(RC): "IRC(RC)" · IRS(RC): "IRS(RC)" · IS(RC): "IS(RC)" · CNS560-18(RC): "CNS560-18(RC)" · CNS560(RC): "CNS560(RC)" · CNS(RC): "CNS(RC)" · AS17(RC): "AS17(RC)" · TMH7(RC): "TMH7(RC)" · SP63.2018(RC): "SP63.2018(RC)" · TS(RC): "TS(RC)" · NBR 6118(RC): "NBR 6118(RC)" · TCVN2018(RC): "TCVN2018(RC)" · CSA-S6-25(RC): "CSA-S6-25(RC)" | `"CODE"` | string | - | **Required** |
 | 1.2 | └ [当 CODE = "None" 时] 名称 | `"NAME"` | string | - | **Required** |
 | 1.3 | └ [当 CODE 为 ["ASTM19(RC)", "ASTM(RC)", "U.S.C(US)(RC)"] 之一时] 等级 · Grade C2500: "Grade C2500" · Grade C3000: "Grade C3000" · Grade C3500: "Grade C3500" · Grade C4000: "Grade C4000" · Grade C4500: "Grade C4500" · Grade C5000: "Grade C5000" · Grade C6000: "Grade C6000" · Grade C7000: "Grade C7000" · Grade C8000: "Grade C8000" · Grade C9000: "Grade C9000" · Grade C10000: "Grade C10000" | `"GRADE"` | string | - | **Required** |
 | 1.3 | └ [当 CODE 为 ["U.S.C(SI)(RC)", "PNS49(RC)"] 之一时] 等级 · Grade C18: "Grade C18" · Grade C21: "Grade C21" · Grade C25: "Grade C25" · Grade C28: "Grade C28" · Grade C32: "Grade C32" · Grade C35: "Grade C35" · Grade C42: "Grade C42" · Grade C49: "Grade C49" · Grade C56: "Grade C56" · Grade C63: "Grade C63" · Grade C69: "Grade C69" | `"GRADE"` | string | - | **Required** |
@@ -3486,7 +3486,7 @@ print(response.json())
 | 1.5 | └ [当 CODE = "None" 时] 轻质混凝土系数 | `"LIGHT_WEIGHT_FACTOR"` | boolean | - | Optional |
 | 1.6 | └ [当 LIGHT_WEIGHT_FACTOR = true 时] 轻质系数值 · 范围: 0.75~1 | `"FACTOR_VALUE"` | number | - | **Required** |
 | 2 | [一般] 主梁钢筋选择 | `"GIRDER_REBAR_PROP"` | object | - | **Required** |
-| 2.1 | └ [General] 规范 · 无: "None" · ASTM19(RC): "ASTM19(RC)" · ASTM(RC): "ASTM(RC)" · U.S.C(US)(RC): "U.S.C(US)(RC)" · U.S.C(SI)(RC): "U.S.C(SI)(RC)" · NMX2023(RC): "NMX2023(RC)" · NMX2023(MKS)(RC): "NMX2023(MKS)(RC)" · NMX NTC-2017(RC): "NMX NTC-2017(RC)" · CSA(RC): "CSA(RC)" · BS(RC): "BS(RC)" · EN04(RC): "EN04(RC)" · EN(RC): "EN(RC)" · NTC08(RC): "NTC08(RC)" · NTC12(RC): "NTC12(RC)" · NTC18(RC): "NTC18(RC)" · UNI(RC): "UNI(RC)" · SS(RC): "SS(RC)" · GOST-SP(RC): "GOST-SP(RC)" · GOST-SNIP(RC): "GOST-SNIP(RC)" · JIS(RC): "JIS(RC)" · JIS-Civil(RC): "JIS-Civil(RC)" · JTJ023-85(RC): "JTJ023-85(RC)" · Q/CR 9300-18(RC): "Q/CR 9300-18(RC)" · GB 50917-13(RC): "GB 50917-13(RC)" · GB/T10(RC): "GB/T10(RC)" · GB(RC): "GB(RC)" · GB-Civil(RC): "GB-Civil(RC)" · TB10092-17(RC): "TB10092-17(RC)" · JTG3362-18(RC): "JTG3362-18(RC)" · JTG04(RC): "JTG04(RC)" · TB05(RC): "TB05(RC)" · KS19(RC): "KS19(RC)" · KS01(RC): "KS01(RC)" · KS(RC): "KS(RC)" · KSCE-LSD15(RC): "KSCE-LSD15(RC)" · KS01-Civil(RC): "KS01-Civil(RC)" · KS-Civil(RC): "KS-Civil(RC)" · PNS49(RC): "PNS49(RC)" · SNI(RC): "SNI(RC)" · TIS(RC): "TIS(RC)" · TIS(MKS)(RC): "TIS(MKS)(RC)" · IRC(RC): "IRC(RC)" · IRS(RC): "IRS(RC)" · IS(RC): "IS(RC)" · CNS560-18(RC): "CNS560-18(RC)" · CNS560(RC): "CNS560(RC)" · CNS(RC): "CNS(RC)" · AS17(RC): "AS17(RC)" · TMH7(RC): "TMH7(RC)" · SP63.2018(RC): "SP63.2018(RC)" · TS(RC): "TS(RC)" · NBR 6118(RC): "NBR 6118(RC)" · TCVN2018(RC): "TCVN2018(RC)" · CSA-S6-25(RC): "CSA-S6-25(RC)" | `"CODE"` | string | - | **Required** |
+| 2.1 | └ [一般] 规范 · 无: "None" · ASTM19(RC): "ASTM19(RC)" · ASTM(RC): "ASTM(RC)" · U.S.C(US)(RC): "U.S.C(US)(RC)" · U.S.C(SI)(RC): "U.S.C(SI)(RC)" · NMX2023(RC): "NMX2023(RC)" · NMX2023(MKS)(RC): "NMX2023(MKS)(RC)" · NMX NTC-2017(RC): "NMX NTC-2017(RC)" · CSA(RC): "CSA(RC)" · BS(RC): "BS(RC)" · EN04(RC): "EN04(RC)" · EN(RC): "EN(RC)" · NTC08(RC): "NTC08(RC)" · NTC12(RC): "NTC12(RC)" · NTC18(RC): "NTC18(RC)" · UNI(RC): "UNI(RC)" · SS(RC): "SS(RC)" · GOST-SP(RC): "GOST-SP(RC)" · GOST-SNIP(RC): "GOST-SNIP(RC)" · JIS(RC): "JIS(RC)" · JIS-Civil(RC): "JIS-Civil(RC)" · JTJ023-85(RC): "JTJ023-85(RC)" · Q/CR 9300-18(RC): "Q/CR 9300-18(RC)" · GB 50917-13(RC): "GB 50917-13(RC)" · GB/T10(RC): "GB/T10(RC)" · GB(RC): "GB(RC)" · GB-Civil(RC): "GB-Civil(RC)" · TB10092-17(RC): "TB10092-17(RC)" · JTG3362-18(RC): "JTG3362-18(RC)" · JTG04(RC): "JTG04(RC)" · TB05(RC): "TB05(RC)" · KS19(RC): "KS19(RC)" · KS01(RC): "KS01(RC)" · KS(RC): "KS(RC)" · KSCE-LSD15(RC): "KSCE-LSD15(RC)" · KS01-Civil(RC): "KS01-Civil(RC)" · KS-Civil(RC): "KS-Civil(RC)" · PNS49(RC): "PNS49(RC)" · SNI(RC): "SNI(RC)" · TIS(RC): "TIS(RC)" · TIS(MKS)(RC): "TIS(MKS)(RC)" · IRC(RC): "IRC(RC)" · IRS(RC): "IRS(RC)" · IS(RC): "IS(RC)" · CNS560-18(RC): "CNS560-18(RC)" · CNS560(RC): "CNS560(RC)" · CNS(RC): "CNS(RC)" · AS17(RC): "AS17(RC)" · TMH7(RC): "TMH7(RC)" · SP63.2018(RC): "SP63.2018(RC)" · TS(RC): "TS(RC)" · NBR 6118(RC): "NBR 6118(RC)" · TCVN2018(RC): "TCVN2018(RC)" · CSA-S6-25(RC): "CSA-S6-25(RC)" | `"CODE"` | string | - | **Required** |
 | 2.2 | └ [当 CODE = "ASTM19(RC)" 时] 主筋等级 · Grade 40: "Grade 40" · Grade 60: "Grade 60" · Grade 80: "Grade 80" · Grade 100: "Grade 100" | `"GRADE_MAIN_REBAR"` | string | - | **Required** |
 | 2.3 | └ [当 CODE = "ASTM19(RC)" 时] 次要钢筋等级 · Grade 40: "Grade 40" · Grade 60: "Grade 60" · Grade 80: "Grade 80" · Grade 100: "Grade 100" | `"GRADE_SUB_REBAR"` | string | - | **Required** |
 | 2.2 | └ [当 CODE = "ASTM(RC)" 时] 主筋等级 · Grade 40: "Grade 40" · Grade 50: "Grade 50" · Grade 60: "Grade 60" · Grade 75: "Grade 75" | `"GRADE_MAIN_REBAR"` | string | - | **Required** |
@@ -4334,7 +4334,7 @@ print(response.json())
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [一般] 评估工况名称 | `"NAME"` | string | - | **Required** |
-| 2 | [General] 说明 | `"DESC"` | string |  | Optional |
+| 2 | [一般] 说明 | `"DESC"` | string |  | Optional |
 | 3 | [一般] 极限状态 · 正常使用极限状态: 0 · 承载能力极限状态: 1 | `"LIMIT_STATE"` | integer | 0 | **Required** |
 | 4 | [一般] 主车辆 | `"PRIMARY_VEH"` | object | - | **Required** |
 | 4.1 | └ [一般] 主车辆 | `"LOAD_CASE_NAME"` | string | - | **Required** |
@@ -5303,7 +5303,7 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 位置类型 · I: 0 · J: 1 · I & J: 2 | `"PART"` | integer | 0 | **Required** |
+| 1 | [一般] 位置类型 · I: 0 · J: 1 · I & J: 2 | `"PART"` | integer | 0 | **Required** |
 
 ### JSON Schema
 
@@ -5585,16 +5585,16 @@ print(response.json())
 | 1 | [一般] 表格名称 | `"TABLE_NAME"` | string | empty | Optional |
 | 2 | [一般] 表格类型 · 正常使用极限状态汇总（设计活荷载）: "PSC_RATING_SVC_SUM_DGN" · 正常使用极限状态汇总（法定荷载）: "PSC_RATING_SVC_SUM_LEG" · 正常使用极限状态汇总（设计活荷载） - 虚拟梁: "PSC_RATING_SVC_SUM_DGN_VBEAM" · 正常使用极限状态汇总（法定荷载） - 虚拟梁: "PSC_RATING_SVC_SUM_LEG_VBEAM" | `"TABLE_TYPE"` | string | - | **Required** |
 | 3 | [一般] 评估工况 | `"RATING_CASE"` | array | - | Optional |
-| 4 | [General] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
+| 4 | [一般] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
 | 5 | [一般] 单位设置 | `"UNIT"` | object | System | Optional |
-| 5.1 | └ [General] 力单位 | `"FORCE"` | string | - | Optional |
-| 5.2 | └ [General] 长度/距离单位 | `"DIST"` | string | - | Optional |
-| 5.3 | └ [General] 热量单位 | `"HEAT"` | string | - | Optional |
-| 5.4 | └ [General] 温度单位 | `"TEMP"` | string | - | Optional |
+| 5.1 | └ [一般] 力单位 | `"FORCE"` | string | - | Optional |
+| 5.2 | └ [一般] 长度/距离单位 | `"DIST"` | string | - | Optional |
+| 5.3 | └ [一般] 热量单位 | `"HEAT"` | string | - | Optional |
+| 5.4 | └ [一般] 温度单位 | `"TEMP"` | string | - | Optional |
 | 6 | [一般] 数字格式 | `"STYLES"` | object | System | Optional |
 | 6.1 | └ 数字格式 · Default · Fixed · Scientific · General | `"FORMAT"` | string | - | Optional |
-| 6.2 | └ [General] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
-| 7 | [General] 成分 | `"COMPONENTS"` | array | - | Optional |
+| 6.2 | └ [一般] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
+| 7 | [一般] 成分 | `"COMPONENTS"` | array | - | Optional |
 
 ### JSON Schema
 
@@ -6703,16 +6703,16 @@ print(response.json())
 | 1 | [一般] 表格名称 | `"TABLE_NAME"` | string | empty | Optional |
 | 2 | [一般] 表格类型 · 正常使用极限状态汇总（许可荷载）: "PSC_RATING_SVC_SUM_PER" · 正常使用极限状态汇总（许可荷载） - 虚拟梁: "PSC_RATING_SVC_SUM_PER_VBEAM" | `"TABLE_TYPE"` | string | - | **Required** |
 | 3 | [一般] 评估工况 | `"RATING_CASE"` | array | - | Optional |
-| 4 | [General] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
+| 4 | [一般] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
 | 5 | [一般] 单位设置 | `"UNIT"` | object | System | Optional |
-| 5.1 | └ [General] 力单位 | `"FORCE"` | string | - | Optional |
-| 5.2 | └ [General] 长度/距离单位 | `"DIST"` | string | - | Optional |
-| 5.3 | └ [General] 热量单位 | `"HEAT"` | string | - | Optional |
-| 5.4 | └ [General] 温度单位 | `"TEMP"` | string | - | Optional |
+| 5.1 | └ [一般] 力单位 | `"FORCE"` | string | - | Optional |
+| 5.2 | └ [一般] 长度/距离单位 | `"DIST"` | string | - | Optional |
+| 5.3 | └ [一般] 热量单位 | `"HEAT"` | string | - | Optional |
+| 5.4 | └ [一般] 温度单位 | `"TEMP"` | string | - | Optional |
 | 6 | [一般] 数字格式 | `"STYLES"` | object | System | Optional |
 | 6.1 | └ 数字格式 · Default · Fixed · Scientific · General | `"FORMAT"` | string | - | Optional |
-| 6.2 | └ [General] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
-| 7 | [General] 成分 | `"COMPONENTS"` | array | - | Optional |
+| 6.2 | └ [一般] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
+| 7 | [一般] 成分 | `"COMPONENTS"` | array | - | Optional |
 
 ### JSON Schema
 
@@ -7109,16 +7109,16 @@ print(response.json())
 | 1 | [一般] 表格名称 | `"TABLE_NAME"` | string | empty | Optional |
 | 2 | [一般] 表格类型 · 承载能力极限状态汇总（抗弯）: "PSC_RATING_STR_SUM_FLEX" · 承载能力极限状态汇总（抗弯） - 虚拟梁: "PSC_RATING_STR_SUM_FLEX_VBEAM" | `"TABLE_TYPE"` | string | - | **Required** |
 | 3 | [一般] 评估工况 | `"RATING_CASE"` | array | - | Optional |
-| 4 | [General] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
+| 4 | [一般] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
 | 5 | [一般] 单位设置 | `"UNIT"` | object | System | Optional |
-| 5.1 | └ [General] 力单位 | `"FORCE"` | string | - | Optional |
-| 5.2 | └ [General] 长度/距离单位 | `"DIST"` | string | - | Optional |
-| 5.3 | └ [General] 热量单位 | `"HEAT"` | string | - | Optional |
-| 5.4 | └ [General] 温度单位 | `"TEMP"` | string | - | Optional |
+| 5.1 | └ [一般] 力单位 | `"FORCE"` | string | - | Optional |
+| 5.2 | └ [一般] 长度/距离单位 | `"DIST"` | string | - | Optional |
+| 5.3 | └ [一般] 热量单位 | `"HEAT"` | string | - | Optional |
+| 5.4 | └ [一般] 温度单位 | `"TEMP"` | string | - | Optional |
 | 6 | [一般] 数字格式 | `"STYLES"` | object | System | Optional |
 | 6.1 | └ 数字格式 · Default · Fixed · Scientific · General | `"FORMAT"` | string | - | Optional |
-| 6.2 | └ [General] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
-| 7 | [General] 成分 | `"COMPONENTS"` | array | - | Optional |
+| 6.2 | └ [一般] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
+| 7 | [一般] 成分 | `"COMPONENTS"` | array | - | Optional |
 
 ### JSON Schema
 
@@ -7747,16 +7747,16 @@ print(response.json())
 | 1 | [一般] 表格名称 | `"TABLE_NAME"` | string | empty | Optional |
 | 2 | [一般] 表格类型 · 承载能力极限状态汇总（抗剪）: "PSC_RATING_STR_SUM_SHEAR" · 承载能力极限状态汇总（抗剪） - 虚拟梁: "PSC_RATING_STR_SUM_SHEAR_VBEAM" | `"TABLE_TYPE"` | string | - | **Required** |
 | 3 | [一般] 评估工况 | `"RATING_CASE"` | array | - | Optional |
-| 4 | [General] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
+| 4 | [一般] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
 | 5 | [一般] 单位设置 | `"UNIT"` | object | System | Optional |
-| 5.1 | └ [General] 力单位 | `"FORCE"` | string | - | Optional |
-| 5.2 | └ [General] 长度/距离单位 | `"DIST"` | string | - | Optional |
-| 5.3 | └ [General] 热量单位 | `"HEAT"` | string | - | Optional |
-| 5.4 | └ [General] 温度单位 | `"TEMP"` | string | - | Optional |
+| 5.1 | └ [一般] 力单位 | `"FORCE"` | string | - | Optional |
+| 5.2 | └ [一般] 长度/距离单位 | `"DIST"` | string | - | Optional |
+| 5.3 | └ [一般] 热量单位 | `"HEAT"` | string | - | Optional |
+| 5.4 | └ [一般] 温度单位 | `"TEMP"` | string | - | Optional |
 | 6 | [一般] 数字格式 | `"STYLES"` | object | System | Optional |
 | 6.1 | └ 数字格式 · Default · Fixed · Scientific · General | `"FORMAT"` | string | - | Optional |
-| 6.2 | └ [General] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
-| 7 | [General] 成分 | `"COMPONENTS"` | array | - | Optional |
+| 6.2 | └ [一般] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
+| 7 | [一般] 成分 | `"COMPONENTS"` | array | - | Optional |
 
 ### JSON Schema
 
@@ -8372,22 +8372,22 @@ print(response.json())
 | --- | --- | --- | --- | --- | --- |
 | 1 | [一般] 表格名称 | `"TABLE_NAME"` | string | empty | Optional |
 | 2 | [一般] 表格类型 · 应力评估系数（设计活荷载）: "PSC_RATING_STRESS_DGN" · 应力评估系数（法定荷载）: "PSC_RATING_STRESS_LEG" · 应力评估系数（设计活荷载） - 虚拟梁: "PSC_RATING_STRESS_DGN_VBEAM" · 应力评估系数（法定荷载） - 虚拟梁: "PSC_RATING_STRESS_LEG_VBEAM" | `"TABLE_TYPE"` | string | - | **Required** |
-| 3 | [General] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
+| 3 | [一般] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
 | 3.1 | └ [一般] 逐个指定 ID。没有应力评估结果的 ID 将被忽略；若无匹配（或列表为空），则返回所有单元。 | `"KEYS"` | array | - | Optional |
 | 3.2 | └ [一般] 指定 ID 范围（例：'1to5'） | `"TO"` | string | - | Optional |
-| 4 | [General] 单元部位 | `"PARTS"` | array | - | Optional |
-| 5 | [General] 受压/受拉 | `"COMP_TENS"` | array | - | Optional |
+| 4 | [一般] 单元部位 | `"PARTS"` | array | - | Optional |
+| 5 | [一般] 受压/受拉 | `"COMP_TENS"` | array | - | Optional |
 | 6 | [一般] 主梁/楼板 · Girder · Slab | `"GIRDER_SLAB"` | string | - | Optional |
-| 7 | [General] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
+| 7 | [一般] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
 | 8 | [一般] 单位设置 | `"UNIT"` | object | System | Optional |
-| 8.1 | └ [General] 力单位 | `"FORCE"` | string | - | Optional |
-| 8.2 | └ [General] 长度/距离单位 | `"DIST"` | string | - | Optional |
-| 8.3 | └ [General] 热量单位 | `"HEAT"` | string | - | Optional |
-| 8.4 | └ [General] 温度单位 | `"TEMP"` | string | - | Optional |
+| 8.1 | └ [一般] 力单位 | `"FORCE"` | string | - | Optional |
+| 8.2 | └ [一般] 长度/距离单位 | `"DIST"` | string | - | Optional |
+| 8.3 | └ [一般] 热量单位 | `"HEAT"` | string | - | Optional |
+| 8.4 | └ [一般] 温度单位 | `"TEMP"` | string | - | Optional |
 | 9 | [一般] 数字格式 | `"STYLES"` | object | System | Optional |
 | 9.1 | └ 数字格式 · Default · Fixed · Scientific · General | `"FORMAT"` | string | - | Optional |
-| 9.2 | └ [General] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
-| 10 | [General] 成分 | `"COMPONENTS"` | array | - | Optional |
+| 9.2 | └ [一般] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
+| 10 | [一般] 成分 | `"COMPONENTS"` | array | - | Optional |
 
 ### JSON Schema
 
@@ -9258,21 +9258,21 @@ print(response.json())
 | --- | --- | --- | --- | --- | --- |
 | 1 | [一般] 表格名称 | `"TABLE_NAME"` | string | empty | Optional |
 | 2 | [一般] 表格类型 · 应力评估系数（许可荷载）: "PSC_RATING_STRESS_PER" · 应力评估系数（许可荷载） - 虚拟梁: "PSC_RATING_STRESS_PER_VBEAM" | `"TABLE_TYPE"` | string | - | **Required** |
-| 3 | [General] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
+| 3 | [一般] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
 | 3.1 | └ [一般] 逐个指定 ID。没有应力评估结果的 ID 将被忽略；若无匹配（或列表为空），则返回所有单元。 | `"KEYS"` | array | - | Optional |
 | 3.2 | └ [一般] 指定 ID 范围（例：'1to5'） | `"TO"` | string | - | Optional |
-| 4 | [General] 单元部位 | `"PARTS"` | array | - | Optional |
+| 4 | [一般] 单元部位 | `"PARTS"` | array | - | Optional |
 | 5 | [一般] 主梁/楼板 · Girder · Slab | `"GIRDER_SLAB"` | string | - | Optional |
-| 6 | [General] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
+| 6 | [一般] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
 | 7 | [一般] 单位设置 | `"UNIT"` | object | System | Optional |
-| 7.1 | └ [General] 力单位 | `"FORCE"` | string | - | Optional |
-| 7.2 | └ [General] 长度/距离单位 | `"DIST"` | string | - | Optional |
-| 7.3 | └ [General] 热量单位 | `"HEAT"` | string | - | Optional |
-| 7.4 | └ [General] 温度单位 | `"TEMP"` | string | - | Optional |
+| 7.1 | └ [一般] 力单位 | `"FORCE"` | string | - | Optional |
+| 7.2 | └ [一般] 长度/距离单位 | `"DIST"` | string | - | Optional |
+| 7.3 | └ [一般] 热量单位 | `"HEAT"` | string | - | Optional |
+| 7.4 | └ [一般] 温度单位 | `"TEMP"` | string | - | Optional |
 | 8 | [一般] 数字格式 | `"STYLES"` | object | System | Optional |
 | 8.1 | └ 数字格式 · Default · Fixed · Scientific · General | `"FORMAT"` | string | - | Optional |
-| 8.2 | └ [General] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
-| 9 | [General] 成分 | `"COMPONENTS"` | array | - | Optional |
+| 8.2 | └ [一般] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
+| 9 | [一般] 成分 | `"COMPONENTS"` | array | - | Optional |
 
 ### JSON Schema
 
@@ -9724,22 +9724,22 @@ print(response.json())
 | --- | --- | --- | --- | --- | --- |
 | 1 | [一般] 表格名称 | `"TABLE_NAME"` | string | empty | Optional |
 | 2 | [一般] 表格类型 · 抗弯承载力评估系数: "PSC_RATING_FLEXURE" · 抗弯承载力评估系数 - 虚拟梁: "PSC_RATING_FLEXURE_VBEAM" | `"TABLE_TYPE"` | string | - | **Required** |
-| 3 | [General] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
+| 3 | [一般] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
 | 3.1 | └ [一般] 逐个指定 ID。没有评估结果的 ID 将被忽略；若无匹配（或列表为空），则返回所有单元。 | `"KEYS"` | array | - | Optional |
 | 3.2 | └ [一般] 指定 ID 范围（例：'1to5'） | `"TO"` | string | - | Optional |
-| 4 | [General] 单元部位 | `"PARTS"` | array | - | Optional |
-| 5 | [General] 正/负 | `"POS_NEG"` | array | - | Optional |
+| 4 | [一般] 单元部位 | `"PARTS"` | array | - | Optional |
+| 5 | [一般] 正/负 | `"POS_NEG"` | array | - | Optional |
 | 6 | [一般] 评估工况 | `"RATING_CASE"` | array | - | Optional |
-| 7 | [General] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
+| 7 | [一般] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
 | 8 | [一般] 单位设置 | `"UNIT"` | object | System | Optional |
-| 8.1 | └ [General] 力单位 | `"FORCE"` | string | - | Optional |
-| 8.2 | └ [General] 长度/距离单位 | `"DIST"` | string | - | Optional |
-| 8.3 | └ [General] 热量单位 | `"HEAT"` | string | - | Optional |
-| 8.4 | └ [General] 温度单位 | `"TEMP"` | string | - | Optional |
+| 8.1 | └ [一般] 力单位 | `"FORCE"` | string | - | Optional |
+| 8.2 | └ [一般] 长度/距离单位 | `"DIST"` | string | - | Optional |
+| 8.3 | └ [一般] 热量单位 | `"HEAT"` | string | - | Optional |
+| 8.4 | └ [一般] 温度单位 | `"TEMP"` | string | - | Optional |
 | 9 | [一般] 数字格式 | `"STYLES"` | object | System | Optional |
 | 9.1 | └ 数字格式 · Default · Fixed · Scientific · General | `"FORMAT"` | string | - | Optional |
-| 9.2 | └ [General] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
-| 10 | [General] 成分 | `"COMPONENTS"` | array | - | Optional |
+| 9.2 | └ [一般] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
+| 10 | [一般] 成分 | `"COMPONENTS"` | array | - | Optional |
 
 ### JSON Schema
 
@@ -10755,21 +10755,21 @@ print(response.json())
 | --- | --- | --- | --- | --- | --- |
 | 1 | [一般] 表格名称 | `"TABLE_NAME"` | string | empty | Optional |
 | 2 | [一般] 表格类型 · 抗剪承载力评估系数: "PSC_RATING_SHEAR" · 抗剪承载力评估系数 - 虚拟梁: "PSC_RATING_SHEAR_VBEAM" | `"TABLE_TYPE"` | string | - | **Required** |
-| 3 | [General] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
+| 3 | [一般] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
 | 3.1 | └ [一般] 逐个指定 ID。没有评估结果的 ID 将被忽略；若无匹配（或列表为空），则返回所有单元。 | `"KEYS"` | array | - | Optional |
 | 3.2 | └ [一般] 指定 ID 范围（例：'1to5'） | `"TO"` | string | - | Optional |
-| 4 | [General] 单元部位 | `"PARTS"` | array | - | Optional |
+| 4 | [一般] 单元部位 | `"PARTS"` | array | - | Optional |
 | 5 | [一般] 评估工况 | `"RATING_CASE"` | array | - | Optional |
-| 6 | [General] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
+| 6 | [一般] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
 | 7 | [一般] 单位设置 | `"UNIT"` | object | System | Optional |
-| 7.1 | └ [General] 力单位 | `"FORCE"` | string | - | Optional |
-| 7.2 | └ [General] 长度/距离单位 | `"DIST"` | string | - | Optional |
-| 7.3 | └ [General] 热量单位 | `"HEAT"` | string | - | Optional |
-| 7.4 | └ [General] 温度单位 | `"TEMP"` | string | - | Optional |
+| 7.1 | └ [一般] 力单位 | `"FORCE"` | string | - | Optional |
+| 7.2 | └ [一般] 长度/距离单位 | `"DIST"` | string | - | Optional |
+| 7.3 | └ [一般] 热量单位 | `"HEAT"` | string | - | Optional |
+| 7.4 | └ [一般] 温度单位 | `"TEMP"` | string | - | Optional |
 | 8 | [一般] 数字格式 | `"STYLES"` | object | System | Optional |
 | 8.1 | └ 数字格式 · Default · Fixed · Scientific · General | `"FORMAT"` | string | - | Optional |
-| 8.2 | └ [General] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
-| 9 | [General] 成分 | `"COMPONENTS"` | array | - | Optional |
+| 8.2 | └ [一般] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
+| 9 | [一般] 成分 | `"COMPONENTS"` | array | - | Optional |
 
 ### JSON Schema
 
@@ -11466,21 +11466,21 @@ print(response.json())
 | 1 | [一般] 表格名称 | `"TABLE_NAME"` | string | empty | Optional |
 | 2 | [一般] 表格类型 · 应力评估详细结果（设计活荷载）: "PSC_RATING_STRESS_DETAIL_DGN" · 应力评估详细结果（法定荷载）: "PSC_RATING_STRESS_DETAIL_LEG" · 应力评估详细结果（设计活荷载） - 虚拟梁: "PSC_RATING_STRESS_DETAIL_DGN_VBEAM" · 应力评估详细结果（法定荷载） - 虚拟梁: "PSC_RATING_STRESS_DETAIL_LEG_VBEAM" | `"TABLE_TYPE"` | string | - | **Required** |
 | 3 | [一般] 评估工况 | `"RATING_CASE"` | array | - | Optional |
-| 4 | [General] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
+| 4 | [一般] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
 | 4.1 | └ [一般] 逐个指定 ID。没有评估结果的 ID 将被忽略；若无匹配（或列表为空），则返回所有单元。 | `"KEYS"` | array | - | Optional |
 | 4.2 | └ [一般] 指定 ID 范围（例：'1to5'） | `"TO"` | string | - | Optional |
-| 5 | [General] 单元部位 | `"PARTS"` | array | - | Optional |
+| 5 | [一般] 单元部位 | `"PARTS"` | array | - | Optional |
 | 6 | [一般] 主梁/楼板 · Girder · Slab | `"GIRDER_SLAB"` | string | - | Optional |
-| 7 | [General] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
+| 7 | [一般] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
 | 8 | [一般] 单位设置 | `"UNIT"` | object | System | Optional |
-| 8.1 | └ [General] 力单位 | `"FORCE"` | string | - | Optional |
-| 8.2 | └ [General] 长度/距离单位 | `"DIST"` | string | - | Optional |
-| 8.3 | └ [General] 热量单位 | `"HEAT"` | string | - | Optional |
-| 8.4 | └ [General] 温度单位 | `"TEMP"` | string | - | Optional |
+| 8.1 | └ [一般] 力单位 | `"FORCE"` | string | - | Optional |
+| 8.2 | └ [一般] 长度/距离单位 | `"DIST"` | string | - | Optional |
+| 8.3 | └ [一般] 热量单位 | `"HEAT"` | string | - | Optional |
+| 8.4 | └ [一般] 温度单位 | `"TEMP"` | string | - | Optional |
 | 9 | [一般] 数字格式 | `"STYLES"` | object | System | Optional |
 | 9.1 | └ 数字格式 · Default · Fixed · Scientific · General | `"FORMAT"` | string | - | Optional |
-| 9.2 | └ [General] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
-| 10 | [General] 成分 | `"COMPONENTS"` | array | - | Optional |
+| 9.2 | └ [一般] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
+| 10 | [一般] 成分 | `"COMPONENTS"` | array | - | Optional |
 
 ### JSON Schema
 
@@ -18070,21 +18070,21 @@ print(response.json())
 | 1 | [一般] 表格名称 | `"TABLE_NAME"` | string | empty | Optional |
 | 2 | [一般] 表格类型 · 应力评估详细结果（许可荷载）: "PSC_RATING_STRESS_DETAIL_PER" · 应力评估详细结果（许可荷载） - 虚拟梁: "PSC_RATING_STRESS_DETAIL_PER_VBEAM" | `"TABLE_TYPE"` | string | - | **Required** |
 | 3 | [一般] 评估工况 | `"RATING_CASE"` | array | - | Optional |
-| 4 | [General] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
+| 4 | [一般] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
 | 4.1 | └ [一般] 逐个指定 ID。没有评估结果的 ID 将被忽略；若无匹配（或列表为空），则返回所有单元。 | `"KEYS"` | array | - | Optional |
 | 4.2 | └ [一般] 指定 ID 范围（例：'1to5'） | `"TO"` | string | - | Optional |
-| 5 | [General] 单元部位 | `"PARTS"` | array | - | Optional |
+| 5 | [一般] 单元部位 | `"PARTS"` | array | - | Optional |
 | 6 | [一般] 主梁/楼板 · Girder · Slab | `"GIRDER_SLAB"` | string | - | Optional |
-| 7 | [General] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
+| 7 | [一般] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
 | 8 | [一般] 单位设置 | `"UNIT"` | object | System | Optional |
-| 8.1 | └ [General] 力单位 | `"FORCE"` | string | - | Optional |
-| 8.2 | └ [General] 长度/距离单位 | `"DIST"` | string | - | Optional |
-| 8.3 | └ [General] 热量单位 | `"HEAT"` | string | - | Optional |
-| 8.4 | └ [General] 温度单位 | `"TEMP"` | string | - | Optional |
+| 8.1 | └ [一般] 力单位 | `"FORCE"` | string | - | Optional |
+| 8.2 | └ [一般] 长度/距离单位 | `"DIST"` | string | - | Optional |
+| 8.3 | └ [一般] 热量单位 | `"HEAT"` | string | - | Optional |
+| 8.4 | └ [一般] 温度单位 | `"TEMP"` | string | - | Optional |
 | 9 | [一般] 数字格式 | `"STYLES"` | object | System | Optional |
 | 9.1 | └ 数字格式 · Default · Fixed · Scientific · General | `"FORMAT"` | string | - | Optional |
-| 9.2 | └ [General] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
-| 10 | [General] 成分 | `"COMPONENTS"` | array | - | Optional |
+| 9.2 | └ [一般] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
+| 10 | [一般] 成分 | `"COMPONENTS"` | array | - | Optional |
 
 ### JSON Schema
 
@@ -20153,21 +20153,21 @@ print(response.json())
 | --- | --- | --- | --- | --- | --- |
 | 1 | [一般] 表格名称 | `"TABLE_NAME"` | string | empty | Optional |
 | 2 | [一般] 表格类型 · 抗弯承载力需求比: "PSC_RATING_FLEXURE_DETAIL" · 抗弯承载力需求比 - 虚拟梁: "PSC_RATING_FLEXURE_DETAIL_VBEAM" | `"TABLE_TYPE"` | string | - | **Required** |
-| 3 | [General] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
+| 3 | [一般] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
 | 3.1 | └ [一般] 逐个指定 ID。没有评估结果的 ID 将被忽略；若无匹配（或列表为空），则返回所有单元。 | `"KEYS"` | array | - | Optional |
 | 3.2 | └ [一般] 指定 ID 范围（例：'1to5'） | `"TO"` | string | - | Optional |
-| 4 | [General] 单元部位 | `"PARTS"` | array | - | Optional |
+| 4 | [一般] 单元部位 | `"PARTS"` | array | - | Optional |
 | 5 | [一般] 评估工况 | `"RATING_CASE"` | array | - | Optional |
-| 6 | [General] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
+| 6 | [一般] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
 | 7 | [一般] 单位设置 | `"UNIT"` | object | System | Optional |
-| 7.1 | └ [General] 力单位 | `"FORCE"` | string | - | Optional |
-| 7.2 | └ [General] 长度/距离单位 | `"DIST"` | string | - | Optional |
-| 7.3 | └ [General] 热量单位 | `"HEAT"` | string | - | Optional |
-| 7.4 | └ [General] 温度单位 | `"TEMP"` | string | - | Optional |
+| 7.1 | └ [一般] 力单位 | `"FORCE"` | string | - | Optional |
+| 7.2 | └ [一般] 长度/距离单位 | `"DIST"` | string | - | Optional |
+| 7.3 | └ [一般] 热量单位 | `"HEAT"` | string | - | Optional |
+| 7.4 | └ [一般] 温度单位 | `"TEMP"` | string | - | Optional |
 | 8 | [一般] 数字格式 | `"STYLES"` | object | System | Optional |
 | 8.1 | └ 数字格式 · Default · Fixed · Scientific · General | `"FORMAT"` | string | - | Optional |
-| 8.2 | └ [General] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
-| 9 | [General] 成分 | `"COMPONENTS"` | array | - | Optional |
+| 8.2 | └ [一般] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
+| 9 | [一般] 成分 | `"COMPONENTS"` | array | - | Optional |
 
 ### JSON Schema
 
@@ -25441,21 +25441,21 @@ print(response.json())
 | --- | --- | --- | --- | --- | --- |
 | 1 | [一般] 表格名称 | `"TABLE_NAME"` | string | empty | Optional |
 | 2 | [一般] 表格类型 · 抗剪承载力数据: "PSC_RATING_SHEAR_DETAIL" · 抗剪承载力数据 - 虚拟梁: "PSC_RATING_SHEAR_DETAIL_VBEAM" | `"TABLE_TYPE"` | string | - | **Required** |
-| 3 | [General] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
+| 3 | [一般] 节点/单元选择 | `"NODE_ELEMS"` | object | - | Optional |
 | 3.1 | └ [一般] 逐个指定 ID。没有评估结果的 ID 将被忽略；若无匹配（或列表为空），则返回所有单元。 | `"KEYS"` | array | - | Optional |
 | 3.2 | └ [一般] 指定 ID 范围（例：'1to5'） | `"TO"` | string | - | Optional |
-| 4 | [General] 单元部位 | `"PARTS"` | array | - | Optional |
+| 4 | [一般] 单元部位 | `"PARTS"` | array | - | Optional |
 | 5 | [一般] 评估工况 | `"RATING_CASE"` | array | - | Optional |
-| 6 | [General] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
+| 6 | [一般] 导出路径 | `"EXPORT_PATH"` | string | - | Optional |
 | 7 | [一般] 单位设置 | `"UNIT"` | object | System | Optional |
-| 7.1 | └ [General] 力单位 | `"FORCE"` | string | - | Optional |
-| 7.2 | └ [General] 长度/距离单位 | `"DIST"` | string | - | Optional |
-| 7.3 | └ [General] 热量单位 | `"HEAT"` | string | - | Optional |
-| 7.4 | └ [General] 温度单位 | `"TEMP"` | string | - | Optional |
+| 7.1 | └ [一般] 力单位 | `"FORCE"` | string | - | Optional |
+| 7.2 | └ [一般] 长度/距离单位 | `"DIST"` | string | - | Optional |
+| 7.3 | └ [一般] 热量单位 | `"HEAT"` | string | - | Optional |
+| 7.4 | └ [一般] 温度单位 | `"TEMP"` | string | - | Optional |
 | 8 | [一般] 数字格式 | `"STYLES"` | object | System | Optional |
 | 8.1 | └ 数字格式 · Default · Fixed · Scientific · General | `"FORMAT"` | string | - | Optional |
-| 8.2 | └ [General] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
-| 9 | [General] 成分 | `"COMPONENTS"` | array | - | Optional |
+| 8.2 | └ [一般] 小数位数 · 范围: 0~15 | `"PLACE"` | integer | - | Optional |
+| 9 | [一般] 成分 | `"COMPONENTS"` | array | - | Optional |
 
 ### JSON Schema
 
@@ -34303,7 +34303,7 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 导出路径 | `"EXPORT_PATH"` | string |  | Optional |
+| 1 | [一般] 导出路径 | `"EXPORT_PATH"` | string |  | Optional |
 | 2 | [一般] 输出名称 | `"OUTPUT_NAME"` | string |  | Optional |
 | 3 | [一般] 保存图像 | `"SAVE_IMAGE_OPTION"` | boolean | false | Optional |
 
@@ -34431,10 +34431,10 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 无支撑长度 Ly · 最小值: 0 | `"LY"` | number | 0 | Optional |
-| 2 | [General] 无支撑长度 Lz · 最小值: 0 | `"LZ"` | number | 0 | Optional |
-| 3 | [General] 侧向无支撑长度。仅当 bNOTUSE 为 false 时使用。 · 最小值: 0 | `"LB"` | number | 0 | Optional |
-| 4 | [General] 不考虑侧向无支撑长度 | `"bNOTUSE"` | boolean | false | Optional |
+| 1 | [一般] 无支撑长度 Ly · 最小值: 0 | `"LY"` | number | 0 | Optional |
+| 2 | [一般] 无支撑长度 Lz · 最小值: 0 | `"LZ"` | number | 0 | Optional |
+| 3 | [一般] 侧向无支撑长度。仅当 bNOTUSE 为 false 时使用。 · 最小值: 0 | `"LB"` | number | 0 | Optional |
+| 4 | [一般] 不考虑侧向无支撑长度 | `"bNOTUSE"` | boolean | false | Optional |
 
 ### JSON Schema
 
@@ -34674,7 +34674,7 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 跨长 · 最小值: 0 | `"SPAN_LENGTH"` | number | 0 | Optional |
+| 1 | [一般] 跨长 · 最小值: 0 | `"SPAN_LENGTH"` | number | 0 | Optional |
 
 ### JSON Schema
 
@@ -34843,11 +34843,11 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] I/J 端纵向钢筋相同 | `"OPT_MBAR_J"` | boolean | - | **Required** |
-| 2 | [General] I/J 端抗剪钢筋相同 | `"OPT_SBAR_J"` | boolean | - | **Required** |
-| 3 | [General] 开裂截面 | `"OPT_CRACKED"` | boolean | - | Optional |
-| 4 | [General] 抗剪钢筋项 | `"SBAR_ITEMS"` | array [object] | - | **Required** |
-| 4.1 | └ [General] 斜向钢筋 | `"OPT_DR"` | boolean | false | Optional |
+| 1 | [一般] I/J 端纵向钢筋相同 | `"OPT_MBAR_J"` | boolean | - | **Required** |
+| 2 | [一般] I/J 端抗剪钢筋相同 | `"OPT_SBAR_J"` | boolean | - | **Required** |
+| 3 | [一般] 开裂截面 | `"OPT_CRACKED"` | boolean | - | Optional |
+| 4 | [一般] 抗剪钢筋项 | `"SBAR_ITEMS"` | array [object] | - | **Required** |
+| 4.1 | └ [一般] 斜向钢筋 | `"OPT_DR"` | boolean | false | Optional |
 | 4.2 | └ [当 OPT_DR = true 时] [DR] 间距 · 最小值: 0 | `"DR_PITCH"` | number | - | **Required** |
 | 4.3 | └ [当 OPT_DR = true 时] [DR] 角度 | `"DR_THETA"` | number | - | Optional |
 | 4.4 | └ [当 OPT_DR = true 时] [DR] 面积 · 最小值: 0 | `"DR_AW"` | number | - | **Required** |
@@ -34867,17 +34867,17 @@ print(response.json())
 | 4.18 | └ [当 OPT_SR = true 时] 封闭箍筋 | `"OPT_LBAR_FLG"` | boolean | false | Optional |
 | 4.19 | └ [当 OPT_LBAR_FLG = true 时] 保护层厚度 · 最小值: 0 | `"LBAR_THICK"` | number | - | **Required** |
 | 4.20 | └ [当 OPT_LBAR_FLG = true 时] 包含翼缘/悬臂 | `"LBAR_INC_FC"` | boolean | - | Optional |
-| 5 | [General] 纵向钢筋 | `"MBARS"` | array [object] | - | **Required** |
-| 5.1 | └ [General] 纵向钢筋项 | `"MBAR_ITEMS"` | array [object] | - | Optional |
-| 5.1.1 | 　　└ [General] 截面位置 - I / J · I · J | `"IJ"` | string | - | **Required** |
-| 5.1.2 | 　　└ [General] 钢筋名称 | `"NAME"` | string | - | **Required** |
-| 5.1.3 | 　　└ [General] 参考 Y · 形心: 0 · 左: 1 | `"REF_Y"` | integer | - | **Required** |
-| 5.1.4 | 　　└ [General] 距 Y 方向参考点的距离 | `"Y"` | number | 0 | Optional |
-| 5.1.5 | 　　└ [General] 参考 Z · 顶部: 0 · 底部: 1 | `"REF_Z"` | integer | - | **Required** |
-| 5.1.6 | 　　└ [General] 距 Z 方向参考点的距离 | `"Z"` | number | 0 | Optional |
-| 5.1.7 | 　　└ [General] 钢筋根数 · 最小值: 0 | `"NUM"` | integer | - | **Required** |
-| 5.1.8 | 　　└ [General] 间距 · 最小值: 0 | `"SPACING"` | number | 0 | Optional |
-| 5.1.9 | 　　└ [General] Part · 0 · 1 · 2 | `"PART"` | integer | - | **Required** |
+| 5 | [一般] 纵向钢筋 | `"MBARS"` | array [object] | - | **Required** |
+| 5.1 | └ [一般] 纵向钢筋项 | `"MBAR_ITEMS"` | array [object] | - | Optional |
+| 5.1.1 | 　　└ [一般] 截面位置 - I / J · I · J | `"IJ"` | string | - | **Required** |
+| 5.1.2 | 　　└ [一般] 钢筋名称 | `"NAME"` | string | - | **Required** |
+| 5.1.3 | 　　└ [一般] 参考 Y · 形心: 0 · 左: 1 | `"REF_Y"` | integer | - | **Required** |
+| 5.1.4 | 　　└ [一般] 距 Y 方向参考点的距离 | `"Y"` | number | 0 | Optional |
+| 5.1.5 | 　　└ [一般] 参考 Z · 顶部: 0 · 底部: 1 | `"REF_Z"` | integer | - | **Required** |
+| 5.1.6 | 　　└ [一般] 距 Z 方向参考点的距离 | `"Z"` | number | 0 | Optional |
+| 5.1.7 | 　　└ [一般] 钢筋根数 · 最小值: 0 | `"NUM"` | integer | - | **Required** |
+| 5.1.8 | 　　└ [一般] 间距 · 最小值: 0 | `"SPACING"` | number | 0 | Optional |
+| 5.1.9 | 　　└ [一般] Part · 0 · 1 · 2 | `"PART"` | integer | - | **Required** |
 
 ### JSON Schema
 
@@ -35777,12 +35777,12 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 位置类型 · I: 0 · J: 1 · I & J: 2 | `"POSITION"` | integer | - | **Required** |
-| 2 | [General] 荷载试验测量类型 · 自动计算: 0 · 用户输入: 1 | `"LTM_TYPE"` | integer | - | **Required** |
-| 3 | [General] 应变(I) | `"STRAIN_I"` | number | 1e-05 | Optional |
-| 4 | [General] 应变(J) | `"STRAIN_J"` | number | 1e-05 | Optional |
-| 5 | [General] Kb | `"KB"` | number | 1 | Optional |
-| 6 | [General] K | `"K"` | number | 1 | Optional |
+| 1 | [一般] 位置类型 · I: 0 · J: 1 · I & J: 2 | `"POSITION"` | integer | - | **Required** |
+| 2 | [一般] 荷载试验测量类型 · 自动计算: 0 · 用户输入: 1 | `"LTM_TYPE"` | integer | - | **Required** |
+| 3 | [一般] 应变(I) | `"STRAIN_I"` | number | 1e-05 | Optional |
+| 4 | [一般] 应变(J) | `"STRAIN_J"` | number | 1e-05 | Optional |
+| 5 | [一般] Kb | `"KB"` | number | 1 | Optional |
+| 6 | [一般] K | `"K"` | number | 1 | Optional |
 | 3 | [当 LTM_TYPE = "Auto Calculation"，POSITION 为 ["I", "I & J"] 之一时] 应变(I) · 最小值: 0 | `"STRAIN_I"` | number | 1e-05 | Optional |
 | 4 | [当 LTM_TYPE = "Auto Calculation"，POSITION 为 ["J", "I & J"] 之一时] 应变(J) · 最小值: 0 | `"STRAIN_J"` | number | 1e-05 | Optional |
 | 5 | [当 LTM_TYPE = "Auto Calculation" 时] Kb · 最小值: 0 | `"KB"` | number | 1 | Optional |
@@ -36008,7 +36008,7 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 位置类型 · I: 0 · J: 1 · I & J: 2 | `"PART"` | integer | 0 | **Required** |
+| 1 | [一般] 位置类型 · I: 0 · J: 1 · I & J: 2 | `"PART"` | integer | 0 | **Required** |
 
 ### JSON Schema
 

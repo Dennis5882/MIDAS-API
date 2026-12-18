@@ -2775,15 +2775,15 @@ midas_api("POST", "/db/SECF", secf_data)
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| (1) | [General] 截面位置 - I / J · I: "I" · J: "J" | `"IJ"` | String | - | **Required** |
-| (2) | [General] 钢筋名称 约束: · 长度: 最小 1 必须是模型混凝土钢筋规范中的钢筋名称（例如 D16, #5）。否则请求将被拒绝。 | `"NAME"` | String | - | **Required** |
-| (3) | [General] 参考 Y · 形心: "0" · 左: "1" | `"REF_Y"` | Integer | - | **Required** |
-| (4) | [General] 距 Y 方向参考点的距离 | `"Y"` | Number | `0` | Optional |
-| (5) | [General] 参考 Z · 顶: "0" · 底: "1" | `"REF_Z"` | Integer | - | **Required** |
-| (6) | [General] 距 Z 方向参考点的距离 | `"Z"` | Number | `0` | Optional |
-| (7) | [General] 钢筋根数 约束: · 取值范围: >= 0 | `"NUM"` | Integer | - | **Required** |
-| (8) | [General] 间距 约束: · 取值范围: >= 0 | `"SPACING"` | Number | `0` | Optional |
-| (9) | [General] Part · 0: "0" · 1: "1" · 2: "2" | `"PART"` | Integer | - | **Required** |
+| (1) | [一般] 截面位置 - I / J · I: "I" · J: "J" | `"IJ"` | String | - | **Required** |
+| (2) | [一般] 钢筋名称 约束: · 长度: 最小 1 必须是模型混凝土钢筋规范中的钢筋名称（例如 D16, #5）。否则请求将被拒绝。 | `"NAME"` | String | - | **Required** |
+| (3) | [一般] 参考 Y · 形心: "0" · 左: "1" | `"REF_Y"` | Integer | - | **Required** |
+| (4) | [一般] 距 Y 方向参考点的距离 | `"Y"` | Number | `0` | Optional |
+| (5) | [一般] 参考 Z · 顶: "0" · 底: "1" | `"REF_Z"` | Integer | - | **Required** |
+| (6) | [一般] 距 Z 方向参考点的距离 | `"Z"` | Number | `0` | Optional |
+| (7) | [一般] 钢筋根数 约束: · 取值范围: >= 0 | `"NUM"` | Integer | - | **Required** |
+| (8) | [一般] 间距 约束: · 取值范围: >= 0 | `"SPACING"` | Number | `0` | Optional |
+| (9) | [一般] Part · 0: "0" · 1: "1" · 2: "2" | `"PART"` | Integer | - | **Required** |
 
 > 官方 JSON Schema 中 `PART` 的说明："Part. Allowed values depend on the section: non-composite 0, 1 or 2; concrete composite 1 or 2; steel composite 2."
 
@@ -4072,17 +4072,17 @@ midas_api("PUT", "/db/MATD/1", matd_data)
 | 3.14 | └ 截面数据类型 | `"DATATYPE"` | Integer | - | Optional |
 | 3.15 | └ 截面类型 | `"TYPE"` | Integer | - | Optional |
 | 3.16 | └ I 端主梁截面 | `"SECT_I"` | Object | - | Optional |
-| 3.16.1 | 　　└ [General] I 端截面尺寸 | `"vSIZE"` | Array[Number] | - | Optional |
-| 3.16.2 | 　　└ [General] PSC 尺寸 A | `"vSIZE_PSC_A"` | Array[Number] | - | Optional |
-| 3.16.3 | 　　└ [General] PSC 尺寸 B | `"vSIZE_PSC_B"` | Array[Number] | - | Optional |
-| 3.16.4 | 　　└ [General] PSC 尺寸 C | `"vSIZE_PSC_C"` | Array[Number] | - | Optional |
-| 3.16.5 | 　　└ [General] PSC 尺寸 D | `"vSIZE_PSC_D"` | Array[Number] | - | Optional |
-| 3.16.6 | 　　└ [General] 使用对称计算 | `"USE_SYM_CALC"` | Boolean | - | Optional |
-| 3.16.7 | 　　└ [General] 截面刚度 | `"SODSTIFF"` | Object | - | Optional |
-| 3.16.7.1 | 　　　　└ [General] 抗扭刚度编号 | `"TOSTIFNOS"` | Integer | - | Optional |
-| 3.16.7.2 | 　　　　└ [General] 桥面板刚度编号 | `"DECKSTIFFNO"` | Integer | - | Optional |
+| 3.16.1 | 　　└ [一般] I 端截面尺寸 | `"vSIZE"` | Array[Number] | - | Optional |
+| 3.16.2 | 　　└ [一般] PSC 尺寸 A | `"vSIZE_PSC_A"` | Array[Number] | - | Optional |
+| 3.16.3 | 　　└ [一般] PSC 尺寸 B | `"vSIZE_PSC_B"` | Array[Number] | - | Optional |
+| 3.16.4 | 　　└ [一般] PSC 尺寸 C | `"vSIZE_PSC_C"` | Array[Number] | - | Optional |
+| 3.16.5 | 　　└ [一般] PSC 尺寸 D | `"vSIZE_PSC_D"` | Array[Number] | - | Optional |
+| 3.16.6 | 　　└ [一般] 使用对称计算 | `"USE_SYM_CALC"` | Boolean | - | Optional |
+| 3.16.7 | 　　└ [一般] 截面刚度 | `"SODSTIFF"` | Object | - | Optional |
+| 3.16.7.1 | 　　　　└ [一般] 抗扭刚度编号 | `"TOSTIFNOS"` | Integer | - | Optional |
+| 3.16.7.2 | 　　　　└ [一般] 桥面板刚度编号 | `"DECKSTIFFNO"` | Integer | - | Optional |
 | 3.17 | └ J 端主梁截面 | `"SECT_J"` | Object | - | Optional |
-| 3.17.1 | 　　└ [General] J 端截面尺寸 | `"vSIZE"` | Array[Number] | - | Optional |
+| 3.17.1 | 　　└ [一般] J 端截面尺寸 | `"vSIZE"` | Array[Number] | - | Optional |
 | 3.18 | └ Y 向变化 | `"Y_VAR"` | Integer | - | Optional |
 | 3.19 | └ Z 向变化 | `"Z_VAR"` | Integer | - | Optional |
 | 3.20 | └ 源截面类型 | `"SRC_TYPE"` | Integer | - | Optional |
@@ -4101,7 +4101,7 @@ midas_api("PUT", "/db/MATD/1", matd_data)
 | 3.33 | └ 收缩 Es/Ec | `"SHRINK_ESEC"` | Number | - | Optional |
 | 4 | 截面数据 - After | `"SECT_AFTER"` | Object | - | Optional |
 | 4.1 | └ 组合后截面 | `"SECT_I"` | Object | - | Optional |
-| 4.1.1 | 　　└ [General] 组合后 I 端尺寸 | `"vSIZE"` | Array[Number] | - | Optional |
+| 4.1.1 | 　　└ [一般] 组合后 I 端尺寸 | `"vSIZE"` | Array[Number] | - | Optional |
 | 4.2 | └ 板尺寸 约束: · 项数: 3 ~ 4 [Bc, tc, Hh[, Sg]]；CI/CT 需要 3 或 4 个值。 | `"SLAB"` | Array[Number] | - | **Required** (`CI`/`CT`) |
 | 5 | 组合 J 端 | `"COMPOSITE_J"` | Object | - | Optional |
 | 5.1 | └ 基础截面名称 | `"DB_NAME"` | String | - | Optional |

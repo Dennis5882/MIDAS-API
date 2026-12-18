@@ -1556,8 +1556,8 @@ for row in table.get("DATA", []):
 
 | No. | 說明 | Key | 值類型 | 預設值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] Load Case Names | `"LOAD_CASE_NAMES"` | Array [String] | — | **Required** |
-| 2 | [General] ADDITIONAL | `"ADDITIONAL"` | Object | — | **Required** |
+| 1 | [一般] Load Case Names | `"LOAD_CASE_NAMES"` | Array [String] | — | **Required** |
+| 2 | [一般] ADDITIONAL | `"ADDITIONAL"` | Object | — | **Required** |
 | 2-1 | └ 反力節點基准設置 | `ADDITIONAL.SET_REACTION_PARAMS` | Object | — | **Required** |
 | 2-1-1 | 　└ 反力節點 ID | `SET_REACTION_PARAMS.NODE_KEY` | Integer | — | **Required** |
 | 2-1-2 | 　└ 是否使用反力分量，6 位數字(0/1)，順序 Fx·Fy·Fz·Mx·My·Mz | `SET_REACTION_PARAMS.COMPONENT` | String | — | **Required** |

@@ -144,7 +144,7 @@
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [根对象] 键控对象（字典）。每个属性名是 ID 字符串（例："1"）。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 设计规范 · KDS 41 30 : 2022："KDS 41 30 : 2022" | `"DGNCODE"` | String (enum) | — | **Required** |
+| 2 | [一般] 设计规范 · KDS 41 30 : 2022："KDS 41 30 : 2022" | `"DGNCODE"` | String (enum) | — | **Required** |
 
 ### Request / Response JSON
 
@@ -304,14 +304,14 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 键控对象（字典）。每个属性名是 ID 字符串（例："1"）。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 设计规范 · KDS 41 30 : 2022："KDS 41 30 : 2022" | `"DGNCODE"` | String (enum) | — | **Required** |
-| 3 | [General] 所有梁/主梁均有侧向支撑 | `"LAT_BRACE"` | Boolean | `false` | Optional |
-| 4 | [General] 验算梁/柱挠度 | `"DEFL_CHK"` | Boolean | `true` | Optional |
-| 5 | [General] 应用抗震设计特殊规定 | `"SEISMIC"` | Boolean | `false` | Optional |
-| 6 | [General] 圆形截面组合比方法 · SRSS（平方和开平方）："0" · 线性求和："1" | `"COMB_RATIO"` | Integer | `0` | Optional |
+| 2 | [一般] 设计规范 · KDS 41 30 : 2022："KDS 41 30 : 2022" | `"DGNCODE"` | String (enum) | — | **Required** |
+| 3 | [一般] 所有梁/主梁均有侧向支撑 | `"LAT_BRACE"` | Boolean | `false` | Optional |
+| 4 | [一般] 验算梁/柱挠度 | `"DEFL_CHK"` | Boolean | `true` | Optional |
+| 5 | [一般] 应用抗震设计特殊规定 | `"SEISMIC"` | Boolean | `false` | Optional |
+| 6 | [一般] 圆形截面组合比方法 · SRSS（平方和开平方）："0" · 线性求和："1" | `"COMB_RATIO"` | Integer | `0` | Optional |
 | 7 | [当 "SEISMIC" 为 true 时] 体系 · 特殊弯矩框架："Special Moment Frames" · 中等弯矩框架："Intermediate Moment Frames" · 普通弯矩框架："Ordinary Moment Frames" · 特殊中心支撑框架："Special Concentrically Braced Frames" · 普通中心支撑框架："Ordinary Concentrically Braced Frames" · 偏心支撑框架："Eccentrically Braced Frames" · 屈曲约束支撑框架："Buckling-Restrained Braced Frames" · 特殊钢板剪力墙："Special Plate Shear Walls" | `"SEIS_SYS"` | String (enum) | `"Special Moment Frames"` | **Required** |
 | 8 | [当 "SEISMIC" 为 true 时] 顶层考虑强柱弱梁 | `"COL_WEAK"` | Boolean | `true` | Optional |
-| 9 | [General] 地下构件使用地下荷载组合类型 | `"UNDGR_LD"` | Boolean | `true` | Optional |
+| 9 | [一般] 地下构件使用地下荷载组合类型 | `"UNDGR_LD"` | Boolean | `true` | Optional |
 
 ### Request / Response JSON
 
@@ -497,10 +497,10 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 键控对象（字典）。每个属性名是 ID 字符串（例："1"）。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 框架 X 方向 · Unbraced \| Sway："Unbraced Sway" · Braced \| Non-sway："Braced Non-sway" | `"FRAMEX"` | String (oneOf) | `"Braced Non-sway"` | Optional |
-| 3 | [General] 框架 Y 方向 · Unbraced \| Sway："Unbraced Sway" · Braced \| Non-sway："Braced Non-sway" | `"FRAMEY"` | String (oneOf) | `"Braced Non-sway"` | Optional |
-| 4 | [General] 自动计算计算长度系数 | `"bAUTOKF"` | Boolean | `false` | Optional |
-| 5 | [General] 设计类型 · 3-D："3D" · X-Z 平面："XZ" · Y-Z 平面："YZ" · X-Y 平面："XY" | `"DT"` | String (oneOf) | `"3D"` | Optional |
+| 2 | [一般] 框架 X 方向 · Unbraced \| Sway："Unbraced Sway" · Braced \| Non-sway："Braced Non-sway" | `"FRAMEX"` | String (oneOf) | `"Braced Non-sway"` | Optional |
+| 3 | [一般] 框架 Y 方向 · Unbraced \| Sway："Unbraced Sway" · Braced \| Non-sway："Braced Non-sway" | `"FRAMEY"` | String (oneOf) | `"Braced Non-sway"` | Optional |
+| 4 | [一般] 自动计算计算长度系数 | `"bAUTOKF"` | Boolean | `false` | Optional |
+| 5 | [一般] 设计类型 · 3-D："3D" · X-Z 平面："XZ" · Y-Z 平面："YZ" · X-Y 平面："XY" | `"DT"` | String (oneOf) | `"3D"` | Optional |
 
 ### Request / Response JSON
 
@@ -726,14 +726,14 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 键控对象（字典）。每个属性名是 ID 字符串（例："1"）。 | `"Assign"` | Object | — | **Required** |
 | 2 | 计算规则 · 按一般设计规范："0" · 按中国标准："1" | `"CALC_RULE"` | Integer | `0` | Optional |
-| 3 | [General] 适用分量 · 全部内力："ALL" · 轴力："AXIAL" · 弯矩："MOMENTS" · 剪力："SHEAR" | `"APPLIED_COMP"` | Array[String] | `["AXIAL"]` | Optional |
-| 4 | [General] 活荷载工况名称 | `"LIVE_LOAD_CASES"` | Array[String] | — | Optional |
-| 5 | [General] 折减数据表 | `"REDUCTION_DATA"` | Array[Object] | — | **Required** |
-| 5.1 | [General] 楼层 | `"STORY"` | String | — | **Required** |
-| 5.2 | [General] X Min | `"XMIN"` | Number | `0` | Optional |
-| 5.3 | [General] X Max | `"XMAX"` | Number | `0` | Optional |
-| 5.4 | [General] Y Min | `"YMIN"` | Number | `0` | Optional |
-| 5.5 | [General] Y Max | `"YMAX"` | Number | `0` | Optional |
+| 3 | [一般] 适用分量 · 全部内力："ALL" · 轴力："AXIAL" · 弯矩："MOMENTS" · 剪力："SHEAR" | `"APPLIED_COMP"` | Array[String] | `["AXIAL"]` | Optional |
+| 4 | [一般] 活荷载工况名称 | `"LIVE_LOAD_CASES"` | Array[String] | — | Optional |
+| 5 | [一般] 折减数据表 | `"REDUCTION_DATA"` | Array[Object] | — | **Required** |
+| 5.1 | [一般] 楼层 | `"STORY"` | String | — | **Required** |
+| 5.2 | [一般] X Min | `"XMIN"` | Number | `0` | Optional |
+| 5.3 | [一般] X Max | `"XMAX"` | Number | `0` | Optional |
+| 5.4 | [一般] Y Min | `"YMIN"` | Number | `0` | Optional |
+| 5.5 | [一般] Y Max | `"YMAX"` | Number | `0` | Optional |
 | 5.6 | [当 "CALC_RULE" 为 0 时] 最大值(Rmax) · 1："1" · 0.95："0.95" · 0.9："0.9" · 0.85："0.85" · 0.8："0.8" · 0.75："0.75" · 0.7："0.7" · 0.65："0.65" · 0.6："0.6" · 0.55："0.55" · 0.5："0.5" | `"RANGE_MAX"` | Number | `1` | Optional |
 | 5.7 | [当 "CALC_RULE" 为 0 时] 最小值(Rmin) · 1："1" · 0.95："0.95" · 0.9："0.9" · 0.85："0.85" · 0.8："0.8" · 0.75："0.75" · 0.7："0.7" · 0.65："0.65" · 0.6："0.6" · 0.55："0.55" · 0.5："0.5" | `"RANGE_MIN"` | Number | `0.5` | Optional |
 
@@ -955,11 +955,11 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 键控对象（字典）。每个属性名是 ID 字符串（例："1"）。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 荷载贡献名称 | `"NAME"` | String | — | **Required** |
-| 3 | [General] 说明 | `"DESC"` | String | `""` | Optional |
-| 4 | [General] 荷载贡献项 | `"BASE_ITEM"` | Array[Object] | — | **Required** |
-| 4.1 | [General] 系数 | `"FACTOR"` | Number | — | **Required** |
-| 4.2 | [General] 荷载工况名称 | `"LOAD_CASE_NAME"` | String | — | **Required** |
+| 2 | [一般] 荷载贡献名称 | `"NAME"` | String | — | **Required** |
+| 3 | [一般] 说明 | `"DESC"` | String | `""` | Optional |
+| 4 | [一般] 荷载贡献项 | `"BASE_ITEM"` | Array[Object] | — | **Required** |
+| 4.1 | [一般] 系数 | `"FACTOR"` | Number | — | **Required** |
+| 4.2 | [一般] 荷载工况名称 | `"LOAD_CASE_NAME"` | String | — | **Required** |
 
 ### Request / Response JSON
 
@@ -1104,11 +1104,11 @@ print("GET:", res.status_code, res.json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 以 ID 字符串（例："1"）为键的对象，每个条目表示一个单元。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 毛截面屈服 (phi_t1) | `"PHI_T1"` | Number | `0.9` | Optional |
-| 3 | [General] 净截面断裂 (phi_t2) - 只读固定值 | `"PHI_T2"` | Number (const 0.75) | `0.75` | Optional |
-| 4 | [General] 受压构件 (phi_c) | `"PHI_C"` | Number | `0.9` | Optional |
-| 5 | [General] 受弯构件 (phi_b) | `"PHI_B"` | Number | `0.9` | Optional |
-| 6 | [General] 受剪 (phi_v) | `"PHI_V"` | Number | `0.9` | Optional |
+| 2 | [一般] 毛截面屈服 (phi_t1) | `"PHI_T1"` | Number | `0.9` | Optional |
+| 3 | [一般] 净截面断裂 (phi_t2) - 只读固定值 | `"PHI_T2"` | Number (const 0.75) | `0.75` | Optional |
+| 4 | [一般] 受压构件 (phi_c) | `"PHI_C"` | Number | `0.9` | Optional |
+| 5 | [一般] 受弯构件 (phi_b) | `"PHI_B"` | Number | `0.9` | Optional |
+| 6 | [一般] 受剪 (phi_v) | `"PHI_V"` | Number | `0.9` | Optional |
 
 ### Request / Response JSON
 
@@ -1235,8 +1235,8 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 以 ID 字符串（例："1"）为键的对象，每个条目表示一个单元。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 挠度控制 | `"DEFLECT_CONTROL"` | Number | `300` | Optional |
-| 3 | [General] 挠度放大系数 | `"DAF"` | Number | `1` | Optional |
+| 2 | [一般] 挠度控制 | `"DEFLECT_CONTROL"` | Number | `300` | Optional |
+| 3 | [一般] 挠度放大系数 | `"DAF"` | Number | `1` | Optional |
 
 ### Request / Response JSON
 
@@ -1377,7 +1377,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 以 ID 字符串（例："1"）为键的对象，每个条目表示一个单元。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 指定构件类型 · 特殊地震荷载："Special Seismic Loads" · 竖向地震作用："Vertical Seismic Forces" | `"TYPE"` | String (oneOf) | — | **Required** |
+| 2 | [一般] 指定构件类型 · 特殊地震荷载："Special Seismic Loads" · 竖向地震作用："Vertical Seismic Forces" | `"TYPE"` | String (oneOf) | — | **Required** |
 
 ### Request / Response JSON
 
@@ -1658,12 +1658,12 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 以 ID 字符串（例："1"）为键的对象，每个条目表示一个单元。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 荷载工况 - 轴力放大系数 | `"LC_AXIAL"` | Number | `1` | Optional |
-| 3 | [General] 荷载工况 - 弯矩放大系数 | `"LC_MOMENT"` | Number | `1` | Optional |
-| 4 | [General] 荷载工况 - 剪力放大系数 | `"LC_SHEAR"` | Number | `1` | Optional |
-| 5 | [General] 荷载组合 - 轴力放大系数 | `"LCOM_AXIAL"` | Number | `1` | Optional |
-| 6 | [General] 荷载组合 - 弯矩放大系数 | `"LCOM_MOMENT"` | Number | `1` | Optional |
-| 7 | [General] 荷载组合 - 剪力放大系数 | `"LCOM_SHEAR"` | Number | `1` | Optional |
+| 2 | [一般] 荷载工况 - 轴力放大系数 | `"LC_AXIAL"` | Number | `1` | Optional |
+| 3 | [一般] 荷载工况 - 弯矩放大系数 | `"LC_MOMENT"` | Number | `1` | Optional |
+| 4 | [一般] 荷载工况 - 剪力放大系数 | `"LC_SHEAR"` | Number | `1` | Optional |
+| 5 | [一般] 荷载组合 - 轴力放大系数 | `"LCOM_AXIAL"` | Number | `1` | Optional |
+| 6 | [一般] 荷载组合 - 弯矩放大系数 | `"LCOM_MOMENT"` | Number | `1` | Optional |
+| 7 | [一般] 荷载组合 - 剪力放大系数 | `"LCOM_SHEAR"` | Number | `1` | Optional |
 
 ### Request / Response JSON
 
@@ -1817,7 +1817,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 以 ID 字符串（例："1"）为键的对象，每个条目表示一个单元。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 组合强度方法 · SRSS："SRSS" · 线性求和："Linear Sum" | `"METHOD"` | String (oneOf) | — | **Required** |
+| 2 | [一般] 组合强度方法 · SRSS："SRSS" · 线性求和："Linear Sum" | `"METHOD"` | String (oneOf) | — | **Required** |
 
 ### Request / Response JSON
 
@@ -2072,14 +2072,14 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 键控对象（字典）。每个属性名是 ID 字符串（例："1"）。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 加腋名称 | `"NAME"` | String | — | **Required** |
-| 3 | [General] Part A 单元号输入（只使用一种方法） | `"PART_A"` | Object | — | **Required** |
-| 3.1 | [General] 选择 Part B 的输入方法 · 逐个指定单元 ID："KEYS" · 指定 ID 范围："TO" | `"INPUT_METHOD"` | String (oneOf) | — | **Required** |
+| 2 | [一般] 加腋名称 | `"NAME"` | String | — | **Required** |
+| 3 | [一般] Part A 单元号输入（只使用一种方法） | `"PART_A"` | Object | — | **Required** |
+| 3.1 | [一般] 选择 Part B 的输入方法 · 逐个指定单元 ID："KEYS" · 指定 ID 范围："TO" | `"INPUT_METHOD"` | String (oneOf) | — | **Required** |
 | 3.2 | [当 "INPUT_METHOD" 为 KEYS 时] 逐个指定单元 ID 约束: · 项数: 最小 1 | `"KEYS"` | Array[Integer] | — | Optional |
 | 3.3 | [当 "INPUT_METHOD" 为 TO 时] 指定 ID 范围（例："101 to 105"） | `"TO"` | String | — | Optional |
-| 4 | [General] Part B 单元号输入（只使用一种方法） | `"PART_B"` | Object | — | **Required** |
-| 5 | [General] Part C 单元号输入（只使用一种方法） | `"PART_C"` | Object | — | **Required** |
-| 6 | [General] 设计位置类型 · Part 1/2："0" · 用户："1" | `"POS_TYPE"` | Integer (oneOf) | — | **Required** |
+| 4 | [一般] Part B 单元号输入（只使用一种方法） | `"PART_B"` | Object | — | **Required** |
+| 5 | [一般] Part C 单元号输入（只使用一种方法） | `"PART_C"` | Object | — | **Required** |
+| 6 | [一般] 设计位置类型 · Part 1/2："0" · 用户："1" | `"POS_TYPE"` | Integer (oneOf) | — | **Required** |
 | 7 | [当 "POS_TYPE" 为 1 时] 用户定义 L1 距离 | `"L1"` | Number | `1` | Optional |
 | 8 | [当 "POS_TYPE" 为 1 时] 用户定义 L2 距离 | `"L2"` | Number | `1` | Optional |
 
@@ -2267,11 +2267,11 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 键控对象（字典）。每个属性名是 ID 字符串（例："1"）。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 无支撑长度 Ly | `"LY"` | Number | `0` | Optional |
-| 3 | [General] 无支撑长度 Lz | `"LZ"` | Number | `0` | Optional |
-| 4 | [General] 侧向无支撑长度 | `"LB"` | Number | `0` | Optional |
-| 5 | [General] 不考虑侧向无支撑长度 | `"bNOTUSE"` | Boolean | `false` | Optional |
-| 6 | [General] 扭转无支撑长度 | `"LT"` | Number | `0` | Optional |
+| 2 | [一般] 无支撑长度 Ly | `"LY"` | Number | `0` | Optional |
+| 3 | [一般] 无支撑长度 Lz | `"LZ"` | Number | `0` | Optional |
+| 4 | [一般] 侧向无支撑长度 | `"LB"` | Number | `0` | Optional |
+| 5 | [一般] 不考虑侧向无支撑长度 | `"bNOTUSE"` | Boolean | `false` | Optional |
+| 6 | [一般] 扭转无支撑长度 | `"LT"` | Number | `0` | Optional |
 
 ### Request / Response JSON
 
@@ -2417,9 +2417,9 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 以 ID 字符串（例："1"）为键的对象，每个条目表示一个单元 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] Ky | `"Ky"` | Number | `1` | Optional |
-| 3 | [General] Kz | `"Kz"` | Number | `1` | Optional |
-| 4 | [General] Kt | `"Kt"` | Number | `1` | Optional |
+| 2 | [一般] Ky | `"Ky"` | Number | `1` | Optional |
+| 3 | [一般] Kz | `"Kz"` | Number | `1` | Optional |
+| 4 | [一般] Kt | `"Kt"` | Number | `1` | Optional |
 
 ### Request / Response JSON
 
@@ -2563,9 +2563,9 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 以 ID 字符串（例："1"）为键的对象，每个条目表示一个单元。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 不验算长细比 | `"bNOTCHECK"` | Boolean | `false` | Optional |
-| 3 | [General] 受压长细比限值 | `"COMP"` | Number | — | **Required** |
-| 4 | [General] 受拉长细比限值 | `"TENS"` | Number | — | **Required** |
+| 2 | [一般] 不验算长细比 | `"bNOTCHECK"` | Boolean | `false` | Optional |
+| 3 | [一般] 受压长细比限值 | `"COMP"` | Number | — | **Required** |
+| 4 | [一般] 受拉长细比限值 | `"TENS"` | Number | — | **Required** |
 
 ### Request / Response JSON
 
@@ -2699,9 +2699,9 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 以 ID 字符串（例："1"）为键的对象，每个条目表示一个单元。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 自动计算 | `"OPT_AUTO"` | Boolean | `false` | Optional |
-| 3 | [General] CMy | `"CMY"` | Number | `0` | Optional |
-| 4 | [General] CMz | `"CMZ"` | Number | `0` | Optional |
+| 2 | [一般] 自动计算 | `"OPT_AUTO"` | Boolean | `false` | Optional |
+| 3 | [一般] CMy | `"CMY"` | Number | `0` | Optional |
+| 4 | [一般] CMz | `"CMZ"` | Number | `0` | Optional |
 
 ### Request / Response JSON
 
@@ -2849,10 +2849,10 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 以 ID 字符串（例："1"）为键的对象，每个条目表示一个单元。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] B1y - Delta by（一阶弯矩 Y） | `"B1Y_DELTA_BY"` | Number | `1` | Optional |
-| 3 | [General] B1z - Delta bz（一阶弯矩 Z） | `"B1Z_DELTA_BZ"` | Number | `1` | Optional |
-| 4 | [General] B2y - Delta sy（二阶弯矩 Y） | `"B2Y_DELTA_SY"` | Number | `1` | Optional |
-| 5 | [General] B2z - Delta sz（二阶弯矩 Z） | `"B2Z_DELTA_SZ"` | Number | `1` | Optional |
+| 2 | [一般] B1y - Delta by（一阶弯矩 Y） | `"B1Y_DELTA_BY"` | Number | `1` | Optional |
+| 3 | [一般] B1z - Delta bz（一阶弯矩 Z） | `"B1Z_DELTA_BZ"` | Number | `1` | Optional |
+| 4 | [一般] B2y - Delta sy（二阶弯矩 Y） | `"B2Y_DELTA_SY"` | Number | `1` | Optional |
+| 5 | [一般] B2z - Delta sz（二阶弯矩 Z） | `"B2Z_DELTA_SZ"` | Number | `1` | Optional |
 
 ### Request / Response JSON
 
@@ -2985,7 +2985,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 以 ID 字符串（例："1"）为键的对象，每个条目表示一个单元。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 由程序自动计算 | `"AUTO_CAL"` | Boolean | `false` | Optional |
+| 2 | [一般] 由程序自动计算 | `"AUTO_CAL"` | Boolean | `false` | Optional |
 | 3 | [当 "AUTO_CAL" 为 false 时] 弯曲系数 (Cb) 值 | `"VALUE"` | Number | `1` | Optional |
 
 ### Request / Response JSON
@@ -3134,7 +3134,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 以 ID 字符串（例："1"）为键的对象，每个条目表示一个单元。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 构件类型 · 柱："COLUMN" · 梁："BEAM" · 支撑："BRACE" | `"TYPE"` | String (oneOf) | — | **Required** |
+| 2 | [一般] 构件类型 · 柱："COLUMN" · 梁："BEAM" · 支撑："BRACE" | `"TYPE"` | String (oneOf) | — | **Required** |
 
 ### Request / Response JSON
 
@@ -3313,8 +3313,8 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 以 ID 字符串（例："1"）为键的对象，每个条目表示一个单元。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 抗震体系框架类型 · 特殊中心支撑框架："Special Concentrically Braced Frames" · 普通中心支撑框架："Ordinary Concentrically Braced Frames" · 偏心支撑框架："Eccentrically Braced Frames" · 屈曲约束支撑框架："Buckling Restrained Braced Frames" · 特殊钢板剪力墙："Special Plate Shear Walls" | `"FRAME_TYPE"` | String (oneOf) | — | **Required** |
-| 3 | [General] 验算支撑长细比 / 验算耗能梁段（不支持屈曲约束支撑框架和特殊钢板剪力墙） | `"CHECK_OPTION"` | Boolean | `true` | Optional |
+| 2 | [一般] 抗震体系框架类型 · 特殊中心支撑框架："Special Concentrically Braced Frames" · 普通中心支撑框架："Ordinary Concentrically Braced Frames" · 偏心支撑框架："Eccentrically Braced Frames" · 屈曲约束支撑框架："Buckling Restrained Braced Frames" · 特殊钢板剪力墙："Special Plate Shear Walls" | `"FRAME_TYPE"` | String (oneOf) | — | **Required** |
+| 3 | [一般] 验算支撑长细比 / 验算耗能梁段（不支持屈曲约束支撑框架和特殊钢板剪力墙） | `"CHECK_OPTION"` | Boolean | `true` | Optional |
 
 ### Request / Response JSON
 
@@ -3471,11 +3471,11 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 以 ID 字符串（例："1"）为键的对象，每个条目表示一个单元。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 折减系数 约束: · 取值范围: >= 0.3, <= 1 | `"FACTOR"` | Number | `1` | Optional |
-| 3 | [General] 适用分量 | `"COMPONENTS"` | Object | — | Optional |
-| 3.1 | [General] 轴力 | `"AXIAL"` | Boolean | `false` | Optional |
-| 3.2 | [General] 弯矩 | `"MOMENT"` | Boolean | `false` | Optional |
-| 3.3 | [General] 剪力 | `"SHEAR"` | Boolean | `false` | Optional |
+| 2 | [一般] 折减系数 约束: · 取值范围: >= 0.3, <= 1 | `"FACTOR"` | Number | `1` | Optional |
+| 3 | [一般] 适用分量 | `"COMPONENTS"` | Object | — | Optional |
+| 3.1 | [一般] 轴力 | `"AXIAL"` | Boolean | `false` | Optional |
+| 3.2 | [一般] 弯矩 | `"MOMENT"` | Boolean | `false` | Optional |
+| 3.3 | [一般] 剪力 | `"SHEAR"` | Boolean | `false` | Optional |
 
 ### Request / Response JSON
 
@@ -3626,8 +3626,8 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 键控对象（字典）。每个属性名是 ID 字符串（例："1"）。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 单元列表 | `"AELEM"` | Array[Integer] | — | **Required** |
-| 3 | [General] 反转局部方向 | `"bREVERSE"` | Boolean | `false` | Optional |
+| 2 | [一般] 单元列表 | `"AELEM"` | Array[Integer] | — | **Required** |
+| 3 | [一般] 反转局部方向 | `"bREVERSE"` | Boolean | `false` | Optional |
 
 ### Request / Response JSON
 
@@ -4149,7 +4149,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 键控对象（字典）。每个属性名是材料 ID 字符串（例："1"）。 | `"Assign"` | Object | — | **Required** |
-| 2 | [General] 规范 · None："None" · Standard："Standard" | `"CODE"` | String (oneOf) | — | **Required** |
+| 2 | [一般] 规范 · None："None" · Standard："Standard" | `"CODE"` | String (oneOf) | — | **Required** |
 | 3 | [当 "CODE" 为 Standard 时] 标准规范 · KS22(S)："KS22(S)" | `"STANDARD_CODE"` | String (oneOf) | — | **Required** |
 | 4 | [当 "CODE" 为 Standard 时] 等级 · SS235: "SS235" · SS275: "SS275" · SS315: "SS315" · SS410: "SS410" · SS450: "SS450" · SS550: "SS550" · SM275: "SM275" · SM355: "SM355" · SM420: "SM420" · SM460: "SM460" · SM275TMC: "SM275TMC" · SM355TMC: "SM355TMC" · SM420TMC: "SM420TMC" · SM460TMC: "SM460TMC" · SMA275A: "SMA275A" · SMA275B: "SMA275B" · SMA275C: "SMA275C" · SMA355A: "SMA355A" · SMA355B: "SMA355B" · SMA355C: "SMA355C" · SMA460: "SMA460" · HSM500: "HSM500" · SN275A: "SN275A" · SN275B: "SN275B" · SN275C: "SN275C" · SN355: "SN355" · SN460: "SN460" · SHN275: "SHN275" · SHN355: "SHN355" · SHN420: "SHN420" · SHN460: "SHN460" · HSB380: "HSB380" · HSB460: "HSB460" · HSB690: "HSB690" · HSA650: "HSA650" · SGT275: "SGT275" · SGT355: "SGT355" · SGT410: "SGT410" · SGT450: "SGT450" · SGT550: "SGT550" · SRT275: "SRT275" · SRT355: "SRT355" · SRT410: "SRT410" · SRT450: "SRT450" · SRT550: "SRT550" · SNT275: "SNT275" · SNT355: "SNT355" · SNT460: "SNT460" · SHT410: "SHT410" · SHT460: "SHT460" · SNRT295E: "SNRT295E" · SNRT390E: "SNRT390E" · SNRT275A: "SNRT275A" · SNRT355A: "SNRT355A" · SSC275: "SSC275" · SWH275: "SWH275" · SWH355: "SWH355" · SWH420: "SWH420" · SWH460: "SWH460" · SF490: "SF490" · SF540: "SF540" · SDP1: "SDP1" · SDP2: "SDP2" · SDP3: "SDP3" · SWPC1: "SWPC1" · SWPD1: "SWPD1" · SWPC: "SWPC" · SWPD: "SWPD" | `"GRADE"` | String (oneOf) | — | **Required** |
 | 5 | [当 "CODE" 为 None 时] 名称 | `"NAME"` | String | — | **Required** |
@@ -4407,7 +4407,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 执行设计计算 | `"Argument"` | Object | — | **Required** |
-| 2 | [General] 执行对象 · 全部单元："ALL" · 按单元号："ELEMS" · 按截面号："SECTIONS" | `"PERFORM_TYPE"` | String (oneOf) | `"ALL"` | Optional |
+| 2 | [一般] 执行对象 · 全部单元："ALL" · 按单元号："ELEMS" · 按截面号："SECTIONS" | `"PERFORM_TYPE"` | String (oneOf) | `"ALL"` | Optional |
 | 3 | 单元号 只能使用 ELEMS 或 SECTIONS 之一，不能同时使用。 | `"ELEMS"` | Object | — | Optional |
 | 3.1 | 逐个指定 ID | `"KEYS"` | Array[Integer] | — | Optional |
 | 3.2 | 指定 ID 范围 | `"TO"` | String | — | Optional |
@@ -4746,7 +4746,7 @@ print(res.json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 键控对象映射，每个键是字符串标识符。 | `"Argument"` | Object | — | **Required** |
-| 2 | [General] 表格类型 · MEMB："MEMB" · PROP："PROP" | `"TABLE_TYPE"` | String (enum) | — | **Required** |
+| 2 | [一般] 表格类型 · MEMB："MEMB" · PROP："PROP" | `"TABLE_TYPE"` | String (enum) | — | **Required** |
 | 3 | [oneOf 从以下键中恰好选择一个："ELEMS" 或 "SECTIONS"。] 单元号 只能使用 ELEMS 或 SECTIONS 之一，不能同时使用。 | `"ELEMS"` | Object | — | Optional |
 | 4 | [oneOf 从以下键中恰好选择一个："ELEMS" 或 "SECTIONS"。] 截面号 只能使用 ELEMS 或 SECTIONS 之一，不能同时使用。 | `"SECTIONS"` | Array[Integer] | — | Optional |
 | 5 | 主排序选项 · SECT："0" · MEMB："1" | `"PRI_SORT"` | Integer (oneOf) | `1` | Optional |
@@ -5154,8 +5154,8 @@ print(res.json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 键控对象映射，每个键是字符串标识符。 | `"Argument"` | Object | — | **Required** |
-| 2 | [General] 表格类型 · MEMB："MEMB" · PROP："PROP" | `"REPORT_TYPE"` | String (enum) | — | **Required** |
-| 3 | [General] 报告模式 · Graphic（JPG 图像）："Graphic" · Detail（DOC 文档）："Detail" · Summary（TXT 文本）："Summary" | `"CURRENT_MODE"` | String (oneOf) | — | **Required** |
+| 2 | [一般] 表格类型 · MEMB："MEMB" · PROP："PROP" | `"REPORT_TYPE"` | String (enum) | — | **Required** |
+| 3 | [一般] 报告模式 · Graphic（JPG 图像）："Graphic" · Detail（DOC 文档）："Detail" · Summary（TXT 文本）："Summary" | `"CURRENT_MODE"` | String (oneOf) | — | **Required** |
 | 4 | [oneOf 从以下键中恰好选择一个："ELEMS" 或 "SECTIONS"。] 单元号 只能使用 ELEMS 或 SECTIONS 之一，不能同时使用。 | `"ELEMS"` | Object | — | Optional |
 | 5 | [oneOf 从以下键中恰好选择一个："ELEMS" 或 "SECTIONS"。] 截面号 只能使用 ELEMS 或 SECTIONS 之一，不能同时使用。 | `"SECTIONS"` | Array[Integer] | — | Optional |
 | 6 | 导出路径 例：C:\MIDAS\Report\ | `"EXPORT_PATH"` | String | — | **Required** |
@@ -5699,30 +5699,30 @@ print(res.json())
 | No. | 说明 | Key | 类型 | 默认值 | 必填 |
 |-----|------|-----|------|--------|------|
 | 1 | [根对象] 根参数对象 | `"Argument"` | Object | — | **Required** |
-| 2 | [General] 图像文件保存路径及文件名 例：C:\MIDAS\Images\result.jpg | `"EXPORT_PATH"` | String | — | **Required** |
-| 3 | [General] Smart Report 图像名称 | `"FIGURE_NAME"` | String | — | Optional |
-| 4 | [General] 隐藏选项 | `"SET_HIDDEN"` | Boolean | `false` | Optional |
-| 5 | [General] 激活 *) | `"ACTIVE"` | Object | — | Optional |
-| 6 | [General] 图像宽度像素尺寸 约束: · 取值范围: >= 100, <= 10000 | `"WIDTH"` | Integer | `1000` | Optional |
-| 7 | [General] 图像高度像素尺寸 约束: · 取值范围: >= 100, <= 10000 | `"HEIGHT"` | Integer | `1000` | Optional |
-| 8 | [General] 施工阶段名称 | `"STAGE_NAME"` | String | — | Optional |
-| 9 | [General] 角度 | `"ANGLE"` | Object | — | Optional |
-| 9.1 | [General] 水平 | `"HORIZONTAL"` | Number | `0` | Optional |
-| 9.2 | [General] 竖直 | `"VERTICAL"` | Number | `0` | Optional |
-| 10 | [General] 显示设置 *) | `"DISPLAY"` | Object | — | Optional |
-| 11 | [General] 透视 | `"PERSPECTIVE"` | Boolean | `false` | Optional |
-| 12 | [General] 缩放级别 约束: · 取值范围: >= 25, <= 200 | `"ZOOM_LEVEL"` | Number | `100` | Optional |
-| 13 | [General] 背景颜色（上部） | `"BGCOLOR_TOP"` | Object | — | Optional |
-| 14 | [General] 结果图形 | `"RESULT_GRAPHIC"` | Object | — | **Required** |
-| 14.1 | [General] 当前模式 · 钢结构设计："INFLL_DESIGN_STEEL" | `"CURRENT_MODE"` | String (oneOf) | — | **Required** |
-| 14.2 | [General] 荷载工况/组合 | `"LOAD_CASE_COMB"` | Object | — | **Required** |
-| 14.2.1 | [General] 荷载工况类型 · 钢结构设计荷载组合："CBS" | `"TYPE"` | String (oneOf) | — | **Required** |
-| 14.2.2 | [General] 荷载名称 | `"NAME"` | String | — | **Required** |
-| 14.3 | [General] 按分量的比率 · Axial："Axial" · Shear-y："Shear-y" · Shear-z："Shear-z" · Bend-y："Bend-y" · Bend-z："Bend-z" · Combined："Combined" | `"COMPONENTS"` | Object | — | Optional |
-| 14.4 | [General] 显示类型 *) | `"TYPE_OF_DISPLAY"` | Object | — | Optional |
-| 14.4.1 | [General] 等值线 | `"CONTOUR"` | Object | — | Optional |
-| 14.4.2 | [General] 数值 | `"VALUES"` | Object | — | Optional |
-| 14.4.3 | [General] 图例 | `"LEGEND"` | Object | — | Optional |
+| 2 | [一般] 图像文件保存路径及文件名 例：C:\MIDAS\Images\result.jpg | `"EXPORT_PATH"` | String | — | **Required** |
+| 3 | [一般] Smart Report 图像名称 | `"FIGURE_NAME"` | String | — | Optional |
+| 4 | [一般] 隐藏选项 | `"SET_HIDDEN"` | Boolean | `false` | Optional |
+| 5 | [一般] 激活 *) | `"ACTIVE"` | Object | — | Optional |
+| 6 | [一般] 图像宽度像素尺寸 约束: · 取值范围: >= 100, <= 10000 | `"WIDTH"` | Integer | `1000` | Optional |
+| 7 | [一般] 图像高度像素尺寸 约束: · 取值范围: >= 100, <= 10000 | `"HEIGHT"` | Integer | `1000` | Optional |
+| 8 | [一般] 施工阶段名称 | `"STAGE_NAME"` | String | — | Optional |
+| 9 | [一般] 角度 | `"ANGLE"` | Object | — | Optional |
+| 9.1 | [一般] 水平 | `"HORIZONTAL"` | Number | `0` | Optional |
+| 9.2 | [一般] 竖直 | `"VERTICAL"` | Number | `0` | Optional |
+| 10 | [一般] 显示设置 *) | `"DISPLAY"` | Object | — | Optional |
+| 11 | [一般] 透视 | `"PERSPECTIVE"` | Boolean | `false` | Optional |
+| 12 | [一般] 缩放级别 约束: · 取值范围: >= 25, <= 200 | `"ZOOM_LEVEL"` | Number | `100` | Optional |
+| 13 | [一般] 背景颜色（上部） | `"BGCOLOR_TOP"` | Object | — | Optional |
+| 14 | [一般] 结果图形 | `"RESULT_GRAPHIC"` | Object | — | **Required** |
+| 14.1 | [一般] 当前模式 · 钢结构设计："INFLL_DESIGN_STEEL" | `"CURRENT_MODE"` | String (oneOf) | — | **Required** |
+| 14.2 | [一般] 荷载工况/组合 | `"LOAD_CASE_COMB"` | Object | — | **Required** |
+| 14.2.1 | [一般] 荷载工况类型 · 钢结构设计荷载组合："CBS" | `"TYPE"` | String (oneOf) | — | **Required** |
+| 14.2.2 | [一般] 荷载名称 | `"NAME"` | String | — | **Required** |
+| 14.3 | [一般] 按分量的比率 · Axial："Axial" · Shear-y："Shear-y" · Shear-z："Shear-z" · Bend-y："Bend-y" · Bend-z："Bend-z" · Combined："Combined" | `"COMPONENTS"` | Object | — | Optional |
+| 14.4 | [一般] 显示类型 *) | `"TYPE_OF_DISPLAY"` | Object | — | Optional |
+| 14.4.1 | [一般] 等值线 | `"CONTOUR"` | Object | — | Optional |
+| 14.4.2 | [一般] 数值 | `"VALUES"` | Object | — | Optional |
+| 14.4.3 | [一般] 图例 | `"LEGEND"` | Object | — | Optional |
 | 14.4.4 | [当 "COMP" 为 Combined 时] 规范验算比 | `"CODE_CHECKING_RATIO"` | Object | — | Optional |
 
 > `RESULT_GRAPHIC` 下级除上表外，Schema 中还定义了详细的嵌套字段（各颜色/数值/图例选项的默认值·范围请参见上面的 **JSON Schema** 块）。

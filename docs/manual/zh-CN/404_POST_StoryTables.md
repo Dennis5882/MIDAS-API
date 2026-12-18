@@ -1789,7 +1789,7 @@ for row in table.get("DATA", []):
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] Calculation Method | `"SET_CALCULATION_METHOD"` | Object | — | Optional |
+| 1 | [一般] Calculation Method | `"SET_CALCULATION_METHOD"` | Object | — | Optional |
 | 1-1 | └ 层间位移计算方式: `"Drift at the Center of Mass"`(质心位移) / `"Max. Drift of Outer Extreme Points"`(外围最大位移) / `"Max. Drift of All Vertical Elements"`(全部竖向单元最大位移) | `SET_CALCULATION_METHOD.STORY_DRIFT_METHOD` | String | `""` | Optional |
 
 **请求示例 — 含 `SET_CALCULATION_METHOD`**

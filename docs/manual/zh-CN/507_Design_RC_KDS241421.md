@@ -201,10 +201,10 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 分配类型 · 手动: "MANUAL" · 自动: "AUTO" | `"ASSIGN_TYPE"` | string | - | **Required** |
-| 2 | [General] 选择类型 · 全部: "ALL" · 按选择: "SELECTION" | `"SELECTION_TYPE"` | string | SELECTION | Optional |
-| 3 | [General] 单元列表 | `"ELEM_LIST"` | array | - | Optional |
-| 4 | [General] 允许单个单元构成构件 | `"ALLOW_SINGLE"` | boolean | - | **Required** |
+| 1 | [一般] 分配类型 · 手动: "MANUAL" · 自动: "AUTO" | `"ASSIGN_TYPE"` | string | - | **Required** |
+| 2 | [一般] 选择类型 · 全部: "ALL" · 按选择: "SELECTION" | `"SELECTION_TYPE"` | string | SELECTION | Optional |
+| 3 | [一般] 单元列表 | `"ELEM_LIST"` | array | - | Optional |
+| 4 | [一般] 允许单个单元构成构件 | `"ALLOW_SINGLE"` | boolean | - | **Required** |
 
 ### JSON Schema
 
@@ -374,10 +374,10 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 框架 X 方向 · Unbraced \| Sway："Unbraced Sway" · Braced \| Non-sway："Braced Non-sway" | `"FRAMEX"` | string | Unbraced Sway | Optional |
-| 2 | [General] 框架 Y 方向 · Unbraced \| Sway："Unbraced Sway" · Braced \| Non-sway："Braced Non-sway" | `"FRAMEY"` | string | Unbraced Sway | Optional |
-| 3 | [General] 设计类型 · 3-D："3D" · X-Z 平面："XZ" · Y-Z 平面："YZ" · X-Y 平面："XY" | `"DT"` | string | 3D | Optional |
-| 4 | [General] 自动计算计算长度系数 | `"bAUTOKF"` | boolean | false | Optional |
+| 1 | [一般] 框架 X 方向 · Unbraced \| Sway："Unbraced Sway" · Braced \| Non-sway："Braced Non-sway" | `"FRAMEX"` | string | Unbraced Sway | Optional |
+| 2 | [一般] 框架 Y 方向 · Unbraced \| Sway："Unbraced Sway" · Braced \| Non-sway："Braced Non-sway" | `"FRAMEY"` | string | Unbraced Sway | Optional |
+| 3 | [一般] 设计类型 · 3-D："3D" · X-Z 平面："XZ" · Y-Z 平面："YZ" · X-Y 平面："XY" | `"DT"` | string | 3D | Optional |
+| 4 | [一般] 自动计算计算长度系数 | `"bAUTOKF"` | boolean | false | Optional |
 
 ### JSON Schema
 
@@ -675,8 +675,8 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] Ky · 最小值: 0 | `"Ky"` | number | 1 | Optional |
-| 2 | [General] Kz · 最小值: 0 | `"Kz"` | number | 1 | Optional |
+| 1 | [一般] Ky · 最小值: 0 | `"Ky"` | number | 1 | Optional |
+| 2 | [一般] Kz · 最小值: 0 | `"Kz"` | number | 1 | Optional |
 
 ### JSON Schema
 
@@ -822,9 +822,9 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 受压 | `"COMP"` | number | 200 | Optional |
-| 2 | [General] 受拉 | `"TENS"` | number | 300 | Optional |
-| 3 | [General] 不验算 | `"bNOTCHECK"` | boolean | false | Optional |
+| 1 | [一般] 受压 | `"COMP"` | number | 200 | Optional |
+| 2 | [一般] 受拉 | `"TENS"` | number | 300 | Optional |
+| 3 | [一般] 不验算 | `"bNOTCHECK"` | boolean | false | Optional |
 
 ### JSON Schema
 
@@ -1157,11 +1157,11 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 荷载贡献名称 | `"NAME"` | string | - | **Required** |
-| 2 | [General] 说明 | `"DESC"` | string |  | Optional |
-| 3 | [General] 荷载贡献项 | `"BASE_ITEM"` | array [object] | - | **Required** |
-| 3.1 | └ [General] 系数 | `"FACTOR"` | number | - | **Required** |
-| 3.2 | └ [General] 荷载工况名称 | `"LOAD_CASE_NAME"` | string | - | **Required** |
+| 1 | [一般] 荷载贡献名称 | `"NAME"` | string | - | **Required** |
+| 2 | [一般] 说明 | `"DESC"` | string |  | Optional |
+| 3 | [一般] 荷载贡献项 | `"BASE_ITEM"` | array [object] | - | **Required** |
+| 3.1 | └ [一般] 系数 | `"FACTOR"` | number | - | **Required** |
+| 3.2 | └ [一般] 荷载工况名称 | `"LOAD_CASE_NAME"` | string | - | **Required** |
 
 ### JSON Schema
 
@@ -1329,8 +1329,8 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 单元列表 | `"AELEM"` | array | - | **Required** |
-| 2 | [General] 反转局部方向 | `"bREVERSE"` | boolean | false | Optional |
+| 1 | [一般] 单元列表 | `"AELEM"` | array | - | **Required** |
+| 2 | [一般] 反转局部方向 | `"bREVERSE"` | boolean | false | Optional |
 
 ### JSON Schema
 
@@ -1507,7 +1507,7 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 名称 | `"NAME"` | string | - | **Required** |
+| 1 | [一般] 名称 | `"NAME"` | string | - | **Required** |
 | 2 | [一般] 单元 | `"ELEM_LIST"` | array | - | **Required** |
 | 3 | [一般] 设计类型 · 梁: "BEAM" · 墙: "WALL" | `"PLATE_MEMB"` | string | BEAM | Optional |
 | 4 | [一般] 轴 · 局部: "LOCAL" · UCS: "UCS" | `"AXIS_TYPE"` | string | LOCAL | Optional |
@@ -1756,7 +1756,7 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 构件类型 · 梁: "BEAM" · 柱: "COLUMN" · 支撑: "BRACE" | `"TYPE"` | string | - | **Required** |
+| 1 | [一般] 构件类型 · 梁: "BEAM" · 柱: "COLUMN" · 支撑: "BRACE" | `"TYPE"` | string | - | **Required** |
 
 ### JSON Schema
 
@@ -1915,7 +1915,7 @@ print(response.json())
 | 1 | [一般] 设计用混凝土材料 | `"CONCRETE"` | object | - | **Required** |
 | 1.1 | └ [一般] 规范 · 无（用户定义）: "None" · 材料数据库规范: "Standard" | `"CODE"` | string | - | **Required** |
 | 1.2 | └ [一般] 标准规范 · KSCE-LSD15(RC) · KS01-Civil(RC) · KS-Civil(RC) · KS19(RC) · KS01(RC) · KS(RC) | `"STANDARD_CODE"` | string | - | Optional |
-| 1.3 | └ [General] 等级 | `"GRADE"` | string | - | Optional |
+| 1.3 | └ [一般] 等级 | `"GRADE"` | string | - | Optional |
 | 1.4 | └ [当 CODE = "None (user-defined)" 时] 名称 | `"NAME"` | string | - | **Required** |
 | 1.5 | └ [当 CODE = "None (user-defined)" 时] 规定抗压强度 (fc\|fck) · 最小值: 0 | `"FC"` | number | - | **Required** |
 | 1.3 | └ [当 STANDARD_CODE = "KSCE-LSD15(RC)" 时] 等级 · C15 · C18 · C21 · C24 · C27 · C30 · C35 · C40 · C45 · C50 · C55 · C60 · C65 · C70 · C75 · C80 · C85 · C90 · C95 | `"GRADE"` | string | - | Optional |
@@ -2192,9 +2192,9 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] Cmy · 范围: 0~1 | `"CMY"` | number | 0 | Optional |
-| 2 | [General] Cmz · 范围: 0~1 | `"CMZ"` | number | 0 | Optional |
-| 3 | [General] 由程序计算 | `"OPT_AUTO"` | boolean | false | Optional |
+| 1 | [一般] Cmy · 范围: 0~1 | `"CMY"` | number | 0 | Optional |
+| 2 | [一般] Cmz · 范围: 0~1 | `"CMZ"` | number | 0 | Optional |
+| 3 | [一般] 由程序计算 | `"OPT_AUTO"` | boolean | false | Optional |
 
 ### JSON Schema
 
@@ -2335,10 +2335,10 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] B1y\|Delta_by · 范围: 1~100 | `"B1Y_DELTA_BY"` | number | 1 | Optional |
-| 2 | [General] B1z\|Delta_bz · 范围: 1~100 | `"B1Z_DELTA_BZ"` | number | 1 | Optional |
-| 3 | [General] B2y\|Delta_sy · 范围: 1~100 | `"B2Y_DELTA_SY"` | number | 1 | Optional |
-| 4 | [General] B2z\|Delta_sz · 范围: 1~100 | `"B2Z_DELTA_SZ"` | number | 1 | Optional |
+| 1 | [一般] B1y\|Delta_by · 范围: 1~100 | `"B1Y_DELTA_BY"` | number | 1 | Optional |
+| 2 | [一般] B1z\|Delta_bz · 范围: 1~100 | `"B1Z_DELTA_BZ"` | number | 1 | Optional |
+| 3 | [一般] B2y\|Delta_sy · 范围: 1~100 | `"B2Y_DELTA_SY"` | number | 1 | Optional |
+| 4 | [一般] B2z\|Delta_sz · 范围: 1~100 | `"B2Z_DELTA_SZ"` | number | 1 | Optional |
 
 ### JSON Schema
 
@@ -2518,10 +2518,10 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 长期 | `"LONG_TERM_LOADS"` | array [object] | - | Optional |
-| 1.1 | └ [General] 荷载工况 | `"LOAD_CASE_NAME"` | string | - | **Required** |
-| 2 | [General] 短期 | `"SHORT_TERM_LOADS"` | array [object] | - | Optional |
-| 2.1 | └ [General] 荷载工况 | `"LOAD_CASE_NAME"` | string | - | **Required** |
+| 1 | [一般] 长期 | `"LONG_TERM_LOADS"` | array [object] | - | Optional |
+| 1.1 | └ [一般] 荷载工况 | `"LOAD_CASE_NAME"` | string | - | **Required** |
+| 2 | [一般] 短期 | `"SHORT_TERM_LOADS"` | array [object] | - | Optional |
+| 2.1 | └ [一般] 荷载工况 | `"LOAD_CASE_NAME"` | string | - | **Required** |
 
 ### JSON Schema
 
@@ -2715,10 +2715,10 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] Ly · 最小值: 0 | `"LY"` | number | 0 | Optional |
-| 2 | [General] Lz · 最小值: 0 | `"LZ"` | number | 0 | Optional |
-| 3 | [General] Lb · 最小值: 0 | `"LB"` | number | 0 | Optional |
-| 4 | [General] 不考虑 | `"bNOTUSE"` | boolean | false | Optional |
+| 1 | [一般] Ly · 最小值: 0 | `"LY"` | number | 0 | Optional |
+| 2 | [一般] Lz · 最小值: 0 | `"LZ"` | number | 0 | Optional |
+| 3 | [一般] Lb · 最小值: 0 | `"LB"` | number | 0 | Optional |
+| 4 | [一般] 不考虑 | `"bNOTUSE"` | boolean | false | Optional |
 | 3 | [当 bNOTUSE = true 时] Lb · 0 · 最小值: 0 | `"LB"` | number | 0 | Optional |
 
 ### JSON Schema
@@ -2885,26 +2885,26 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 原点类型 · 形心: "CENTROID" · 左下: "LEFT BOTTOM" | `"ORIGIN_TYPE"` | string | CENTROID | Optional |
+| 1 | [一般] 原点类型 · 形心: "CENTROID" · 左下: "LEFT BOTTOM" | `"ORIGIN_TYPE"` | string | CENTROID | Optional |
 | 2 | [一般] I 端和 J 端采用相同钢筋数据（主筋） | `"SAME_IJ_MAIN"` | boolean | true | Optional |
 | 3 | [一般] 主筋 (I) | `"MAIN_BAR_I"` | array [object] | - | Optional |
-| 3.1 | └ [General] 编号 · 最小值: 1 | `"NUM"` | integer | - | Optional |
-| 3.2 | └ [General] 钢筋 | `"NAME"` | string | - | Optional |
-| 3.3 | └ [General] y | `"Y"` | number | - | Optional |
-| 3.4 | └ [General] z | `"Z"` | number | - | Optional |
+| 3.1 | └ [一般] 编号 · 最小值: 1 | `"NUM"` | integer | - | Optional |
+| 3.2 | └ [一般] 钢筋 | `"NAME"` | string | - | Optional |
+| 3.3 | └ [一般] y | `"Y"` | number | - | Optional |
+| 3.4 | └ [一般] z | `"Z"` | number | - | Optional |
 | 4 | [一般] 主筋 (J) | `"MAIN_BAR_J"` | array [object] | - | Optional |
-| 4.1 | └ [General] 编号 · 最小值: 1 | `"NUM"` | integer | - | Optional |
-| 4.2 | └ [General] 钢筋 | `"NAME"` | string | - | Optional |
-| 4.3 | └ [General] y | `"Y"` | number | - | Optional |
-| 4.4 | └ [General] z | `"Z"` | number | - | Optional |
+| 4.1 | └ [一般] 编号 · 最小值: 1 | `"NUM"` | integer | - | Optional |
+| 4.2 | └ [一般] 钢筋 | `"NAME"` | string | - | Optional |
+| 4.3 | └ [一般] y | `"Y"` | number | - | Optional |
+| 4.4 | └ [一般] z | `"Z"` | number | - | Optional |
 | 5 | [一般] I 端和 J 端采用相同钢筋数据（抗剪钢筋） | `"SAME_IJ_SHEAR"` | boolean | true | Optional |
 | 6 | [一般] 抗剪钢筋 (I) | `"SHEAR_BAR_I"` | object | - | Optional |
-| 6.1 | └ [General] 钢筋 | `"NAME"` | string | - | Optional |
+| 6.1 | └ [一般] 钢筋 | `"NAME"` | string | - | Optional |
 | 6.2 | └ [一般] Y 向数量 · 最小值: 0 | `"LEG_Y"` | integer | - | Optional |
 | 6.3 | └ [一般] Z 向数量 · 最小值: 0 | `"LEG_Z"` | integer | - | Optional |
 | 6.4 | └ [一般] X 向间距 · 最小值: 0 | `"DIST"` | number | - | Optional |
 | 7 | [一般] 抗剪钢筋 (J) | `"SHEAR_BAR_J"` | object | - | Optional |
-| 7.1 | └ [General] 钢筋 | `"NAME"` | string | - | Optional |
+| 7.1 | └ [一般] 钢筋 | `"NAME"` | string | - | Optional |
 | 7.2 | └ [一般] Y 向数量 · 最小值: 0 | `"LEG_Y"` | integer | - | Optional |
 | 7.3 | └ [一般] Z 向数量 · 最小值: 0 | `"LEG_Z"` | integer | - | Optional |
 | 7.4 | └ [一般] X 向间距 · 最小值: 0 | `"DIST"` | number | - | Optional |
@@ -3284,7 +3284,7 @@ print(response.json())
 
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [General] 构件类型 · 梁截面: "BEAM" · 柱截面: "COLUMN" | `"MEMBTYPE"` | string | - | **Required** |
+| 1 | [一般] 构件类型 · 梁截面: "BEAM" · 柱截面: "COLUMN" | `"MEMBTYPE"` | string | - | **Required** |
 | 2 | [一般] 裂缝验算 · 干燥: 0 · 潮湿: 1 · 腐蚀: 2 · 严重腐蚀: 3 | `"ENVTYPE"` | integer | - | Optional |
 | 3 | [当 MEMBTYPE = "Beam Section" 时] 梁截面 | `"BEAM"` ¹⁾ | object | - | **Required** |
 | 4 | [当 MEMBTYPE = "Column Section" 时] 柱截面 | `"COLM"` ²⁾ | object | - | **Required** |
@@ -3854,8 +3854,8 @@ print(response.json())
 | No. | 说明 | Key | 值类型 | 默认值 | 必填 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [一般] 单元 | `"ELEMS"` | object | - | Optional |
-| 1.1 | └ [General] 逐个指定 ID | `"KEYS"` | array | - | Optional |
-| 1.2 | └ [General] 指定 ID 范围 | `"TO"` | string | - | Optional |
+| 1.1 | └ [一般] 逐个指定 ID | `"KEYS"` | array | - | Optional |
+| 1.2 | └ [一般] 指定 ID 范围 | `"TO"` | string | - | Optional |
 | 2 | [一般] 抗震性能 | `"SEISMIC"` | boolean | false | Optional |
 | 3 | [当 SEISMIC = true 时] 选择 RC 设计 · COLUMN | `"RC_TYPE"` | string | BEAM | **Required** |
 | 4 | [当 SEISMIC = true 时] 自动设计 | `"RC_AUTO"` | boolean | false | Optional |

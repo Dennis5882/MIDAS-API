@@ -14,7 +14,7 @@
 - MIDAS NX Open API 공식 온라인 매뉴얼(JSON Manual)을 원문에 충실하게 옮긴 **공개 문서 저장소**입니다. 코드 라이브러리가 아닙니다.
 - 문서: `docs/manual/` (엔드포인트 챕터, 목차는 `INDEX.md`. 파일 번호는 영역 코드: `001` DOC · `1xx` DB · `2xx` OPE · `3xx` VIEW · `4xx` POST · `5xx` 설계·평가. 옛 2자리 이름은 `chapter_renames.json`), `docs/plugin/` (Plug-in 툴), `docs/AUTHENTICATION.md`.
 - 도구: `scripts/manual_sync/` (공식 사이트 동기화와 점검).
-- 자동 생성물: `docs/index/`, `llms.txt`, 문서 안의 `<!-- om-fields -->` 블록. **손으로 고치지 않습니다.**
+- 자동 생성물: `docs/index/`, `llms.txt`, 문서 안의 `<!-- om-fields -->` 블록, 번역본 `docs/manual/<lang>/*.md`(en·zh-CN·zh-TW). **손으로 고치지 않습니다.** 번역은 `docs/manual/<lang>/translation_memory.json`을 고친 뒤 `translate_manual.py build`로 다시 만듭니다.
 
 ## 꼭 지킬 것
 
@@ -23,6 +23,8 @@
 - 공식 문서의 오타·모순은 CLAUDE.md의 "공식 문서의 오타·자기모순 처리 원칙"을 따르고, 원문과 다르게 적은 곳에는 ⚠️ 주석으로 근거를 남깁니다.
 - 새 표는 spaced separator(`| --- |`)를 씁니다. 기존 compact 표는 건드리지 않습니다.
 - 새 섹션을 추가하면 챕터 상단 목록 표에도 행을 추가합니다.
+- 헤딩의 섹션 ID(`<a id="…"></a>`)는 바꾸지 않습니다. 새 섹션은 `assign_section_ids.py`로 ID를 붙입니다.
+- 정본을 고친 뒤 `translate_manual.py check`로 번역이 빠진 조각을 확인합니다.
 - **커밋·푸시는 사용자가 명시적으로 지시했을 때만** 합니다.
 - 비밀값(`MAPI-Key` 등)은 커밋하지 않습니다.
 
