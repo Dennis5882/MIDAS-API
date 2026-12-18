@@ -13,7 +13,7 @@
 
 ---
 
-## 공통 사항
+## 공통 사항<a id="common"></a>
 
 ### Input URI (해석 결과 테이블 공통)
 
@@ -27,7 +27,7 @@
 
 ### 공통 Request 구조 및 파라미터
 
-전처리 테이블(401장)보다 확장된 구조로, `UNIT`·`STYLES`·`COMPONENTS`·`NODE_ELEMS`·`LOAD_CASE_NAMES`·`OPT_CS`·`STAGE_STEP`를 지원합니다. **아래 파라미터 표는 본 파트의 1~39절 테이블에 공통 적용**되며(40~49절은 [40~49절 공통 파라미터](#4049절-공통-파라미터) 참고), 각 절에서는 `TABLE_TYPE` enum과 응답 `HEAD` 열, 대표 예시만 별도 기술합니다.
+전처리 테이블(401장)보다 확장된 구조로, `UNIT`·`STYLES`·`COMPONENTS`·`NODE_ELEMS`·`LOAD_CASE_NAMES`·`OPT_CS`·`STAGE_STEP`를 지원합니다. **아래 파라미터 표는 본 파트의 1~39절 테이블에 공통 적용**되며(40~49절은 [40~49절 공통 파라미터](#common-parameters-40-49) 참고), 각 절에서는 `TABLE_TYPE` enum과 응답 `HEAD` 열, 대표 예시만 별도 기술합니다.
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 |-----|------|-----|-----------|--------|------|
@@ -55,7 +55,7 @@
 > `true`는 Construction Stage(첫 단계)로 전환해 CS 결과를, `false`는 PostCS(최종 단계)로 전환해
 > Post 결과를 반환하며, **필드를 생략하면 현재 뷰 모드를 유지**한 채 그에 맞는 결과를 반환한다.
 > 즉 `false`를 명시하는 것과 아예 안 보내는 것은 같지 않다. 원문 근거와 Default 열 불일치에 대한
-> 자세한 내용은 [402장 공통 파라미터 표](./402_POST_AnalysisResult_1.md#공통-request-구조-및-파라미터)의
+> 자세한 내용은 [402장 공통 파라미터 표](./402_POST_AnalysisResult_1.md#common-request)의
 > 같은 항목 주석을 참고할 것.
 
 **`LOAD_CASE_NAMES` 접미사 규칙**
@@ -97,63 +97,63 @@
 
 ---
 
-## 테이블 목록
+## 테이블 목록<a id="tables"></a>
 
 | No. | 테이블 | `TABLE_TYPE` |
 |-----|--------|--------------|
-| 1 | [Plate Force (Local)](#1-plate-force-local) | `PLATEFORCEL` |
-| 2 | [Plate Force (Global)](#2-plate-force-global) | `PLATEFORCEG` |
-| 3 | [Plate Force (Unit Length)](#3-plate-force-unit-length) | `PLATEFORCEUL` / `PLATEFORCEUG` / `PLATEFORCEULVBM` / `PLATEFORCEUGVBM` / `PLATEFORCEWA` |
-| 4 | [Plate Stress (Local)](#4-plate-stress-local) | `PLATESTRESSL` |
-| 5 | [Plate Stress (Global)](#5-plate-stress-global) | `PLATESTRESSG` |
-| 6 | [Plate Strain (Local)](#6-plate-strain-local) | `PLATESTRAINPL` / `PLATESTRAINTL` |
-| 7 | [Plate Strain (Global)](#7-plate-strain-global) | `PLATESTRAINPG` / `PLATESTRAINTG` |
-| 8 | [Plane Stress Force (Local)](#8-plane-stress-force-local) | `PLANESTRESSFL` |
-| 9 | [Plane Stress Force (Global)](#9-plane-stress-force-global) | `PLANESTRESSFG` |
-| 10 | [Plane Stress (Local)](#10-plane-stress-local) | `PLANESTRESSSL` |
-| 11 | [Plane Stress (Global)](#11-plane-stress-global) | `PLANESTRESSSG` |
-| 12 | [Plane Strain Force (Local)](#12-plane-strain-force-local) | `PLANESTRAINFL` |
-| 13 | [Plane Strain Force (Global)](#13-plane-strain-force-global) | `PLANESTRAINFG` |
-| 14 | [Plane Strain Stress (Local)](#14-plane-strain-stress-local) | `PLANESTRAINSL` |
-| 15 | [Plane Strain Stress (Global)](#15-plane-strain-stress-global) | `PLANESTRAINSG` |
-| 16 | [Axisymmetric Force (Local)](#16-axisymmetric-force-local) | `AXISYMMETRICFL` |
-| 17 | [Axisymmetric Force (Global)](#17-axisymmetric-force-global) | `AXISYMMETRICFG` |
-| 18 | [Axisymmetric Stress (Local)](#18-axisymmetric-stress-local) | `AXISYMMETRICSL` |
-| 19 | [Axisymmetric Stress (Global)](#19-axisymmetric-stress-global) | `AXISYMMETRICSG` |
-| 20 | [Solid Force (Local)](#20-solid-force-local) | `SOLIDFL` |
-| 21 | [Solid Force (Global)](#21-solid-force-global) | `SOLIDFG` |
-| 22 | [Solid Stress (Local)](#22-solid-stress-local) | `SOLIDSL` |
-| 23 | [Solid Stress (Global)](#23-solid-stress-global) | `SOLIDSG` |
-| 24 | [Solid Strain (Local)](#24-solid-strain-local) | `SOLID_LOCA_PLAST_STRAIN` / `SOLID_LOCA_TOTAL_STRAIN` |
-| 25 | [Solid Strain (Global)](#25-solid-strain-global) | `SOLID_GLOB_PLAST_STRAIN` / `SOLID_GLOB_TOTAL_STRAIN` |
-| 26 | [Elastic Link](#26-elastic-link) | `ELASTICLINK` / `ELASTICLINKVBM` |
-| 27 | [General Link](#27-general-link) | `GENERAL_LINK_FORCE` / `GENERAL_LINK_FORCEVBM` / `GENERAL_LINK_DEFORM` |
-| 28 | [Vibration Mode Shape](#28-vibration-mode-shape) | `EIGENVALUEMODE` / `PARTICIPATIONVECTORMODE` |
-| 29 | [Buckling Mode Shape](#29-buckling-mode-shape) | `BUCKLINGMODE` |
-| 30 | [Tendon Coordinates](#30-tendon-coordinates) | `TNDN_COORDINATES` |
-| 31 | [Tendon Elongation](#31-tendon-elongation) | `TNDN_ELONGATION` |
-| 32 | [Tendon Arrangement](#32-tendon-arrangement) | `TNDN_ARRANGEMENT` |
-| 33 | [Tendon Loss](#33-tendon-loss) | `TNDN_LOSS_FORCE` / `TNDN_LOSS_STRESS` |
-| 34 | [Tendon Weight](#34-tendon-weight) | `TNDN_WEIGHT_GROUP` / `TNDN_WEIGHT_PROFILE` / `TNDN_WEIGHT_PROPERTY` |
-| 35 | [Tendon Stress Limit Check](#35-tendon-stress-limit-check) | `TNDN_STRS_LIMIT_CHECK` |
-| 36 | [Tendon Approximate Loss](#36-tendon-approximate-loss) | `TNDN_APPROX_LOSS_FORCE` / `TNDN_APPROX_LOSS_STRESS` |
-| 37 | [Composite Section for C.S. (Force and Stress)](#37-composite-section-for-cs-force-and-stress) | `COMPSECTBEAMFORCE` / `COMPSECTBEAMSTRESS` |
-| 38 | [Composite Section for C.S. (Self-Constraint Force and Stress)](#38-composite-section-for-cs-self-constraint-force-and-stress) | `SELF_CONST_BEAM_FORCE` / `SELF_CONST_BEAM_STRESS` |
-| 39 | [Wall Force](#39-wall-force) | `WALL_FORCE_MOMENT` |
-| 40 | [Resultant Forces](#40-resultant-forces) | `RESULTANT_FORCES` / `RESULTANT_FORCESVBM` |
-| 41 | [Effective Span Length](#41-effective-span-length) | `EFFECTIVE_LENGTH_TRUSS` / `EFFECTIVE_LENGTH_BEAM` / `EFFECTIVE_LENGTH_PLATE` |
-| 42 | [Nodal Results of RS](#42-nodal-results-of-rs) | `RS_NODAL_INERTIA` / `RS_NODAL_ACCEL` |
-| 43 | [Element Properties at Each Stage](#43-element-properties-at-each-stage) | `ELEM_PROP_EACH_STAGE` |
-| 44 | [Beam Section Properties at Last Stage](#44-beam-section-properties-at-last-stage) | `SECT_PROP_LAST_STAGE` |
-| 45 | [Lack of Fit Force (Truss)](#45-lack-of-fit-force-truss) | `LACK_OF_FIT_FORCE_TRUSS` |
-| 46 | [Lack of Fit Force (Beam)](#46-lack-of-fit-force-beam) | `LACK_OF_FIT_FORCE_BEAM` |
-| 47 | [Lack of Fit Force (Plate)](#47-lack-of-fit-force-plate) | `LACK_OF_FIT_FORCE_PLATE` |
-| 48 | [Equilibrium Element Nodal Force](#48-equilibrium-element-nodal-force) | `EQUILIBRIUM_ELEM_FORCE` |
-| 49 | [Initial Element Force](#49-initial-element-force) | `INITIAL_ELEM_FORCE` |
+| 1 | [Plate Force (Local)](#plate-force-local) | `PLATEFORCEL` |
+| 2 | [Plate Force (Global)](#plate-force-global) | `PLATEFORCEG` |
+| 3 | [Plate Force (Unit Length)](#plate-force-unit-length) | `PLATEFORCEUL` / `PLATEFORCEUG` / `PLATEFORCEULVBM` / `PLATEFORCEUGVBM` / `PLATEFORCEWA` |
+| 4 | [Plate Stress (Local)](#plate-stress-local) | `PLATESTRESSL` |
+| 5 | [Plate Stress (Global)](#plate-stress-global) | `PLATESTRESSG` |
+| 6 | [Plate Strain (Local)](#plate-strain-local) | `PLATESTRAINPL` / `PLATESTRAINTL` |
+| 7 | [Plate Strain (Global)](#plate-strain-global) | `PLATESTRAINPG` / `PLATESTRAINTG` |
+| 8 | [Plane Stress Force (Local)](#plane-stress-force-local) | `PLANESTRESSFL` |
+| 9 | [Plane Stress Force (Global)](#plane-stress-force-global) | `PLANESTRESSFG` |
+| 10 | [Plane Stress (Local)](#plane-stress-local) | `PLANESTRESSSL` |
+| 11 | [Plane Stress (Global)](#plane-stress-global) | `PLANESTRESSSG` |
+| 12 | [Plane Strain Force (Local)](#plane-strain-force-local) | `PLANESTRAINFL` |
+| 13 | [Plane Strain Force (Global)](#plane-strain-force-global) | `PLANESTRAINFG` |
+| 14 | [Plane Strain Stress (Local)](#plane-strain-stress-local) | `PLANESTRAINSL` |
+| 15 | [Plane Strain Stress (Global)](#plane-strain-stress-global) | `PLANESTRAINSG` |
+| 16 | [Axisymmetric Force (Local)](#axisymmetric-force-local) | `AXISYMMETRICFL` |
+| 17 | [Axisymmetric Force (Global)](#axisymmetric-force-global) | `AXISYMMETRICFG` |
+| 18 | [Axisymmetric Stress (Local)](#axisymmetric-stress-local) | `AXISYMMETRICSL` |
+| 19 | [Axisymmetric Stress (Global)](#axisymmetric-stress-global) | `AXISYMMETRICSG` |
+| 20 | [Solid Force (Local)](#solid-force-local) | `SOLIDFL` |
+| 21 | [Solid Force (Global)](#solid-force-global) | `SOLIDFG` |
+| 22 | [Solid Stress (Local)](#solid-stress-local) | `SOLIDSL` |
+| 23 | [Solid Stress (Global)](#solid-stress-global) | `SOLIDSG` |
+| 24 | [Solid Strain (Local)](#solid-strain-local) | `SOLID_LOCA_PLAST_STRAIN` / `SOLID_LOCA_TOTAL_STRAIN` |
+| 25 | [Solid Strain (Global)](#solid-strain-global) | `SOLID_GLOB_PLAST_STRAIN` / `SOLID_GLOB_TOTAL_STRAIN` |
+| 26 | [Elastic Link](#elastic-link) | `ELASTICLINK` / `ELASTICLINKVBM` |
+| 27 | [General Link](#general-link) | `GENERAL_LINK_FORCE` / `GENERAL_LINK_FORCEVBM` / `GENERAL_LINK_DEFORM` |
+| 28 | [Vibration Mode Shape](#vibration-mode-shape) | `EIGENVALUEMODE` / `PARTICIPATIONVECTORMODE` |
+| 29 | [Buckling Mode Shape](#buckling-mode-shape) | `BUCKLINGMODE` |
+| 30 | [Tendon Coordinates](#tendon-coordinates) | `TNDN_COORDINATES` |
+| 31 | [Tendon Elongation](#tendon-elongation) | `TNDN_ELONGATION` |
+| 32 | [Tendon Arrangement](#tendon-arrangement) | `TNDN_ARRANGEMENT` |
+| 33 | [Tendon Loss](#tendon-loss) | `TNDN_LOSS_FORCE` / `TNDN_LOSS_STRESS` |
+| 34 | [Tendon Weight](#tendon-weight) | `TNDN_WEIGHT_GROUP` / `TNDN_WEIGHT_PROFILE` / `TNDN_WEIGHT_PROPERTY` |
+| 35 | [Tendon Stress Limit Check](#tendon-stress-limit-check) | `TNDN_STRS_LIMIT_CHECK` |
+| 36 | [Tendon Approximate Loss](#tendon-approximate-loss) | `TNDN_APPROX_LOSS_FORCE` / `TNDN_APPROX_LOSS_STRESS` |
+| 37 | [Composite Section for C.S. (Force and Stress)](#composite-section-for-c-s-force-and-stress) | `COMPSECTBEAMFORCE` / `COMPSECTBEAMSTRESS` |
+| 38 | [Composite Section for C.S. (Self-Constraint Force and Stress)](#composite-section-for-c-s-self-constraint-force-and-stress) | `SELF_CONST_BEAM_FORCE` / `SELF_CONST_BEAM_STRESS` |
+| 39 | [Wall Force](#wall-force) | `WALL_FORCE_MOMENT` |
+| 40 | [Resultant Forces](#resultant-forces) | `RESULTANT_FORCES` / `RESULTANT_FORCESVBM` |
+| 41 | [Effective Span Length](#effective-span-length) | `EFFECTIVE_LENGTH_TRUSS` / `EFFECTIVE_LENGTH_BEAM` / `EFFECTIVE_LENGTH_PLATE` |
+| 42 | [Nodal Results of RS](#nodal-results-of-rs) | `RS_NODAL_INERTIA` / `RS_NODAL_ACCEL` |
+| 43 | [Element Properties at Each Stage](#element-properties-at-each-stage) | `ELEM_PROP_EACH_STAGE` |
+| 44 | [Beam Section Properties at Last Stage](#beam-section-properties-at-last-stage) | `SECT_PROP_LAST_STAGE` |
+| 45 | [Lack of Fit Force (Truss)](#lack-of-fit-force-truss) | `LACK_OF_FIT_FORCE_TRUSS` |
+| 46 | [Lack of Fit Force (Beam)](#lack-of-fit-force-beam) | `LACK_OF_FIT_FORCE_BEAM` |
+| 47 | [Lack of Fit Force (Plate)](#lack-of-fit-force-plate) | `LACK_OF_FIT_FORCE_PLATE` |
+| 48 | [Equilibrium Element Nodal Force](#equilibrium-element-nodal-force) | `EQUILIBRIUM_ELEM_FORCE` |
+| 49 | [Initial Element Force](#initial-element-force) | `INITIAL_ELEM_FORCE` |
 
 ---
 
-## 1. Plate Force (Local)
+## 1. Plate Force (Local)<a id="plate-force-local"></a>
 
 > **기능:** 판(Plate) 요소의 부재력/모멘트를 요소 국부 좌표계(Local) 기준으로 절점별 추출합니다.
 
@@ -233,7 +233,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 2. Plate Force (Global)
+## 2. Plate Force (Global)<a id="plate-force-global"></a>
 
 > **기능:** 판(Plate) 요소의 부재력/모멘트를 전역 좌표계(Global) 기준으로 절점별 추출합니다.
 
@@ -310,7 +310,7 @@ print(f"판 부재력(전역) {len(table.get('DATA', []))}행")
 
 ---
 
-## 3. Plate Force (Unit Length)
+## 3. Plate Force (Unit Length)<a id="plate-force-unit-length"></a>
 
 > **기능:** 판(Plate) 요소의 단위 길이당 부재력/모멘트(막력 Fxx·Fyy·Fxy, 휨 Mxx·Myy·Mxy, 주값 Fmax/Fmin·Mmax/Mmin, 전단 Vxx·Vyy)를 추출합니다. 국부/전역, 일반/최댓값 기준(by-max), Wood-Armer 설계 모멘트를 선택할 수 있습니다.
 
@@ -470,7 +470,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 4. Plate Stress (Local)
+## 4. Plate Stress (Local)<a id="plate-stress-local"></a>
 
 > **기능:** 판(Plate) 요소의 응력을 요소 국부 좌표계(Local) 기준으로 상·하면(Top/Bot)별로 추출합니다. 성분 응력(Sig-xx·yy·xy), 주응력(Sig-Max/Min), 유효응력(Sig-EFF), 최대전단(Max-Shear)을 포함합니다.
 
@@ -548,7 +548,7 @@ print(f"판 응력(국부) {len(table.get('DATA', []))}행")
 
 ---
 
-## 5. Plate Stress (Global)
+## 5. Plate Stress (Global)<a id="plate-stress-global"></a>
 
 > **기능:** 판(Plate) 요소의 응력을 전역 좌표계(Global) 기준으로 상·하면(Top/Bot)별로 추출합니다. 6성분 응력(Sig-XX·YY·ZZ·XY·YZ·XZ)과 주응력·유효응력·최대전단을 포함합니다.
 
@@ -626,7 +626,7 @@ print(f"판 응력(전역) {len(table.get('DATA', []))}행")
 
 ---
 
-## 6. Plate Strain (Local)
+## 6. Plate Strain (Local)<a id="plate-strain-local"></a>
 
 > **기능:** 판(Plate) 요소의 변형률을 요소 국부 좌표계(Local) 기준으로 상·하면(Top/Bot)별로 추출합니다. 소성 변형률(Plastic)/전체 변형률(Total)을 선택할 수 있으며, 비선형·시공단계의 `Step`별로 조회됩니다.
 
@@ -711,7 +711,7 @@ print(f"판 변형률(국부) {len(table.get('DATA', []))}행")
 
 ---
 
-## 7. Plate Strain (Global)
+## 7. Plate Strain (Global)<a id="plate-strain-global"></a>
 
 > **기능:** 판(Plate) 요소의 변형률을 전역 좌표계(Global) 기준으로 상·하면(Top/Bot)별로 추출합니다. 소성/전체 변형률을 선택할 수 있으며 6성분(Strain-XX·YY·ZZ·XY·YZ·XZ)과 주변형률·최대전단을 포함합니다.
 
@@ -796,7 +796,7 @@ print(f"판 변형률(전역) {len(table.get('DATA', []))}행")
 
 ---
 
-## 8. Plane Stress Force (Local)
+## 8. Plane Stress Force (Local)<a id="plane-stress-force-local"></a>
 
 > **기능:** 평면응력(Plane Stress) 요소의 절점 부재력을 요소 국부 좌표계(Local) 기준으로 추출합니다.
 
@@ -874,7 +874,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 9. Plane Stress Force (Global)
+## 9. Plane Stress Force (Global)<a id="plane-stress-force-global"></a>
 
 > **기능:** 평면응력(Plane Stress) 요소의 절점 부재력을 전역 좌표계(Global) 기준으로 추출합니다.
 
@@ -951,7 +951,7 @@ print(f"평면응력 부재력(전역) {len(table.get('DATA', []))}행")
 
 ---
 
-## 10. Plane Stress (Local)
+## 10. Plane Stress (Local)<a id="plane-stress-local"></a>
 
 > **기능:** 평면응력(Plane Stress) 요소의 응력을 요소 국부 좌표계(Local) 기준으로 추출합니다. 성분 응력·주응력·유효응력(Sig-EFF)·최대전단을 포함합니다.
 
@@ -1035,7 +1035,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 11. Plane Stress (Global)
+## 11. Plane Stress (Global)<a id="plane-stress-global"></a>
 
 > **기능:** 평면응력(Plane Stress) 요소의 응력을 전역 좌표계(Global) 기준으로 추출합니다. 6성분 응력(Sig-XX·YY·ZZ·XY·YZ·XZ)과 주응력·유효응력·최대전단을 포함합니다.
 
@@ -1115,7 +1115,7 @@ print(f"평면응력 응력(전역) {len(table.get('DATA', []))}행")
 
 ---
 
-## 12. Plane Strain Force (Local)
+## 12. Plane Strain Force (Local)<a id="plane-strain-force-local"></a>
 
 > **기능:** 평면변형률(Plane Strain) 요소의 절점 부재력을 요소 국부 좌표계(Local) 기준으로 추출합니다.
 
@@ -1192,7 +1192,7 @@ print(f"평면변형률 부재력(국부) {len(table.get('DATA', []))}행")
 
 ---
 
-## 13. Plane Strain Force (Global)
+## 13. Plane Strain Force (Global)<a id="plane-strain-force-global"></a>
 
 > **기능:** 평면변형률(Plane Strain) 요소의 절점 부재력을 전역 좌표계(Global) 기준으로 추출합니다.
 
@@ -1269,7 +1269,7 @@ print(f"평면변형률 부재력(전역) {len(table.get('DATA', []))}행")
 
 ---
 
-## 14. Plane Strain Stress (Local)
+## 14. Plane Strain Stress (Local)<a id="plane-strain-stress-local"></a>
 
 > **기능:** 평면변형률(Plane Strain) 요소의 응력을 요소 국부 좌표계(Local) 기준으로 추출합니다. 성분 응력·주응력(Sig-P1/P2/P3)·최대전단·유효응력(Sig-EFF)·팔면체 응력(Sig-OCT)을 포함합니다.
 
@@ -1351,7 +1351,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 15. Plane Strain Stress (Global)
+## 15. Plane Strain Stress (Global)<a id="plane-strain-stress-global"></a>
 
 > **기능:** 평면변형률(Plane Strain) 요소의 응력을 전역 좌표계(Global) 기준으로 추출합니다. 성분 응력·주응력·최대전단·유효응력·팔면체 응력을 포함합니다.
 
@@ -1430,7 +1430,7 @@ print(f"평면변형률 응력(전역) {len(table.get('DATA', []))}행")
 
 ---
 
-## 16. Axisymmetric Force (Local)
+## 16. Axisymmetric Force (Local)<a id="axisymmetric-force-local"></a>
 
 > **기능:** 축대칭(Axisymmetric) 요소의 절점 부재력을 요소 국부 좌표계(Local) 기준으로 추출합니다.
 
@@ -1507,7 +1507,7 @@ print(f"축대칭 부재력(국부) {len(table.get('DATA', []))}행")
 
 ---
 
-## 17. Axisymmetric Force (Global)
+## 17. Axisymmetric Force (Global)<a id="axisymmetric-force-global"></a>
 
 > **기능:** 축대칭(Axisymmetric) 요소의 절점 부재력을 전역 좌표계(Global) 기준으로 추출합니다.
 
@@ -1584,7 +1584,7 @@ print(f"축대칭 부재력(전역) {len(table.get('DATA', []))}행")
 
 ---
 
-## 18. Axisymmetric Stress (Local)
+## 18. Axisymmetric Stress (Local)<a id="axisymmetric-stress-local"></a>
 
 > **기능:** 축대칭(Axisymmetric) 요소의 응력을 요소 국부 좌표계(Local) 기준으로 추출합니다. 성분 응력·주응력·최대전단·유효응력·팔면체 응력을 포함합니다.
 
@@ -1664,7 +1664,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 19. Axisymmetric Stress (Global)
+## 19. Axisymmetric Stress (Global)<a id="axisymmetric-stress-global"></a>
 
 > **기능:** 축대칭(Axisymmetric) 요소의 응력을 전역 좌표계(Global) 기준으로 추출합니다. 성분 응력·주응력·최대전단·유효응력·팔면체 응력을 포함합니다.
 
@@ -1741,7 +1741,7 @@ print(f"축대칭 응력(전역) {len(table.get('DATA', []))}행")
 
 ---
 
-## 20. Solid Force (Local)
+## 20. Solid Force (Local)<a id="solid-force-local"></a>
 
 > **기능:** 솔리드(Solid) 요소의 절점 부재력을 요소 국부 좌표계(Local) 기준으로 추출합니다.
 
@@ -1816,7 +1816,7 @@ print(f"솔리드 부재력(국부) {len(table.get('DATA', []))}행")
 
 ---
 
-## 21. Solid Force (Global)
+## 21. Solid Force (Global)<a id="solid-force-global"></a>
 
 > **기능:** 솔리드(Solid) 요소의 절점 부재력을 전역 좌표계(Global) 기준으로 추출합니다.
 
@@ -1891,7 +1891,7 @@ print(f"솔리드 부재력(전역) {len(table.get('DATA', []))}행")
 
 ---
 
-## 22. Solid Stress (Local)
+## 22. Solid Stress (Local)<a id="solid-stress-local"></a>
 
 > **기능:** 솔리드(Solid) 요소의 응력을 요소 국부 좌표계(Local) 기준으로 추출합니다. 6성분 응력·주응력(Sig-P1/P2/P3)과 각 주응력의 방향 코사인(P1/ux·uy·uz 등)·최대전단·유효응력·팔면체 응력을 포함합니다.
 
@@ -1971,7 +1971,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 23. Solid Stress (Global)
+## 23. Solid Stress (Global)<a id="solid-stress-global"></a>
 
 > **기능:** 솔리드(Solid) 요소의 응력을 전역 좌표계(Global) 기준으로 추출합니다. 6성분 응력·주응력·방향 코사인·최대전단·유효응력·팔면체 응력을 포함합니다.
 
@@ -2048,7 +2048,7 @@ print(f"솔리드 응력(전역) {len(table.get('DATA', []))}행")
 
 ---
 
-## 24. Solid Strain (Local)
+## 24. Solid Strain (Local)<a id="solid-strain-local"></a>
 
 > **기능:** 솔리드(Solid) 요소의 변형률을 요소 국부 좌표계(Local) 기준으로 추출합니다. 소성/전체 변형률을 선택할 수 있으며, 비선형·시공단계의 `Step`별로 조회됩니다.
 
@@ -2137,7 +2137,7 @@ print(f"솔리드 변형률(국부) {len(table.get('DATA', []))}행")
 
 ---
 
-## 25. Solid Strain (Global)
+## 25. Solid Strain (Global)<a id="solid-strain-global"></a>
 
 > **기능:** 솔리드(Solid) 요소의 변형률을 전역 좌표계(Global) 기준으로 추출합니다. 소성/전체 변형률을 선택할 수 있으며, 비선형·시공단계의 `Step`별로 조회됩니다.
 
@@ -2225,7 +2225,7 @@ print(f"솔리드 변형률(전역) {len(table.get('DATA', []))}행")
 
 ---
 
-## 26. Elastic Link
+## 26. Elastic Link<a id="elastic-link"></a>
 
 > **기능:** 탄성 링크(Elastic Link) 요소의 부재력(축력·전단·비틀림·모멘트)을 절점별로 추출합니다. 일반/최댓값 기준(by-max)을 선택할 수 있습니다.
 
@@ -2341,7 +2341,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 27. General Link
+## 27. General Link<a id="general-link"></a>
 
 > **기능:** 일반 링크(General Link) 요소의 부재력(축력·전단·비틀림·모멘트) 또는 변형(Deform)을 추출합니다. 부재력은 일반/최댓값 기준(by-max)을 선택할 수 있습니다.
 
@@ -2476,7 +2476,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 28. Vibration Mode Shape
+## 28. Vibration Mode Shape<a id="vibration-mode-shape"></a>
 
 > **기능:** 고유치 해석(Eigenvalue) 진동 모드형상 또는 참여벡터(Participation Vector) 모드형상을 절점별·모드별로 추출합니다(병진 UX·UY·UZ, 회전 RX·RY·RZ).
 
@@ -2620,7 +2620,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 29. Buckling Mode Shape
+## 29. Buckling Mode Shape<a id="buckling-mode-shape"></a>
 
 > **기능:** 좌굴 해석(Buckling)의 모드형상을 절점별·모드별로 추출합니다(병진 UX·UY·UZ, 회전 RX·RY·RZ).
 
@@ -2720,7 +2720,7 @@ print(f"좌굴 모드형상 {len(table.get('DATA', []))}행")
 
 ---
 
-## 30. Tendon Coordinates
+## 30. Tendon Coordinates<a id="tendon-coordinates"></a>
 
 > **기능:** 텐던(Tendon)의 프로파일 좌표(x·y·z)를 텐던별·구간(No)별로 추출합니다.
 
@@ -2794,7 +2794,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 31. Tendon Elongation
+## 31. Tendon Elongation<a id="tendon-elongation"></a>
 
 > **기능:** 텐던(Tendon)의 신장량(Elongation)을 시공단계(Stage)·스텝(Step)별로 추출합니다. 텐던 자체 신장·요소 신장·합계를 시작단(Begin)/종단(End)으로 구분합니다.
 
@@ -2868,7 +2868,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 32. Tendon Arrangement
+## 32. Tendon Arrangement<a id="tendon-arrangement"></a>
 
 > **기능:** 텐던(Tendon)의 요소 내 배치 정보(단면 위치 Yp·Zp, 평균 방향 sin/cos, 평균 응력·평균 힘)를 요소·위치(Part)·텐던 번호별로 추출합니다.
 
@@ -2966,7 +2966,7 @@ print(f"텐던 배치 {len(table.get('DATA', []))}행")
 
 ---
 
-## 33. Tendon Loss
+## 33. Tendon Loss<a id="tendon-loss"></a>
 
 > **기능:** 텐던(Tendon)의 손실(Loss)을 요소·위치(Part)별로 추출합니다. 즉시 손실 후 응력, 탄성변형 손실, 크리프/건조수축 손실, 릴랙세이션 손실, 전체 손실 후/즉시 손실 후 응력비, 유효 개수를 포함합니다. 부재력(Force)/응력(Stress) 기준을 선택할 수 있습니다.
 
@@ -3083,7 +3083,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 34. Tendon Weight
+## 34. Tendon Weight<a id="tendon-weight"></a>
 
 > **기능:** 텐던(Tendon)의 물량(Weight)을 그룹별/형상별/특성별로 추출합니다. 텐던 개수·단면적·길이·단위 길이당 중량·중량·총중량을 포함합니다.
 
@@ -3229,7 +3229,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 35. Tendon Stress Limit Check
+## 35. Tendon Stress Limit Check<a id="tendon-stress-limit-check"></a>
 
 > **기능:** 텐던(Tendon)의 응력 한계 검토 결과를 추출합니다. 텐던 응력(f_p1·f_p2·f_pe)과 정착부/정착부 이격/사용상태 응력 한계를 비교합니다. `ADDITIONAL.REDUCTION_FACTOR`로 각 응력 한계에 곱할 감소계수를 직접 지정할 수 있습니다.
 
@@ -3318,7 +3318,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 36. Tendon Approximate Loss
+## 36. Tendon Approximate Loss<a id="tendon-approximate-loss"></a>
 
 > **기능:** 텐던(Tendon)의 근사 손실(Approximate Loss)을 요소·위치(Part)별로 추출합니다. 즉시 손실, 크리프/건조수축/릴랙세이션 손실, 전체 손실과 즉시/전체 손실 후 응력 및 응력비를 포함합니다. 부재력(Force)/응력(Stress) 기준을 선택할 수 있습니다.
 
@@ -3432,7 +3432,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 37. Composite Section for C.S. (Force and Stress)
+## 37. Composite Section for C.S. (Force and Stress)<a id="composite-section-for-c-s-force-and-stress"></a>
 
 > **기능:** 시공단계 합성단면(Composite Section for Construction Stage)의 부재력/응력을 단면 파트(SectionPart)·부재 위치(Part)별로 추출합니다. 축력·모멘트-y·모멘트-z를 포함하며 부재력/응력 기준을 선택할 수 있습니다.
 
@@ -3522,7 +3522,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 38. Composite Section for C.S. (Self-Constraint Force and Stress)
+## 38. Composite Section for C.S. (Self-Constraint Force and Stress)<a id="composite-section-for-c-s-self-constraint-force-and-stress"></a>
 
 > **기능:** 시공단계 합성단면의 자기구속(Self-Constraint) 부재력/응력을 단면 파트(SectionPart)·부재 위치(Part)별로 추출합니다. 온도구배(TG) 등 자기평형 하중에 대한 축력·모멘트-y·모멘트-z를 포함하며 부재력/응력 기준을 선택할 수 있습니다.
 
@@ -3633,7 +3633,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 39. Wall Force
+## 39. Wall Force<a id="wall-force"></a>
 
 > **기능:** 벽체(Wall) 요소의 부재력/모멘트를 층(Story)·레벨(top/bot)별로 추출합니다. 일반 Plate Force와 달리 `STORY_NAMES`로 층을 지정할 수 있고, 응답에 상/하단(Part: `top`/`bot`) 값이 함께 제공됩니다.
 >
@@ -3732,7 +3732,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 40~49절 공통 파라미터
+## 40~49절 공통 파라미터<a id="common-parameters-40-49"></a>
 
 40~49절은 위 1~39절의 공통 파라미터 표 대신 아래 6개 항목을 공통으로 쓰고, 나머지는 각 절의 전용 파라미터를 봅니다.
 
@@ -3753,7 +3753,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 40. Resultant Forces
+## 40. Resultant Forces<a id="resultant-forces"></a>
 
 > **기능:** 가상 보(Virtual Beam)의 합력(Resultant Force)을 일반/최종 시공단계, 시공단계, 최댓값 항목 보기로 추출합니다.
 >
@@ -3933,7 +3933,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-## 41. Effective Span Length
+## 41. Effective Span Length<a id="effective-span-length"></a>
 
 > **기능:** 트러스·보·판 요소의 유효 경간 길이 테이블을 추출합니다.
 >
@@ -4084,7 +4084,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-## 42. Nodal Results of RS
+## 42. Nodal Results of RS<a id="nodal-results-of-rs"></a>
 
 > **기능:** 응답스펙트럼 해석의 모드별 절점 관성력·절점 가속도를 추출합니다.
 >
@@ -4218,7 +4218,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-## 43. Element Properties at Each Stage
+## 43. Element Properties at Each Stage<a id="element-properties-at-each-stage"></a>
 
 > **기능:** 지정한 시공단계의 요소 물성 테이블을 추출합니다.
 >
@@ -4306,7 +4306,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-## 44. Beam Section Properties at Last Stage
+## 44. Beam Section Properties at Last Stage<a id="beam-section-properties-at-last-stage"></a>
 
 > **기능:** 최종 시공단계의 보 단면 성질 테이블을 추출합니다.
 >
@@ -4396,7 +4396,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-## 45. Lack of Fit Force (Truss)
+## 45. Lack of Fit Force (Truss)<a id="lack-of-fit-force-truss"></a>
 
 > **기능:** 트러스 요소의 Lack-of-Fit Force 테이블을 추출합니다.
 >
@@ -4478,7 +4478,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-## 46. Lack of Fit Force (Beam)
+## 46. Lack of Fit Force (Beam)<a id="lack-of-fit-force-beam"></a>
 
 > **기능:** 보 요소의 Lack-of-Fit Force 테이블을 추출합니다.
 >
@@ -4558,7 +4558,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-## 47. Lack of Fit Force (Plate)
+## 47. Lack of Fit Force (Plate)<a id="lack-of-fit-force-plate"></a>
 
 > **기능:** 판 요소의 Lack-of-Fit Force 테이블을 추출합니다.
 >
@@ -4638,7 +4638,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-## 48. Equilibrium Element Nodal Force
+## 48. Equilibrium Element Nodal Force<a id="equilibrium-element-nodal-force"></a>
 
 > **기능:** 평형 요소 절점력(Equilibrium Element Nodal Force) 테이블을 추출합니다.
 >
@@ -4720,7 +4720,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-## 49. Initial Element Force
+## 49. Initial Element Force<a id="initial-element-force"></a>
 
 > **기능:** 초기 요소력(Initial Element Force) 테이블을 추출합니다.
 >
@@ -4802,7 +4802,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-## End-to-End Workflow
+## End-to-End Workflow<a id="end-to-end-workflow"></a>
 
 다음은 해석 실행 후 판 응력·솔리드 응력·링크 부재력·진동 모드형상·텐던 손실을 순차적으로 일괄 추출하는 워크플로우입니다.
 

@@ -13,7 +13,7 @@
 
 ---
 
-## 공통 사항
+## 공통 사항<a id="common"></a>
 
 ### Input URI (층 결과 테이블 공통)
 
@@ -55,7 +55,7 @@
 > `true`는 Construction Stage(첫 단계)로 전환해 CS 결과를, `false`는 PostCS(최종 단계)로 전환해
 > Post 결과를 반환하며, **필드를 생략하면 현재 뷰 모드를 유지**한 채 그에 맞는 결과를 반환한다.
 > 즉 `false`를 명시하는 것과 아예 안 보내는 것은 같지 않다. 원문 근거와 Default 열 불일치에 대한
-> 자세한 내용은 [402장 공통 파라미터 표](./402_POST_AnalysisResult_1.md#공통-request-구조-및-파라미터)의
+> 자세한 내용은 [402장 공통 파라미터 표](./402_POST_AnalysisResult_1.md#common-request)의
 > 같은 항목 주석을 참고할 것.
 
 **`LOAD_CASE_NAMES` 접미사 규칙**
@@ -88,31 +88,31 @@
 
 ---
 
-## 테이블 목록
+## 테이블 목록<a id="tables"></a>
 
 | No. | 테이블 | `TABLE_TYPE` |
 |-----|--------|--------------|
-| 1 | [Story Drift](#1-story-drift) | `STORY_DRIFT_X` / `STORY_DRIFT_Y` / `STORY_DRIFT_COMB` |
-| 2 | [Story Displacement](#2-story-displacement) | `STORY_DISPLACEMENT_X` / `STORY_DISPLACEMENT_Y` / `STORY_DISPLACEMENT_COMB` |
-| 3 | [Story Shear Force (R.S. Analysis)](#3-story-shear-force-rs-analysis) | `STORY_SHEAR_FOR_RS` |
-| 4 | [Story Shear Force Coefficient (R.S. Analysis)](#4-story-shear-force-coefficient-rs-analysis) | `STORY_SHEAR_FORCE_COEFFICIENT` |
-| 5 | [Story Mode Shape](#5-story-mode-shape) | `STORY_MODE_SHAPE` |
-| 6 | [Story Shear Force Ratio](#6-story-shear-force-ratio) | `STORY_SHEAR_FORCE_RATIO` |
-| 7 | [Story Eccentricity](#7-story-eccentricity) | `STORY_ECNTRICITY` |
-| 8 | [Overturning Moment](#8-overturning-moment) | `OVERTURNING_MOMENT` |
-| 9 | [Story Axial Force Sum](#9-story-axial-force-sum) | `STORY_AXIAL_FORCE_SUM` |
-| 10 | [Story Stability Coefficient](#10-story-stability-coefficient) | `STORY_STABILITY_COEFFICIENT_X` / `STORY_STABILITY_COEFFICIENT_Y` |
-| 11 | [Torsional Irregularity Check](#11-torsional-irregularity-check) | `TORSIONAL_IRREGULARITY_X` / `TORSIONAL_IRREGULARITY_Y` |
-| 12 | [Torsional Amplification Factor](#12-torsional-amplification-factor) | `TORSIONAL_AMPLIFICATION_FACTOR_X` / `TORSIONAL_AMPLIFICATION_FACTOR_Y` |
-| 13 | [Stiffness Irregularity Check (Soft Story)](#13-stiffness-irregularity-check-soft-story) | `STIFFNESS_IRREGULARITY_X` / `STIFFNESS_IRREGULARITY_Y` |
-| 14 | [Capacity Irregularity Check (Weak Story)](#14-capacity-irregularity-check-weak-story) | `CAPACITY_IRREGULARITY` |
-| 15 | [Criteria for Regularity in Plan](#15-criteria-for-regularity-in-plan) | `CRITERIA_FOR_REGULARITY_IN_PLAN` |
-| 16 | [Ultimate Story Shear For Check](#16-ultimate-story-shear-for-check) | `ULTIMATE_STORY_SHEAR_FORCE_CHECK` |
-| 17 | [Weight Irregularity Check](#17-weight-irregularity-check) | `WEIGHT_IRREGULARITY_X` / `WEIGHT_IRREGULARITY_Y` |
+| 1 | [Story Drift](#story-drift) | `STORY_DRIFT_X` / `STORY_DRIFT_Y` / `STORY_DRIFT_COMB` |
+| 2 | [Story Displacement](#story-displacement) | `STORY_DISPLACEMENT_X` / `STORY_DISPLACEMENT_Y` / `STORY_DISPLACEMENT_COMB` |
+| 3 | [Story Shear Force (R.S. Analysis)](#story-shear-force-r-s-analysis) | `STORY_SHEAR_FOR_RS` |
+| 4 | [Story Shear Force Coefficient (R.S. Analysis)](#story-shear-force-coefficient-r-s-analysis) | `STORY_SHEAR_FORCE_COEFFICIENT` |
+| 5 | [Story Mode Shape](#story-mode-shape) | `STORY_MODE_SHAPE` |
+| 6 | [Story Shear Force Ratio](#story-shear-force-ratio) | `STORY_SHEAR_FORCE_RATIO` |
+| 7 | [Story Eccentricity](#story-eccentricity) | `STORY_ECNTRICITY` |
+| 8 | [Overturning Moment](#overturning-moment) | `OVERTURNING_MOMENT` |
+| 9 | [Story Axial Force Sum](#story-axial-force-sum) | `STORY_AXIAL_FORCE_SUM` |
+| 10 | [Story Stability Coefficient](#story-stability-coefficient) | `STORY_STABILITY_COEFFICIENT_X` / `STORY_STABILITY_COEFFICIENT_Y` |
+| 11 | [Torsional Irregularity Check](#torsional-irregularity-check) | `TORSIONAL_IRREGULARITY_X` / `TORSIONAL_IRREGULARITY_Y` |
+| 12 | [Torsional Amplification Factor](#torsional-amplification-factor) | `TORSIONAL_AMPLIFICATION_FACTOR_X` / `TORSIONAL_AMPLIFICATION_FACTOR_Y` |
+| 13 | [Stiffness Irregularity Check (Soft Story)](#stiffness-irregularity-check-soft-story) | `STIFFNESS_IRREGULARITY_X` / `STIFFNESS_IRREGULARITY_Y` |
+| 14 | [Capacity Irregularity Check (Weak Story)](#capacity-irregularity-check-weak-story) | `CAPACITY_IRREGULARITY` |
+| 15 | [Criteria for Regularity in Plan](#criteria-for-regularity-in-plan) | `CRITERIA_FOR_REGULARITY_IN_PLAN` |
+| 16 | [Ultimate Story Shear For Check](#ultimate-story-shear-for-check) | `ULTIMATE_STORY_SHEAR_FORCE_CHECK` |
+| 17 | [Weight Irregularity Check](#weight-irregularity-check) | `WEIGHT_IRREGULARITY_X` / `WEIGHT_IRREGULARITY_Y` |
 
 ---
 
-## 1. Story Drift
+## 1. Story Drift<a id="story-drift"></a>
 
 > **기능:** 각 층의 층간변위(Story Drift)와 층간변위비(Story Drift Ratio)를 추출합니다. X/Y 각 방향과 조합(Combined)에 대해 허용 층간변위비 초과 여부(OK/NG)를 함께 제공하여 내진 설계의 층간변위 검토에 사용합니다.
 
@@ -303,7 +303,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 2. Story Displacement
+## 2. Story Displacement<a id="story-displacement"></a>
 
 > **기능:** 각 층 절점의 최대변위·평균변위 및 그 비(Maximum/Average)를 추출합니다. 비틀림 거동 및 층 변위 분포 확인에 사용합니다.
 
@@ -413,7 +413,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 3. Story Shear Force (R.S. Analysis)
+## 3. Story Shear Force (R.S. Analysis)<a id="story-shear-force-r-s-analysis"></a>
 
 > **기능:** 응답스펙트럼(R.S.) 해석 결과로부터 각 층의 관성력(Inertia Force), 스프링 반력 포함/미포함 전단력, 편심(Eccentricity), 층력(Story Force), 편심모멘트를 추출합니다. **`(RS)` 하중케이스가 필요합니다.**
 
@@ -488,7 +488,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 4. Story Shear Force Coefficient (R.S. Analysis)
+## 4. Story Shear Force Coefficient (R.S. Analysis)<a id="story-shear-force-coefficient-r-s-analysis"></a>
 
 > **기능:** 응답스펙트럼 해석의 층별 전단력과 누적 중량합(Weight Sum)으로부터 층전단력계수(Story Shear Force Coefficient)를 X/Y방향으로 산정합니다. **`(RS)` 하중케이스가 필요합니다.**
 
@@ -561,7 +561,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 5. Story Mode Shape
+## 5. Story Mode Shape<a id="story-mode-shape"></a>
 
 > **기능:** 각 층 대표 절점의 모드별 변위 형상(UX, UY, UZ, RX, RY, RZ)을 추출합니다. 층 단위 모드 형상 확인 및 동적 거동 평가에 사용합니다. **모드 해석(R.S.) 결과가 필요합니다.**
 
@@ -655,7 +655,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 6. Story Shear Force Ratio
+## 6. Story Shear Force Ratio<a id="story-shear-force-ratio"></a>
 
 > **기능:** 각 층에 대해 부재 유형(Frame/Wall 등)별 전단력과 전체 층전단력에 대한 분담률(Ratio)을 두 방향(Angle1/Angle2)으로 추출합니다. 부재별 전단력 분담 검토에 사용합니다.
 
@@ -806,7 +806,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 7. Story Eccentricity
+## 7. Story Eccentricity<a id="story-eccentricity"></a>
 
 > **기능:** 각 층의 무게중심(Weight Center)·강성중심(Stiffness Center) 좌표, 편심거리(Ecc. Dist.), 비틀림 강성, 탄성반경(El. Radius), 편심비(Ecc. Ratio)를 추출합니다. 편심에 의한 비틀림 검토에 사용합니다.
 
@@ -879,7 +879,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 8. Overturning Moment
+## 8. Overturning Moment<a id="overturning-moment"></a>
 
 > **기능:** 각 층의 전도모멘트(Overturning Moment)를 부재 유형(Frame/Wall)별 분담값·분담비와 함께 두 방향(Angle1/Angle2)에 대해 추출합니다. 전도 안정성 및 벽체/골조 분담 검토에 사용합니다.
 
@@ -987,7 +987,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 9. Story Axial Force Sum
+## 9. Story Axial Force Sum<a id="story-axial-force-sum"></a>
 
 > **기능:** 각 층 수직부재(기둥·벽체)의 축력 합(Axial Force Sum)과 축력 중심(Center of Axial Forces) 좌표를 추출합니다. 층 수직하중 분포 및 축력 중심 확인에 사용합니다.
 
@@ -1065,7 +1065,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 10. Story Stability Coefficient
+## 10. Story Stability Coefficient<a id="story-stability-coefficient"></a>
 
 > **기능:** 각 층의 안정계수(Stability Coefficient, θ)를 수직하중·층전단력·수정 층간변위로부터 산정하고 허용한계(Allowable Limit) 초과 여부(OK/NG)와 P-Delta 증폭계수를 함께 제공합니다. X/Y 각 방향에 대해 P-Δ 효과를 검토합니다.
 
@@ -1102,7 +1102,7 @@ for row in table.get("DATA", []):
 | 1-2 | └ 층간변위 산정 방식 선택 | `ADDITIONAL.SET_CALCULATION_METHOD` | Object | — | Optional |
 | 1-2-1 | 　　└ 방식: `"Drift at the Center of Mass"`(질량중심 변위) / `"Max. Drift of Outer Extreme Points"`(외곽 최대변위) / `"Max. Drift of All Vertical Elements"`(전 수직요소 최대변위) | `SET_CALCULATION_METHOD.STORY_DRIFT_METHOD` | String | — | Optional |
 
-> ℹ️ **2026-08-20 공식 반영 — `STORY_DRIFT_METHOD` 값 `"Drift at the Center of Mass"`로 최종 통일.** 이 값의 표기는 이전에 `"Drift on the Center of Mass"`였으나, 공식 아티클이 2026-08-20에 `"Drift at the Center of Mass"`로 갱신되어 [13. Stiffness Irregularity Check](#13-stiffness-irregularity-check-soft-story)·[17. Weight Irregularity Check](#17-weight-irregularity-check)와 동일해졌다. "on" 표기로 되돌리지 말 것.
+> ℹ️ **2026-08-20 공식 반영 — `STORY_DRIFT_METHOD` 값 `"Drift at the Center of Mass"`로 최종 통일.** 이 값의 표기는 이전에 `"Drift on the Center of Mass"`였으나, 공식 아티클이 2026-08-20에 `"Drift at the Center of Mass"`로 갱신되어 [13. Stiffness Irregularity Check](#stiffness-irregularity-check-soft-story)·[17. Weight Irregularity Check](#weight-irregularity-check)와 동일해졌다. "on" 표기로 되돌리지 말 것.
 
 **요청 예시 — `ADDITIONAL` 포함**
 
@@ -1192,7 +1192,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 11. Torsional Irregularity Check
+## 11. Torsional Irregularity Check<a id="torsional-irregularity-check"></a>
 
 > **기능:** 비틀림 불규칙(Torsional Irregularity) 검토 테이블입니다. 극단부 층간변위의 평균 및 1.2배 값과 최대값(Maximum Value)을 비교하여 비틀림 불규칙 여부(Regular/Irregular)를 X/Y 방향으로 판정합니다.
 
@@ -1295,7 +1295,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 12. Torsional Amplification Factor
+## 12. Torsional Amplification Factor<a id="torsional-amplification-factor"></a>
 
 > **기능:** 비틀림 증폭계수(Torsional Amplification Factor, Ax)를 산정합니다. 극단부 평균변위와 최대변위(Maximum Displacement)의 비를 이용하여 우발 비틀림모멘트에 대한 증폭계수를 X/Y 방향으로 계산합니다.
 
@@ -1398,7 +1398,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 13. Stiffness Irregularity Check (Soft Story)
+## 13. Stiffness Irregularity Check (Soft Story)<a id="stiffness-irregularity-check-soft-story"></a>
 
 > **기능:** 강성 불규칙(연층, Soft Story) 검토 테이블입니다. 각 층 강성(Story Stiffness)을 상부층 강성의 0.7배(0.7Ku1)·0.8배 평균(0.8Ku123)과 비교하고 층강성비·층변위각비로 연층 여부(Regular/Irregular)를 X/Y 방향으로 판정합니다.
 
@@ -1513,7 +1513,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 14. Capacity Irregularity Check (Weak Story)
+## 14. Capacity Irregularity Check (Weak Story)<a id="capacity-irregularity-check-weak-story"></a>
 
 > **기능:** 강도 불규칙(약층, Weak Story) 검토 테이블입니다. 각 층의 전단강도(Story Shear Strength)를 상부층 전단강도와 비교하여 전단강도비(Story Shear Strength Ratio)와 약층 여부(Remark)를 두 방향(Angle1/Angle2)으로 판정합니다.
 
@@ -1612,7 +1612,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 15. Criteria for Regularity in Plan
+## 15. Criteria for Regularity in Plan<a id="criteria-for-regularity-in-plan"></a>
 
 > **기능:** 평면 정형성(Regularity in Plan) 판정 기준 테이블입니다. 병진질량(Translational Mass)·회전질량(Rotational Mass), 회전반경비(Rx), r²/Is² 값을 산정하여 X/Y 방향 평면 정형성 여부(Regular/Irregular)를 검토합니다.
 
@@ -1683,7 +1683,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 16. Ultimate Story Shear For Check
+## 16. Ultimate Story Shear For Check<a id="ultimate-story-shear-for-check"></a>
 
 > **기능:** 설계 층전단력 검토(Ultimate Story Shear Force Check) 테이블입니다. 작용 전단력(Applied Shear Force, Ve)과 시계방향/반시계방향 극한전단력(Ultimate Shear Force, Vp)을 기둥·벽체별로 비교하여 전단강도 확보 여부(OK/NG)를 판정합니다.
 
@@ -1701,7 +1701,7 @@ for row in table.get("DATA", []):
 
 ### `ADDITIONAL` — 전단력 산정 각도 설정 (2026-07-30 공식 반영)
 
-> ℹ️ 공식 매뉴얼에 `"ADDITIONAL"` 요청 객체가 추가로 문서화되어 있어 반영합니다. [14. Capacity Irregularity Check](#14-capacity-irregularity-check-weak-story)와 필드 구성은 동일하지만(전단력을 산정할 기준 각도(Angle) 지정), 공식 Specifications 표 기준으로 **여기서는 `SET_ANGLE`/`ANGLE` 모두 Optional**입니다 — 14절은 Required이므로 필수 여부가 서로 다릅니다.
+> ℹ️ 공식 매뉴얼에 `"ADDITIONAL"` 요청 객체가 추가로 문서화되어 있어 반영합니다. [14. Capacity Irregularity Check](#capacity-irregularity-check-weak-story)와 필드 구성은 동일하지만(전단력을 산정할 기준 각도(Angle) 지정), 공식 Specifications 표 기준으로 **여기서는 `SET_ANGLE`/`ANGLE` 모두 Optional**입니다 — 14절은 Required이므로 필수 여부가 서로 다릅니다.
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 | --- | --- | --- | --- | --- | --- |
@@ -1784,7 +1784,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 17. Weight Irregularity Check
+## 17. Weight Irregularity Check<a id="weight-irregularity-check"></a>
 
 > **기능:** 중량 불규칙(Weight Irregularity) 검토 테이블입니다. 각 층 중량(Story Weight)을 인접(하부) 층 중량의 1.25배·0.75배와 비교하여 중량비(Story Weight Ratio)로 중량 불규칙 여부(Regular/Irregular)를 X/Y 방향으로 판정합니다.
 
@@ -1883,7 +1883,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## End-to-End Workflow
+## End-to-End Workflow<a id="end-to-end-workflow"></a>
 
 다음은 응답스펙트럼 해석 실행 후 주요 층 결과 테이블(층간변위 → 층 변위 → 층전단력(RS) → 비틀림 불규칙 → 중량 불규칙)을 순차 추출하여 요약을 출력하는 워크플로우입니다.
 

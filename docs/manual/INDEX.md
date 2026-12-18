@@ -6,7 +6,7 @@
 
 ---
 
-## 목차 구조
+## 목차 구조<a id="toc-structure"></a>
 
 공식 글 874건(en-us 800 + ko 전용 74)을 기준으로 관리하는 참조 챕터는 33개입니다.
 
@@ -53,7 +53,7 @@
 
 ---
 
-## INTRODUCTION
+## INTRODUCTION<a id="introduction"></a>
 
 이 매뉴얼은 MIDAS NX 시리즈(Civil NX · Gen NX)에 대한 **MIDAS API JSON 구조 매뉴얼**입니다.  
 MIDAS API는 RESTful API 기반으로 동작하며, 각 기능의 Endpoint·Method·JSON 구조·예제를 제공합니다.
@@ -76,7 +76,7 @@ Content-Type: application/json
 
 ---
 
-## DOC
+## DOC<a id="doc"></a>
 
 문서(Document) 파트 작업. **POST 메서드만** 사용.  
 바디는 `"Argument"` 키로 시작하며, 빈 바디인 경우 `{}` 사용.
@@ -97,7 +97,7 @@ Content-Type: application/json
 
 ---
 
-## DB
+## DB<a id="db"></a>
 
 MIDAS NX 파일에 저장되는 데이터. MCT/MGT 기능과 동일한 역할.  
 일반적으로 POST/GET/PUT/DELETE 메서드를 사용하나, **단위·구조타입 등 신규 파일 필수 데이터는 GET/PUT만 동작**.
@@ -413,7 +413,7 @@ MIDAS NX 파일에 저장되는 데이터. MCT/MGT 기능과 동일한 역할.
 | 3 | `/db/CAMB` | FCM Camber Control |
 | 4 | `/db/ULFC` | Cable Control – Unknown Load Factor Constraints |
 
-공식 목차의 하위 묶음 **Time History Analysis Results**와 **Heat of Hydration Results**도 같은 장([114장 5~9절](./114_DB_Bridge.md#시간이력-스마트-그래프-공통-사항-58절))에 있습니다.
+공식 목차의 하위 묶음 **Time History Analysis Results**와 **Heat of Hydration Results**도 같은 장([114장 5~9절](./114_DB_Bridge.md#th-smart-graph-common))에 있습니다.
 
 | No. | Endpoint | 기능 |
 |-----|----------|------|
@@ -455,7 +455,7 @@ MIDAS NX 파일에 저장되는 데이터. MCT/MGT 기능과 동일한 역할.
 
 ---
 
-## OPE
+## OPE<a id="ope"></a>
 
 GUI 또는 사전처리 계산값 제어 함수. DB에 저장되지 않는 데이터.
 
@@ -483,7 +483,7 @@ GUI 또는 사전처리 계산값 제어 함수. DB에 저장되지 않는 데�
 
 ---
 
-## VIEW
+## VIEW<a id="view-section"></a>
 
 모델 뷰 제어. Capture는 Angle·Active·Display·ResultGraphic과 함께 사용 가능.
 
@@ -499,7 +499,7 @@ GUI 또는 사전처리 계산값 제어 함수. DB에 저장되지 않는 데�
 
 ---
 
-## POST
+## POST<a id="post"></a>
 
 전처리·후처리 테이블 추출용. 상세 사용법: *Designing with Intent: The Vision Behind POST/TABLE* 참조.
 
@@ -543,7 +543,7 @@ GUI 또는 사전처리 계산값 제어 함수. DB에 저장되지 않는 데�
 
 ---
 
-## Design (Code Design)
+## Design (Code Design)<a id="design-code-design"></a>
 
 설계코드 기반 구조 부재 검토 API 테이블.
 
@@ -571,7 +571,7 @@ GUI 또는 사전처리 계산값 제어 함수. DB에 저장되지 않는 데�
 |------|------|
 | `AIK-SRC2K` | AIK-SRC2K |
 
-## Rating
+## Rating<a id="rating"></a>
 
 | Code | 상세 |
 | --- | --- |

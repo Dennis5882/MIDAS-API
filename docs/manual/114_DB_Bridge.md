@@ -12,25 +12,25 @@
 
 ---
 
-## Endpoint 목록
+## Endpoint 목록<a id="endpoints"></a>
 
 | No. | Endpoint | 기능 | Active Methods |
 |-----|----------|------|----------------|
-| 1 | [`/db/GSBG`](#1-dbgsbg--bridge-girder-diagrams) | 교량 거더 다이어그램 | POST, GET, PUT, DELETE |
-| 2 | [`/db/GCMB`](#2-dbgcmb--general-camber-control) | 일반 캠버 제어 | POST, GET, PUT, DELETE |
-| 3 | [`/db/CAMB`](#3-dbcamb--fcm-camber-control) | FCM 캠버 제어 | POST, GET, PUT, DELETE |
-| 4 | [`/db/ULFC`](#4-dbulfc--cable-control--unknown-load-factor-constraints) | 케이블 제어 – 미지하중계수 제약 | POST, GET, PUT, DELETE |
-| 5 | [`/db/THRE`](#5-dbthre--element-force-smart-graph) | 시간이력 스마트 그래프 – 요소 부재력 | POST, GET, PUT, DELETE |
-| 6 | [`/db/THRG`](#6-dbthrg--general-link-smart-graph) | 시간이력 스마트 그래프 – 일반링크 | POST, GET, PUT, DELETE |
-| 7 | [`/db/THRI`](#7-dbthri--inelastic-hinge-smart-graph) | 시간이력 스마트 그래프 – 비탄성 힌지 | POST, GET, PUT, DELETE |
-| 8 | [`/db/THRS`](#8-dbthrs--seismic-devices-smart-graph) | 시간이력 스마트 그래프 – 지진 장치 | POST, GET, PUT, DELETE |
-| 9 | [`/db/HHND`](#9-dbhhnd--heat-of-hydration-result-graph) | 수화열 해석 결과 그래프 | POST, GET, PUT, DELETE |
+| 1 | [`/db/GSBG`](#db-gsbg) | 교량 거더 다이어그램 | POST, GET, PUT, DELETE |
+| 2 | [`/db/GCMB`](#db-gcmb) | 일반 캠버 제어 | POST, GET, PUT, DELETE |
+| 3 | [`/db/CAMB`](#db-camb) | FCM 캠버 제어 | POST, GET, PUT, DELETE |
+| 4 | [`/db/ULFC`](#db-ulfc) | 케이블 제어 – 미지하중계수 제약 | POST, GET, PUT, DELETE |
+| 5 | [`/db/THRE`](#db-thre) | 시간이력 스마트 그래프 – 요소 부재력 | POST, GET, PUT, DELETE |
+| 6 | [`/db/THRG`](#db-thrg) | 시간이력 스마트 그래프 – 일반링크 | POST, GET, PUT, DELETE |
+| 7 | [`/db/THRI`](#db-thri) | 시간이력 스마트 그래프 – 비탄성 힌지 | POST, GET, PUT, DELETE |
+| 8 | [`/db/THRS`](#db-thrs) | 시간이력 스마트 그래프 – 지진 장치 | POST, GET, PUT, DELETE |
+| 9 | [`/db/HHND`](#db-hhnd) | 수화열 해석 결과 그래프 | POST, GET, PUT, DELETE |
 
-> 거더 다이어그램 **이미지 생성** 명령 `/ope/GSBG`는 OPE 엔드포인트이므로 [201장 19절](./201_OPE.md#19-opegsbg--bridge-girder-diagram-image-generation)에 있습니다.
+> 거더 다이어그램 **이미지 생성** 명령 `/ope/GSBG`는 OPE 엔드포인트이므로 [201장 19절](./201_OPE.md#ope-gsbg)에 있습니다.
 
 ---
 
-## 1. `/db/GSBG` — Bridge Girder Diagrams
+## 1. `/db/GSBG` — Bridge Girder Diagrams<a id="db-gsbg"></a>
 
 > **기능:** 교량 거더(Bridge Girder) 요소 그룹에 대한 결과 다이어그램(보 응력 또는 보 부재력/모멘트)을 정의합니다. 결과 타입에 따라 응력 성분(`BSTRSCOMP`) 또는 부재력 성분(`MOMENT_COMP`)을 지정합니다.
 
@@ -190,7 +190,7 @@ for key, val in resp.json().get("GSBG", {}).items():
 
 ---
 
-## 2. `/db/GCMB` — General Camber Control
+## 2. `/db/GCMB` — General Camber Control<a id="db-gcmb"></a>
 
 > **기능:** 시공단계 그룹별 캠버(Camber) 기준을 정의합니다. 각 구조 그룹에 대해 캠버 방향(±DX/±DY)을 지정하며, 시작점을 0으로 설정하는 옵션을 제공합니다.
 
@@ -309,7 +309,7 @@ for key, val in data.items():
 
 ---
 
-## 3. `/db/CAMB` — FCM Camber Control
+## 3. `/db/CAMB` — FCM Camber Control<a id="db-camb"></a>
 
 > **기능:** FCM(Free Cantilever Method, 캔틸레버 가설공법) 교량의 캠버를 제어합니다. 거더 요소 그룹, 지점 노드 그룹, 키 세그먼트(Key Segment) 요소 그룹을 지정합니다.
 
@@ -408,7 +408,7 @@ print("GET:", resp.json())
 
 ---
 
-## 4. `/db/ULFC` — Cable Control – Unknown Load Factor Constraints
+## 4. `/db/ULFC` — Cable Control – Unknown Load Factor Constraints<a id="db-ulfc"></a>
 
 > **기능:** 케이블 교량의 미지하중계수(Unknown Load Factor) 해석에 사용할 제약조건을 정의합니다. 반력·변위·트러스력·보력에 대해 등호(Equality) 또는 부등호(Inequality, 상·하한) 조건을 지정합니다.
 
@@ -588,7 +588,7 @@ for key, val in resp.json().get("ULFC", {}).items():
 
 ---
 
-## 시간이력 스마트 그래프 공통 사항 (5~8절)
+## 시간이력 스마트 그래프 공통 사항 (5~8절)<a id="th-smart-graph-common"></a>
 
 시간이력 결과를 **스마트 그래프(Smart Graph)** 로 추출하기 위한 정의 레코드를 생성/조회/수정/삭제하는 **CRUD DB 엔드포인트**입니다. [405장](./405_POST_TH_HY_Pushover.md)의 결과 텍스트·테이블과 달리, 5~8절의 엔드포인트는 "어떤 요소·성분을 그래프로 뽑을지"를 데이터베이스에 등록합니다.
 
@@ -610,7 +610,7 @@ for key, val in resp.json().get("ULFC", {}).items():
 
 ---
 
-## 5. `/db/THRE` — Element Force Smart Graph
+## 5. `/db/THRE` — Element Force Smart Graph<a id="db-thre"></a>
 
 > **기능:** 요소 부재력(Element Force)을 시간이력 스마트 그래프로 추출하기 위한 레코드를 정의합니다.
 
@@ -713,7 +713,7 @@ requests.delete(f"{BASE_URL}/db/THRE/1", headers=HEADERS)
 
 ---
 
-## 6. `/db/THRG` — General Link Smart Graph
+## 6. `/db/THRG` — General Link Smart Graph<a id="db-thrg"></a>
 
 > **기능:** 일반 링크(General Link) 결과를 시간이력 스마트 그래프로 추출하기 위한 레코드를 정의합니다.
 
@@ -739,7 +739,7 @@ requests.delete(f"{BASE_URL}/db/THRE/1", headers=HEADERS)
 
 > ⚠️ 2026-08-26 확인 (article id `35992341376025`): 공식 Specifications 표는 `COMP` enum을
 > `Fx(NL): 0 / Fy: 1 / Fz: 2` 3개까지만 기재하고 있으나(표 자체의 누락으로 보임), 동일 구조를
-> 쓰는 [7절 Inelastic Hinge Smart Graph](#7-dbthri--inelastic-hinge-smart-graph)의 공식
+> 쓰는 [7절 Inelastic Hinge Smart Graph](#db-thri)의 공식
 > Specifications 표에는 `Mx-Rx/Mx/Rx: 3`·`My-Ry/My/Ry: 4`·`Mz-Rz/Mz/Rz: 5`까지 6개 전체가
 > 실려 있고, 7절의 Request 예제도 실제로 `COMP: 4`를 사용합니다. 형제 엔드포인트로 교차확인해
 > 6개 전체를 유지합니다.
@@ -820,7 +820,7 @@ print(requests.get(f"{BASE_URL}/db/THRG/1", headers=HEADERS).json())
 
 ---
 
-## 7. `/db/THRI` — Inelastic Hinge Smart Graph
+## 7. `/db/THRI` — Inelastic Hinge Smart Graph<a id="db-thri"></a>
 
 > **기능:** 비탄성 힌지(Inelastic Hinge) 결과를 시간이력 스마트 그래프로 추출하기 위한 레코드를 정의합니다.
 
@@ -930,7 +930,7 @@ print("정의된 힌지 그래프 개수:", len(res.get("THRI", {})))
 
 ---
 
-## 8. `/db/THRS` — Seismic Devices Smart Graph
+## 8. `/db/THRS` — Seismic Devices Smart Graph<a id="db-thrs"></a>
 
 > **기능:** 지진 보호 장치(Seismic Devices, 감쇠기/면진장치 등)의 결과를 시간이력 스마트 그래프로 추출하기 위한 레코드를 정의합니다.
 
@@ -1028,7 +1028,7 @@ requests.delete(f"{BASE_URL}/db/THRS/3", headers=HEADERS)
 
 ---
 
-## 9. `/db/HHND` — Heat of Hydration Result Graph
+## 9. `/db/HHND` — Heat of Hydration Result Graph<a id="db-hhnd"></a>
 
 > **기능:** 수화열 해석 결과 그래프로 추출할 대상(절점 또는 요소)과 응력 성분을 정의합니다.
 > **원문:** [Heat of Hydaration Result Graph ↗](https://support.midasuser.com/hc/en-us/articles/35992577650841)
@@ -1097,7 +1097,7 @@ print(requests.get(f"{BASE_URL}/db/HHND", headers=HEADERS).json())
 
 ---
 
-## End-to-End Workflow
+## End-to-End Workflow<a id="end-to-end-workflow"></a>
 
 다음은 케이블 교량 시공단계 해석 후 교량 특화 결과(캠버·거더 다이어그램·미지하중계수)를 설정하는 워크플로우입니다.
 

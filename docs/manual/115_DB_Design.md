@@ -19,30 +19,30 @@
 
 ---
 
-## Endpoint 목록
+## Endpoint 목록<a id="endpoints"></a>
 
 | No. | Endpoint | 기능 | Active Methods |
 |-----|----------|------|----------------|
-| 1 | [`/db/DCON`](#1-dbdcon--rc-design-code-rc-설계-코드) | RC 설계 코드 | POST, GET, PUT, DELETE |
-| 2 | [`/db/DSTL`](#2-dbdstl--design-steel-code-강재-설계-코드) | 강재(Steel) 설계 코드 | POST, GET, PUT, DELETE |
-| 3 | [`/db/RCHK`](#3-dbrchk--rebar-input-for-checking---beamcolumn-검토용-철근-입력) | 검토용 철근 입력 (Beam/Column) | POST, GET, PUT, DELETE |
-| 4 | [`/db/LENG`](#4-dbleng--unbraced-length-비지지-길이) | 비지지 길이 (Unbraced Length) | POST, GET, PUT, DELETE |
-| 5 | [`/db/MEMB`](#5-dbmemb--member-assignment-설계-부재-배정) | 설계 부재 배정 (Member Assignment) | POST, GET, PUT, DELETE |
-| 6 | [`/db/DCTL`](#6-dbdctl--definition-of-frame-프레임-정의) | 프레임 정의 (Definition of Frame) | POST, GET, PUT, DELETE |
-| 7 | [`/db/LTSR`](#7-dbltsr--limiting-slenderness-ratio-세장비-제한) | 세장비 제한 (Limiting Slenderness Ratio) | POST, GET, PUT, DELETE |
-| 8 | [`/db/MBTP`](#8-dbmbtp--modify-member-type-부재-타입-수정) | 부재 타입 수정 (Modify Member Type) | POST, GET, PUT, DELETE |
-| 9 | [`/db/WMAK`](#9-dbwmak--modify-wall-mark-design-벽체-마크-설계-수정) | 벽체 마크 설계 수정 (Modify Wall Mark) | POST, GET, PUT, DELETE |
-| 10 | [`/db/REBB`](#10-dbrebb--modify-beam-rebar-data-보-철근-데이터-수정) | 보 철근 데이터 수정 (Modify Beam Rebar) | POST, GET, PUT, DELETE |
-| 11 | [`/db/REBC`](#11-dbrebc--modify-column-rebar-data-기둥-철근-데이터-수정) | 기둥 철근 데이터 수정 (Modify Column Rebar) | POST, GET, PUT, DELETE |
-| 12 | [`/db/REBW`](#12-dbrebw--modify-wall-rebar-data-벽체-철근-데이터-수정) | 벽체 철근 데이터 수정 (Modify Wall Rebar) | POST, GET, PUT, DELETE |
-| 13 | [`/db/REBR`](#13-dbrebr--modify-brace-rebar-data-가새-철근-데이터-수정) | 가새 철근 데이터 수정 (Modify Brace Rebar) | POST, GET, PUT, DELETE |
-| 14 | [`/db/ULCT`](#14-dbulct--underground-load-combination-type-지하-하중조합-타입) | 지하 하중조합 타입 (Underground Load Combination Type) | POST, GET, PUT, DELETE |
+| 1 | [`/db/DCON`](#db-dcon) | RC 설계 코드 | POST, GET, PUT, DELETE |
+| 2 | [`/db/DSTL`](#db-dstl) | 강재(Steel) 설계 코드 | POST, GET, PUT, DELETE |
+| 3 | [`/db/RCHK`](#db-rchk) | 검토용 철근 입력 (Beam/Column) | POST, GET, PUT, DELETE |
+| 4 | [`/db/LENG`](#db-leng) | 비지지 길이 (Unbraced Length) | POST, GET, PUT, DELETE |
+| 5 | [`/db/MEMB`](#db-memb) | 설계 부재 배정 (Member Assignment) | POST, GET, PUT, DELETE |
+| 6 | [`/db/DCTL`](#db-dctl) | 프레임 정의 (Definition of Frame) | POST, GET, PUT, DELETE |
+| 7 | [`/db/LTSR`](#db-ltsr) | 세장비 제한 (Limiting Slenderness Ratio) | POST, GET, PUT, DELETE |
+| 8 | [`/db/MBTP`](#db-mbtp) | 부재 타입 수정 (Modify Member Type) | POST, GET, PUT, DELETE |
+| 9 | [`/db/WMAK`](#db-wmak) | 벽체 마크 설계 수정 (Modify Wall Mark) | POST, GET, PUT, DELETE |
+| 10 | [`/db/REBB`](#db-rebb) | 보 철근 데이터 수정 (Modify Beam Rebar) | POST, GET, PUT, DELETE |
+| 11 | [`/db/REBC`](#db-rebc) | 기둥 철근 데이터 수정 (Modify Column Rebar) | POST, GET, PUT, DELETE |
+| 12 | [`/db/REBW`](#db-rebw) | 벽체 철근 데이터 수정 (Modify Wall Rebar) | POST, GET, PUT, DELETE |
+| 13 | [`/db/REBR`](#db-rebr) | 가새 철근 데이터 수정 (Modify Brace Rebar) | POST, GET, PUT, DELETE |
+| 14 | [`/db/ULCT`](#db-ulct) | 지하 하중조합 타입 (Underground Load Combination Type) | POST, GET, PUT, DELETE |
 
 > ✅ **11번 `/db/REBC`의 "POST 전용" 표기는 2026-09-28 공식 개정으로 근거가 없어져 삭제했습니다.** 공식 Active Methods가 POST · GET · PUT · DELETE로 명시되어 있습니다.
 
 ---
 
-## 1. `/db/DCON` — RC Design Code (RC 설계 코드)
+## 1. `/db/DCON` — RC Design Code (RC 설계 코드)<a id="db-dcon"></a>
 
 > **기능:** RC(철근콘크리트) 부재 설계에 사용할 설계 기준(Design Code)을 지정합니다. KDS·KCI·ACI·Eurocode·AASHTO 등 다양한 국가/버전 코드를 문자열로 설정합니다.
 
@@ -152,7 +152,7 @@ print("현재 설계 코드:", res.json())
 
 ---
 
-## 2. `/db/DSTL` — Design Steel Code (강재 설계 코드)
+## 2. `/db/DSTL` — Design Steel Code (강재 설계 코드)<a id="db-dstl"></a>
 
 > **기능:** 강재(Steel) 부재 설계에 사용할 설계 기준을 지정합니다. KDS·KSSC·AISC·Eurocode3·AASHTO 등을 문자열로 설정합니다.
 
@@ -251,7 +251,7 @@ print("현재 강재 코드:", requests.get(f"{BASE_URL}/db/DSTL", headers=HEADE
 
 ---
 
-## 3. `/db/RCHK` — Rebar Input for Checking - Beam/Column (검토용 철근 입력)
+## 3. `/db/RCHK` — Rebar Input for Checking - Beam/Column (검토용 철근 입력)<a id="db-rchk"></a>
 
 > **기능:** 설계 검토(Checking) 시 사용할 실제 배근 정보를 부재(요소)별로 입력합니다. `MEMBTYPE`에 따라 **BEAM(보)** 또는 **COLUMN(기둥)** 트리 중 하나를 채우며, 주철근 레이어·부철근(전단/비틀림/다발 철근) 정보를 상세히 담습니다.
 
@@ -629,7 +629,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `OPTION
 
 ---
 
-## 4. `/db/LENG` — Unbraced Length (비지지 길이)
+## 4. `/db/LENG` — Unbraced Length (비지지 길이)<a id="db-leng"></a>
 
 > **기능:** 부재의 좌굴 검토에 사용할 비지지 길이(Unbraced Length)를 요소별로 입력합니다. 강축/약축(Ly, Lz), 횡비틀림 좌굴 길이(Lb, Lt)를 지정하거나 코드에 의한 자동 계산을 설정할 수 있습니다.
 
@@ -734,7 +734,7 @@ print(requests.get(f"{BASE_URL}/db/LENG", headers=HEADERS).json())
 
 ---
 
-## 5. `/db/MEMB` — Member Assignment (설계 부재 배정)
+## 5. `/db/MEMB` — Member Assignment (설계 부재 배정)<a id="db-memb"></a>
 
 > **기능:** 여러 요소를 하나의 설계 부재(Design Member)로 묶어 배정합니다. `AELEM`에 요소 번호 배열을 넣고, 필요 시 국부좌표 방향을 반전(`bREVERSE`)합니다.
 >
@@ -838,7 +838,7 @@ print(requests.get(f"{BASE_URL}/db/MEMB", headers=HEADERS).json())
 
 ---
 
-## 6. `/db/DCTL` — Definition of Frame (프레임 정의)
+## 6. `/db/DCTL` — Definition of Frame (프레임 정의)<a id="db-dctl"></a>
 
 > **기능:** 설계 시 프레임의 좌굴 거동(횡구속/비횡구속) 및 유효좌굴길이계수(K) 자동 계산 여부, 설계 평면(Design Type)을 정의합니다.
 
@@ -935,7 +935,7 @@ print(requests.get(f"{BASE_URL}/db/DCTL", headers=HEADERS).json())
 
 ---
 
-## 7. `/db/LTSR` — Limiting Slenderness Ratio (세장비 제한)
+## 7. `/db/LTSR` — Limiting Slenderness Ratio (세장비 제한)<a id="db-ltsr"></a>
 
 > **기능:** 부재의 압축/인장 한계 세장비(Limiting Slenderness Ratio)를 요소별로 지정하거나 검토를 생략(`bNOTCHECK`)합니다.
 
@@ -1022,7 +1022,7 @@ print(requests.get(f"{BASE_URL}/db/LTSR", headers=HEADERS).json())
 
 ---
 
-## 8. `/db/MBTP` — Modify Member Type (부재 타입 수정)
+## 8. `/db/MBTP` — Modify Member Type (부재 타입 수정)<a id="db-mbtp"></a>
 
 > **기능:** 요소의 설계 부재 타입(Column / Beam / Brace)을 지정·변경합니다.
 
@@ -1109,7 +1109,7 @@ print(requests.get(f"{BASE_URL}/db/MBTP", headers=HEADERS).json())
 
 ---
 
-## 9. `/db/WMAK` — Modify Wall Mark Design (벽체 마크 설계 수정)
+## 9. `/db/WMAK` — Modify Wall Mark Design (벽체 마크 설계 수정)<a id="db-wmak"></a>
 
 > **기능:** 설계용 벽체 마크(Wall Mark)를 정의합니다. 마크 이름과 해당 마크에 속하는 벽체 ID 목록을 지정합니다.
 
@@ -1195,7 +1195,7 @@ print(requests.get(f"{BASE_URL}/db/WMAK", headers=HEADERS).json())
 
 ---
 
-## 10. `/db/REBB` — Modify Beam Rebar Data (보 철근 데이터 수정)
+## 10. `/db/REBB` — Modify Beam Rebar Data (보 철근 데이터 수정)<a id="db-rebb"></a>
 
 > **기능:** 섹션(`KEY`) 번호별로 콘크리트 보의 철근 데이터를 수정합니다. 각 `ITEMS` 항목은 I·M·J 세 구간(`BAR_SECTOR_I/M/J`)의 상·하단 주철근(`vMAIN_BAR_TOP`/`vMAIN_BAR_BOT`), 전단철근(`SHEAR_BAR`), 표피철근(`SKIN_BAR_NAME`/`SKIN_BAR_NUM`)과 피복 거리(`MAIN_BAR_DC_TOP`/`MAIN_BAR_DC_BOT`)를 포함합니다.
 >
@@ -1426,7 +1426,7 @@ print(requests.get(f"{BASE_URL}/db/REBB", headers=HEADERS).json())
 
 ---
 
-## 11. `/db/REBC` — Modify Column Rebar Data (기둥 철근 데이터 수정)
+## 11. `/db/REBC` — Modify Column Rebar Data (기둥 철근 데이터 수정)<a id="db-rebc"></a>
 
 > **기능:** 섹션(`KEY`) 번호별로 콘크리트 기둥의 철근 데이터를 수정합니다. 주철근(`vMAIN_BAR`), 단부/중앙부 전단철근(`SHEAR_BAR_END`/`SHEAR_BAR_CEN`), 띠철근 형식(`HOOP_TYPE`), 보-기둥 접합부 철근 수(`NUM_BAR_BC_JOINT`)를 포함합니다.
 >
@@ -1626,7 +1626,7 @@ print(requests.get(f"{BASE_URL}/db/REBC", headers=HEADERS).json())
 
 ---
 
-## 12. `/db/REBW` — Modify Wall Rebar Data (벽체 철근 데이터 수정)
+## 12. `/db/REBW` — Modify Wall Rebar Data (벽체 철근 데이터 수정)<a id="db-rebw"></a>
 
 > **기능:** 벽체 번호별로 철근 데이터를 수정합니다. 수직/수평 철근(`VER_BAR`/`HOR_BAR`), 단부 철근(`END_BAR`/`NUM_END_BAR`), 경계요소 수평 철근(`BE_HOR_BAR`)과 길이(`BE_LENGTH`), 피복 거리(`DW`/`DE`), 두께, 적용 층 목록(`vSTORY_KEY`)을 포함합니다.
 >
@@ -1819,7 +1819,7 @@ print(requests.get(f"{BASE_URL}/db/REBW", headers=HEADERS).json())
 
 ---
 
-## 13. `/db/REBR` — Modify Brace Rebar Data (가새 철근 데이터 수정)
+## 13. `/db/REBR` — Modify Brace Rebar Data (가새 철근 데이터 수정)<a id="db-rebr"></a>
 
 > **기능:** 단면 번호별로 콘크리트 가새(Brace)의 철근 데이터를 수정합니다. 구조는 기둥(REBC)과 유사하나 `USE_CORNER`/`HOOK_TYPE` 없이 주철근(`MAIN_BAR`), 단부/중앙부 전단철근, 피복(`DO`), 후프 타입(`HOOP_TYPE`)으로 구성됩니다.
 
@@ -2023,7 +2023,7 @@ print(requests.get(f"{BASE_URL}/db/REBR", headers=HEADERS).json())
 
 ---
 
-## 14. `/db/ULCT` — Underground Load Combination Type (지하 하중조합 타입)
+## 14. `/db/ULCT` — Underground Load Combination Type (지하 하중조합 타입)<a id="db-ulct"></a>
 
 > **기능:** 부재별로 지하 하중조합(Underground Loads) 적용 여부를 지정합니다.
 >
@@ -2074,7 +2074,7 @@ print(requests.get(f"{BASE_URL}/db/ULCT", headers=HEADERS).json())
 
 ---
 
-## End-to-End Workflow
+## End-to-End Workflow<a id="end-to-end-workflow"></a>
 
 아래 스크립트는 설계 입력 DB를 순서대로 구성하는 전형적인 흐름을 보여줍니다:
 **RC 설계 코드 설정(DCON) → 강재 설계 코드 설정(DSTL) → 설계 부재 배정(MEMB) → 비지지 길이 설정(LENG) → 기둥 철근 배정(REBC)** 후, 한 항목을 다시 조회(GET)하여 검증합니다. 마지막에 간단한 CRUD 헬퍼도 포함합니다.

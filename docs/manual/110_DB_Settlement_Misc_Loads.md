@@ -10,36 +10,36 @@
 
 ---
 
-## 목차
+## 목차<a id="contents"></a>
 
 ### Settlement Loads (2개)
 
 | No. | Endpoint | 설명 |
 |-----|----------|------|
-| 1 | [/db/SMPT](#1-dbsmpt--settlement-group) | Settlement Group |
-| 2 | [/db/SMLC](#2-dbsmlc--settlement-load-cases) | Settlement Load Cases |
+| 1 | [/db/SMPT](#db-smpt) | Settlement Group |
+| 2 | [/db/SMLC](#db-smlc) | Settlement Load Cases |
 
 ### Miscellaneous Loads (7개)
 
 | No. | Endpoint | 설명 |
 |-----|----------|------|
-| 3 | [/db/PLCB](#3-dbplcb--pre-composite-section) | Pre-composite Section |
-| 4 | [/db/LDSQ](#4-dbldsq--load-sequence-for-nonlinear) | Load Sequence for Nonlinear |
-| 5 | [/db/WVLD](#5-dbwvld--wave-loads) | Wave Loads |
-| 6 | [/db/IELC](#6-dbielc--ignore-elements-for-load-cases) | Ignore Elements for Load Cases |
-| 7 | [/db/IFGS](#7-dbifgs--large-displacement--initial-forces-for-geometric-stiffness) | Large Displacement – Initial Forces for Geometric Stiffness |
-| 8 | [/db/EFCT](#8-dbefct--small-displacement--initial-force-control-data) | Small Displacement – Initial Force Control Data |
-| 9 | [/db/INMF](#9-dbinmf--small-displacement--initial-element-force) | Small Displacement – Initial Element Force |
+| 3 | [/db/PLCB](#db-plcb) | Pre-composite Section |
+| 4 | [/db/LDSQ](#db-ldsq) | Load Sequence for Nonlinear |
+| 5 | [/db/WVLD](#db-wvld) | Wave Loads |
+| 6 | [/db/IELC](#db-ielc) | Ignore Elements for Load Cases |
+| 7 | [/db/IFGS](#db-ifgs) | Large Displacement – Initial Forces for Geometric Stiffness |
+| 8 | [/db/EFCT](#db-efct) | Small Displacement – Initial Force Control Data |
+| 9 | [/db/INMF](#db-inmf) | Small Displacement – Initial Element Force |
 
 ### Grid Model Analysis Loads (1개)
 
 | No. | Endpoint | 설명 |
 | --- | --- | --- |
-| 10 | [/db/GALD](#10-dbgald--grid-analysis-load) | Grid Analysis Load ᴶ⁾ (Civil NX JP 버전 전용) |
+| 10 | [/db/GALD](#db-gald) | Grid Analysis Load ᴶ⁾ (Civil NX JP 버전 전용) |
 
 ---
 
-## 1. /db/SMPT — Settlement Group
+## 1. /db/SMPT — Settlement Group<a id="db-smpt"></a>
 
 지점 침하 그룹을 정의합니다. 침하 변위를 적용할 노드 목록과 침하량을 저장합니다.
 
@@ -122,7 +122,7 @@ create_settlement_groups()
 
 ---
 
-## 2. /db/SMLC — Settlement Load Cases
+## 2. /db/SMLC — Settlement Load Cases<a id="db-smlc"></a>
 
 침하 하중 케이스(Settlement Load Cases)를 정의합니다. 침하 그룹을 참조하여 최솟값/최댓값 그룹 수와 스케일 팩터를 설정합니다.
 
@@ -209,7 +209,7 @@ create_settlement_load_cases()
 
 ---
 
-## 3. /db/PLCB — Pre-composite Section
+## 3. /db/PLCB — Pre-composite Section<a id="db-plcb"></a>
 
 합성 이전(Pre-composite) 단계에 적용되는 정적 하중 케이스 목록을 지정합니다. 합성 구조 해석 시 슬래브 타설 전 거더만으로 지지되는 하중 케이스를 설정합니다.
 
@@ -282,7 +282,7 @@ set_precomposite_load_cases()
 
 ---
 
-## 4. /db/LDSQ — Load Sequence for Nonlinear
+## 4. /db/LDSQ — Load Sequence for Nonlinear<a id="db-ldsq"></a>
 
 비선형 해석에 적용되는 하중 순서(Load Sequence)를 정의합니다. 비선형 해석에서 하중이 적용되는 순서를 제어합니다.
 
@@ -346,7 +346,7 @@ create_load_sequence()
 
 ---
 
-## 5. /db/WVLD — Wave Loads
+## 5. /db/WVLD — Wave Loads<a id="db-wvld"></a>
 
 해양 구조물에 적용되는 파랑 하중(Wave Loads)을 정의합니다. Morison 방정식 기반으로 항력·관성력 계수, 파랑 특성, 조류 프로파일, 해양 성장 등을 포함합니다.
 
@@ -647,7 +647,7 @@ create_wave_load()
 
 ---
 
-## 6. /db/IELC — Ignore Elements for Load Cases
+## 6. /db/IELC — Ignore Elements for Load Cases<a id="db-ielc"></a>
 
 특정 요소를 지정된 하중 케이스에서 무시하도록 설정합니다. 비선형 해석 등에서 특정 요소가 하중 전달에 참여하지 않도록 제어합니다.
 
@@ -735,7 +735,7 @@ set_ignore_elements()
 
 ---
 
-## 7. /db/IFGS — Large Displacement – Initial Forces for Geometric Stiffness
+## 7. /db/IFGS — Large Displacement – Initial Forces for Geometric Stiffness<a id="db-ifgs"></a>
 
 대변위(Large Displacement) 해석에서 기하학적 강성 행렬 계산에 사용될 초기 힘(Initial Force)을 요소별로 정의합니다. Assign Key는 요소(Element) ID입니다.
 
@@ -809,7 +809,7 @@ set_initial_forces_geometric_stiffness()
 
 ---
 
-## 8. /db/EFCT — Small Displacement – Initial Force Control Data
+## 8. /db/EFCT — Small Displacement – Initial Force Control Data<a id="db-efct"></a>
 
 소변위(Small Displacement) 해석에서의 초기 힘 제어 데이터를 정의합니다. 하중 케이스 또는 하중 조합을 초기 힘으로 설정하고, 기하학적 강성에 반영할지 여부를 제어합니다.
 
@@ -907,7 +907,7 @@ set_initial_force_control()
 
 ---
 
-## 9. /db/INMF — Small Displacement – Initial Element Force
+## 9. /db/INMF — Small Displacement – Initial Element Force<a id="db-inmf"></a>
 
 소변위 해석에서 요소별 초기 힘(Initial Element Force)을 직접 지정합니다. 요소 타입에 따라 힘 배열의 크기가 다릅니다.
 
@@ -1033,7 +1033,7 @@ set_initial_element_forces()
 
 ---
 
-## 10. /db/GALD — Grid Analysis Load
+## 10. /db/GALD — Grid Analysis Load<a id="db-gald"></a>
 
 > **MIDAS Civil NX JP 버전 전용** (공식 목차의 `ᴶ⁾` 표시). 격자 해석(Grid Model)용 하중을 정의합니다.
 
@@ -1409,7 +1409,7 @@ print(res.status_code, res.json())
 
 ---
 
-## End-to-End 워크플로우 예제
+## End-to-End 워크플로우 예제<a id="workflow-example"></a>
 
 침하 해석 및 기타 하중 설정 전체 흐름: **SMPT → SMLC → PLCB → LDSQ → WVLD → IELC → EFCT → INMF**
 

@@ -6,49 +6,49 @@
 
 ---
 
-## Table of Contents
+## Table of Contents<a id="contents"></a>
 
 | No. | Endpoint | 기능 | Methods |
 |-----|----------|------|---------|
-| 1 | [`/db/MATL`](#1-dbmatl) | Material Properties | POST, GET, PUT, DELETE |
-| 2 | [`/db/MATL-M1`](#2-dbmatl-m1) | Material Properties (Hyper-S) | POST, GET, PUT, DELETE |
-| 3 | [`/db/IMFM`](#3-dbimfm) | Inelastic Material Props for Fiber Model | POST, GET, PUT, DELETE |
-| 4 | [`/db/IMFM-M1`](#4-dbimfm-m1) | Inelastic Material Link for Auto Generation (Hyper-S) | POST, GET, PUT, DELETE |
-| 5 | [`/db/TDMF`](#5-dbtdmf) | Time Dependent Material – User Defined | POST, GET, PUT, DELETE |
-| 6 | [`/db/TDMT`](#6-dbtdmt) | Time Dependent Material – Creep/Shrinkage | POST, GET, PUT, DELETE |
-| 7 | [`/db/TDME`](#7-dbtdme) | Time Dependent Material – Compressive Strength | POST, GET, PUT, DELETE |
-| 8 | [`/db/EDMP`](#8-dbedmp) | Change Property | POST, GET, PUT, DELETE |
-| 9 | [`/db/TMAT`](#9-dbtmat) | Time Dependent Material Link | POST, GET, PUT, DELETE |
-| 10 | [`/db/EPMT`](#10-dbepmt) | Plastic Material | POST, GET, PUT, DELETE |
-| 11 | [`/db/EPMT-M1`](#11-dbepmt-m1) | Plastic Material (Hyper-S) | POST, GET, PUT, DELETE |
-| 12 | [`/db/SECT`](#12-dbsect) | Section Properties | POST, GET, PUT, DELETE |
-| 13 | [`/db/THIK`](#13-dbthik) | Thickness | POST, GET, PUT, DELETE |
-| 14 | [`/db/TSGR`](#14-dbtsgr) | Tapered Group | POST, GET, PUT, DELETE |
-| 15 | [`/db/SECF`](#15-dbsecf) | Section Manager – Stiffness | POST, GET, PUT, DELETE |
-| 16 | [`/db/RPSC`](#16-dbrpsc) | Section Manager – Reinforcements | POST, GET, PUT, DELETE |
-| 17 | [`/db/STRPSSM`](#17-dbstrpssm) | Section Manager – Stress Points | POST, GET, PUT, DELETE |
-| 18 | [`/db/PSSF`](#18-dbpssf) | Section Manager – Plate Stiffness Scale Factor | POST, GET, PUT, DELETE |
-| 19 | [`/db/VBEM`](#19-dbvbem) | Virtual Beam | POST, GET, PUT, DELETE |
-| 20 | [`/db/VSEC`](#20-dbvsec) | Virtual Section | POST, GET, PUT, DELETE |
-| 21 | [`/db/EWSF`](#21-dbewsf) | Effective Width Scale Factor | POST, GET, PUT, DELETE |
-| 22 | [`/db/IEHC`](#22-dbiehc) | Inelastic Hinge Control Data | POST, GET, PUT, DELETE |
-| 23 | [`/db/IEHG`](#23-dbiehg) | Assign Inelastic Hinge Properties | POST, GET, PUT, DELETE |
-| 24 | [`/db/IEHG-BEAM-M1`](#24-dbiehg-beam-m1) | Assign Inelastic Hinges – Beam (Hyper-S) | POST, GET, PUT, DELETE |
-| 25 | [`/db/IEHG-TRUSS-M1`](#25-dbiehg-truss-m1) | Assign Inelastic Hinges – Truss (Hyper-S) | POST, GET, PUT, DELETE |
-| 26 | [`/db/IEHG-GL-M1`](#26-dbiehg-gl-m1) | Assign Inelastic Hinges – General Link (Hyper-S) | POST, GET, PUT, DELETE |
-| 27 | [`/db/IEHG-PSS-M1`](#27-dbiehg-pss-m1) | Assign Inelastic Hinges – Point Spring (Hyper-S) | POST, GET, PUT, DELETE |
-| 28 | [`/db/FIMP`](#28-dbfimp) | Inelastic Material Properties | POST, GET, PUT, DELETE |
-| 29 | [`/db/FIBR`](#29-dbfibr) | Fiber Division of Section | POST, GET, PUT, DELETE |
-| 30 | [`/db/GRDP`](#30-dbgrdp) | Group Damping | POST, GET, PUT, DELETE |
-| 31 | [`/db/ESSF`](#31-dbessf) | Element Stiffness Scale Factor | POST, GET, PUT, DELETE |
-| 32 | [`/db/MATD`](#32-dbmatd) | Modify Concrete Materials | GET, PUT |
-| 33 | [`/db/SECV`](#33-dbsecv) | Virtual Section for Design | POST, GET, PUT, DELETE |
-| 34 | [`DESIGN/SECT`](#34-designsect) | Section for Design | POST, GET, PUT, DELETE |
-| 35 | [`/db/CSGR`](#35-dbcsgr) | Castellated Section Group | GET, POST, PUT, DELETE |
+| 1 | [`/db/MATL`](#db-matl) | Material Properties | POST, GET, PUT, DELETE |
+| 2 | [`/db/MATL-M1`](#db-matl-m1) | Material Properties (Hyper-S) | POST, GET, PUT, DELETE |
+| 3 | [`/db/IMFM`](#db-imfm) | Inelastic Material Props for Fiber Model | POST, GET, PUT, DELETE |
+| 4 | [`/db/IMFM-M1`](#db-imfm-m1) | Inelastic Material Link for Auto Generation (Hyper-S) | POST, GET, PUT, DELETE |
+| 5 | [`/db/TDMF`](#db-tdmf) | Time Dependent Material – User Defined | POST, GET, PUT, DELETE |
+| 6 | [`/db/TDMT`](#db-tdmt) | Time Dependent Material – Creep/Shrinkage | POST, GET, PUT, DELETE |
+| 7 | [`/db/TDME`](#db-tdme) | Time Dependent Material – Compressive Strength | POST, GET, PUT, DELETE |
+| 8 | [`/db/EDMP`](#db-edmp) | Change Property | POST, GET, PUT, DELETE |
+| 9 | [`/db/TMAT`](#db-tmat) | Time Dependent Material Link | POST, GET, PUT, DELETE |
+| 10 | [`/db/EPMT`](#db-epmt) | Plastic Material | POST, GET, PUT, DELETE |
+| 11 | [`/db/EPMT-M1`](#db-epmt-m1) | Plastic Material (Hyper-S) | POST, GET, PUT, DELETE |
+| 12 | [`/db/SECT`](#db-sect) | Section Properties | POST, GET, PUT, DELETE |
+| 13 | [`/db/THIK`](#db-thik) | Thickness | POST, GET, PUT, DELETE |
+| 14 | [`/db/TSGR`](#db-tsgr) | Tapered Group | POST, GET, PUT, DELETE |
+| 15 | [`/db/SECF`](#db-secf) | Section Manager – Stiffness | POST, GET, PUT, DELETE |
+| 16 | [`/db/RPSC`](#db-rpsc) | Section Manager – Reinforcements | POST, GET, PUT, DELETE |
+| 17 | [`/db/STRPSSM`](#db-strpssm) | Section Manager – Stress Points | POST, GET, PUT, DELETE |
+| 18 | [`/db/PSSF`](#db-pssf) | Section Manager – Plate Stiffness Scale Factor | POST, GET, PUT, DELETE |
+| 19 | [`/db/VBEM`](#db-vbem) | Virtual Beam | POST, GET, PUT, DELETE |
+| 20 | [`/db/VSEC`](#db-vsec) | Virtual Section | POST, GET, PUT, DELETE |
+| 21 | [`/db/EWSF`](#db-ewsf) | Effective Width Scale Factor | POST, GET, PUT, DELETE |
+| 22 | [`/db/IEHC`](#db-iehc) | Inelastic Hinge Control Data | POST, GET, PUT, DELETE |
+| 23 | [`/db/IEHG`](#db-iehg) | Assign Inelastic Hinge Properties | POST, GET, PUT, DELETE |
+| 24 | [`/db/IEHG-BEAM-M1`](#db-iehg-beam-m1) | Assign Inelastic Hinges – Beam (Hyper-S) | POST, GET, PUT, DELETE |
+| 25 | [`/db/IEHG-TRUSS-M1`](#db-iehg-truss-m1) | Assign Inelastic Hinges – Truss (Hyper-S) | POST, GET, PUT, DELETE |
+| 26 | [`/db/IEHG-GL-M1`](#db-iehg-gl-m1) | Assign Inelastic Hinges – General Link (Hyper-S) | POST, GET, PUT, DELETE |
+| 27 | [`/db/IEHG-PSS-M1`](#db-iehg-pss-m1) | Assign Inelastic Hinges – Point Spring (Hyper-S) | POST, GET, PUT, DELETE |
+| 28 | [`/db/FIMP`](#db-fimp) | Inelastic Material Properties | POST, GET, PUT, DELETE |
+| 29 | [`/db/FIBR`](#db-fibr) | Fiber Division of Section | POST, GET, PUT, DELETE |
+| 30 | [`/db/GRDP`](#db-grdp) | Group Damping | POST, GET, PUT, DELETE |
+| 31 | [`/db/ESSF`](#db-essf) | Element Stiffness Scale Factor | POST, GET, PUT, DELETE |
+| 32 | [`/db/MATD`](#db-matd) | Modify Concrete Materials | GET, PUT |
+| 33 | [`/db/SECV`](#db-secv) | Virtual Section for Design | POST, GET, PUT, DELETE |
+| 34 | [`DESIGN/SECT`](#design-sect) | Section for Design | POST, GET, PUT, DELETE |
+| 35 | [`/db/CSGR`](#db-csgr) | Castellated Section Group | GET, POST, PUT, DELETE |
 
 ---
 
-## 공통 설정
+## 공통 설정<a id="common-settings"></a>
 
 ```python
 import requests
@@ -66,7 +66,7 @@ def midas_api(method: str, endpoint: str, body=None):
 
 ---
 
-## 1. `/db/MATL`
+## 1. `/db/MATL`<a id="db-matl"></a>
 
 > **Material Properties** — 재료 특성을 정의합니다. DB(표준), Isotropic(등방성), Orthotropic(직교이방성) 3가지 타입을 지원합니다.
 
@@ -232,7 +232,7 @@ midas_api("DELETE", "/db/MATL", {"Assign": {"3": None}})
 
 ---
 
-## 2. `/db/MATL-M1`
+## 2. `/db/MATL-M1`<a id="db-matl-m1"></a>
 
 > **Material Properties (Hyper-S)** — Hyper-S 솔버 전용 재료 특성 정의.  
 > ¹⁾ 동일한 `/db/MATL` 엔드포인트를 사용하나 Hyper-S 전용 파라미터를 추가 지원합니다.
@@ -284,7 +284,7 @@ result = midas_api("GET", "/db/MATL-M1")
 
 ---
 
-## 3. `/db/IMFM`
+## 3. `/db/IMFM`<a id="db-imfm"></a>
 
 > **Inelastic Material Properties for Fiber Model** — 섬유 모델(Fiber Model) 비선형 재료 특성을 할당합니다.
 
@@ -360,7 +360,7 @@ midas_api("POST", "/db/IMFM", imfm_data)
 
 ---
 
-## 4. `/db/IMFM-M1`
+## 4. `/db/IMFM-M1`<a id="db-imfm-m1"></a>
 
 > **Inelastic Material Link for Auto Generation (Hyper-S)** — Hyper-S 전용 비선형 재료 자동 생성 링크.
 
@@ -391,7 +391,7 @@ result = midas_api("GET", "/db/IMFM-M1")
 
 ---
 
-## 5. `/db/TDMF`
+## 5. `/db/TDMF`<a id="db-tdmf"></a>
 
 > **Time Dependent Material – User Defined** — 크리프/건조수축/이완 사용자 정의 함수를 정의합니다.
 
@@ -489,7 +489,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `ELAST`
 
 ---
 
-## 6. `/db/TDMT`
+## 6. `/db/TDMT`<a id="db-tdmt"></a>
 
 > **Time Dependent Material – Creep/Shrinkage** — 코드 기반 크리프/건조수축 재료 특성을 정의합니다. CEB-FIP(2010/1990/1978), ACI, KDS 등 다양한 국제/국내 코드를 지원합니다.
 
@@ -690,7 +690,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `EXPOSU
 
 ---
 
-## 7. `/db/TDME`
+## 7. `/db/TDME`<a id="db-tdme"></a>
 
 > **Time Dependent Material – Compressive Strength** — 콘크리트 압축강도의 시간 의존성을 정의합니다.
 
@@ -892,7 +892,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `aDATA`
 
 ---
 
-## 8. `/db/EDMP`
+## 8. `/db/EDMP`<a id="db-edmp"></a>
 
 > **Change Property** — 요소별 시간 의존 재료 특성(공칭 크기 또는 체적/표면적 비)를 변경합니다.
 
@@ -949,7 +949,7 @@ midas_api("POST", "/db/EDMP", edmp_data)
 
 ---
 
-## 9. `/db/TMAT`
+## 9. `/db/TMAT`<a id="db-tmat"></a>
 
 > **Time Dependent Material Link** — 재료에 시간 의존 특성(크리프/건조수축 + 압축강도)을 링크합니다.
 
@@ -1009,7 +1009,7 @@ midas_api("POST", "/db/TMAT", tmat_data)
 
 ---
 
-## 10. `/db/EPMT`
+## 10. `/db/EPMT`<a id="db-epmt"></a>
 
 > **Plastic Material** — 소성 재료 모델을 정의합니다. Tresca, Von-Mises, Mohr-Coulomb, Drucker-Prager, Masonry, Concrete Damage 등 6가지 모델을 지원합니다.
 
@@ -1158,7 +1158,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `BOND_W
 
 ---
 
-## 11. `/db/EPMT-M1`
+## 11. `/db/EPMT-M1`<a id="db-epmt-m1"></a>
 
 > **Plastic Material (Hyper-S)** — Hyper-S 전용 소성 재료 모델.
 
@@ -1232,7 +1232,7 @@ result = midas_api("GET", "/db/EPMT-M1")
 
 ---
 
-## 12. `/db/SECT`
+## 12. `/db/SECT`<a id="db-sect"></a>
 
 > **Section Properties** — 단면 특성을 정의합니다. `SECTTYPE` 값에 따라 DB/User, Value, SRC, Combined, PSC, Tapered, Composite, Steel Girder 등 다양한 서브타입을 지원합니다.
 
@@ -1282,7 +1282,7 @@ result = midas_api("GET", "/db/EPMT-M1")
 }
 ```
 
-### 공통 Specifications (모든 SECTTYPE 공통)
+### 공통 Specifications (모든 SECTTYPE 공통)<a id="specifications-section"></a>
 
 | No. | Description | Key | Value Type | Default | Required |
 |-----|-------------|-----|------------|---------|----------|
@@ -1318,7 +1318,7 @@ result = midas_api("GET", "/db/EPMT-M1")
 
 ---
 
-### 12-A. SECT — DB/User (`"SECTTYPE": "DBUSER"`)
+### 12-A. SECT — DB/User (`"SECTTYPE": "DBUSER"`)<a id="sect-db-user-secttype-dbuser"></a>
 
 - **Source**: [Section Properties - DB/User ↗](https://support.midasuser.com/hc/en-us/articles/35809067039513)
 
@@ -1353,7 +1353,7 @@ result = midas_api("GET", "/db/EPMT-M1")
 
 ---
 
-### 12-B. SECT — Value (`"SECTTYPE": "VALUE"`)
+### 12-B. SECT — Value (`"SECTTYPE": "VALUE"`)<a id="sect-value-secttype-value"></a>
 
 - **Source**: [Section Properties - Value ↗](https://support.midasuser.com/hc/en-us/articles/35839753881497)
 
@@ -1387,7 +1387,7 @@ result = midas_api("GET", "/db/EPMT-M1")
 
 ---
 
-### 12-C. SECT — SRC (`"SECTTYPE": "SRC"`)
+### 12-C. SECT — SRC (`"SECTTYPE": "SRC"`)<a id="sect-src-secttype-src"></a>
 
 - **Source**: [Section Properties - SRC ↗](https://support.midasuser.com/hc/en-us/articles/35845378225689)
 
@@ -1429,7 +1429,7 @@ result = midas_api("GET", "/db/EPMT-M1")
 
 ---
 
-### 12-D. SECT — PSC (`"SECTTYPE": "PSC"`)
+### 12-D. SECT — PSC (`"SECTTYPE": "PSC"`)<a id="sect-psc-secttype-psc"></a>
 
 - **Source**: [Section Properties - PSC ↗](https://support.midasuser.com/hc/en-us/articles/35851688190105)
 
@@ -1467,7 +1467,7 @@ result = midas_api("GET", "/db/EPMT-M1")
 
 ---
 
-### 12-E. SECT — Tapered (`"SECTTYPE": "TAPERED"`)
+### 12-E. SECT — Tapered (`"SECTTYPE": "TAPERED"`)<a id="sect-tapered-secttype-tapered"></a>
 
 - **Source**: [Section Properties - Tapered - DB/User ↗](https://support.midasuser.com/hc/en-us/articles/35852806893593)
 
@@ -1496,7 +1496,7 @@ Tapered 단면은 `"SECT_BEFORE"` (I-end)와 함께 `"SECT_AFTER"` (J-end)를 �
 
 ---
 
-### 12-F. SECT — Composite / Steel Girder
+### 12-F. SECT — Composite / Steel Girder<a id="sect-composite-steel-girder"></a>
 
 - **Source**: [Section Properties - Composite - Steel ↗](https://support.midasuser.com/hc/en-us/articles/35939122737689) | [Steel Girder ↗](https://support.midasuser.com/hc/en-us/articles/35939506348697)
 
@@ -1519,7 +1519,7 @@ Tapered 단면은 `"SECT_BEFORE"` (I-end)와 함께 `"SECT_AFTER"` (J-end)를 �
 
 ---
 
-### 12-G. SECT — Castellated / Cellular (`"SECTTYPE": "CASTELLATED"`)
+### 12-G. SECT — Castellated / Cellular (`"SECTTYPE": "CASTELLATED"`)<a id="sect-castellated-cellular-secttype-castellated"></a>
 
 - **Source**: [Section Properties - Castellated ↗](https://support.midasuser.com/hc/en-us/articles/64860337835417)
 
@@ -1751,13 +1751,13 @@ Tapered 단면은 `"SECT_BEFORE"` (I-end)와 함께 `"SECT_AFTER"` (J-end)를 �
 
 ---
 
-### 12-H. SECT — Combined (`"SECTTYPE": "COMBINED"`)
+### 12-H. SECT — Combined (`"SECTTYPE": "COMBINED"`)<a id="sect-combined-secttype-combined"></a>
 
 - **Source**: [Section Properties - Combined ↗](https://support.midasuser.com/hc/en-us/articles/35851350827801)
 
 두 단면을 조합한 단면입니다. `SECT_I`(Section Data 1)와 `SECT_J`(Section Data 2)에 각 단면을 지정하고,
 `DATATYPE`으로 DB 단면(1)과 사용자 치수(2)를 구분합니다. 공통 키(`SECTTYPE`·`SECT_NAME`·Offset 등)는
-[공통 Specifications](#공통-specifications-모든-secttype-공통)를 따릅니다.
+[공통 Specifications](#specifications-section)를 따릅니다.
 
 #### Specifications — Combined
 
@@ -2437,7 +2437,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `AREA`,
 
 ---
 
-## 13. `/db/THIK`
+## 13. `/db/THIK`<a id="db-thik"></a>
 
 > **Thickness** — 판(Plate/Wall) 요소의 두께를 정의합니다. Value와 Stiffened(보강판) 4가지 서브타입을 지원합니다.
 
@@ -2592,7 +2592,7 @@ midas_api("POST", "/db/THIK", thik_data)
 
 ---
 
-## 14. `/db/TSGR`
+## 14. `/db/TSGR`<a id="db-tsgr"></a>
 
 > **Tapered Group** — 변단면 그룹을 정의합니다. 선형(Linear) 또는 다항식(Polynomial) 단면 변화를 설정합니다.
 
@@ -2670,7 +2670,7 @@ midas_api("POST", "/db/TSGR", tsgr_data)
 
 ---
 
-## 15. `/db/SECF`
+## 15. `/db/SECF`<a id="db-secf"></a>
 
 > **Section Manager – Stiffness** — 단면 강성 수정 계수를 할당합니다. 건설 단계, 지진, 설계 등 각 그룹별 강성 배율을 설정합니다.
 
@@ -2748,7 +2748,7 @@ midas_api("POST", "/db/SECF", secf_data)
 
 ---
 
-## 16. `/db/RPSC`
+## 16. `/db/RPSC`<a id="db-rpsc"></a>
 
 > **Section Manager – Reinforcements** — PSC/RC 단면 철근 배근 데이터를 설정합니다. 키는 단면 ID입니다.
 
@@ -2980,7 +2980,7 @@ midas_api("PUT", "/db/RPSC", rpsc_data)
 
 ---
 
-## 17. `/db/STRPSSM`
+## 17. `/db/STRPSSM`<a id="db-strpssm"></a>
 
 > **Section Manager – Stress Points** — 단면 추가 응력 계산 점을 정의합니다.
 
@@ -3044,7 +3044,7 @@ midas_api("POST", "/db/STRPSSM", strpssm_data)
 
 ---
 
-## 18. `/db/PSSF`
+## 18. `/db/PSSF`<a id="db-pssf"></a>
 
 > **Section Manager – Plate Stiffness Scale Factor** — 판 요소 강성 수정 계수를 설정합니다.
 
@@ -3087,7 +3087,7 @@ midas_api("POST", "/db/STRPSSM", strpssm_data)
 
 ---
 
-## 19. `/db/VBEM`
+## 19. `/db/VBEM`<a id="db-vbem"></a>
 
 > **Virtual Beam** — 결과력 계산을 위한 가상 보 단면을 정의합니다. 가상 단면 2개로 구성됩니다.
 
@@ -3114,7 +3114,7 @@ midas_api("POST", "/db/STRPSSM", strpssm_data)
 
 ---
 
-## 20. `/db/VSEC`
+## 20. `/db/VSEC`<a id="db-vsec"></a>
 
 > **Virtual Section** — 결과력 계산용 가상 단면을 정의합니다. 절점 목록과 법선 벡터를 사용합니다.
 
@@ -3166,7 +3166,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `__DESC
 
 ---
 
-## 21. `/db/EWSF`
+## 21. `/db/EWSF`<a id="db-ewsf"></a>
 
 > **Effective Width Scale Factor** — 유효 폭 축소 계수를 단면에 할당합니다.
 
@@ -3208,7 +3208,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `__DESC
 
 ---
 
-## 22. `/db/IEHC`
+## 22. `/db/IEHC`<a id="db-iehc"></a>
 
 > **Inelastic Hinge Control Data** — 비선형 힌지 제어 데이터(섬유 분할 수 등)를 설정합니다.
 
@@ -3282,7 +3282,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `__DESC
 
 ---
 
-## 23. `/db/IEHG`
+## 23. `/db/IEHG`<a id="db-iehg"></a>
 
 > **Assign Inelastic Hinge Properties** — 비선형 힌지 속성(Inelastic Hinge Property + Fiber Division)을 요소에 할당합니다.
 
@@ -3312,7 +3312,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `__DESC
 
 ---
 
-## 24. `/db/IEHG-BEAM-M1`
+## 24. `/db/IEHG-BEAM-M1`<a id="db-iehg-beam-m1"></a>
 
 > **Assign Inelastic Hinges – Beam (Hyper-S)** — Hyper-S 전용 보 요소 비선형 힌지 할당.
 
@@ -3338,7 +3338,7 @@ result = midas_api("GET", "/db/IEHG-BEAM-M1")
 
 ---
 
-## 25. `/db/IEHG-TRUSS-M1`
+## 25. `/db/IEHG-TRUSS-M1`<a id="db-iehg-truss-m1"></a>
 
 > **Assign Inelastic Hinges – Truss (Hyper-S)** — Hyper-S 전용 트러스 요소 비선형 힌지 할당.
 
@@ -3364,7 +3364,7 @@ result = midas_api("GET", "/db/IEHG-TRUSS-M1")
 
 ---
 
-## 26. `/db/IEHG-GL-M1`
+## 26. `/db/IEHG-GL-M1`<a id="db-iehg-gl-m1"></a>
 
 > **Assign Inelastic Hinges – General Link (Hyper-S)** — Hyper-S 전용 일반 링크 비선형 힌지 할당.
 
@@ -3390,7 +3390,7 @@ result = midas_api("GET", "/db/IEHG-GL-M1")
 
 ---
 
-## 27. `/db/IEHG-PSS-M1`
+## 27. `/db/IEHG-PSS-M1`<a id="db-iehg-pss-m1"></a>
 
 > **Assign Inelastic Hinges – Point Spring Support (Hyper-S)** — Hyper-S 전용 점 스프링 지지 비선형 힌지 할당.
 
@@ -3416,7 +3416,7 @@ result = midas_api("GET", "/db/IEHG-PSS-M1")
 
 ---
 
-## 28. `/db/FIMP`
+## 28. `/db/FIMP`<a id="db-fimp"></a>
 
 > **Inelastic Material Properties** — 섬유 모델 비선형 재료를 정의합니다. 콘크리트(Kent&Park, Mander 등)와 강재(Bilinear, Menegotto-Pinto 등) 다양한 이력 모델을 지원합니다.
 
@@ -3700,7 +3700,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `ASSIGN
 
 ---
 
-## 29. `/db/FIBR`
+## 29. `/db/FIBR`<a id="db-fibr"></a>
 
 > **Fiber Division of Section** — 단면을 섬유(Fiber)로 분할하고 비선형 재료를 할당합니다.
 
@@ -3781,7 +3781,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `ASSIGN
 
 ---
 
-## 30. `/db/GRDP`
+## 30. `/db/GRDP`<a id="db-grdp"></a>
 
 > **Group Damping** — 재료 그룹, 구조 그룹, 경계 그룹별 감쇠비를 설정합니다.
 
@@ -3923,7 +3923,7 @@ midas_api("POST", "/db/GRDP", grdp_data)
 
 ---
 
-## 31. `/db/ESSF`
+## 31. `/db/ESSF`<a id="db-essf"></a>
 
 > **Element Stiffness Scale Factor** — 요소별 단면 강성 수정 계수를 직접 할당합니다.
 
@@ -3998,7 +3998,7 @@ midas_api("POST", "/db/ESSF", essf_data)
 
 ---
 
-## 32. `/db/MATD`
+## 32. `/db/MATD`<a id="db-matd"></a>
 
 > **Modify Concrete Materials** — 기존 콘크리트 재료(`TYPE:"CONC"`)의 설계값(강도)·철근 등급을 조회·수정합니다. `/db/MATL`과 달리 **GET/PUT만 지원**합니다.
 
@@ -4105,7 +4105,7 @@ midas_api("PUT", "/db/MATD/1", matd_data)
 
 ---
 
-## 33. `/db/SECV`
+## 33. `/db/SECV`<a id="db-secv"></a>
 
 > **Virtual Section for Design** — 설계용 가상 보(Virtual Beam)에 지정하는 합성 단면을 정의합니다. 키는 기존 가상 보 번호(`/db/VBEM`)와 일치해야 합니다.
 
@@ -4242,10 +4242,10 @@ midas_api("POST", "/db/SECV", secv_data)
 
 ---
 
-## 34. `DESIGN/SECT`
+## 34. `DESIGN/SECT`<a id="design-sect"></a>
 
 > **Section for Design** — 설계용 단면을 정의합니다. 키는 단면 ID이며, 각 값의 구조는
-> [`/db/SECT`](#12-dbsect)와 같습니다.
+> [`/db/SECT`](#db-sect)와 같습니다.
 
 - **URL**: `{base url}/DESIGN/SECT`
 - **Methods**: `POST`, `GET`, `PUT`, `DELETE`
@@ -4259,7 +4259,7 @@ midas_api("POST", "/db/SECV", secv_data)
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Keyed object (dictionary). Each property name is a section ID string (e.g., "1"). Each value uses the same payload structure as /db/SECT. | `"Assign"` | Object | - | **Required** |
-| 1.1 | └ Section Body ([/db/SECT](#12-dbsect)) | (단면 ID) | Object | - | **Required** |
+| 1.1 | └ Section Body ([/db/SECT](#db-sect)) | (단면 ID) | Object | - | **Required** |
 
 ### Request Body
 
@@ -4300,7 +4300,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `articl
 
 ---
 
-## 35. `/db/CSGR`
+## 35. `/db/CSGR`<a id="db-csgr"></a>
 
 > **Castellated Section Group** — 캐스텔레이티드(Castellated) 단면 그룹을 정의합니다. 그룹 이름과
 > 소속 요소 번호 목록을 지정합니다. (2026-11-30 공식 신설)
@@ -4366,7 +4366,7 @@ midas_api("POST", "/db/CSGR", csgr_data)
 
 ---
 
-## 전체 워크플로우 예제 — 재료·단면·두께 자동 설정
+## 전체 워크플로우 예제 — 재료·단면·두께 자동 설정<a id="workflow-example"></a>
 
 ```python
 import requests

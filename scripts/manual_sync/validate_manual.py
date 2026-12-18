@@ -1,4 +1,4 @@
-"""Validate manual JSON, heading anchors, internal links and README index counts. No AI involved — run
+"""Validate manual JSON, heading anchors and section ids, internal links and README index counts. No AI involved — run
 after any AI-assisted patch to catch mistakes before committing.
 
 Exit code 0 -> all clean. Exit code 1 -> problems found (printed to stdout).
@@ -12,6 +12,8 @@ import subprocess
 import sys
 from urllib.parse import unquote
 
+from common import heading_id, strip_heading_id
+
 REPO_ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 TARGET_DIRS = [
     os.path.join(REPO_ROOT, "docs", "manual"),
@@ -20,8 +22,9 @@ TARGET_DIRS = [
 
 
 def gh_anchor(h):
-    """Reproduce GitHub's heading-to-anchor algorithm (space-per-hyphen, not collapsed)."""
-    h = h.strip().lower()
+    """Reproduce GitHub's heading-to-anchor algorithm (space-per-hyphen, not collapsed).
+    A section id tag at the end of the heading is markup and not part of the text."""
+    h = strip_heading_id(h).strip().lower()
     h = h.replace("`", "")
     h = re.sub(r"[^\w\s\-가-힣]", "", h)
     h = re.sub(r"\s", "-", h)
@@ -42,6 +45,9 @@ def validate_file(path):
     headers = re.findall(r"^#{1,6} (.*)$", text, re.MULTILINE)
     anchors = set()
     seen_count = {}
+    ids = [heading_id(h) for h in headers if heading_id(h)]
+    anchors |= set(ids)
+    duplicate_ids = sorted({i for i in ids if ids.count(i) > 1})
     for h in headers:
         a = gh_anchor(h)
         if a in seen_count:
@@ -59,6 +65,7 @@ def validate_file(path):
         "bad_json": bad_snippets,
         "toc_links": len(toc_links),
         "missing_anchors": missing,
+        "duplicate_ids": duplicate_ids,
     }
 
 
@@ -67,6 +74,8 @@ def heading_anchors(path, _cache={}):
         text = re.sub(r"```.*?```", "", open(path, encoding="utf-8").read(), flags=re.S)
         anchors, seen = set(), {}
         for h in re.findall(r"^#{1,6} (.*)$", text, re.MULTILINE):
+            if heading_id(h):
+                anchors.add(heading_id(h))
             a = gh_anchor(h)
             seen[a] = seen.get(a, -1) + 1
             anchors.add(f"{a}-{seen[a]}" if seen[a] else a)
@@ -126,6 +135,35 @@ def index_count_error(root):
     return None
 
 
+def missing_section_ids():
+    """Level-2 headings of docs/manual chapters without a language-neutral id
+    (run assign_section_ids.py), and index links that use a heading's text anchor instead."""
+    missing = []
+    for path in sorted(glob.glob(os.path.join(REPO_ROOT, "docs", "manual", "*.md"))):
+        fenced = False
+        with open(path, encoding="utf-8") as f:
+            for n, line in enumerate(f, 1):
+                if line.startswith("```"):
+                    fenced = not fenced
+                elif not fenced and line.startswith("## ") and not heading_id(line):
+                    missing.append(f"{os.path.basename(path)}:{n}")
+    text_refs = []
+    site = os.path.join(REPO_ROOT, "docs", "index", "site.json")
+    if os.path.exists(site):
+        ids = {}
+        for path in glob.glob(os.path.join(REPO_ROOT, "docs", "manual", "*.md")):
+            with open(path, encoding="utf-8") as f:
+                ids[os.path.basename(path)] = {heading_id(l) for l in f if l.startswith("#") and heading_id(l)}
+        with open(site, encoding="utf-8") as f:
+            for ep in json.load(f)["endpoints"]:
+                for a in ep["a"]:
+                    for ref in a["d"]:
+                        file, _, anchor = ref.partition("#")
+                        if anchor and anchor not in ids.get(file, set()):
+                            text_refs.append(ref)
+    return missing, sorted(set(text_refs))
+
+
 def main():
     files = []
     for d in TARGET_DIRS:
@@ -133,12 +171,14 @@ def main():
     files = sorted(set(files), key=lambda p: os.path.relpath(p, REPO_ROOT))
     total_bad = 0
     total_missing = 0
+    total_dup_ids = 0
     print(f"{'file':55} {'json':>5} {'bad':>4} {'links':>6} {'miss':>5}")
     for f in files:
         r = validate_file(f)
         total_bad += len(r["bad_json"])
         total_missing += len(r["missing_anchors"])
-        flag = " <<<" if r["bad_json"] or r["missing_anchors"] else ""
+        total_dup_ids += len(r["duplicate_ids"])
+        flag = " <<<" if r["bad_json"] or r["missing_anchors"] or r["duplicate_ids"] else ""
         rel = os.path.relpath(f, REPO_ROOT)
         print(f"{rel:55} {r['json_blocks']:>5} {len(r['bad_json']):>4} "
               f"{r['toc_links']:>6} {len(r['missing_anchors']):>5}{flag}")
@@ -146,17 +186,27 @@ def main():
             print("   bad json:", r["bad_json"][:3])
         if r["missing_anchors"]:
             print("   missing anchors:", r["missing_anchors"][:5])
+        if r["duplicate_ids"]:
+            print("   duplicate section ids:", r["duplicate_ids"][:5])
 
     print()
     print("TOTAL bad json blocks:", total_bad)
     print("TOTAL missing toc anchors:", total_missing)
+    print("TOTAL duplicate section ids:", total_dup_ids)
+    no_id, text_refs = missing_section_ids()
+    for where in no_id[:10]:
+        print(f"   level-2 heading without section id: {where}")
+    print("TOTAL level-2 headings without section id:", len(no_id))
+    for ref in text_refs[:10]:
+        print(f"   index link uses a text anchor: {ref}")
+    print("TOTAL index links without section id:", len(text_refs))
     links = broken_links()
     for source, target, why in links:
         print(f"   broken link ({why}): {source} -> {target}")
     print("TOTAL broken cross-file links:", len(links))
     counts_error = index_count_error(Path(REPO_ROOT))
     print(f"README index counts: {counts_error or 'OK'}")
-    sys.exit(1 if (total_bad or total_missing or links or counts_error) else 0)
+    sys.exit(1 if (total_bad or total_missing or total_dup_ids or no_id or text_refs or links or counts_error) else 0)
 
 
 if __name__ == "__main__":

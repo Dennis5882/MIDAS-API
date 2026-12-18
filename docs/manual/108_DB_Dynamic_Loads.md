@@ -11,26 +11,26 @@
 
 ---
 
-## 목차
+## 목차<a id="contents"></a>
 
 | # | Endpoint | 설명 |
 |---|----------|------|
-| 1 | [/db/SPFC](#1-dbspfc--response-spectrum-functions) | 응답 스펙트럼 함수 |
-| 2 | [/db/SPLC](#2-dbsplc--response-spectrum-load-cases) | 응답 스펙트럼 하중 케이스 |
-| 3 | [/db/THGC](#3-dbthgc--time-history-global-control) | 시간이력 전역 제어 |
-| 4 | [/db/THGC-M1](#4-dbthgc-m1--time-history-global-control-hyper-s) | 시간이력 전역 제어 (Hyper-S) |
-| 5 | [/db/THOO-M1](#5-dbthoo-m1--time-history-output-option-hyper-s) | 시간이력 출력 옵션 (Hyper-S) |
-| 6 | [/db/THIS](#6-dbthis--time-history-load-cases) | 시간이력 하중 케이스 |
-| 7 | [/db/THIS-M1](#7-dbthis-m1--time-history-load-cases-hyper-s) | 시간이력 하중 케이스 (Hyper-S) |
-| 8 | [/db/THFC](#8-dbthfc--time-history-functions) | 시간이력 함수 |
-| 9 | [/db/THGA](#9-dbthga--ground-acceleration) | 지반 가속도 |
-| 10 | [/db/THNL](#10-dbthnl--dynamic-nodal-loads) | 동적 절점 하중 |
-| 11 | [/db/THSL](#11-dbthsl--time-varying-static-loads) | 시변 정적 하중 |
-| 12 | [/db/THMS](#12-dbthms--multiple-support-excitation) | 다중 지점 가진 |
+| 1 | [/db/SPFC](#db-spfc) | 응답 스펙트럼 함수 |
+| 2 | [/db/SPLC](#db-splc) | 응답 스펙트럼 하중 케이스 |
+| 3 | [/db/THGC](#db-thgc) | 시간이력 전역 제어 |
+| 4 | [/db/THGC-M1](#db-thgc-m1) | 시간이력 전역 제어 (Hyper-S) |
+| 5 | [/db/THOO-M1](#db-thoo-m1) | 시간이력 출력 옵션 (Hyper-S) |
+| 6 | [/db/THIS](#db-this) | 시간이력 하중 케이스 |
+| 7 | [/db/THIS-M1](#db-this-m1) | 시간이력 하중 케이스 (Hyper-S) |
+| 8 | [/db/THFC](#db-thfc) | 시간이력 함수 |
+| 9 | [/db/THGA](#db-thga) | 지반 가속도 |
+| 10 | [/db/THNL](#db-thnl) | 동적 절점 하중 |
+| 11 | [/db/THSL](#db-thsl) | 시변 정적 하중 |
+| 12 | [/db/THMS](#db-thms) | 다중 지점 가진 |
 
 ---
 
-## 1. /db/SPFC – Response Spectrum Functions
+## 1. /db/SPFC – Response Spectrum Functions<a id="db-spfc"></a>
 
 응답 스펙트럼 함수를 정의합니다.  
 `STR.SPEC_CODE` 값으로 User 정의, 한국 코드, 미국 코드, Eurocode, 중국, 인도, 대만 등 다양한 설계 기준을 지원합니다.
@@ -800,7 +800,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `ALPHA`
 
 ---
 
-## 2. /db/SPLC – Response Spectrum Load Cases
+## 2. /db/SPLC – Response Spectrum Load Cases<a id="db-splc"></a>
 
 응답 스펙트럼 하중 케이스를 정의합니다.
 
@@ -1088,7 +1088,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `bAUTO`
 
 ---
 
-## 3. /db/THGC – Time History Global Control
+## 3. /db/THGC – Time History Global Control<a id="db-thgc"></a>
 
 시간이력 해석 전역 제어 파라미터를 정의합니다.
 
@@ -1227,7 +1227,7 @@ print("THGC POST:", resp.status_code)
 
 ---
 
-## 4. /db/THGC-M1 – Time History Global Control (Hyper-S)
+## 4. /db/THGC-M1 – Time History Global Control (Hyper-S)<a id="db-thgc-m1"></a>
 
 Hyper-S 비선형 시간이력 전역 제어를 정의합니다.
 
@@ -1405,7 +1405,7 @@ print("THGC-M1 PUT:", resp.status_code)
 
 ---
 
-## 5. /db/THOO-M1 – Time History Output Option (Hyper-S)
+## 5. /db/THOO-M1 – Time History Output Option (Hyper-S)<a id="db-thoo-m1"></a>
 
 Hyper-S 비선형 시간이력 출력 옵션을 정의합니다.
 
@@ -1496,7 +1496,7 @@ print("THOO-M1 PUT:", resp.status_code)
 
 ---
 
-## 6. /db/THIS – Time History Load Cases
+## 6. /db/THIS – Time History Load Cases<a id="db-this"></a>
 
 시간이력 하중 케이스를 정의합니다.  
 `COMMON.iATYPE` (Linear/Nonlinear) × `COMMON.iAMETHOD` (Modal/Direct/Static) 조합에 따라 서로 다른 추가 파라미터가 필요합니다.
@@ -1569,7 +1569,7 @@ COMMON 추가 파라미터: `ENDTIME`, `INC`, `iOUT`, `INITMETHOD`, `iMDTYPE`
 
 COMMON 추가 파라미터: `ENDTIME`, `INC`, `iOUT`, `INITMETHOD`, `iMDTYPE`
 
-추가 파라미터: 아래 [6-8. 반복 제어 파라미터](#6-8-반복-제어-파라미터-nonlinear-공통) 공통 필드 +
+추가 파라미터: 아래 [6-8. 반복 제어 파라미터](#iteration-control) 공통 필드 +
 
 | No. | 설명 | Key | Value Type | Default | Required |
 |-----|------|-----|------------|---------|----------|
@@ -1591,7 +1591,7 @@ Proportional** — ⚠️ 4번째 값이 이전 문서에 누락돼 있었음)
 | 5 | 반복 수행 여부 | `bITER` | Boolean | true | Optional |
 | 6 | 감쇠 매트릭스 업데이트 여부 (Modal·Strain Energy: 미사용 / M&S·Element M&S: 사용) | `DMUPDATE` | Boolean | false | Optional |
 
-추가 파라미터(아래 [6-8. 반복 제어 파라미터](#6-8-반복-제어-파라미터-nonlinear-공통) 공통 필드 +):
+추가 파라미터(아래 [6-8. 반복 제어 파라미터](#iteration-control) 공통 필드 +):
 
 | No. | 설명 | Key | Value Type | Default | Required |
 |-----|------|-----|------------|---------|----------|
@@ -1627,7 +1627,7 @@ COMMON 추가 파라미터: `ENDTIME`, `iISTEP` (증분 스텝), `iOUT`, `iGEOM`
 | (3) | Master Node No. (iCTRL=1일 때) | `MNODE` | Integer | - | Required |
 | (4) | Master Direction (1=DX, 2=DY, 3=DZ, iCTRL=1일 때) | `MDIR` | Integer | - | Required |
 
-추가 파라미터(아래 [6-8. 반복 제어 파라미터](#6-8-반복-제어-파라미터-nonlinear-공통) 공통 필드 +):
+추가 파라미터(아래 [6-8. 반복 제어 파라미터](#iteration-control) 공통 필드 +):
 
 | No. | 설명 | Key | Value Type | Default | Required |
 |-----|------|-----|------------|---------|----------|
@@ -1636,7 +1636,7 @@ COMMON 추가 파라미터: `ENDTIME`, `iISTEP` (증분 스텝), `iOUT`, `iGEOM`
 | C | 에너지 노름 사용 | `bEN` | Boolean | false | Optional |
 | D | 에너지 노름 값(bEN=true 시) | `EN` | Number | 0.001 | Optional |
 
-### 6-8. 반복 제어 파라미터 (Nonlinear 공통)
+### 6-8. 반복 제어 파라미터 (Nonlinear 공통)<a id="iteration-control"></a>
 
 > ⚠️ 2026-08-25 확인: Nonlinear + Modal/Direct Integration/Static 3개 모드 모두에 적용되는
 > 공통 반복 제어 필드(`iMAXITER`~`dTOL`)가 이전 문서에 전혀 없었음. 원문
@@ -1903,7 +1903,7 @@ print("THIS GET:", resp.status_code)
 
 ---
 
-## 7. /db/THIS-M1 – Time History Load Cases (Hyper-S)
+## 7. /db/THIS-M1 – Time History Load Cases (Hyper-S)<a id="db-this-m1"></a>
 
 Hyper-S 비선형 시간이력 하중 케이스를 정의합니다.  
 기존 THIS와 달리 중첩 오브젝트 구조(ANAL_CASE, DAMPING, NONL_CTRL_PARAM)를 사용합니다.
@@ -2170,7 +2170,7 @@ print("THIS-M1 GET:", resp.status_code)
 
 ---
 
-## 8. /db/THFC – Time History Functions
+## 8. /db/THFC – Time History Functions<a id="db-thfc"></a>
 
 > ⚠️ 공식 표와 영문·한국어 원문을 함께 대조해 다음 표기를 유지합니다.
 > - `aFUNCDATA` 타입(문서 `Array[Object]`, 공식 표 `Object`) — 공식 글 35964507702937 JSON Schema의 `THFC.aFUNCDATA`에 `type: array`가 명시됨.
@@ -2349,7 +2349,7 @@ print("THFC GET/1:", resp.json())
 
 ---
 
-## 9. /db/THGA – Ground Acceleration
+## 9. /db/THGA – Ground Acceleration<a id="db-thga"></a>
 
 시간이력 하중 케이스에 적용되는 지반 가속도를 정의합니다.
 
@@ -2443,7 +2443,7 @@ print("THGA GET:", resp.json())
 
 ---
 
-## 10. /db/THNL – Dynamic Nodal Loads
+## 10. /db/THNL – Dynamic Nodal Loads<a id="db-thnl"></a>
 
 시간이력 하중 케이스에 적용되는 동적 절점 하중을 정의합니다.
 
@@ -2541,7 +2541,7 @@ print("THNL GET:", resp.json())
 
 ---
 
-## 11. /db/THSL – Time Varying Static Loads
+## 11. /db/THSL – Time Varying Static Loads<a id="db-thsl"></a>
 
 시간이력 하중 케이스에 적용되는 시변 정적 하중을 정의합니다.
 
@@ -2626,7 +2626,7 @@ print("THSL DELETE/1:", resp.status_code)
 
 ---
 
-## 12. /db/THMS – Multiple Support Excitation
+## 12. /db/THMS – Multiple Support Excitation<a id="db-thms"></a>
 
 다중 지점 가진을 정의합니다.
 
@@ -2734,7 +2734,7 @@ print("THMS GET:", resp.json())
 
 ---
 
-## End-to-End 워크플로우 예제
+## End-to-End 워크플로우 예제<a id="workflow-example"></a>
 
 응답 스펙트럼 해석 및 시간이력 해석의 전형적인 설정 순서를 보여주는 예제입니다.
 

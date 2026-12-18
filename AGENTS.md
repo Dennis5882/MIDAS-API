@@ -35,7 +35,8 @@
 ## 변경 후 점검 (`scripts/manual_sync/`에서 실행)
 
 ```bash
-python -X utf8 validate_manual.py                     # JSON 블록, 목차 앵커, 파일 간 링크
+python -X utf8 assign_section_ids.py                  # 새 섹션에 언어 중립 ID(<a id>) 부여, 링크를 ID로
+python -X utf8 validate_manual.py                     # JSON 블록, 목차 앵커, 섹션 ID, 파일 간 링크
 python -X utf8 check_coverage.py                      # 공식 글 ↔ 문서 섹션 누락
 python -X utf8 check_fields.py                        # 필드(Key) 단위 누락
 python -X utf8 restore_descriptions.py --dry-run --english   # 설명이 원문과 다른 행

@@ -22,7 +22,7 @@ import build_site
 import check_fields as cf
 import index_articles as ia
 from check_coverage import fetch_bodies, fetch_top_toc_ko, shared_uri
-from common import load_manifest
+from common import heading_id, load_manifest, strip_heading_id
 from spec_source import load_json
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
@@ -37,7 +37,8 @@ SOURCE_COLUMN = re.compile(r"\|\s*(?:원문|출처|Source)\s*\|\s*$", re.I)
 
 
 def slug(heading):
-    text = re.sub(r"^#+\s*", "", heading).lower().replace("`", "")
+    """GitHub's anchor for a heading: the text without its section id tag, slugged."""
+    text = re.sub(r"^#+\s*", "", strip_heading_id(heading)).lower().replace("`", "")
     return re.sub(r"\s", "-", re.sub(r"[^\w\- ]", "", text))
 
 
@@ -45,7 +46,8 @@ _ANCHORS = {}
 
 
 def anchor(section):
-    """GitHub anchor of a section heading, with the -1, -2 suffix of repeated headings."""
+    """Anchor of a section heading: its language-neutral id (assign_section_ids.py) when it has
+    one, else GitHub's anchor with the -1, -2 suffix of repeated headings."""
     path = section.get("path", "")
     if path not in _ANCHORS:
         out, seen, fenced = {}, {}, False
@@ -60,7 +62,7 @@ def anchor(section):
             elif not fenced and re.match(r"#{1,6} ", line):
                 base = slug(line)
                 seen[base] = seen.get(base, -1) + 1
-                out[n] = f"{base}-{seen[base]}" if seen[base] else base
+                out[n] = heading_id(line) or (f"{base}-{seen[base]}" if seen[base] else base)
         _ANCHORS[path] = out
     return _ANCHORS[path].get(section.get("start"), slug(section["heading"]))
 

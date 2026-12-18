@@ -11,37 +11,37 @@
 
 ---
 
-## Endpoint 목록 (19개 절)
+## Endpoint 목록 (19개 절)<a id="endpoints"></a>
 
 | No. | Endpoint | 기능 | Active Methods |
 | --- | --- | --- | --- |
-| 0 | [`DRC`](#0-drc--design-code-kds-24-14-21--2021) | 교량 RC 설계 기준을 KDS 24 14 21:2021로 설정하거나 조회합니다. | GET · PUT · DELETE |
-| 1 | [`OPE_MEMB`](#1-ope_memb--auto-member-assignment) | 설계 대상 요소를 RC 부재로 자동 배정합니다. | POST |
-| 2 | [`DCTL`](#2-dctl--definition-of-frame) | 프레임의 설계 조건을 정의합니다. | GET · PUT · DELETE |
-| 3 | [`DCO`](#3-dco--design-code-option) | 교량 RC 설계 기준의 옵션을 설정합니다. | GET · PUT · DELETE |
-| 4 | [`KFAC`](#4-kfac--effective-length-factor-k) | 부재별 유효길이계수 K를 지정합니다. | POST · GET · PUT · DELETE |
-| 5 | [`LTSR`](#5-ltsr--limiting-slenderness-ratio) | 부재별 세장비 한계를 설정합니다. | POST · GET · PUT · DELETE |
-| 6 | [`LCMT`](#6-lcmt--load-combination-type) | 설계에 사용할 하중조합 유형을 설정합니다. | GET · PUT · DELETE |
-| 7 | [`LCTB`](#7-lctb--load-contribution-for-nonlinear-load-case) | 비선형 하중 케이스에 기여하는 하중과 계수를 조회합니다. | GET · DELETE |
-| 8 | [`MEMB`](#8-memb--member-assignment) | RC 설계 대상 요소의 부재 배정을 관리합니다. | POST · GET · PUT · DELETE |
-| 9 | [`RCPL`](#9-rcpl--member-assignment-plate) | 판 요소를 RC 설계용 부재에 배정합니다. | POST · GET · PUT · DELETE |
-| 10 | [`MBTP`](#10-mbtp--modify-member-type) | 지정한 요소의 부재 유형을 수정합니다. | POST · GET · PUT · DELETE |
-| 11 | [`MATD`](#11-matd--modify-rc-materials) | RC 설계에 사용할 콘크리트와 철근 재료를 수정합니다. | GET · PUT · DELETE |
-| 12 | [`CMFT`](#12-cmft--moment-factor-cm) | 부재별 모멘트 계수 Cm을 지정합니다. | POST · GET · PUT · DELETE |
-| 13 | [`FMAG`](#13-fmag--moment-magnifier-b1delta_b-b2delta_s) | 부재별 모멘트 확대계수 B1/δb와 B2/δs를 지정합니다. | POST · GET · PUT · DELETE |
-| 14 | [`SLTC`](#14-sltc--shortlong-term-load-case) | 단기·장기 하중 케이스를 지정합니다. | GET · PUT · DELETE |
-| 15 | [`LENG`](#15-leng--unbraced-length-l-lb) | 부재별 비지지 길이 L과 Lb를 지정합니다. | POST · GET · PUT · DELETE |
-| 16 | [`REBT`](#16-rebt--column-general-section-rebar) | 기둥의 일반 단면 철근을 입력합니다. | POST · GET · PUT · DELETE |
-| 17 | [`RIBC`](#17-ribc--rebar-input-beam-column-section) | 보와 기둥 단면의 철근 데이터를 입력합니다. | GET · PUT · DELETE |
-| 18 | [`PERFORM-DESIGN`](#18-perform-design--perform-design) | 교량 RC 부재의 설계를 실행합니다. | POST |
+| 0 | [`DRC`](#drc) | 교량 RC 설계 기준을 KDS 24 14 21:2021로 설정하거나 조회합니다. | GET · PUT · DELETE |
+| 1 | [`OPE_MEMB`](#ope_memb) | 설계 대상 요소를 RC 부재로 자동 배정합니다. | POST |
+| 2 | [`DCTL`](#dctl) | 프레임의 설계 조건을 정의합니다. | GET · PUT · DELETE |
+| 3 | [`DCO`](#dco) | 교량 RC 설계 기준의 옵션을 설정합니다. | GET · PUT · DELETE |
+| 4 | [`KFAC`](#kfac) | 부재별 유효길이계수 K를 지정합니다. | POST · GET · PUT · DELETE |
+| 5 | [`LTSR`](#ltsr) | 부재별 세장비 한계를 설정합니다. | POST · GET · PUT · DELETE |
+| 6 | [`LCMT`](#lcmt) | 설계에 사용할 하중조합 유형을 설정합니다. | GET · PUT · DELETE |
+| 7 | [`LCTB`](#lctb) | 비선형 하중 케이스에 기여하는 하중과 계수를 조회합니다. | GET · DELETE |
+| 8 | [`MEMB`](#memb) | RC 설계 대상 요소의 부재 배정을 관리합니다. | POST · GET · PUT · DELETE |
+| 9 | [`RCPL`](#rcpl) | 판 요소를 RC 설계용 부재에 배정합니다. | POST · GET · PUT · DELETE |
+| 10 | [`MBTP`](#mbtp) | 지정한 요소의 부재 유형을 수정합니다. | POST · GET · PUT · DELETE |
+| 11 | [`MATD`](#matd) | RC 설계에 사용할 콘크리트와 철근 재료를 수정합니다. | GET · PUT · DELETE |
+| 12 | [`CMFT`](#cmft) | 부재별 모멘트 계수 Cm을 지정합니다. | POST · GET · PUT · DELETE |
+| 13 | [`FMAG`](#fmag) | 부재별 모멘트 확대계수 B1/δb와 B2/δs를 지정합니다. | POST · GET · PUT · DELETE |
+| 14 | [`SLTC`](#sltc) | 단기·장기 하중 케이스를 지정합니다. | GET · PUT · DELETE |
+| 15 | [`LENG`](#leng) | 부재별 비지지 길이 L과 Lb를 지정합니다. | POST · GET · PUT · DELETE |
+| 16 | [`REBT`](#rebt) | 기둥의 일반 단면 철근을 입력합니다. | POST · GET · PUT · DELETE |
+| 17 | [`RIBC`](#ribc) | 보와 기둥 단면의 철근 데이터를 입력합니다. | GET · PUT · DELETE |
+| 18 | [`PERFORM-DESIGN`](#perform-design) | 교량 RC 부재의 설계를 실행합니다. | POST |
 
 ---
 
-## 0. `DRC` — Design Code (KDS 24 14 21 : 2021)
+## 0. `DRC` — Design Code (KDS 24 14 21 : 2021)<a id="drc"></a>
 
 > **기능** 교량 RC 설계 기준을 KDS 24 14 21:2021로 설정하거나 조회합니다.
 
-다른 기준의 DRC는 [502장 KDS 41](./502_Design_RC_KDS41202022.md#0-designrcdrc--rc-design-code-rc-설계-코드-선택)과 [504장 AASHTO LRFD](./504_Design_RC_AASHTO_LRFD.md#0-designrcdrc--design-code-aashto-lrfd2420)를 참고하세요.
+다른 기준의 DRC는 [502장 KDS 41](./502_Design_RC_KDS41202022.md#design-rc-drc)과 [504장 AASHTO LRFD](./504_Design_RC_AASHTO_LRFD.md#design-rc-drc)를 참고하세요.
 
 ### Input URI
 
@@ -174,7 +174,7 @@ print(response.json())
 
 ---
 
-## 1. `OPE_MEMB` — Auto Member Assignment
+## 1. `OPE_MEMB` — Auto Member Assignment<a id="ope_memb"></a>
 
 > **기능** 설계 대상 요소를 RC 부재로 자동 배정합니다.
 
@@ -347,7 +347,7 @@ print(response.json())
 
 ---
 
-## 2. `DCTL` — Definition of Frame
+## 2. `DCTL` — Definition of Frame<a id="dctl"></a>
 
 > **기능** 프레임의 설계 조건을 정의합니다.
 
@@ -516,7 +516,7 @@ print(response.json())
 
 ---
 
-## 3. `DCO` — Design Code Option
+## 3. `DCO` — Design Code Option<a id="dco"></a>
 
 > **기능** 교량 RC 설계 기준의 옵션을 설정합니다.
 
@@ -648,7 +648,7 @@ print(response.json())
 
 ---
 
-## 4. `KFAC` — Effective Length Factor (K)
+## 4. `KFAC` — Effective Length Factor (K)<a id="kfac"></a>
 
 > **기능** 부재별 유효길이계수 K를 지정합니다.
 
@@ -795,7 +795,7 @@ print(response.json())
 
 ---
 
-## 5. `LTSR` — Limiting Slenderness Ratio
+## 5. `LTSR` — Limiting Slenderness Ratio<a id="ltsr"></a>
 
 > **기능** 부재별 세장비 한계를 설정합니다.
 
@@ -934,7 +934,7 @@ print(response.json())
 
 ---
 
-## 6. `LCMT` — Load Combination Type
+## 6. `LCMT` — Load Combination Type<a id="lcmt"></a>
 
 > **기능** 설계에 사용할 하중조합 유형을 설정합니다.
 
@@ -1130,7 +1130,7 @@ print(response.json())
 
 ---
 
-## 7. `LCTB` — Load Contribution for Nonlinear Load Case
+## 7. `LCTB` — Load Contribution for Nonlinear Load Case<a id="lctb"></a>
 
 > **기능** 비선형 하중 케이스에 기여하는 하중과 계수를 조회합니다.
 
@@ -1302,7 +1302,7 @@ print(response.json())
 
 ---
 
-## 8. `MEMB` — Member Assignment
+## 8. `MEMB` — Member Assignment<a id="memb"></a>
 
 > **기능** RC 설계 대상 요소의 부재 배정을 관리합니다.
 
@@ -1480,7 +1480,7 @@ print(response.json())
 
 ---
 
-## 9. `RCPL` — Member Assignment (Plate)
+## 9. `RCPL` — Member Assignment (Plate)<a id="rcpl"></a>
 
 > **기능** 판 요소를 RC 설계용 부재에 배정합니다.
 
@@ -1729,7 +1729,7 @@ print(response.json())
 
 ---
 
-## 10. `MBTP` — Modify Member Type
+## 10. `MBTP` — Modify Member Type<a id="mbtp"></a>
 
 > **기능** 지정한 요소의 부재 유형을 수정합니다.
 
@@ -1885,7 +1885,7 @@ print(response.json())
 
 ---
 
-## 11. `MATD` — Modify RC Materials
+## 11. `MATD` — Modify RC Materials<a id="matd"></a>
 
 > **기능** RC 설계에 사용할 콘크리트와 철근 재료를 수정합니다.
 
@@ -2165,7 +2165,7 @@ print(response.json())
 
 ---
 
-## 12. `CMFT` — Moment Factor (Cm)
+## 12. `CMFT` — Moment Factor (Cm)<a id="cmft"></a>
 
 > **기능** 부재별 모멘트 계수 Cm을 지정합니다.
 
@@ -2308,7 +2308,7 @@ print(response.json())
 
 ---
 
-## 13. `FMAG` — Moment Magnifier (B1/Delta_b, B2/Delta_s)
+## 13. `FMAG` — Moment Magnifier (B1/Delta_b, B2/Delta_s)<a id="fmag"></a>
 
 > **기능** 부재별 모멘트 확대계수 B1/δb와 B2/δs를 지정합니다.
 
@@ -2491,7 +2491,7 @@ print(response.json())
 
 ---
 
-## 14. `SLTC` — Short/Long term Load Case
+## 14. `SLTC` — Short/Long term Load Case<a id="sltc"></a>
 
 > **기능** 단기·장기 하중 케이스를 지정합니다.
 
@@ -2688,7 +2688,7 @@ print(response.json())
 
 ---
 
-## 15. `LENG` — Unbraced Length (L, Lb)
+## 15. `LENG` — Unbraced Length (L, Lb)<a id="leng"></a>
 
 > **기능** 부재별 비지지 길이 L과 Lb를 지정합니다.
 
@@ -2858,7 +2858,7 @@ print(response.json())
 
 ---
 
-## 16. `REBT` — Column General Section Rebar
+## 16. `REBT` — Column General Section Rebar<a id="rebt"></a>
 
 > **기능** 기둥의 일반 단면 철근을 입력합니다.
 
@@ -3257,7 +3257,7 @@ print(response.json())
 
 ---
 
-## 17. `RIBC` — Rebar Input (Beam, Column Section)
+## 17. `RIBC` — Rebar Input (Beam, Column Section)<a id="ribc"></a>
 
 > **기능** 보와 기둥 단면의 철근 데이터를 입력합니다.
 
@@ -3826,7 +3826,7 @@ print(response.json())
 
 ---
 
-## 18. `PERFORM-DESIGN` — Perform Design
+## 18. `PERFORM-DESIGN` — Perform Design<a id="perform-design"></a>
 
 > **기능** 교량 RC 부재의 설계를 실행합니다.
 

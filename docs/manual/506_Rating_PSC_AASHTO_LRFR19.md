@@ -12,48 +12,48 @@ PSC 교량의 평가 기준과 평가 케이스 설정, 내하력 평가 실행,
 
 ---
 
-## Endpoint 목록 (34개 절)
+## Endpoint 목록 (34개 절)<a id="endpoints"></a>
 
 | No. | Endpoint | 기능 | Active Methods |
 | --- | --- | --- | --- |
-| 0 | [`DSRPSC`](#0-dsrpsc--rating-code) | PSC 내하력 평가에 적용할 기준을 선택합니다. | GET · PUT · DELETE |
-| 1 | [`RCO`](#1-rco--rating-code-option) | 평가 기준과 평가 옵션을 설정합니다. | GET · PUT · DELETE |
-| 2 | [`DCTL`](#2-dctl--definition-of-frame) | 평가 대상 프레임의 조건을 설정합니다. | GET · PUT · DELETE |
-| 3 | [`MEMB`](#3-memb--member-assignment) | 평가 대상 요소를 부재로 배정합니다. | POST · GET · PUT · DELETE |
-| 4 | [`OPE_MEMB`](#4-ope_memb--auto-member-assignment) | 평가 대상 요소의 부재 배정을 자동으로 수행합니다. | POST |
-| 5 | [`LENG`](#5-leng--unbraced-lengthllb) | 부재의 비지지 길이 L과 Lb를 설정합니다. | POST · GET · PUT · DELETE |
-| 6 | [`SPLT`](#6-splt--span-length) | 부재의 지간 길이를 설정합니다. | POST · GET · PUT · DELETE |
-| 7 | [`KFAC`](#7-kfac--effective-length-factor-k) | 부재의 유효길이계수 K를 설정합니다. | POST · GET · PUT · DELETE |
-| 8 | [`LTSR`](#8-ltsr--limiting-slenderness-ratio) | 부재의 세장비 한계를 설정합니다. | POST · GET · PUT · DELETE |
-| 9 | [`RPSC`](#9-rpsc--reinforcement-information) | 평가에 사용할 철근 보강 정보를 입력합니다. | POST · GET · DELETE · PUT |
-| 10 | [`DATR`](#10-datr--diagnostic-test-result) | 내하력 평가에 사용할 진단 시험 결과를 입력합니다. | POST · GET · PUT · DELETE |
-| 11 | [`MATD`](#11-matd--modify-material) | 평가에 사용할 콘크리트 및 철근 재료를 수정합니다. | GET · PUT · DELETE |
-| 12 | [`DFRC`](#12-dfrc--define-rating-case) | 평가 케이스를 정의합니다. | POST · GET · PUT · DELETE |
-| 13 | [`RTGS`](#13-rtgs--rating-group-setting) | 평가 그룹을 설정합니다. | POST · GET · PUT · DELETE |
-| 14 | [`PFRO`](#14-pfro--position-for-rating-output) | 평가 결과를 출력할 위치를 지정합니다. | POST · GET · PUT · DELETE |
-| 15 | [`RPSC-ANAL`](#15-rpsc-anal--perform-rating) | PSC 내하력 평가를 실행합니다. | POST |
-| 16 | [`TABLE` · `PSC_RATING_SVC_SUM_DGN`, `PSC_RATING_SVC_SUM_LEG`, `PSC_RATING_SVC_SUM_DGN_VBEAM`, `PSC_RATING_SVC_SUM_LEG_VBEAM`](#16-table--psc_rating_svc_sum_dgn--service-limit-state-summary-design-live-legal) | 설계 활하중 및 법정하중의 사용한계상태 평가 요약을 조회합니다. | POST |
-| 17 | [`TABLE` · `PSC_RATING_SVC_SUM_PER`, `PSC_RATING_SVC_SUM_PER_VBEAM`](#17-table--psc_rating_svc_sum_per--service-limit-state-summary-permit) | 허가하중의 사용한계상태 평가 요약을 조회합니다. | POST |
-| 18 | [`TABLE` · `PSC_RATING_STR_SUM_FLEX`, `PSC_RATING_STR_SUM_FLEX_VBEAM`](#18-table--psc_rating_str_sum_flex--strength-limit-state-summary-flexural) | 휨에 대한 강도한계상태 평가 요약을 조회합니다. | POST |
-| 19 | [`TABLE` · `PSC_RATING_STR_SUM_SHEAR`, `PSC_RATING_STR_SUM_SHEAR_VBEAM`](#19-table--psc_rating_str_sum_shear--strength-limit-state-summary-shear) | 전단에 대한 강도한계상태 평가 요약을 조회합니다. | POST |
-| 20 | [`TABLE` · `PSC_RATING_STRESS_DGN`, `PSC_RATING_STRESS_LEG`, `PSC_RATING_STRESS_DGN_VBEAM`, `PSC_RATING_STRESS_LEG_VBEAM`](#20-table--psc_rating_stress_dgn--stress-rating-factordesign-live-legal) | 설계 활하중 및 법정하중의 응력 평가계수를 조회합니다. | POST |
-| 21 | [`TABLE` · `PSC_RATING_STRESS_PER`, `PSC_RATING_STRESS_PER_VBEAM`](#21-table--psc_rating_stress_per--stress-rating-factorpermit) | 허가하중의 응력 평가계수를 조회합니다. | POST |
-| 22 | [`TABLE` · `PSC_RATING_FLEXURE`, `PSC_RATING_FLEXURE_VBEAM`](#22-table--psc_rating_flexure--flexural-strength-rating-factor) | 휨강도 평가계수를 조회합니다. | POST |
-| 23 | [`TABLE` · `PSC_RATING_SHEAR`, `PSC_RATING_SHEAR_VBEAM`](#23-table--psc_rating_shear--shear-strength-rating-factor) | 전단강도 평가계수를 조회합니다. | POST |
-| 24 | [`TABLE` · `PSC_RATING_STRESS_DETAIL_DGN`, `PSC_RATING_STRESS_DETAIL_LEG`, `PSC_RATING_STRESS_DETAIL_DGN_VBEAM`, `PSC_RATING_STRESS_DETAIL_LEG_VBEAM`](#24-table--psc_rating_stress_detail_dgn--stress-rating-detaildesign-live-legal) | 설계 활하중 및 법정하중의 응력 평가 상세 결과를 조회합니다. | POST |
-| 25 | [`TABLE` · `PSC_RATING_STRESS_DETAIL_PER`, `PSC_RATING_STRESS_DETAIL_PER_VBEAM`](#25-table--psc_rating_stress_detail_per--stress-rating-detailpermit) | 허가하중의 응력 평가 상세 결과를 조회합니다. | POST |
-| 26 | [`TABLE` · `PSC_RATING_FLEXURE_DETAIL`, `PSC_RATING_FLEXURE_DETAIL_VBEAM`](#26-table--psc_rating_flexure_detail--flexural-strength-rating-detail) | 휨강도 평가 상세 결과를 조회합니다. | POST |
-| 27 | [`TABLE` · `PSC_RATING_SHEAR_DETAIL`, `PSC_RATING_SHEAR_DETAIL_VBEAM`](#27-table--psc_rating_shear_detail--shear-strength-rating-detail) | 전단강도 평가 상세 결과를 조회합니다. | POST |
-| 28 | [`REPORT`](#28-report--rating-result-report) | 내하력 평가 결과를 보고서로 내보냅니다. | POST |
-| 29 | [`LENG-VBEAM`](#29-leng-vbeam--unbraced-lengthllb---virtual-beam) | 가상보의 비지지 길이 L과 Lb를 설정합니다. | POST · GET · PUT · DELETE |
-| 30 | [`SPLT-VBEAM`](#30-splt-vbeam--span-length---virtual-beam) | 가상보의 지간 길이를 설정합니다. | POST · GET · PUT · DELETE |
-| 31 | [`RPSC-VBEAM`](#31-rpsc-vbeam--reinforcement-information---virtual-beam) | 가상보 평가에 사용할 철근 보강 정보를 입력합니다. | POST · GET · PUT · DELETE |
-| 32 | [`DATR-VBEAM`](#32-datr-vbeam--diagnostic-test-result---virtual-beam) | 가상보 평가에 사용할 진단 시험 결과를 입력합니다. | POST · GET · PUT · DELETE |
-| 33 | [`PFRO-VBEAM`](#33-pfro-vbeam--position-for-rating-output---virtual-beam) | 가상보 평가 결과를 출력할 위치를 지정합니다. | POST · GET · PUT · DELETE |
+| 0 | [`DSRPSC`](#dsrpsc) | PSC 내하력 평가에 적용할 기준을 선택합니다. | GET · PUT · DELETE |
+| 1 | [`RCO`](#rco) | 평가 기준과 평가 옵션을 설정합니다. | GET · PUT · DELETE |
+| 2 | [`DCTL`](#dctl) | 평가 대상 프레임의 조건을 설정합니다. | GET · PUT · DELETE |
+| 3 | [`MEMB`](#memb) | 평가 대상 요소를 부재로 배정합니다. | POST · GET · PUT · DELETE |
+| 4 | [`OPE_MEMB`](#ope_memb) | 평가 대상 요소의 부재 배정을 자동으로 수행합니다. | POST |
+| 5 | [`LENG`](#leng) | 부재의 비지지 길이 L과 Lb를 설정합니다. | POST · GET · PUT · DELETE |
+| 6 | [`SPLT`](#splt) | 부재의 지간 길이를 설정합니다. | POST · GET · PUT · DELETE |
+| 7 | [`KFAC`](#kfac) | 부재의 유효길이계수 K를 설정합니다. | POST · GET · PUT · DELETE |
+| 8 | [`LTSR`](#ltsr) | 부재의 세장비 한계를 설정합니다. | POST · GET · PUT · DELETE |
+| 9 | [`RPSC`](#rpsc) | 평가에 사용할 철근 보강 정보를 입력합니다. | POST · GET · DELETE · PUT |
+| 10 | [`DATR`](#datr) | 내하력 평가에 사용할 진단 시험 결과를 입력합니다. | POST · GET · PUT · DELETE |
+| 11 | [`MATD`](#matd) | 평가에 사용할 콘크리트 및 철근 재료를 수정합니다. | GET · PUT · DELETE |
+| 12 | [`DFRC`](#dfrc) | 평가 케이스를 정의합니다. | POST · GET · PUT · DELETE |
+| 13 | [`RTGS`](#rtgs) | 평가 그룹을 설정합니다. | POST · GET · PUT · DELETE |
+| 14 | [`PFRO`](#pfro) | 평가 결과를 출력할 위치를 지정합니다. | POST · GET · PUT · DELETE |
+| 15 | [`RPSC-ANAL`](#rpsc-anal) | PSC 내하력 평가를 실행합니다. | POST |
+| 16 | [`TABLE` · `PSC_RATING_SVC_SUM_DGN`, `PSC_RATING_SVC_SUM_LEG`, `PSC_RATING_SVC_SUM_DGN_VBEAM`, `PSC_RATING_SVC_SUM_LEG_VBEAM`](#table-psc_rating_svc_sum_dgn) | 설계 활하중 및 법정하중의 사용한계상태 평가 요약을 조회합니다. | POST |
+| 17 | [`TABLE` · `PSC_RATING_SVC_SUM_PER`, `PSC_RATING_SVC_SUM_PER_VBEAM`](#table-psc_rating_svc_sum_per) | 허가하중의 사용한계상태 평가 요약을 조회합니다. | POST |
+| 18 | [`TABLE` · `PSC_RATING_STR_SUM_FLEX`, `PSC_RATING_STR_SUM_FLEX_VBEAM`](#table-psc_rating_str_sum_flex) | 휨에 대한 강도한계상태 평가 요약을 조회합니다. | POST |
+| 19 | [`TABLE` · `PSC_RATING_STR_SUM_SHEAR`, `PSC_RATING_STR_SUM_SHEAR_VBEAM`](#table-psc_rating_str_sum_shear) | 전단에 대한 강도한계상태 평가 요약을 조회합니다. | POST |
+| 20 | [`TABLE` · `PSC_RATING_STRESS_DGN`, `PSC_RATING_STRESS_LEG`, `PSC_RATING_STRESS_DGN_VBEAM`, `PSC_RATING_STRESS_LEG_VBEAM`](#table-psc_rating_stress_dgn) | 설계 활하중 및 법정하중의 응력 평가계수를 조회합니다. | POST |
+| 21 | [`TABLE` · `PSC_RATING_STRESS_PER`, `PSC_RATING_STRESS_PER_VBEAM`](#table-psc_rating_stress_per) | 허가하중의 응력 평가계수를 조회합니다. | POST |
+| 22 | [`TABLE` · `PSC_RATING_FLEXURE`, `PSC_RATING_FLEXURE_VBEAM`](#table-psc_rating_flexure) | 휨강도 평가계수를 조회합니다. | POST |
+| 23 | [`TABLE` · `PSC_RATING_SHEAR`, `PSC_RATING_SHEAR_VBEAM`](#table-psc_rating_shear) | 전단강도 평가계수를 조회합니다. | POST |
+| 24 | [`TABLE` · `PSC_RATING_STRESS_DETAIL_DGN`, `PSC_RATING_STRESS_DETAIL_LEG`, `PSC_RATING_STRESS_DETAIL_DGN_VBEAM`, `PSC_RATING_STRESS_DETAIL_LEG_VBEAM`](#table-psc_rating_stress_detail_dgn) | 설계 활하중 및 법정하중의 응력 평가 상세 결과를 조회합니다. | POST |
+| 25 | [`TABLE` · `PSC_RATING_STRESS_DETAIL_PER`, `PSC_RATING_STRESS_DETAIL_PER_VBEAM`](#table-psc_rating_stress_detail_per) | 허가하중의 응력 평가 상세 결과를 조회합니다. | POST |
+| 26 | [`TABLE` · `PSC_RATING_FLEXURE_DETAIL`, `PSC_RATING_FLEXURE_DETAIL_VBEAM`](#table-psc_rating_flexure_detail) | 휨강도 평가 상세 결과를 조회합니다. | POST |
+| 27 | [`TABLE` · `PSC_RATING_SHEAR_DETAIL`, `PSC_RATING_SHEAR_DETAIL_VBEAM`](#table-psc_rating_shear_detail) | 전단강도 평가 상세 결과를 조회합니다. | POST |
+| 28 | [`REPORT`](#report) | 내하력 평가 결과를 보고서로 내보냅니다. | POST |
+| 29 | [`LENG-VBEAM`](#leng-vbeam) | 가상보의 비지지 길이 L과 Lb를 설정합니다. | POST · GET · PUT · DELETE |
+| 30 | [`SPLT-VBEAM`](#splt-vbeam) | 가상보의 지간 길이를 설정합니다. | POST · GET · PUT · DELETE |
+| 31 | [`RPSC-VBEAM`](#rpsc-vbeam) | 가상보 평가에 사용할 철근 보강 정보를 입력합니다. | POST · GET · PUT · DELETE |
+| 32 | [`DATR-VBEAM`](#datr-vbeam) | 가상보 평가에 사용할 진단 시험 결과를 입력합니다. | POST · GET · PUT · DELETE |
+| 33 | [`PFRO-VBEAM`](#pfro-vbeam) | 가상보 평가 결과를 출력할 위치를 지정합니다. | POST · GET · PUT · DELETE |
 
 ---
 
-## 0. `DSRPSC` — Rating Code
+## 0. `DSRPSC` — Rating Code<a id="dsrpsc"></a>
 
 > **기능** PSC 내하력 평가에 적용할 기준을 선택합니다.
 
@@ -181,7 +181,7 @@ print(response.json())
 
 ---
 
-## 1. `RCO` — Rating Code Option
+## 1. `RCO` — Rating Code Option<a id="rco"></a>
 
 > **기능** 평가 기준과 평가 옵션을 설정합니다.
 
@@ -499,7 +499,7 @@ print(response.json())
 
 ---
 
-## 2. `DCTL` — Definition of Frame
+## 2. `DCTL` — Definition of Frame<a id="dctl"></a>
 
 > **기능** 평가 대상 프레임의 조건을 설정합니다.
 
@@ -665,7 +665,7 @@ print(response.json())
 
 ---
 
-## 3. `MEMB` — Member Assignment
+## 3. `MEMB` — Member Assignment<a id="memb"></a>
 
 > **기능** 평가 대상 요소를 부재로 배정합니다.
 
@@ -898,7 +898,7 @@ print(response.json())
 
 ---
 
-## 4. `OPE_MEMB` — Auto Member Assignment
+## 4. `OPE_MEMB` — Auto Member Assignment<a id="ope_memb"></a>
 
 > **기능** 평가 대상 요소의 부재 배정을 자동으로 수행합니다.
 
@@ -1197,7 +1197,7 @@ print(response.json())
 
 ---
 
-## 5. `LENG` — Unbraced Length(L,Lb)
+## 5. `LENG` — Unbraced Length(L,Lb)<a id="leng"></a>
 
 > **기능** 부재의 비지지 길이 L과 Lb를 설정합니다.
 
@@ -1458,7 +1458,7 @@ print(response.json())
 
 ---
 
-## 6. `SPLT` — Span Length
+## 6. `SPLT` — Span Length<a id="splt"></a>
 
 > **기능** 부재의 지간 길이를 설정합니다.
 
@@ -1636,7 +1636,7 @@ print(response.json())
 
 ---
 
-## 7. `KFAC` — Effective Length Factor (K)
+## 7. `KFAC` — Effective Length Factor (K)<a id="kfac"></a>
 
 > **기능** 부재의 유효길이계수 K를 설정합니다.
 
@@ -1842,7 +1842,7 @@ print(response.json())
 
 ---
 
-## 8. `LTSR` — Limiting Slenderness Ratio
+## 8. `LTSR` — Limiting Slenderness Ratio<a id="ltsr"></a>
 
 > **기능** 부재의 세장비 한계를 설정합니다.
 
@@ -2075,7 +2075,7 @@ print(response.json())
 
 ---
 
-## 9. `RPSC` — Reinforcement Information
+## 9. `RPSC` — Reinforcement Information<a id="rpsc"></a>
 
 > **기능** 평가에 사용할 철근 보강 정보를 입력합니다.
 
@@ -3183,7 +3183,7 @@ print(response.json())
 
 ---
 
-## 10. `DATR` — Diagnostic Test Result
+## 10. `DATR` — Diagnostic Test Result<a id="datr"></a>
 
 > **기능** 내하력 평가에 사용할 진단 시험 결과를 입력합니다.
 
@@ -3416,7 +3416,7 @@ print(response.json())
 
 ---
 
-## 11. `MATD` — Modify Material
+## 11. `MATD` — Modify Material<a id="matd"></a>
 
 > **기능** 평가에 사용할 콘크리트 및 철근 재료를 수정합니다.
 
@@ -4307,7 +4307,7 @@ print(response.json())
 
 ---
 
-## 12. `DFRC` — Define Rating Case
+## 12. `DFRC` — Define Rating Case<a id="dfrc"></a>
 
 > **기능** 평가 케이스를 정의합니다.
 
@@ -5096,7 +5096,7 @@ print(response.json())
 
 ---
 
-## 13. `RTGS` — Rating Group Setting
+## 13. `RTGS` — Rating Group Setting<a id="rtgs"></a>
 
 > **기능** 평가 그룹을 설정합니다.
 
@@ -5277,7 +5277,7 @@ print(response.json())
 
 ---
 
-## 14. `PFRO` — Position for Rating Output
+## 14. `PFRO` — Position for Rating Output<a id="pfro"></a>
 
 > **기능** 평가 결과를 출력할 위치를 지정합니다.
 
@@ -5434,7 +5434,7 @@ print(response.json())
 
 ---
 
-## 15. `RPSC-ANAL` — Perform Rating
+## 15. `RPSC-ANAL` — Perform Rating<a id="rpsc-anal"></a>
 
 > **기능** PSC 내하력 평가를 실행합니다.
 
@@ -5556,7 +5556,7 @@ print(response.json())
 
 ---
 
-## 16. `TABLE` · `PSC_RATING_SVC_SUM_DGN` — Service Limit State Summary (Design Live, Legal)
+## 16. `TABLE` · `PSC_RATING_SVC_SUM_DGN` — Service Limit State Summary (Design Live, Legal)<a id="table-psc_rating_svc_sum_dgn"></a>
 
 > **기능** 설계 활하중 및 법정하중의 사용한계상태 평가 요약을 조회합니다.
 
@@ -6674,7 +6674,7 @@ print(response.json())
 
 ---
 
-## 17. `TABLE` · `PSC_RATING_SVC_SUM_PER` — Service Limit State Summary (Permit)
+## 17. `TABLE` · `PSC_RATING_SVC_SUM_PER` — Service Limit State Summary (Permit)<a id="table-psc_rating_svc_sum_per"></a>
 
 > **기능** 허가하중의 사용한계상태 평가 요약을 조회합니다.
 
@@ -7080,7 +7080,7 @@ print(response.json())
 
 ---
 
-## 18. `TABLE` · `PSC_RATING_STR_SUM_FLEX` — Strength Limit State Summary (Flexural)
+## 18. `TABLE` · `PSC_RATING_STR_SUM_FLEX` — Strength Limit State Summary (Flexural)<a id="table-psc_rating_str_sum_flex"></a>
 
 > **기능** 휨에 대한 강도한계상태 평가 요약을 조회합니다.
 
@@ -7718,7 +7718,7 @@ print(response.json())
 
 ---
 
-## 19. `TABLE` · `PSC_RATING_STR_SUM_SHEAR` — Strength Limit State Summary (Shear)
+## 19. `TABLE` · `PSC_RATING_STR_SUM_SHEAR` — Strength Limit State Summary (Shear)<a id="table-psc_rating_str_sum_shear"></a>
 
 > **기능** 전단에 대한 강도한계상태 평가 요약을 조회합니다.
 
@@ -8344,7 +8344,7 @@ print(response.json())
 
 ---
 
-## 20. `TABLE` · `PSC_RATING_STRESS_DGN` — Stress Rating Factor(Design Live, Legal)
+## 20. `TABLE` · `PSC_RATING_STRESS_DGN` — Stress Rating Factor(Design Live, Legal)<a id="table-psc_rating_stress_dgn"></a>
 
 > **기능** 설계 활하중 및 법정하중의 응력 평가계수를 조회합니다.
 
@@ -9230,7 +9230,7 @@ print(response.json())
 
 ---
 
-## 21. `TABLE` · `PSC_RATING_STRESS_PER` — Stress Rating Factor(Permit)
+## 21. `TABLE` · `PSC_RATING_STRESS_PER` — Stress Rating Factor(Permit)<a id="table-psc_rating_stress_per"></a>
 
 > **기능** 허가하중의 응력 평가계수를 조회합니다.
 
@@ -9696,7 +9696,7 @@ print(response.json())
 
 ---
 
-## 22. `TABLE` · `PSC_RATING_FLEXURE` — Flexural Strength Rating Factor
+## 22. `TABLE` · `PSC_RATING_FLEXURE` — Flexural Strength Rating Factor<a id="table-psc_rating_flexure"></a>
 
 > **기능** 휨강도 평가계수를 조회합니다.
 
@@ -10727,7 +10727,7 @@ print(response.json())
 
 ---
 
-## 23. `TABLE` · `PSC_RATING_SHEAR` — Shear Strength Rating Factor
+## 23. `TABLE` · `PSC_RATING_SHEAR` — Shear Strength Rating Factor<a id="table-psc_rating_shear"></a>
 
 > **기능** 전단강도 평가계수를 조회합니다.
 
@@ -11437,7 +11437,7 @@ print(response.json())
 
 ---
 
-## 24. `TABLE` · `PSC_RATING_STRESS_DETAIL_DGN` — Stress Rating Detail(Design Live, Legal)
+## 24. `TABLE` · `PSC_RATING_STRESS_DETAIL_DGN` — Stress Rating Detail(Design Live, Legal)<a id="table-psc_rating_stress_detail_dgn"></a>
 
 > **기능** 설계 활하중 및 법정하중의 응력 평가 상세 결과를 조회합니다.
 
@@ -18041,7 +18041,7 @@ print(response.json())
 
 ---
 
-## 25. `TABLE` · `PSC_RATING_STRESS_DETAIL_PER` — Stress Rating Detail(Permit)
+## 25. `TABLE` · `PSC_RATING_STRESS_DETAIL_PER` — Stress Rating Detail(Permit)<a id="table-psc_rating_stress_detail_per"></a>
 
 > **기능** 허가하중의 응력 평가 상세 결과를 조회합니다.
 
@@ -20125,7 +20125,7 @@ print(response.json())
 
 ---
 
-## 26. `TABLE` · `PSC_RATING_FLEXURE_DETAIL` — Flexural Strength Rating Detail
+## 26. `TABLE` · `PSC_RATING_FLEXURE_DETAIL` — Flexural Strength Rating Detail<a id="table-psc_rating_flexure_detail"></a>
 
 > **기능** 휨강도 평가 상세 결과를 조회합니다.
 
@@ -25413,7 +25413,7 @@ print(response.json())
 
 ---
 
-## 27. `TABLE` · `PSC_RATING_SHEAR_DETAIL` — Shear Strength Rating Detail
+## 27. `TABLE` · `PSC_RATING_SHEAR_DETAIL` — Shear Strength Rating Detail<a id="table-psc_rating_shear_detail"></a>
 
 > **기능** 전단강도 평가 상세 결과를 조회합니다.
 
@@ -34277,7 +34277,7 @@ print(response.json())
 
 ---
 
-## 28. `REPORT` — Rating Result Report
+## 28. `REPORT` — Rating Result Report<a id="report"></a>
 
 > **기능** 내하력 평가 결과를 보고서로 내보냅니다.
 
@@ -34405,7 +34405,7 @@ print(response.json())
 
 ---
 
-## 29. `LENG-VBEAM` — Unbraced Length(L,Lb) - Virtual Beam
+## 29. `LENG-VBEAM` — Unbraced Length(L,Lb) - Virtual Beam<a id="leng-vbeam"></a>
 
 > **기능** 가상보의 비지지 길이 L과 Lb를 설정합니다.
 
@@ -34648,7 +34648,7 @@ print(response.json())
 
 ---
 
-## 30. `SPLT-VBEAM` — Span Length - Virtual Beam
+## 30. `SPLT-VBEAM` — Span Length - Virtual Beam<a id="splt-vbeam"></a>
 
 > **기능** 가상보의 지간 길이를 설정합니다.
 
@@ -34817,7 +34817,7 @@ print(response.json())
 
 ---
 
-## 31. `RPSC-VBEAM` — Reinforcement Information - Virtual Beam
+## 31. `RPSC-VBEAM` — Reinforcement Information - Virtual Beam<a id="rpsc-vbeam"></a>
 
 > **기능** 가상보 평가에 사용할 철근 보강 정보를 입력합니다.
 
@@ -35751,7 +35751,7 @@ print(response.json())
 
 ---
 
-## 32. `DATR-VBEAM` — Diagnostic Test Result - Virtual Beam
+## 32. `DATR-VBEAM` — Diagnostic Test Result - Virtual Beam<a id="datr-vbeam"></a>
 
 > **기능** 가상보 평가에 사용할 진단 시험 결과를 입력합니다.
 
@@ -35982,7 +35982,7 @@ print(response.json())
 
 ---
 
-## 33. `PFRO-VBEAM` — Position for Rating Output - Virtual Beam
+## 33. `PFRO-VBEAM` — Position for Rating Output - Virtual Beam<a id="pfro-vbeam"></a>
 
 > **기능** 가상보 평가 결과를 출력할 위치를 지정합니다.
 

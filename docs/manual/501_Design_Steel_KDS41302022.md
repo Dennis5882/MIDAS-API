@@ -21,7 +21,7 @@
 > 2026-05-04로 이전부터 있었으나, 정기 점검(2026-09-06)에서 해당 아티클과 매뉴얼 랜딩 페이지가
 > 함께 갱신(2026-09-04)된 것을 확인하고 발견했다. `KDS-41-30-2022` 접두사를 쓰지 않는 별도
 > URI라 번호 체계에 영향 없이 `## 0.`으로 추가한다. RC 쪽 대응 엔드포인트는
-> [502장 `DESIGN/RC/DRC`](./502_Design_RC_KDS41202022.md#0-designrcdrc--rc-design-code-rc-설계-코드-선택)이다.
+> [502장 `DESIGN/RC/DRC`](./502_Design_RC_KDS41202022.md#design-rc-drc)이다.
 
 > **공통 규약 — 요청 래퍼:**
 > - **설정(config)·부재(member) 엔드포인트**는 최상위에 `"Assign"` 객체를 두고, 그 안에서 대상 ID(요소·부재·재질 ID 등)를 **문자열 키**로 사용하여 각 레코드를 담습니다. GET 응답은 최상위 키가 해당 엔드포인트 코드(예: `DCO`, `LENG`)로 바뀌어 동일 구조로 반환됩니다.
@@ -36,60 +36,60 @@
 
 ---
 
-## Endpoint 목록
+## Endpoint 목록<a id="endpoints"></a>
 
 ### 그룹 1. 설계 코드·일반 설정
 
 | No. | Endpoint | 기능 | Active Methods |
 |-----|----------|------|----------------|
-| 0 | [`DESIGN/STEEL/DSTL`](#0-designsteeldstl--design-code-강재-설계-코드-선택) | Design Code (강재 설계 코드 선택, `KDS-41-30-2022` 접두사 미사용) | GET · PUT · DELETE |
-| 1 | [`.../DCO`](#1-designsteelkds-41-30-2022dco--design-code-option-설계-코드-옵션) | Design Code Option (설계 코드 옵션) | GET · PUT · DELETE |
-| 2 | [`.../DCTL`](#2-designsteelkds-41-30-2022dctl--definition-of-frame-프레임-정의) | Definition of Frame (프레임 정의) | GET · PUT · DELETE |
-| 3 | [`.../LLRF`](#3-designsteelkds-41-30-2022llrf--live-load-reduction-factor-활하중-저감계수) | Live Load Reduction Factor (활하중 저감계수) | GET · PUT · DELETE |
-| 4 | [`.../LCTB`](#4-designsteelkds-41-30-2022lctb--load-contribution-for-nonlinear-load-case-비선형-하중케이스-하중기여) | Load Contribution for Nonlinear Load Case (비선형 하중케이스 하중기여) | GET · DELETE |
-| 5 | [`.../SRDF`](#5-designsteelkds-41-30-2022srdf--strength-reduction-factors-강도감소계수-φ) | Strength Reduction Factors (강도감소계수 φ) | GET · DELETE · PUT |
-| 6 | [`.../SERV`](#6-designsteelkds-41-30-2022serv--serviceability-parameters-사용성-파라미터) | Serviceability Parameters (사용성 파라미터) | POST · GET · PUT · DELETE |
-| 7 | [`.../EQCT`](#7-designsteelkds-41-30-2022eqct--seismic-load-combination-type-지진하중-조합-타입) | Seismic Load Combination Type (지진하중 조합 타입) | POST · GET · PUT · DELETE |
-| 8 | [`.../ULCT`](#8-designsteelkds-41-30-2022ulct--underground-load-combination-type-지하-하중조합-타입) | Underground Load Combination Type (지하 하중조합 타입) | POST · GET · PUT · DELETE |
-| 9 | [`.../SUEQ`](#9-designsteelkds-41-30-2022sueq--scale-up-factor-for-earthquake-지진-증폭계수) | Scale up Factor for Earthquake (지진 증폭계수) | POST · GET · PUT · DELETE |
-| 10 | [`.../CRCM`](#10-designsteelkds-41-30-2022crcm--combined-ratio-calculation-method-for-circular-section-원형단면-조합비-계산법) | Combined Ratio Calculation Method for Circular Section (원형단면 조합비 계산법) | POST · GET · PUT · DELETE |
+| 0 | [`DESIGN/STEEL/DSTL`](#design-steel-dstl) | Design Code (강재 설계 코드 선택, `KDS-41-30-2022` 접두사 미사용) | GET · PUT · DELETE |
+| 1 | [`.../DCO`](#design-steel-kds-41-30-2022-dco) | Design Code Option (설계 코드 옵션) | GET · PUT · DELETE |
+| 2 | [`.../DCTL`](#design-steel-kds-41-30-2022-dctl) | Definition of Frame (프레임 정의) | GET · PUT · DELETE |
+| 3 | [`.../LLRF`](#design-steel-kds-41-30-2022-llrf) | Live Load Reduction Factor (활하중 저감계수) | GET · PUT · DELETE |
+| 4 | [`.../LCTB`](#design-steel-kds-41-30-2022-lctb) | Load Contribution for Nonlinear Load Case (비선형 하중케이스 하중기여) | GET · DELETE |
+| 5 | [`.../SRDF`](#design-steel-kds-41-30-2022-srdf) | Strength Reduction Factors (강도감소계수 φ) | GET · DELETE · PUT |
+| 6 | [`.../SERV`](#design-steel-kds-41-30-2022-serv) | Serviceability Parameters (사용성 파라미터) | POST · GET · PUT · DELETE |
+| 7 | [`.../EQCT`](#design-steel-kds-41-30-2022-eqct) | Seismic Load Combination Type (지진하중 조합 타입) | POST · GET · PUT · DELETE |
+| 8 | [`.../ULCT`](#design-steel-kds-41-30-2022-ulct) | Underground Load Combination Type (지하 하중조합 타입) | POST · GET · PUT · DELETE |
+| 9 | [`.../SUEQ`](#design-steel-kds-41-30-2022-sueq) | Scale up Factor for Earthquake (지진 증폭계수) | POST · GET · PUT · DELETE |
+| 10 | [`.../CRCM`](#design-steel-kds-41-30-2022-crcm) | Combined Ratio Calculation Method for Circular Section (원형단면 조합비 계산법) | POST · GET · PUT · DELETE |
 
 ### 그룹 2. 부재별 설계 파라미터
 
 | No. | Endpoint | 기능 | Active Methods |
 |-----|----------|------|----------------|
-| 11 | [`.../HCBM`](#11-designsteelkds-41-30-2022hcbm--haunched-beam-assignment-헌치-보-배정) | Haunched Beam Assignment (헌치 보 배정) | POST · GET · PUT · DELETE |
-| 12 | [`.../LENG`](#12-designsteelkds-41-30-2022leng--unbraced-length-비지지-길이-l-lb) | Unbraced Length (비지지 길이 L, Lb) | POST · GET · PUT · DELETE |
-| 13 | [`.../KFAC`](#13-designsteelkds-41-30-2022kfac--effective-length-factor-유효좌굴길이계수-k) | Effective Length Factor (유효좌굴길이계수 K) | POST · GET · PUT · DELETE |
-| 14 | [`.../LTSR`](#14-designsteelkds-41-30-2022ltsr--limiting-slenderness-ratio-세장비-제한) | Limiting Slenderness Ratio (세장비 제한) | POST · GET · PUT · DELETE |
-| 15 | [`.../CMFT`](#15-designsteelkds-41-30-2022cmft--equivalent-moment-correction-factor-등가모멘트-보정계수-cm) | Equivalent Moment Correction Factor (등가모멘트 보정계수 Cm) | POST · GET · PUT · DELETE |
-| 16 | [`.../FMAG`](#16-designsteelkds-41-30-2022fmag--moment-magnifier-모멘트-증폭계수-b1δb-b2δs) | Moment Magnifier (모멘트 증폭계수 B1/Δb, B2/Δs) | POST · GET · PUT · DELETE |
-| 17 | [`.../CBFT`](#17-designsteelkds-41-30-2022cbft--bending-coefficient-휨계수-cb) | Bending Coefficient (휨계수 Cb) | POST · GET · PUT · DELETE |
-| 18 | [`.../MBTP`](#18-designsteelkds-41-30-2022mbtp--modify-member-type-부재-타입-수정) | Modify Member Type (부재 타입 수정) | POST · GET · PUT · DELETE |
-| 19 | [`.../SLRS`](#19-designsteelkds-41-30-2022slrs--seismic-load-resisting-system-by-member-부재별-내진-저항시스템) | Seismic Load Resisting System by Member (부재별 내진 저항시스템) | POST · GET · PUT · DELETE |
-| 20 | [`.../MLLR`](#20-designsteelkds-41-30-2022mllr--modify-live-load-reduction-factor-활하중-저감계수-수정) | Modify Live Load Reduction Factor (활하중 저감계수 수정) | POST · GET · PUT · DELETE |
-| 21 | [`.../MEMB`](#21-designsteelkds-41-30-2022memb--member-assignment-설계-부재-배정) | Member Assignment (설계 부재 배정) | GET · PUT · DELETE |
+| 11 | [`.../HCBM`](#design-steel-kds-41-30-2022-hcbm) | Haunched Beam Assignment (헌치 보 배정) | POST · GET · PUT · DELETE |
+| 12 | [`.../LENG`](#design-steel-kds-41-30-2022-leng) | Unbraced Length (비지지 길이 L, Lb) | POST · GET · PUT · DELETE |
+| 13 | [`.../KFAC`](#design-steel-kds-41-30-2022-kfac) | Effective Length Factor (유효좌굴길이계수 K) | POST · GET · PUT · DELETE |
+| 14 | [`.../LTSR`](#design-steel-kds-41-30-2022-ltsr) | Limiting Slenderness Ratio (세장비 제한) | POST · GET · PUT · DELETE |
+| 15 | [`.../CMFT`](#design-steel-kds-41-30-2022-cmft) | Equivalent Moment Correction Factor (등가모멘트 보정계수 Cm) | POST · GET · PUT · DELETE |
+| 16 | [`.../FMAG`](#design-steel-kds-41-30-2022-fmag) | Moment Magnifier (모멘트 증폭계수 B1/Δb, B2/Δs) | POST · GET · PUT · DELETE |
+| 17 | [`.../CBFT`](#design-steel-kds-41-30-2022-cbft) | Bending Coefficient (휨계수 Cb) | POST · GET · PUT · DELETE |
+| 18 | [`.../MBTP`](#design-steel-kds-41-30-2022-mbtp) | Modify Member Type (부재 타입 수정) | POST · GET · PUT · DELETE |
+| 19 | [`.../SLRS`](#design-steel-kds-41-30-2022-slrs) | Seismic Load Resisting System by Member (부재별 내진 저항시스템) | POST · GET · PUT · DELETE |
+| 20 | [`.../MLLR`](#design-steel-kds-41-30-2022-mllr) | Modify Live Load Reduction Factor (활하중 저감계수 수정) | POST · GET · PUT · DELETE |
+| 21 | [`.../MEMB`](#design-steel-kds-41-30-2022-memb) | Member Assignment (설계 부재 배정) | GET · PUT · DELETE |
 
 ### 그룹 3. 재료
 
 | No. | Endpoint | 기능 | Active Methods |
 |-----|----------|------|----------------|
-| 22 | [`.../SMODI`](#22-designsteelkds-41-30-2022smodi--modify-steel-material-강재-재질-수정) | Modify Steel Material (강재 재질 수정) | GET · PUT · DELETE |
+| 22 | [`.../SMODI`](#design-steel-kds-41-30-2022-smodi) | Modify Steel Material (강재 재질 수정) | GET · PUT · DELETE |
 
 ### 그룹 4. 설계 수행·결과 (POST 전용)
 
 | No. | Endpoint | 기능 | Active Methods |
 |-----|----------|------|----------------|
-| 23 | [`.../CODE-ANAL`](#23-designsteelkds-41-30-2022code-anal--steel-code-check-perform-강재-코드-검토-수행) | Steel Code Check Perform (강재 코드 검토 수행) | POST |
-| 24 | [`.../CODE-TABLE`](#24-designsteelkds-41-30-2022code-table--steel-code-check-table-강재-코드-검토-표) | Steel Code Check Table (강재 코드 검토 표) | POST |
-| 25 | [`.../CODE-REPORT`](#25-designsteelkds-41-30-2022code-report--steel-code-check-report-강재-코드-검토-보고서) | Steel Code Check Report (강재 코드 검토 보고서) | POST |
-| 26 | [`.../DREULT`](#26-designsteelkds-41-30-2022dreult--steel-design-result-강재-설계-결과-이미지) | Steel Design Result (강재 설계 결과 이미지) | POST |
-| 27 | [`.../TABLE`](#27-designsteelkds-41-30-2022table--steel-member-design-forces-강재-부재-설계-부재력) | Steel Member Design Forces (강재 부재 설계 부재력) | POST |
-| 28 | [`.../OCHECK`](#28-designsteelkds-41-30-2022ocheck--steel-optimal-design-강재-최적-설계) | Steel Optimal Design (강재 최적 설계) | POST |
+| 23 | [`.../CODE-ANAL`](#design-steel-kds-41-30-2022-code-anal) | Steel Code Check Perform (강재 코드 검토 수행) | POST |
+| 24 | [`.../CODE-TABLE`](#design-steel-kds-41-30-2022-code-table) | Steel Code Check Table (강재 코드 검토 표) | POST |
+| 25 | [`.../CODE-REPORT`](#design-steel-kds-41-30-2022-code-report) | Steel Code Check Report (강재 코드 검토 보고서) | POST |
+| 26 | [`.../DREULT`](#design-steel-kds-41-30-2022-dreult) | Steel Design Result (강재 설계 결과 이미지) | POST |
+| 27 | [`.../TABLE`](#design-steel-kds-41-30-2022-table) | Steel Member Design Forces (강재 부재 설계 부재력) | POST |
+| 28 | [`.../OCHECK`](#design-steel-kds-41-30-2022-ocheck) | Steel Optimal Design (강재 최적 설계) | POST |
 
 ---
 
-## 0. `DESIGN/STEEL/DSTL` — Design Code (강재 설계 코드 선택)
+## 0. `DESIGN/STEEL/DSTL` — Design Code (강재 설계 코드 선택)<a id="design-steel-dstl"></a>
 
 > **기능:** 현재 프로젝트에 적용할 **강재 설계 코드**를 선택합니다. 이 챕터의 나머지 27개
 > 엔드포인트(`KDS-41-30-2022/<CODE>`)와 달리 URI가 `KDS-41-30-2022` 접두사를 쓰지 않는
@@ -184,7 +184,7 @@
 
 > **참고:** GET 응답의 최상위 키는 엔드포인트명과 같은 `"DSTL"`이다. 동일 역할의 502장
 > `DESIGN/RC/DRC`는 응답 키가 엔드포인트명과 다른 `"DCON"`이라 서로 규칙이 다르니 주의.
-> 또한 115장 [`/db/DSTL`](./115_DB_Design.md#2-dbdstl--design-steel-code-강재-설계-코드)은 이름이
+> 또한 115장 [`/db/DSTL`](./115_DB_Design.md#db-dstl)은 이름이
 > 같지만 URI·스키마가 다른 별개의 구(舊) 네임스페이스 엔드포인트다.
 
 ### Python 예제
@@ -204,7 +204,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 1. `DESIGN/STEEL/KDS-41-30-2022/DCO` — Design Code Option (설계 코드 옵션)
+## 1. `DESIGN/STEEL/KDS-41-30-2022/DCO` — Design Code Option (설계 코드 옵션)<a id="design-steel-kds-41-30-2022-dco"></a>
 
 > **기능:** 강재 설계 기준(KDS 41 30:2022) 및 횡지지·처짐검토·내진 특별규정·원형단면 조합비 방법 등 전역 설계 옵션을 설정합니다.
 
@@ -402,7 +402,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 2. `DESIGN/STEEL/KDS-41-30-2022/DCTL` — Definition of Frame (프레임 정의)
+## 2. `DESIGN/STEEL/KDS-41-30-2022/DCTL` — Definition of Frame (프레임 정의)<a id="design-steel-kds-41-30-2022-dctl"></a>
 
 > **기능:** 설계 프레임의 X/Y 방향 횡지지 여부(Sway/Non-sway), 유효좌굴길이계수 자동계산, 설계 타입(3D/평면)을 정의합니다.
 
@@ -579,7 +579,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 3. `DESIGN/STEEL/KDS-41-30-2022/LLRF` — Live Load Reduction Factor (활하중 저감계수)
+## 3. `DESIGN/STEEL/KDS-41-30-2022/LLRF` — Live Load Reduction Factor (활하중 저감계수)<a id="design-steel-kds-41-30-2022-llrf"></a>
 
 > **기능:** 층·평면 범위별 활하중 저감계수 테이블과 적용 성분(축력/모멘트/전단)을 설정합니다.
 
@@ -886,7 +886,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 4. `DESIGN/STEEL/KDS-41-30-2022/LCTB` — Load Contribution for Nonlinear Load Case (비선형 하중케이스 하중기여)
+## 4. `DESIGN/STEEL/KDS-41-30-2022/LCTB` — Load Contribution for Nonlinear Load Case (비선형 하중케이스 하중기여)<a id="design-steel-kds-41-30-2022-lctb"></a>
 
 > **기능:** 비선형 해석 하중케이스에 대한 하중 기여(Load Contribution) 정의를 조회/삭제합니다.
 
@@ -1040,7 +1040,7 @@ print("GET:", res.status_code, res.json())
 
 ---
 
-## 5. `DESIGN/STEEL/KDS-41-30-2022/SRDF` — Strength Reduction Factors (강도감소계수 φ)
+## 5. `DESIGN/STEEL/KDS-41-30-2022/SRDF` — Strength Reduction Factors (강도감소계수 φ)<a id="design-steel-kds-41-30-2022-srdf"></a>
 
 > **기능:** 인장/압축/휨/전단에 대한 강도감소계수(φ) 값을 설정합니다. φ_t2(순단면 파단)는 0.75 고정(read-only)입니다.
 
@@ -1190,7 +1190,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 6. `DESIGN/STEEL/KDS-41-30-2022/SERV` — Serviceability Parameters (사용성 파라미터)
+## 6. `DESIGN/STEEL/KDS-41-30-2022/SERV` — Serviceability Parameters (사용성 파라미터)<a id="design-steel-kds-41-30-2022-serv"></a>
 
 > **기능:** 부재별 처짐 제어값(Deflection Control)과 처짐 증폭계수(DAF)를 설정합니다.
 
@@ -1326,7 +1326,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 7. `DESIGN/STEEL/KDS-41-30-2022/EQCT` — Seismic Load Combination Type (지진하중 조합 타입)
+## 7. `DESIGN/STEEL/KDS-41-30-2022/EQCT` — Seismic Load Combination Type (지진하중 조합 타입)<a id="design-steel-kds-41-30-2022-eqct"></a>
 
 > **기능:** 부재별로 특별 지진하중(Special Seismic Loads) 또는 수직 지진력(Vertical Seismic Forces) 적용 타입을 배정합니다.
 
@@ -1455,7 +1455,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 8. `DESIGN/STEEL/KDS-41-30-2022/ULCT` — Underground Load Combination Type (지하 하중조합 타입)
+## 8. `DESIGN/STEEL/KDS-41-30-2022/ULCT` — Underground Load Combination Type (지하 하중조합 타입)<a id="design-steel-kds-41-30-2022-ulct"></a>
 
 > **기능:** 부재별로 지하 하중조합(Underground Loads) 적용 여부를 배정합니다.
 >
@@ -1469,7 +1469,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 >
 > 이 절은 자기 원문 글이 명시한 `DESIGN/STEEL/KDS-41-30-2022/ULCT`를 그대로 씁니다. 위 행은
 > 별개의 `/db/` 글에 대한 것으로, 자세한 내용은
-> [115장 14절 `/db/ULCT`](./115_DB_Design.md#14-dbulct--underground-load-combination-type-지하-하중조합-타입)에 있습니다.
+> [115장 14절 `/db/ULCT`](./115_DB_Design.md#db-ulct)에 있습니다.
 
 ### Input URI
 
@@ -1596,7 +1596,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 9. `DESIGN/STEEL/KDS-41-30-2022/SUEQ` — Scale up Factor for Earthquake (지진 증폭계수)
+## 9. `DESIGN/STEEL/KDS-41-30-2022/SUEQ` — Scale up Factor for Earthquake (지진 증폭계수)<a id="design-steel-kds-41-30-2022-sueq"></a>
 
 > **기능:** 부재별로 하중케이스/하중조합의 축력·모멘트·전단 지진 증폭계수를 설정합니다.
 
@@ -1768,7 +1768,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 10. `DESIGN/STEEL/KDS-41-30-2022/CRCM` — Combined Ratio Calculation Method for Circular Section (원형단면 조합비 계산법)
+## 10. `DESIGN/STEEL/KDS-41-30-2022/CRCM` — Combined Ratio Calculation Method for Circular Section (원형단면 조합비 계산법)<a id="design-steel-kds-41-30-2022-crcm"></a>
 
 > **기능:** 원형(관형) 단면의 조합강도 계산 방법(SRSS / Linear Sum)을 부재별로 설정합니다.
 
@@ -1898,7 +1898,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 11. `DESIGN/STEEL/KDS-41-30-2022/HCBM` — Haunched Beam Assignment (헌치 보 배정)
+## 11. `DESIGN/STEEL/KDS-41-30-2022/HCBM` — Haunched Beam Assignment (헌치 보 배정)<a id="design-steel-kds-41-30-2022-hcbm"></a>
 
 > **기능:** 요소를 Part A/B/C로 그룹화하여 헌치 보(Haunched Beam) 설계 부재를 정의합니다.
 
@@ -2210,7 +2210,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 12. `DESIGN/STEEL/KDS-41-30-2022/LENG` — Unbraced Length (비지지 길이 L, Lb)
+## 12. `DESIGN/STEEL/KDS-41-30-2022/LENG` — Unbraced Length (비지지 길이 L, Lb)<a id="design-steel-kds-41-30-2022-leng"></a>
 
 > **기능:** 부재별 비지지 길이(Ly, Lz), 횡비지지 길이(Lb), 비틀림 비지지 길이(Lt)를 설정합니다.
 
@@ -2370,7 +2370,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 13. `DESIGN/STEEL/KDS-41-30-2022/KFAC` — Effective Length Factor (유효좌굴길이계수 K)
+## 13. `DESIGN/STEEL/KDS-41-30-2022/KFAC` — Effective Length Factor (유효좌굴길이계수 K)<a id="design-steel-kds-41-30-2022-kfac"></a>
 
 > **기능:** 부재별 유효좌굴길이계수 Ky, Kz, Kt를 설정합니다.
 
@@ -2515,7 +2515,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 14. `DESIGN/STEEL/KDS-41-30-2022/LTSR` — Limiting Slenderness Ratio (세장비 제한)
+## 14. `DESIGN/STEEL/KDS-41-30-2022/LTSR` — Limiting Slenderness Ratio (세장비 제한)<a id="design-steel-kds-41-30-2022-ltsr"></a>
 
 > **기능:** 부재별 압축/인장 세장비 제한값을 설정합니다.
 
@@ -2652,7 +2652,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 15. `DESIGN/STEEL/KDS-41-30-2022/CMFT` — Equivalent Moment Correction Factor (등가모멘트 보정계수 Cm)
+## 15. `DESIGN/STEEL/KDS-41-30-2022/CMFT` — Equivalent Moment Correction Factor (등가모멘트 보정계수 Cm)<a id="design-steel-kds-41-30-2022-cmft"></a>
 
 > **기능:** 부재별 등가모멘트 보정계수 CMy, CMz를 자동계산 또는 사용자값으로 설정합니다.
 
@@ -2797,7 +2797,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 16. `DESIGN/STEEL/KDS-41-30-2022/FMAG` — Moment Magnifier (모멘트 증폭계수 B1/Δb, B2/Δs)
+## 16. `DESIGN/STEEL/KDS-41-30-2022/FMAG` — Moment Magnifier (모멘트 증폭계수 B1/Δb, B2/Δs)<a id="design-steel-kds-41-30-2022-fmag"></a>
 
 > **기능:** 부재별 1차/2차 모멘트 증폭계수(B1y·B1z, B2y·B2z)를 설정합니다.
 
@@ -2943,7 +2943,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 17. `DESIGN/STEEL/KDS-41-30-2022/CBFT` — Bending Coefficient (휨계수 Cb)
+## 17. `DESIGN/STEEL/KDS-41-30-2022/CBFT` — Bending Coefficient (휨계수 Cb)<a id="design-steel-kds-41-30-2022-cbft"></a>
 
 > **기능:** 부재별 횡좌굴 휨계수 Cb를 자동계산 또는 사용자값으로 설정합니다.
 
@@ -3082,7 +3082,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 18. `DESIGN/STEEL/KDS-41-30-2022/MBTP` — Modify Member Type (부재 타입 수정)
+## 18. `DESIGN/STEEL/KDS-41-30-2022/MBTP` — Modify Member Type (부재 타입 수정)<a id="design-steel-kds-41-30-2022-mbtp"></a>
 
 > **기능:** 요소의 설계 부재 타입(Column/Beam/Brace)을 변경합니다.
 
@@ -3224,7 +3224,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 19. `DESIGN/STEEL/KDS-41-30-2022/SLRS` — Seismic Load Resisting System by Member (부재별 내진 저항시스템)
+## 19. `DESIGN/STEEL/KDS-41-30-2022/SLRS` — Seismic Load Resisting System by Member (부재별 내진 저항시스템)<a id="design-steel-kds-41-30-2022-slrs"></a>
 
 > **기능:** 부재별 내진 저항 골조 타입(가새골조/편심가새/좌굴방지가새/특수전단벽)과 검토 옵션을 설정합니다.
 
@@ -3410,7 +3410,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 20. `DESIGN/STEEL/KDS-41-30-2022/MLLR` — Modify Live Load Reduction Factor (활하중 저감계수 수정)
+## 20. `DESIGN/STEEL/KDS-41-30-2022/MLLR` — Modify Live Load Reduction Factor (활하중 저감계수 수정)<a id="design-steel-kds-41-30-2022-mllr"></a>
 
 > **기능:** 부재별 활하중 저감계수(0.3~1.0)와 적용 성분(축력/모멘트/전단)을 개별 수정합니다.
 
@@ -3580,7 +3580,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 21. `DESIGN/STEEL/KDS-41-30-2022/MEMB` — Member Assignment (설계 부재 배정)
+## 21. `DESIGN/STEEL/KDS-41-30-2022/MEMB` — Member Assignment (설계 부재 배정)<a id="design-steel-kds-41-30-2022-memb"></a>
 
 > **기능:** 설계 부재 ID에 요소 리스트를 배정하고 로컬 방향 반전 여부를 지정합니다.
 
@@ -3733,7 +3733,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 22. `DESIGN/STEEL/KDS-41-30-2022/SMODI` — Modify Steel Material (강재 재질 수정)
+## 22. `DESIGN/STEEL/KDS-41-30-2022/SMODI` — Modify Steel Material (강재 재질 수정)<a id="design-steel-kds-41-30-2022-smodi"></a>
 
 > **기능:** 재질 ID별로 강재 재질을 표준코드(KS22(S)) 기반 또는 사용자정의(None)로 수정합니다.
 
@@ -4264,7 +4264,7 @@ print("GET:", requests.get(URI, headers=HEADERS).json())
 
 ---
 
-## 23. `DESIGN/STEEL/KDS-41-30-2022/CODE-ANAL` — Steel Code Check Perform (강재 코드 검토 수행)
+## 23. `DESIGN/STEEL/KDS-41-30-2022/CODE-ANAL` — Steel Code Check Perform (강재 코드 검토 수행)<a id="design-steel-kds-41-30-2022-code-anal"></a>
 
 > **기능:** 전체/요소별/단면별 대상에 대해 강재 코드 검토(설계 계산)를 실행합니다.
 
@@ -4480,7 +4480,7 @@ print(res.json())
 
 ---
 
-## 24. `DESIGN/STEEL/KDS-41-30-2022/CODE-TABLE` — Steel Code Check Table (강재 코드 검토 표)
+## 24. `DESIGN/STEEL/KDS-41-30-2022/CODE-TABLE` — Steel Code Check Table (강재 코드 검토 표)<a id="design-steel-kds-41-30-2022-code-table"></a>
 
 > **기능:** 강재 코드 검토 결과를 표(부재기준 MEMB / 단면기준 PROP) 형태로 반환합니다.
 
@@ -4995,7 +4995,7 @@ print(res.json())
 
 ---
 
-## 25. `DESIGN/STEEL/KDS-41-30-2022/CODE-REPORT` — Steel Code Check Report (강재 코드 검토 보고서)
+## 25. `DESIGN/STEEL/KDS-41-30-2022/CODE-REPORT` — Steel Code Check Report (강재 코드 검토 보고서)<a id="design-steel-kds-41-30-2022-code-report"></a>
 
 > **기능:** 강재 코드 검토 보고서를 Graphic(JPG)/Detail(DOC)/Summary(TXT) 형식으로 파일에 출력합니다.
 
@@ -5243,7 +5243,7 @@ print(res.json())
 
 ---
 
-## 26. `DESIGN/STEEL/KDS-41-30-2022/DREULT` — Steel Design Result (강재 설계 결과 이미지)
+## 26. `DESIGN/STEEL/KDS-41-30-2022/DREULT` — Steel Design Result (강재 설계 결과 이미지)<a id="design-steel-kds-41-30-2022-dreult"></a>
 
 > **기능:** 강재 설계 결과를 화면에 표시하고 이미지(JPG)로 캡처·저장합니다.
 
@@ -5905,7 +5905,7 @@ print(res.json())
 
 ---
 
-## 27. `DESIGN/STEEL/KDS-41-30-2022/TABLE` — Steel Member Design Forces (강재 부재 설계 부재력)
+## 27. `DESIGN/STEEL/KDS-41-30-2022/TABLE` — Steel Member Design Forces (강재 부재 설계 부재력)<a id="design-steel-kds-41-30-2022-table"></a>
 
 > **기능:** 강재 설계 부재력 표(STEELMEMBERDESIGNFORCES)를 반환하거나 파일로 저장합니다.
 
@@ -6288,7 +6288,7 @@ print(res.json())
 
 ---
 
-## 28. `DESIGN/STEEL/KDS-41-30-2022/OCHECK` — Steel Optimal Design (강재 최적 설계)
+## 28. `DESIGN/STEEL/KDS-41-30-2022/OCHECK` — Steel Optimal Design (강재 최적 설계)<a id="design-steel-kds-41-30-2022-ocheck"></a>
 
 > **기능:** 지정한 단면 번호에 대해 후보 단면 DB에서 조합 응력비 목표를 만족하는 최적 단면을 선정합니다.
 >
@@ -6387,7 +6387,7 @@ print(res.status_code, res.text)
 
 ---
 
-## End-to-End Workflow
+## End-to-End Workflow<a id="end-to-end-workflow"></a>
 
 아래 예제는 강재 설계의 전형적 흐름을 하나로 연결합니다: **설계 코드 옵션(DCO, PUT) → 비지지 길이(LENG, POST) → 설계 부재 배정(MEMB, PUT) → 코드 검토 수행(CODE-ANAL) → 결과 표 조회(CODE-TABLE / TABLE)**. 공통 base 접두어를 처리하는 재사용 헬퍼를 포함합니다.
 

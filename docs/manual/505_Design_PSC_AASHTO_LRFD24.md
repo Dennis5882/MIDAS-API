@@ -12,43 +12,43 @@
 
 ---
 
-## Endpoint 목록 (29개 절)
+## Endpoint 목록 (29개 절)<a id="endpoints"></a>
 
 | No. | Endpoint | 기능 | Active Methods |
 | --- | --- | --- | --- |
-| 0 | [`DSPSC`](#0-dspsc--design-code) | 프로젝트에서 사용할 PSC 설계 기준을 선택합니다. | GET · PUT · DELETE |
-| 1 | [`DPSC`](#1-dpsc--design-code-option) | PSC 설계 기준과 긴장재, 균열 검토, 휨·전단 설계 옵션을 설정합니다. | GET · PUT · DELETE |
-| 2 | [`MEMB`](#2-memb--psc-segment-assignment) | PSC 설계용 부재에 요소를 배정합니다. | POST · GET · PUT · DELETE |
-| 3 | [`SLCT`](#3-slct--serviceability-load-combination-type) | PSC 설계의 사용성 하중조합 유형을 설정합니다. | GET · PUT · DELETE |
-| 4 | [`INFS`](#4-infs--interface-shear) | 접합면 전단 검토에 사용할 조건을 입력합니다. | POST · GET · PUT · DELETE |
-| 5 | [`MATD`](#5-matd--modify-material) | PSC 설계용 거더·슬래브의 콘크리트 및 철근 재료를 수정합니다. | GET · PUT · DELETE |
-| 6 | [`RPSC`](#6-rpsc--longitudinal-rebar-reinforcements) | 종방향 철근 보강 정보를 입력합니다. | POST · GET · PUT · DELETE |
-| 7 | [`SECF`](#7-secf--longitudinal-rebar-stiffness) | 종방향 철근의 강성 산정 정보를 입력합니다. | POST · GET · PUT · DELETE |
-| 8 | [`STRPSSM`](#8-strpssm--longitudinal-rebar-stress-points) | 종방향 철근의 응력 산정 위치를 입력합니다. | POST · GET · DELETE · PUT |
-| 9 | [`DIDP`](#9-didp--design-position) | PSC 설계를 수행할 위치를 지정합니다. | POST · GET · PUT · DELETE |
-| 10 | [`DIOP`](#10-diop--output-position) | PSC 설계 결과의 출력 위치를 지정합니다. | POST · GET · PUT · DELETE |
-| 11 | [`PSC-ANAL`](#11-psc-anal--perform-design) | PSC 설계를 수행합니다. | POST |
-| 12 | [`TABLE` · `PSC_DGN_FORCE`](#12-table--psc_dgn_force--design-forces) | PSC 설계에 사용한 부재력을 조회합니다. | POST |
-| 13 | [`TABLE` · `PSC_STRESS_CS`, `PSC_STRESS_CS_VBEAM`](#13-table--psc_stress_cs--check-stress-for-cross-section-at-a-construction-stage) | 시공단계별 단면의 응력 검토 결과를 조회합니다. | POST · GET · DELETE · PUT |
-| 14 | [`TABLE` · `PSC_STRESS_TENDON`](#14-table--psc_stress_tendon--check-tensile-stress-for-prestressing-tendons) | 프리스트레싱 긴장재의 인장응력 검토 결과를 조회합니다. | POST |
-| 15 | [`TABLE` · `PSC_STRESS_SERVICE`, `PSC_STRESS_SERVICE_VBEAM`](#15-table--psc_stress_service--check-stress-for-cross-section-at-service-loads) | 사용하중에 대한 단면 응력 검토 결과를 조회합니다. | POST |
-| 16 | [`TABLE` · `PSC_PRINCIPAL_CS`, `PSC_PRINCIPAL_CS_VBEAM`](#16-table--psc_principal_cs--principal-stress-at-a-construction-stage) | 시공단계별 단면의 주응력 결과를 조회합니다. | POST |
-| 17 | [`TABLE` · `PSC_PRINCIPAL_SVC_E`, `PSC_PRINCIPAL_SVC_E_VBEAM`](#17-table--psc_principal_svc_e--principal-stress-at-service-loads-excluding-torsional-shear-stress) | 비틀림 전단응력을 제외한 사용하중 주응력 결과를 조회합니다. | POST |
-| 18 | [`TABLE` · `PSC_PRINCIPAL_SVC`, `PSC_PRINCIPAL_SVC_VBEAM`](#18-table--psc_principal_svc--principal-stress-at-service-loads) | 사용하중에 대한 주응력 결과를 조회합니다. | POST |
-| 19 | [`TABLE` · `PSC_CRACK_WIDTH`, `PSC_CRACK_WIDTH_VBEAM`](#19-table--psc_crack_width--check-crack-width-at-service-loads) | 사용하중에 대한 균열폭 검토 결과를 조회합니다. | POST |
-| 20 | [`TABLE` · `PSC_FLEXURE`, `PSC_FLEXURE_VBEAM`](#20-table--psc_flexure--check-flexure-strength) | 휨강도 검토 결과를 조회합니다. | POST |
-| 21 | [`TABLE` · `PSC_SHEAR`, `PSC_SHEAR_VBEAM`](#21-table--psc_shear--check-shear-strength) | 전단강도 검토 결과를 조회합니다. | POST |
-| 22 | [`TABLE` · `PSC_SHEAR_TORSION`, `PSC_SHEAR_TORSION_VBEAM`](#22-table--psc_shear_torsion--check-combined-shear-and-torsion-strength) | 전단과 비틀림의 조합 강도 검토 결과를 조회합니다. | POST |
-| 23 | [`REPORT`](#23-report--excel-report) | PSC 설계 결과를 Excel 보고서로 내보냅니다. | POST |
-| 24 | [`MEMB-VBEAM`](#24-memb-vbeam--psc-segment-assignment---virtual-beam) | PSC 설계용 가상보를 부재로 배정합니다. | POST · GET · PUT · DELETE |
-| 25 | [`INFS-VBEAM`](#25-infs-vbeam--interface-shear---virtual-beam) | 가상보의 접합면 전단 검토 조건을 입력합니다. | POST · GET · PUT · DELETE |
-| 26 | [`RPSC-VBEAM`](#26-rpsc-vbeam--longitudinal-rebar-reinforcements---virtual-beam) | 가상보의 종방향 철근 보강 정보를 입력합니다. | POST · GET · PUT · DELETE |
-| 27 | [`DIDP-VBEAM`](#27-didp-vbeam--design-position---virtual-beam) | 가상보의 PSC 설계 위치를 지정합니다. | POST · GET · PUT · DELETE |
-| 28 | [`DIOP-VBEAM`](#28-diop-vbeam--output-position---virtual-beam) | 가상보의 PSC 설계 결과 출력 위치를 지정합니다. | POST · GET · PUT · DELETE |
+| 0 | [`DSPSC`](#dspsc) | 프로젝트에서 사용할 PSC 설계 기준을 선택합니다. | GET · PUT · DELETE |
+| 1 | [`DPSC`](#dpsc) | PSC 설계 기준과 긴장재, 균열 검토, 휨·전단 설계 옵션을 설정합니다. | GET · PUT · DELETE |
+| 2 | [`MEMB`](#memb) | PSC 설계용 부재에 요소를 배정합니다. | POST · GET · PUT · DELETE |
+| 3 | [`SLCT`](#slct) | PSC 설계의 사용성 하중조합 유형을 설정합니다. | GET · PUT · DELETE |
+| 4 | [`INFS`](#infs) | 접합면 전단 검토에 사용할 조건을 입력합니다. | POST · GET · PUT · DELETE |
+| 5 | [`MATD`](#matd) | PSC 설계용 거더·슬래브의 콘크리트 및 철근 재료를 수정합니다. | GET · PUT · DELETE |
+| 6 | [`RPSC`](#rpsc) | 종방향 철근 보강 정보를 입력합니다. | POST · GET · PUT · DELETE |
+| 7 | [`SECF`](#secf) | 종방향 철근의 강성 산정 정보를 입력합니다. | POST · GET · PUT · DELETE |
+| 8 | [`STRPSSM`](#strpssm) | 종방향 철근의 응력 산정 위치를 입력합니다. | POST · GET · DELETE · PUT |
+| 9 | [`DIDP`](#didp) | PSC 설계를 수행할 위치를 지정합니다. | POST · GET · PUT · DELETE |
+| 10 | [`DIOP`](#diop) | PSC 설계 결과의 출력 위치를 지정합니다. | POST · GET · PUT · DELETE |
+| 11 | [`PSC-ANAL`](#psc-anal) | PSC 설계를 수행합니다. | POST |
+| 12 | [`TABLE` · `PSC_DGN_FORCE`](#table-psc_dgn_force) | PSC 설계에 사용한 부재력을 조회합니다. | POST |
+| 13 | [`TABLE` · `PSC_STRESS_CS`, `PSC_STRESS_CS_VBEAM`](#table-psc_stress_cs) | 시공단계별 단면의 응력 검토 결과를 조회합니다. | POST · GET · DELETE · PUT |
+| 14 | [`TABLE` · `PSC_STRESS_TENDON`](#table-psc_stress_tendon) | 프리스트레싱 긴장재의 인장응력 검토 결과를 조회합니다. | POST |
+| 15 | [`TABLE` · `PSC_STRESS_SERVICE`, `PSC_STRESS_SERVICE_VBEAM`](#table-psc_stress_service) | 사용하중에 대한 단면 응력 검토 결과를 조회합니다. | POST |
+| 16 | [`TABLE` · `PSC_PRINCIPAL_CS`, `PSC_PRINCIPAL_CS_VBEAM`](#table-psc_principal_cs) | 시공단계별 단면의 주응력 결과를 조회합니다. | POST |
+| 17 | [`TABLE` · `PSC_PRINCIPAL_SVC_E`, `PSC_PRINCIPAL_SVC_E_VBEAM`](#table-psc_principal_svc_e) | 비틀림 전단응력을 제외한 사용하중 주응력 결과를 조회합니다. | POST |
+| 18 | [`TABLE` · `PSC_PRINCIPAL_SVC`, `PSC_PRINCIPAL_SVC_VBEAM`](#table-psc_principal_svc) | 사용하중에 대한 주응력 결과를 조회합니다. | POST |
+| 19 | [`TABLE` · `PSC_CRACK_WIDTH`, `PSC_CRACK_WIDTH_VBEAM`](#table-psc_crack_width) | 사용하중에 대한 균열폭 검토 결과를 조회합니다. | POST |
+| 20 | [`TABLE` · `PSC_FLEXURE`, `PSC_FLEXURE_VBEAM`](#table-psc_flexure) | 휨강도 검토 결과를 조회합니다. | POST |
+| 21 | [`TABLE` · `PSC_SHEAR`, `PSC_SHEAR_VBEAM`](#table-psc_shear) | 전단강도 검토 결과를 조회합니다. | POST |
+| 22 | [`TABLE` · `PSC_SHEAR_TORSION`, `PSC_SHEAR_TORSION_VBEAM`](#table-psc_shear_torsion) | 전단과 비틀림의 조합 강도 검토 결과를 조회합니다. | POST |
+| 23 | [`REPORT`](#report) | PSC 설계 결과를 Excel 보고서로 내보냅니다. | POST |
+| 24 | [`MEMB-VBEAM`](#memb-vbeam) | PSC 설계용 가상보를 부재로 배정합니다. | POST · GET · PUT · DELETE |
+| 25 | [`INFS-VBEAM`](#infs-vbeam) | 가상보의 접합면 전단 검토 조건을 입력합니다. | POST · GET · PUT · DELETE |
+| 26 | [`RPSC-VBEAM`](#rpsc-vbeam) | 가상보의 종방향 철근 보강 정보를 입력합니다. | POST · GET · PUT · DELETE |
+| 27 | [`DIDP-VBEAM`](#didp-vbeam) | 가상보의 PSC 설계 위치를 지정합니다. | POST · GET · PUT · DELETE |
+| 28 | [`DIOP-VBEAM`](#diop-vbeam) | 가상보의 PSC 설계 결과 출력 위치를 지정합니다. | POST · GET · PUT · DELETE |
 
 ---
 
-## 0. `DSPSC` — Design Code
+## 0. `DSPSC` — Design Code<a id="dspsc"></a>
 
 > **기능** 프로젝트에서 사용할 PSC 설계 기준을 선택합니다.
 
@@ -176,7 +176,7 @@ response.raise_for_status()
 print(response.json())
 ```
 
-### 이전 한국어 원문
+### 이전 한국어 원문<a id="dspsc-previous-ko"></a>
 
 **원문** [한국어 57945478412697](https://support.midasuser.com/hc/ko/articles/57945478412697)
 
@@ -241,7 +241,7 @@ print(response.json())
 
 ---
 
-## 1. `DPSC` — Design Code Option
+## 1. `DPSC` — Design Code Option<a id="dpsc"></a>
 
 > **기능** PSC 설계 기준과 긴장재, 균열 검토, 휨·전단 설계 옵션을 설정합니다.
 
@@ -533,7 +533,7 @@ response.raise_for_status()
 print(response.json())
 ```
 
-### 이전 한국어 원문
+### 이전 한국어 원문<a id="dpsc-previous-ko"></a>
 
 **원문** [한국어 57945475575321](https://support.midasuser.com/hc/ko/articles/57945475575321)
 
@@ -732,7 +732,7 @@ print(response.json())
 
 ---
 
-## 2. `MEMB` — PSC Segment Assignment
+## 2. `MEMB` — PSC Segment Assignment<a id="memb"></a>
 
 > **기능** PSC 설계용 부재에 요소를 배정합니다.
 
@@ -917,7 +917,7 @@ response.raise_for_status()
 print(response.json())
 ```
 
-### 이전 한국어 원문
+### 이전 한국어 원문<a id="memb-previous-ko"></a>
 
 **원문** [한국어 57945514821529](https://support.midasuser.com/hc/ko/articles/57945514821529)
 
@@ -995,7 +995,7 @@ print(response.json())
 
 ---
 
-## 3. `SLCT` — Serviceability Load Combination Type
+## 3. `SLCT` — Serviceability Load Combination Type<a id="slct"></a>
 
 > **기능** PSC 설계의 사용성 하중조합 유형을 설정합니다.
 
@@ -1162,7 +1162,7 @@ response.raise_for_status()
 print(response.json())
 ```
 
-### 이전 한국어 원문
+### 이전 한국어 원문<a id="slct-previous-ko"></a>
 
 **원문** [한국어 57945593541657](https://support.midasuser.com/hc/ko/articles/57945593541657)
 
@@ -1232,7 +1232,7 @@ print(response.json())
 
 ---
 
-## 4. `INFS` — Interface shear
+## 4. `INFS` — Interface shear<a id="infs"></a>
 
 > **기능** 접합면 전단 검토에 사용할 조건을 입력합니다.
 
@@ -1674,7 +1674,7 @@ response.raise_for_status()
 print(response.json())
 ```
 
-### 이전 한국어 원문
+### 이전 한국어 원문<a id="infs-previous-ko"></a>
 
 **원문** [한국어 57945592046233](https://support.midasuser.com/hc/ko/articles/57945592046233)
 
@@ -1866,7 +1866,7 @@ print(response.json())
 
 ---
 
-## 5. `MATD` — Modify Material
+## 5. `MATD` — Modify Material<a id="matd"></a>
 
 > **기능** PSC 설계용 거더·슬래브의 콘크리트 및 철근 재료를 수정합니다.
 
@@ -9122,7 +9122,7 @@ print(response.json())
 
 ---
 
-## 6. `RPSC` — Longitudinal Rebar-Reinforcements
+## 6. `RPSC` — Longitudinal Rebar-Reinforcements<a id="rpsc"></a>
 
 > **기능** 종방향 철근 보강 정보를 입력합니다.
 
@@ -9846,7 +9846,7 @@ response.raise_for_status()
 print(response.json())
 ```
 
-### 이전 한국어 원문
+### 이전 한국어 원문<a id="rpsc-previous-ko"></a>
 
 **원문** [한국어 57946914266905](https://support.midasuser.com/hc/ko/articles/57946914266905)
 
@@ -10415,7 +10415,7 @@ print(response.json())
 
 ---
 
-## 7. `SECF` — Longitudinal Rebar-Stiffness
+## 7. `SECF` — Longitudinal Rebar-Stiffness<a id="secf"></a>
 
 > **기능** 종방향 철근의 강성 산정 정보를 입력합니다.
 
@@ -10715,7 +10715,7 @@ response.raise_for_status()
 print(response.json())
 ```
 
-### 이전 한국어 원문
+### 이전 한국어 원문<a id="secf-previous-ko"></a>
 
 **원문** [한국어 57946974912921](https://support.midasuser.com/hc/ko/articles/57946974912921)
 
@@ -10911,7 +10911,7 @@ print(response.json())
 
 ---
 
-## 8. `STRPSSM` — Longitudinal Rebar-Stress Points
+## 8. `STRPSSM` — Longitudinal Rebar-Stress Points<a id="strpssm"></a>
 
 > **기능** 종방향 철근의 응력 산정 위치를 입력합니다.
 
@@ -11264,7 +11264,7 @@ print(response.json())
 
 ---
 
-## 9. `DIDP` — Design Position
+## 9. `DIDP` — Design Position<a id="didp"></a>
 
 > **기능** PSC 설계를 수행할 위치를 지정합니다.
 
@@ -11469,7 +11469,7 @@ print(response.json())
 
 ---
 
-## 10. `DIOP` — Output Position
+## 10. `DIOP` — Output Position<a id="diop"></a>
 
 > **기능** PSC 설계 결과의 출력 위치를 지정합니다.
 
@@ -11661,7 +11661,7 @@ print(response.json())
 
 ---
 
-## 11. `PSC-ANAL` — Perform Design
+## 11. `PSC-ANAL` — Perform Design<a id="psc-anal"></a>
 
 > **기능** PSC 설계를 수행합니다.
 
@@ -11783,7 +11783,7 @@ response.raise_for_status()
 print(response.json())
 ```
 
-### 이전 한국어 원문
+### 이전 한국어 원문<a id="psc-anal-previous-ko"></a>
 
 **원문** [한국어 57947082529945](https://support.midasuser.com/hc/ko/articles/57947082529945)
 
@@ -11837,7 +11837,7 @@ print(response.json())
 
 ---
 
-## 12. `TABLE` · `PSC_DGN_FORCE` — Design Forces
+## 12. `TABLE` · `PSC_DGN_FORCE` — Design Forces<a id="table-psc_dgn_force"></a>
 
 > **기능** PSC 설계에 사용한 부재력을 조회합니다.
 
@@ -15437,7 +15437,7 @@ print(response.json())
 
 ---
 
-## 13. `TABLE` · `PSC_STRESS_CS` — Check stress for cross section at a construction stage
+## 13. `TABLE` · `PSC_STRESS_CS` — Check stress for cross section at a construction stage<a id="table-psc_stress_cs"></a>
 
 > **기능** 시공단계별 단면의 응력 검토 결과를 조회합니다.
 
@@ -15966,7 +15966,7 @@ print(response.json())
 
 ---
 
-## 14. `TABLE` · `PSC_STRESS_TENDON` — Check tensile stress for Prestressing tendons
+## 14. `TABLE` · `PSC_STRESS_TENDON` — Check tensile stress for Prestressing tendons<a id="table-psc_stress_tendon"></a>
 
 > **기능** 프리스트레싱 긴장재의 인장응력 검토 결과를 조회합니다.
 
@@ -16230,7 +16230,7 @@ print(response.json())
 
 ---
 
-## 15. `TABLE` · `PSC_STRESS_SERVICE` — Check stress for cross section at service loads
+## 15. `TABLE` · `PSC_STRESS_SERVICE` — Check stress for cross section at service loads<a id="table-psc_stress_service"></a>
 
 > **기능** 사용하중에 대한 단면 응력 검토 결과를 조회합니다.
 
@@ -16786,7 +16786,7 @@ print(response.json())
 
 ---
 
-## 16. `TABLE` · `PSC_PRINCIPAL_CS` — Principal stress at a construction stage
+## 16. `TABLE` · `PSC_PRINCIPAL_CS` — Principal stress at a construction stage<a id="table-psc_principal_cs"></a>
 
 > **기능** 시공단계별 단면의 주응력 결과를 조회합니다.
 
@@ -17453,7 +17453,7 @@ response.raise_for_status()
 print(response.json())
 ```
 
-### 추가 원문 — PSC_PRINCIPAL_CS
+### 추가 원문 — PSC_PRINCIPAL_CS<a id="psc-principal-cs"></a>
 
 **원문** [영문 58336859751193](https://support.midasuser.com/hc/en-us/articles/58336859751193)
 
@@ -17967,7 +17967,7 @@ print(response.json())
 
 ---
 
-## 17. `TABLE` · `PSC_PRINCIPAL_SVC_E` — Principal stress at service loads (excluding torsional shear stress)
+## 17. `TABLE` · `PSC_PRINCIPAL_SVC_E` — Principal stress at service loads (excluding torsional shear stress)<a id="table-psc_principal_svc_e"></a>
 
 > **기능** 비틀림 전단응력을 제외한 사용하중 주응력 결과를 조회합니다.
 
@@ -18509,7 +18509,7 @@ print(response.json())
 
 ---
 
-## 18. `TABLE` · `PSC_PRINCIPAL_SVC` — Principal stress at service loads
+## 18. `TABLE` · `PSC_PRINCIPAL_SVC` — Principal stress at service loads<a id="table-psc_principal_svc"></a>
 
 > **기능** 사용하중에 대한 주응력 결과를 조회합니다.
 
@@ -19009,7 +19009,7 @@ print(response.json())
 
 ---
 
-## 19. `TABLE` · `PSC_CRACK_WIDTH` — Check crack width at service loads
+## 19. `TABLE` · `PSC_CRACK_WIDTH` — Check crack width at service loads<a id="table-psc_crack_width"></a>
 
 > **기능** 사용하중에 대한 균열폭 검토 결과를 조회합니다.
 
@@ -19487,7 +19487,7 @@ print(response.json())
 
 ---
 
-## 20. `TABLE` · `PSC_FLEXURE` — Check Flexure Strength
+## 20. `TABLE` · `PSC_FLEXURE` — Check Flexure Strength<a id="table-psc_flexure"></a>
 
 > **기능** 휨강도 검토 결과를 조회합니다.
 
@@ -20487,7 +20487,7 @@ print(response.json())
 
 ---
 
-## 21. `TABLE` · `PSC_SHEAR` — Check Shear Strength
+## 21. `TABLE` · `PSC_SHEAR` — Check Shear Strength<a id="table-psc_shear"></a>
 
 > **기능** 전단강도 검토 결과를 조회합니다.
 
@@ -21076,7 +21076,7 @@ print(response.json())
 
 ---
 
-## 22. `TABLE` · `PSC_SHEAR_TORSION` — Check Combined Shear and Torsion Strength
+## 22. `TABLE` · `PSC_SHEAR_TORSION` — Check Combined Shear and Torsion Strength<a id="table-psc_shear_torsion"></a>
 
 > **기능** 전단과 비틀림의 조합 강도 검토 결과를 조회합니다.
 
@@ -23044,7 +23044,7 @@ print(response.json())
 
 ---
 
-## 23. `REPORT` — Excel Report
+## 23. `REPORT` — Excel Report<a id="report"></a>
 
 > **기능** PSC 설계 결과를 Excel 보고서로 내보냅니다.
 
@@ -23163,7 +23163,7 @@ print(response.json())
 
 ---
 
-## 24. `MEMB-VBEAM` — PSC Segment Assignment - Virtual Beam
+## 24. `MEMB-VBEAM` — PSC Segment Assignment - Virtual Beam<a id="memb-vbeam"></a>
 
 > **기능** PSC 설계용 가상보를 부재로 배정합니다.
 
@@ -23315,7 +23315,7 @@ response.raise_for_status()
 print(response.json())
 ```
 
-### 이전 한국어 원문
+### 이전 한국어 원문<a id="memb-vbeam-previous-ko"></a>
 
 **원문** [한국어 57945562325273](https://support.midasuser.com/hc/ko/articles/57945562325273)
 
@@ -23393,7 +23393,7 @@ print(response.json())
 
 ---
 
-## 25. `INFS-VBEAM` — Interface shear - Virtual Beam
+## 25. `INFS-VBEAM` — Interface shear - Virtual Beam<a id="infs-vbeam"></a>
 
 > **기능** 가상보의 접합면 전단 검토 조건을 입력합니다.
 
@@ -23625,7 +23625,7 @@ response.raise_for_status()
 print(response.json())
 ```
 
-### 이전 한국어 원문
+### 이전 한국어 원문<a id="infs-vbeam-previous-ko"></a>
 
 **원문** [한국어 57945623305113](https://support.midasuser.com/hc/ko/articles/57945623305113)
 
@@ -23817,7 +23817,7 @@ print(response.json())
 
 ---
 
-## 26. `RPSC-VBEAM` — Longitudinal Rebar-Reinforcements - Virtual Beam
+## 26. `RPSC-VBEAM` — Longitudinal Rebar-Reinforcements - Virtual Beam<a id="rpsc-vbeam"></a>
 
 > **기능** 가상보의 종방향 철근 보강 정보를 입력합니다.
 
@@ -24547,7 +24547,7 @@ print(response.json())
 
 ---
 
-## 27. `DIDP-VBEAM` — Design Position - Virtual Beam
+## 27. `DIDP-VBEAM` — Design Position - Virtual Beam<a id="didp-vbeam"></a>
 
 > **기능** 가상보의 PSC 설계 위치를 지정합니다.
 
@@ -24692,7 +24692,7 @@ print(response.json())
 
 ---
 
-## 28. `DIOP-VBEAM` — Output Position - Virtual Beam
+## 28. `DIOP-VBEAM` — Output Position - Virtual Beam<a id="diop-vbeam"></a>
 
 > **기능** 가상보의 PSC 설계 결과 출력 위치를 지정합니다.
 

@@ -11,6 +11,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import assign_section_ids as asi
 import build_index
 import build_llms
 import build_site
@@ -168,6 +169,61 @@ class AnchorTests(unittest.TestCase):
                        for n, line in enumerate(lines) if line.startswith("##") and n != 5]
             build_index._ANCHORS.clear()
         self.assertEqual(anchors, ["input", "input-1", "input-2"])
+
+    def test_section_id_replaces_text_anchor_and_keeps_suffix_counting(self):
+        text = '# T\n\n## Input<a id="first"></a>\n\n## Input\n\n## 1. `/db/X` — X 설명<a id="db-x"></a>\n'
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "101_test.md")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+            build_index._ANCHORS.clear()
+            lines = text.splitlines()
+            anchors = [build_index.anchor(dict(path=path, start=n, heading=line))
+                       for n, line in enumerate(lines) if line.startswith("##")]
+            build_index._ANCHORS.clear()
+        # the tagged heading still counts for GitHub's -1 suffix of the untagged twin
+        self.assertEqual(anchors, ["first", "input-1", "db-x"])
+        self.assertEqual(build_index.slug('## 1. `/db/X` — X 설명<a id="db-x"></a>'), "1-dbx--x-설명")
+
+
+class SectionIdTests(unittest.TestCase):
+    def test_id_rules(self):
+        cases = {
+            "4. /db/BMLD — Beam Loads": "db-bmld",
+            "54. `DESIGN/RC/KDS-41-20-2022/BC-ANAL` — RC Beam Check Perform (RC 보 검토 수행)":
+                "design-rc-kds-41-20-2022-bc-anal",
+            "6. /db/LLANop – Traffic Line Lanes": "db-llanop",
+            "13. `TABLE` · `PSC_STRESS_CS` — Check stress": "table-psc_stress_cs",
+            "30. `BC-ANAL` — Beam Checking Perform": "bc-anal",
+            "그룹 B. Inelastic Hinge 시간이력 결과 테이블 (`post/TABLE`)": "group-b",
+            "12-A. SECT — DB/User (`\"SECTTYPE\": \"DBUSER\"`)": "sect-db-user-secttype-dbuser",
+            "2. Plate Force (Global)": "plate-force-global",
+            "ADDITIONAL — `SEIS_CODE = \"USER TYPE\"` 변형 (2026-08-07 공식 반영)": "additional-seis-code-user-type",
+            "전체 워크플로우 예제 — 3경간 × 5층 RC 라멘 골조 + 슬래브": "workflow-example",
+            "공통 사항 (Design Forces 테이블, #3~#10)": "common",
+        }
+        for text, expected in cases.items():
+            self.assertEqual(asi.base_id(text)[0], expected, text)
+        self.assertIsNone(asi.base_id("새로운 한국어 제목")[0])
+
+    def test_duplicates_collisions_and_existing_ids(self):
+        text = ("# T\n\n## 목차<a id=\"contents\"></a>\n\n"
+                "## 1. `DESIGN/RC/X/TABLE` — Column Forces\n\n## 2. `DESIGN/RC/X/TABLE` — Beam Forces\n\n"
+                "## Overview\n\n### Overview\n\n## 개요\n\n## 이전\n\n### 이전 한국어 원문\n")
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "999_test.md")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+            proposals, _, problems = asi.plan_file(path, {("999_test.md", "이전-한국어-원문")})
+        ids = list(proposals.values())
+        self.assertIn("design-rc-x-table-column-forces", ids)
+        self.assertIn("design-rc-x-table-beam-forces", ids)
+        self.assertNotIn("contents", ids)            # existing ids are kept, not re-added
+        self.assertIn("overview-section", ids)       # "## 개요" would collide with "## Overview"
+        # an unknown Korean heading is reported, and so is its "이전 한국어 원문" child (no parent id)
+        self.assertEqual(problems, ["999_test.md:15 no id for heading: 이전",
+                                    "999_test.md:17 no id for heading: 이전 한국어 원문"])
+        self.assertEqual(len(ids), len(set(ids)))
 
 
 class GeneratedIndexTests(unittest.TestCase):

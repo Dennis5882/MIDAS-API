@@ -1,5 +1,5 @@
 {
- "_note": "Sections moved or relabelled on 2026-12-17 so each chapter matches its API area and the official table of contents. File names here are the three-digit names (see chapter_renames.json); old_line is the heading line before the move.",
+ "_note": "Sections moved or relabelled on 2026-12-17 so each chapter matches its API area and the official table of contents. File names here are the three-digit names (see chapter_renames.json); old_line is the heading line before the move. Anchors are the heading-text anchors of 2026-12-17; since 2026-12-18 sections also carry language-neutral ids (<a id> at the end of the heading, see docs/MULTILINGUAL_PLAN.md), and links use those.",
  "moves": [
   {
    "old_file": "405_POST_TH_HY_Pushover.md",

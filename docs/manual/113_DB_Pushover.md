@@ -11,22 +11,22 @@
 
 ---
 
-## Endpoint 목록
+## Endpoint 목록<a id="endpoints"></a>
 
 | No. | Endpoint | 기능 | Active Methods |
 |-----|----------|------|----------------|
-| 1 | [`/db/POGD`](#1-dbpogd--pushover-analysis-control-data) | 푸시오버 해석 제어 데이터 | POST, GET, PUT, DELETE |
-| 2 | [`/db/POGD-M1`](#2-dbpogd-m1--pushover-global-control-hyper-s) | 푸시오버 전역 제어 (Hyper-S) | GET, PUT, DELETE |
-| 3 | [`/db/IEPI`](#3-dbiepi--ignore-elements-for-pushover-initial-load) | 푸시오버 초기하중 무시 요소 | POST, GET, PUT, DELETE |
-| 4 | [`/db/PHGE`](#4-dbphge--assign-pushover-hinge-properties) | 푸시오버 힌지 속성 배정 | POST, GET, PUT, DELETE |
-| 5 | [`/db/POLC`](#5-dbpolc--pushover-load-cases) | 푸시오버 하중케이스 | POST, GET, PUT, DELETE |
-| 6 | [`/db/POLC-M1`](#6-dbpolc-m1--pushover-load-case-hyper-s) | 푸시오버 하중케이스 (Hyper-S) | GET, PUT, DELETE |
+| 1 | [`/db/POGD`](#db-pogd) | 푸시오버 해석 제어 데이터 | POST, GET, PUT, DELETE |
+| 2 | [`/db/POGD-M1`](#db-pogd-m1) | 푸시오버 전역 제어 (Hyper-S) | GET, PUT, DELETE |
+| 3 | [`/db/IEPI`](#db-iepi) | 푸시오버 초기하중 무시 요소 | POST, GET, PUT, DELETE |
+| 4 | [`/db/PHGE`](#db-phge) | 푸시오버 힌지 속성 배정 | POST, GET, PUT, DELETE |
+| 5 | [`/db/POLC`](#db-polc) | 푸시오버 하중케이스 | POST, GET, PUT, DELETE |
+| 6 | [`/db/POLC-M1`](#db-polc-m1) | 푸시오버 하중케이스 (Hyper-S) | GET, PUT, DELETE |
 
 > **참고:** Hyper-S 솔버 전용 엔드포인트(`-M1`)는 **POST를 지원하지 않습니다.** 데이터 생성·수정은 `PUT`으로, 조회는 `GET`으로, 삭제는 `DELETE`로 수행합니다.
 
 ---
 
-## 1. `/db/POGD` — Pushover Analysis Control Data
+## 1. `/db/POGD` — Pushover Analysis Control Data<a id="db-pogd"></a>
 
 > ⚠️ 공식 표와 영문·한국어 원문을 함께 대조해 다음 표기를 유지합니다.
 > - `SHEAR_R` 타입(문서 `Number`, 공식 표 `Integer`) — 공식 글 35992664632601 요청 예제 「Pushover Analysis Control Data」의 `Assign.1.PHOP_OPT.SHEAR_R`가 `0.4`(number)를 사용함.
@@ -426,7 +426,7 @@ print("GET:", resp.json())
 
 ---
 
-## 2. `/db/POGD-M1` — Pushover Global Control (Hyper-S)
+## 2. `/db/POGD-M1` — Pushover Global Control (Hyper-S)<a id="db-pogd-m1"></a>
 
 > **기능:** Hyper-S(MEC) 솔버 전용 Pushover(정적 비선형 내진성능평가) 해석의 전역 제어 옵션을 정의합니다. 기하비선형 유형, 초기하중 처리, 해석 중단 조건, 반복(Iteration) 제어, 힌지(Hinge) 옵션, 그래프 표시 옵션 등을 설정합니다.
 
@@ -1257,7 +1257,7 @@ get_pushover_global_control()
 
 ---
 
-## 3. `/db/IEPI` — Ignore Elements for Pushover Initial Load
+## 3. `/db/IEPI` — Ignore Elements for Pushover Initial Load<a id="db-iepi"></a>
 
 > **기능:** 비선형(푸시오버) 해석의 초기하중 계산 시 무시할 요소를 지정합니다. Assign Key는 요소 ID입니다.
 
@@ -1361,7 +1361,7 @@ print("DELETE:", resp.status_code)
 
 ---
 
-## 4. `/db/PHGE` — Assign Pushover Hinge Properties
+## 4. `/db/PHGE` — Assign Pushover Hinge Properties<a id="db-phge"></a>
 
 > **기능:** 요소에 푸시오버 힌지 속성을 배정합니다. Assign Key는 배정 순번이며, 요소 ID(`ID`)와 요소 타입(`TYPE`)을 별도 필드로 지정합니다.
 
@@ -1477,7 +1477,7 @@ for key, val in hinges.items():
 
 ---
 
-## 5. `/db/POLC` — Pushover Load Cases
+## 5. `/db/POLC` — Pushover Load Cases<a id="db-polc"></a>
 
 > **기능:** 푸시오버(정적 비선형) 하중케이스를 정의합니다. 증분 방법(하중 제어/변위 제어), 해석 정지 조건, 하중 패턴(정적 하중/균등 가속도/모드 형상/정규화 모드 형상)을 설정합니다.
 
@@ -1723,7 +1723,7 @@ for key, val in cases.items():
 
 ---
 
-## 6. `/db/POLC-M1` — Pushover Load Case (Hyper-S)
+## 6. `/db/POLC-M1` — Pushover Load Case (Hyper-S)<a id="db-polc-m1"></a>
 
 > **기능:** Hyper-S(MEC) 솔버 전용 Pushover(정적 비선형) 해석에 사용되는 하중케이스(제어 방식, 증분 단계, 하중 패턴 등)를 정의합니다.
 
@@ -2261,7 +2261,7 @@ get_pushover_load_case()
 
 ---
 
-## End-to-End Workflow
+## End-to-End Workflow<a id="end-to-end-workflow"></a>
 
 다음은 내진성능평가를 위한 푸시오버 해석 전체 설정 워크플로우입니다.
 
@@ -2374,7 +2374,7 @@ for ep in ["IEPI", "PHGE", "POGD", "POLC"]:
 
 ---
 
-## POGD vs POGD-M1 / POLC vs POLC-M1 비교 요약
+## POGD vs POGD-M1 / POLC vs POLC-M1 비교 요약<a id="pogd-polc-comparison"></a>
 
 | 항목 | 일반(General) | Hyper-S(-M1) |
 |------|:--------------:|:------------:|

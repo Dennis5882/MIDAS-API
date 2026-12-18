@@ -13,7 +13,7 @@
 
 ---
 
-## 공통 사항
+## 공통 사항<a id="common"></a>
 
 ### Input URI (해석 결과 테이블 공통)
 
@@ -25,7 +25,7 @@
 
 `POST`
 
-### 공통 Request 구조 및 파라미터
+### 공통 Request 구조 및 파라미터<a id="common-request"></a>
 
 전처리 테이블(401장)보다 확장된 구조로, `UNIT`·`STYLES`·`COMPONENTS`·`NODE_ELEMS`·`LOAD_CASE_NAMES`·`OPT_CS`·`STAGE_STEP`를 지원합니다. **아래 파라미터 표는 13개 테이블 전체에 공통 적용**되며, 각 절에서는 `TABLE_TYPE` enum과 응답 `HEAD` 열, 대표 예시만 별도 기술합니다.
 
@@ -102,28 +102,28 @@
 
 ---
 
-## 테이블 목록
+## 테이블 목록<a id="tables"></a>
 
 | No. | 테이블 | `TABLE_TYPE` |
 |-----|--------|--------------|
-| 1 | [Reaction](#1-reaction) | `REACTIONG` / `REACTIONL` / `REACTIONSURFACESPRING` |
-| 2 | [Displacements](#2-displacements) | `DISPLACEMENTG` / `DISPLACEMENTL` |
-| 3 | [Truss Force](#3-truss-force) | `TRUSSFORCE` |
-| 4 | [Truss Stress](#4-truss-stress) | `TRUSSSTRESS` |
-| 5 | [Cable Force](#5-cable-force) | `CABLEFORCE` |
-| 6 | [Cable Configuration](#6-cable-configuration) | `CABLECONFIG` |
-| 7 | [Cable Efficiency](#7-cable-efficiency) | `CABLEEFFIENCY` |
-| 8 | [Beam Force](#8-beam-force) | `BEAMFORCE` / `BEAMFORCEVBM` |
-| 9 | [Beam Force (Static Prestress)](#9-beam-force-static-prestress) | `BEAMFORCESTP` |
-| 10 | [Beam Stress](#10-beam-stress) | `BEAMSTRESS` / `BEAMSTRESS7DOF` / `BEAMSTRESSVBM` |
-| 11 | [Beam Stress (Equivalent)](#11-beam-stress-equivalent) | `BEAMSTRESSDETAIL` |
-| 12 | [Beam Stress (PSC)](#12-beam-stress-psc) | `BEAMSTRESSPSC` / `BEAMSTRESS7DOFPSC` |
-| 13 | [Concurrent Joint Force](#13-concurrent-joint-force) | `CONCURRENT_JOINT_FORCE` |
-| 14 | [Castellated Beam Force](#14-castellated-beam-force) | `CASTELLATEDBEAMFORCE` |
+| 1 | [Reaction](#reaction) | `REACTIONG` / `REACTIONL` / `REACTIONSURFACESPRING` |
+| 2 | [Displacements](#displacements) | `DISPLACEMENTG` / `DISPLACEMENTL` |
+| 3 | [Truss Force](#truss-force) | `TRUSSFORCE` |
+| 4 | [Truss Stress](#truss-stress) | `TRUSSSTRESS` |
+| 5 | [Cable Force](#cable-force) | `CABLEFORCE` |
+| 6 | [Cable Configuration](#cable-configuration) | `CABLECONFIG` |
+| 7 | [Cable Efficiency](#cable-efficiency) | `CABLEEFFIENCY` |
+| 8 | [Beam Force](#beam-force) | `BEAMFORCE` / `BEAMFORCEVBM` |
+| 9 | [Beam Force (Static Prestress)](#beam-force-static-prestress) | `BEAMFORCESTP` |
+| 10 | [Beam Stress](#beam-stress) | `BEAMSTRESS` / `BEAMSTRESS7DOF` / `BEAMSTRESSVBM` |
+| 11 | [Beam Stress (Equivalent)](#beam-stress-equivalent) | `BEAMSTRESSDETAIL` |
+| 12 | [Beam Stress (PSC)](#beam-stress-psc) | `BEAMSTRESSPSC` / `BEAMSTRESS7DOFPSC` |
+| 13 | [Concurrent Joint Force](#concurrent-joint-force) | `CONCURRENT_JOINT_FORCE` |
+| 14 | [Castellated Beam Force](#castellated-beam-force) | `CASTELLATEDBEAMFORCE` |
 
 ---
 
-## 1. Reaction
+## 1. Reaction<a id="reaction"></a>
 
 > **기능:** 지점 반력(전역/국부/면스프링 국부)을 추출합니다.
 
@@ -328,7 +328,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 2. Displacements
+## 2. Displacements<a id="displacements"></a>
 
 > **기능:** 절점 변위(전역/국부)를 추출합니다.
 
@@ -450,7 +450,7 @@ print(f"변위 결과 {len(table.get('DATA', []))}행")
 
 ---
 
-## 3. Truss Force
+## 3. Truss Force<a id="truss-force"></a>
 
 > **기능:** 트러스 요소의 부재력(I단·J단 축력)을 추출합니다.
 
@@ -524,7 +524,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 4. Truss Stress
+## 4. Truss Stress<a id="truss-stress"></a>
 
 > **기능:** 트러스 요소의 응력(I단·J단)을 추출합니다.
 
@@ -597,7 +597,7 @@ print(f"트러스 응력 {len(table.get('DATA', []))}행")
 
 ---
 
-## 5. Cable Force
+## 5. Cable Force<a id="cable-force"></a>
 
 > **기능:** 케이블 요소의 장력(Tension)과 성분력(FX/FY/FZ)을 I단·J단별로 추출합니다. 시공단계 스텝(`Step`)별로 조회됩니다.
 
@@ -708,7 +708,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 6. Cable Configuration
+## 6. Cable Configuration<a id="cable-configuration"></a>
 
 > **기능:** 케이블 요소의 형상 정보(전체 길이·신장량·무변형 길이·처짐·수평/수직 거리·경사·스큐각 등)를 추출합니다.
 
@@ -822,7 +822,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 7. Cable Efficiency
+## 7. Cable Efficiency<a id="cable-efficiency"></a>
 
 > **기능:** 케이블 요소의 효율(Efficiency, 등가 강성 저감 지표) 관련 값(현 길이·ExA·중량·장력·수정 ExA·효율)을 추출합니다.
 
@@ -903,7 +903,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 8. Beam Force
+## 8. Beam Force<a id="beam-force"></a>
 
 > **기능:** 보 요소의 부재력/모멘트(축력·전단력·비틀림·모멘트·바이모멘트 등)를 부재 위치(Part)별로 추출합니다.
 
@@ -1044,7 +1044,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 9. Beam Force (Static Prestress)
+## 9. Beam Force (Static Prestress)<a id="beam-force-static-prestress"></a>
 
 > **기능:** 정적 프리스트레스(Static Prestress) 하중에 대한 보 부재력을 추출합니다.
 
@@ -1125,7 +1125,7 @@ print(f"프리스트레스 부재력 {len(table.get('DATA', []))}행")
 
 ---
 
-## 10. Beam Stress
+## 10. Beam Stress<a id="beam-stress"></a>
 
 > **기능:** 보 요소의 응력(축응력·전단응력·휨응력·조합응력)을 추출합니다. 7th DOF(뒴, Warping) 포함 옵션을 지원합니다.
 
@@ -1376,7 +1376,7 @@ print(f"보 응력 {len(table.get('DATA', []))}행")
 
 ---
 
-## 11. Beam Stress (Equivalent)
+## 11. Beam Stress (Equivalent)<a id="beam-stress-equivalent"></a>
 
 > **기능:** 보 요소의 등가 응력(Equivalent, 단면 위치별 상세 응력 – 수직·전단·Von-Mises·최대전단·주응력)을 추출합니다.
 
@@ -1468,7 +1468,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 12. Beam Stress (PSC)
+## 12. Beam Stress (PSC)<a id="beam-stress-psc"></a>
 
 > **기능:** PSC(프리스트레스 콘크리트) 보 요소의 응력을 성분별(축력·모멘트·텐던·합계·전단·비틀림·주응력 등)로 상세 추출합니다. 7th DOF 포함 옵션을 지원합니다.
 
@@ -1599,7 +1599,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 13. Concurrent Joint Force
+## 13. Concurrent Joint Force<a id="concurrent-joint-force"></a>
 
 > **기능:** 지정한 반력 절점(`NODE_KEY`)의 반력 성분이 극값(max/min)을 이루는 시점에 대해, 지정된
 > 하중케이스 목록의 절점력을 동시(concurrent) 값으로 추출합니다. 이동하중(Moving Load) 해석에서
@@ -1740,7 +1740,7 @@ print(f"동시 절점력 {len(table.get('DATA', []))}행")
 
 ---
 
-## 14. Castellated Beam Force
+## 14. Castellated Beam Force<a id="castellated-beam-force"></a>
 
 > **기능:** 캐스텔레이티드(Castellated) 보 요소의 전단력(Shear-z)·모멘트(Moment-y)를 부재 위치(I단,
 > 웨브 개구부, J단)별로 추출합니다. (2026-11-30 공식 신설,
@@ -1754,7 +1754,7 @@ print(f"동시 절점력 {len(table.get('DATA', []))}행")
 
 > 이 테이블은 공식 스키마에 `ADDITIONAL`이 없고, `PARTS` 값(`"Part i"`/`"Part n"`/`"Part j"`)과
 > `NODE_ELEMS` 기본값(All castellated elements)이 다른 보 테이블과 다르므로, 위 공통 표 대신 아래
-> 공식 Specifications 표를 그대로 옮깁니다. 단면 그룹은 [`/db/CSGR`](./103_DB_Properties.md#35-dbcsgr)
+> 공식 Specifications 표를 그대로 옮깁니다. 단면 그룹은 [`/db/CSGR`](./103_DB_Properties.md#db-csgr)
 > 로 정의합니다.
 
 | No. | 설명 | Key | Value 타입 | 기본값 | 필수 |
@@ -1879,7 +1879,7 @@ print(f"캐스텔레이티드 보 부재력 {len(table.get('DATA', []))}행")
 
 ---
 
-## End-to-End Workflow
+## End-to-End Workflow<a id="end-to-end-workflow"></a>
 
 다음은 해석 실행 후 반력·변위·부재력·응력을 일괄 추출하는 워크플로우입니다.
 

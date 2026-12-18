@@ -7,35 +7,35 @@
 
 ---
 
-## 목차
+## 목차<a id="contents"></a>
 
 | No. | Endpoint | 기능 |
 |-----|----------|------|
-| 1 | [/db/STLD](#1-dbstld--static-load-cases) | Static Load Cases |
-| 2 | [/db/BODF](#2-dbbodf--self-weight) | Self-Weight |
-| 3 | [/db/CNLD](#3-dbcnld--nodal-loads) | Nodal Loads |
-| 4 | [/db/BMLD](#4-dbbmld--beam-loads) | Beam Loads |
-| 5 | [/db/SDSP](#5-dbsdsp--specified-displacements-of-support) | Specified Displacements of Support |
-| 6 | [/db/NMAS](#6-dbnmas--nodal-masses) | Nodal Masses |
-| 7 | [/db/LTOM](#7-dbltom--loads-to-masses) | Loads to Masses |
-| 8 | [/db/NBOF](#8-dbnbof--nodal-body-force) | Nodal Body Force |
-| 9 | [/db/PSLT](#9-dbpslt--define-pressure-load-type) | Define Pressure Load Type |
-| 10 | [/db/PRES](#10-dbpres--assign-pressure-loads) | Assign Pressure Loads |
-| 11 | [/db/PNLD](#11-dbpnld--define-plane-load-type) | Define Plane Load Type |
-| 12 | [/db/PNLA](#12-dbpnla--assign-plane-loads) | Assign Plane Loads |
-| 13 | [/db/FBLD](#13-dbfbld--define-floor-load-type) | Define Floor Load Type |
-| 14 | [/db/FBLA](#14-dbfbla--assign-floor-loads) | Assign Floor Loads |
-| 15 | [/db/FMLD](#15-dbfmld--finishing-material-loads) | Finishing Material Loads |
-| 16 | [/db/POSP](#16-dbposp--parameter-of-soil-properties) | Parameter of Soil Properties |
-| 17 | [/db/EPST](#17-dbepst--static-earth-pressure) | Static Earth Pressure |
-| 18 | [/db/EPSE](#18-dbepse--seismic-earth-pressure) | Seismic Earth Pressure |
-| 19 | [/db/POSL](#19-dbposl--parameter-of-seismic-loads) | Parameter of Seismic Loads |
-| 20 | [/db/SWIND](#20-dbswind--static-wind-load) | Static Wind Load (KDS 41-12:2022 / User Type) |
-| 21 | [/db/SSEIS](#21-dbsseis--static-seismic-load) | Static Seismic Load (KDS 41-17-00:2019 / User Type) |
+| 1 | [/db/STLD](#db-stld) | Static Load Cases |
+| 2 | [/db/BODF](#db-bodf) | Self-Weight |
+| 3 | [/db/CNLD](#db-cnld) | Nodal Loads |
+| 4 | [/db/BMLD](#db-bmld) | Beam Loads |
+| 5 | [/db/SDSP](#db-sdsp) | Specified Displacements of Support |
+| 6 | [/db/NMAS](#db-nmas) | Nodal Masses |
+| 7 | [/db/LTOM](#db-ltom) | Loads to Masses |
+| 8 | [/db/NBOF](#db-nbof) | Nodal Body Force |
+| 9 | [/db/PSLT](#db-pslt) | Define Pressure Load Type |
+| 10 | [/db/PRES](#db-pres) | Assign Pressure Loads |
+| 11 | [/db/PNLD](#db-pnld) | Define Plane Load Type |
+| 12 | [/db/PNLA](#db-pnla) | Assign Plane Loads |
+| 13 | [/db/FBLD](#db-fbld) | Define Floor Load Type |
+| 14 | [/db/FBLA](#db-fbla) | Assign Floor Loads |
+| 15 | [/db/FMLD](#db-fmld) | Finishing Material Loads |
+| 16 | [/db/POSP](#db-posp) | Parameter of Soil Properties |
+| 17 | [/db/EPST](#db-epst) | Static Earth Pressure |
+| 18 | [/db/EPSE](#db-epse) | Seismic Earth Pressure |
+| 19 | [/db/POSL](#db-posl) | Parameter of Seismic Loads |
+| 20 | [/db/SWIND](#db-swind) | Static Wind Load (KDS 41-12:2022 / User Type) |
+| 21 | [/db/SSEIS](#db-sseis) | Static Seismic Load (KDS 41-17-00:2019 / User Type) |
 
 ---
 
-## 공통 Python 헬퍼
+## 공통 Python 헬퍼<a id="python-helpers"></a>
 
 ```python
 import requests
@@ -53,7 +53,7 @@ def midas_api(method: str, endpoint: str, body=None):
 
 ---
 
-## 1. /db/STLD — Static Load Cases
+## 1. /db/STLD — Static Load Cases<a id="db-stld"></a>
 
 > 정적 하중 케이스(Load Case)를 정의합니다. 이후 모든 하중 데이터는 여기서 정의된 `NAME`(load case name)을 참조합니다.
 
@@ -154,7 +154,7 @@ midas_api("DELETE", "/db/STLD", {"Assign": {"5": {}}})
 
 ---
 
-## 2. /db/BODF — Self-Weight
+## 2. /db/BODF — Self-Weight<a id="db-bodf"></a>
 
 > 자중(Self-Weight)을 지정된 하중 케이스에 적용합니다. `FV` 배열은 [X, Y, Z] 방향 자중 계수이며, 보통 `[0, 0, -1]`을 사용합니다.
 
@@ -219,7 +219,7 @@ midas_api("DELETE", "/db/BODF", {"Assign": {"1": {}}})
 
 ---
 
-## 3. /db/CNLD — Nodal Loads
+## 3. /db/CNLD — Nodal Loads<a id="db-cnld"></a>
 
 > 노드에 집중 힘/모멘트를 직접 부가합니다. 키(key)는 **노드 번호**입니다.
 
@@ -315,7 +315,7 @@ midas_api("DELETE", "/db/CNLD", {"Assign": {"8": {}}})
 
 ---
 
-## 4. /db/BMLD — Beam Loads
+## 4. /db/BMLD — Beam Loads<a id="db-bmld"></a>
 
 > 보 요소에 분포하중·집중하중·압력하중 등을 부가합니다. 키(key)는 **요소 번호**입니다.
 
@@ -433,7 +433,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `VX`, `
 
 ---
 
-## 5. /db/SDSP — Specified Displacements of Support
+## 5. /db/SDSP — Specified Displacements of Support<a id="db-sdsp"></a>
 
 > 지점 강제 변위(Settlement/Prescribed displacement)를 정의합니다. 키(key)는 **노드 번호**입니다.
 
@@ -515,7 +515,7 @@ midas_api("DELETE", "/db/SDSP", {"Assign": {"10": {}}})
 
 ---
 
-## 6. /db/NMAS — Nodal Masses
+## 6. /db/NMAS — Nodal Masses<a id="db-nmas"></a>
 
 > 노드에 집중 질량을 정의합니다. 키(key)는 **노드 번호**입니다.
 
@@ -573,7 +573,7 @@ midas_api("DELETE", "/db/NMAS", {"Assign": {"5": {}}})
 
 ---
 
-## 7. /db/LTOM — Loads to Masses
+## 7. /db/LTOM — Loads to Masses<a id="db-ltom"></a>
 
 > 기존 하중 케이스의 하중을 질량으로 변환하는 설정입니다.
 
@@ -646,7 +646,7 @@ midas_api("DELETE", "/db/LTOM", {"Assign": {"1": {}}})
 
 ---
 
-## 8. /db/NBOF — Nodal Body Force
+## 8. /db/NBOF — Nodal Body Force<a id="db-nbof"></a>
 
 > 노드 집중 질량·하중→질량·구조 질량으로부터 관성력(체적력)을 산정·부가합니다.
 
@@ -740,7 +740,7 @@ midas_api("DELETE", "/db/NBOF", {"Assign": {"1": {}}})
 
 ---
 
-## 9. /db/PSLT — Define Pressure Load Type
+## 9. /db/PSLT — Define Pressure Load Type<a id="db-pslt"></a>
 
 > 요소 면/엣지에 가해지는 압력 하중 타입을 정의합니다. 이후 `/db/PRES`로 요소에 할당합니다.
 
@@ -854,7 +854,7 @@ midas_api("DELETE", "/db/PSLT", {"Assign": {"2": {}}})
 
 ---
 
-## 10. /db/PRES — Assign Pressure Loads
+## 10. /db/PRES — Assign Pressure Loads<a id="db-pres"></a>
 
 > `/db/PSLT`에서 정의한 압력 하중 타입을 실제 요소에 할당합니다. 키(key)는 **요소 번호**입니다.
 
@@ -972,7 +972,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `PSLT_K
 
 ---
 
-## 11. /db/PNLD — Define Plane Load Type
+## 11. /db/PNLD — Define Plane Load Type<a id="db-pnld"></a>
 
 > 평면 하중 타입(점·선·면)을 정의합니다. 이후 `/db/PNLA`로 요소에 할당합니다.
 
@@ -1074,7 +1074,7 @@ midas_api("DELETE", "/db/PNLD", {"Assign": {"2": {}}})
 
 ---
 
-## 12. /db/PNLA — Assign Plane Loads
+## 12. /db/PNLA — Assign Plane Loads<a id="db-pnla"></a>
 
 > `/db/PNLD`에서 정의한 평면 하중 타입을 실제 요소에 좌표계로 할당합니다.
 
@@ -1173,7 +1173,7 @@ midas_api("DELETE", "/db/PNLA", {"Assign": {"1": {}}})
 
 ---
 
-## 13. /db/FBLD — Define Floor Load Type
+## 13. /db/FBLD — Define Floor Load Type<a id="db-fbld"></a>
 
 > 바닥 하중 타입(Floor Load Type)을 정의합니다. 하중 케이스별 면하중 값을 담습니다.
 
@@ -1244,7 +1244,7 @@ midas_api("DELETE", "/db/FBLD", {"Assign": {"2": {}}})
 
 ---
 
-## 14. /db/FBLA — Assign Floor Loads
+## 14. /db/FBLA — Assign Floor Loads<a id="db-fbla"></a>
 
 > `/db/FBLD`에서 정의한 바닥 하중 타입을 노드로 구성된 영역에 할당합니다.
 
@@ -1346,7 +1346,7 @@ midas_api("DELETE", "/db/FBLA", {"Assign": {"2": {}}})
 
 ---
 
-## 15. /db/FMLD — Finishing Material Loads
+## 15. /db/FMLD — Finishing Material Loads<a id="db-fmld"></a>
 
 > 기둥/보 요소 주변 마감재 하중(Finishing Material Load)을 정의합니다. 키(key)는 **요소 번호**입니다.
 
@@ -1426,7 +1426,7 @@ midas_api("DELETE", "/db/FMLD", {"Assign": {"200": {}}})
 
 ---
 
-## 16. /db/POSP — Parameter of Soil Properties
+## 16. /db/POSP — Parameter of Soil Properties<a id="db-posp"></a>
 
 > ⚠️ 공식 표와 영문·한국어 원문을 함께 대조해 다음 표기를 유지합니다.
 > - `ITEMS` 타입(문서 `Array [Object]`, 공식 표 `Arrary [Object]`) — 공식 표의 Arrary는 철자 오류이며 같은 글의 요청 예제는 객체 배열을 사용함.
@@ -1508,7 +1508,7 @@ midas_api("DELETE", "/db/POSP", {"Assign": {"1": {}}})
 
 ---
 
-## 17. /db/EPST — Static Earth Pressure
+## 17. /db/EPST — Static Earth Pressure<a id="db-epst"></a>
 
 > ⚠️ 공식 표와 영문·한국어 원문을 함께 대조해 다음 표기를 유지합니다.
 > - `DIR` 타입(문서 `String`, 공식 표 `Stringr`) — 공식 Value 타입 철자나 괄호가 어긋남. 같은 글의 Schema와 요청 예제를 근거로 첨부함.
@@ -1607,7 +1607,7 @@ midas_api("DELETE", "/db/EPST", {"Assign": {"1": {}}})
 
 ---
 
-## 18. /db/EPSE — Seismic Earth Pressure
+## 18. /db/EPSE — Seismic Earth Pressure<a id="db-epse"></a>
 
 > ⚠️ 공식 표와 영문·한국어 원문을 함께 대조해 다음 표기를 유지합니다.
 > - `DIR` 타입(문서 `String`, 공식 표 `Stringr`) — 공식 Value 타입 철자나 괄호가 어긋남. 같은 글의 Schema와 요청 예제를 근거로 첨부함.
@@ -1707,7 +1707,7 @@ midas_api("DELETE", "/db/EPSE", {"Assign": {"1": {}}})
 
 ---
 
-## 19. /db/POSL — Parameter of Seismic Loads
+## 19. /db/POSL — Parameter of Seismic Loads<a id="db-posl"></a>
 
 > 정적 지진 하중 계산에 필요한 지진 하중 파라미터를 정의합니다 (KDS 41-17-00:2019 기반).
 
@@ -1802,7 +1802,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `CALC_O
 
 ---
 
-## 20. /db/SWIND — Static Wind Load
+## 20. /db/SWIND — Static Wind Load<a id="db-swind"></a>
 
 > KDS 41-12:2022 기반 정적 풍하중을 정의합니다. `INPUT_METHOD`에 따라 Simplified / General / Vortex Shedding 방법이 선택됩니다. `WIND_CODE`를 `"USER TYPE"`으로 지정하면 층별 풍압을 직접 입력하는 방식도 사용할 수 있습니다(아래 ADDITIONAL 참고).
 
@@ -1930,7 +1930,7 @@ all_swind = midas_api("GET", "/db/SWIND")
 midas_api("DELETE", "/db/SWIND", {"Assign": {"1": {}}})
 ```
 
-### ADDITIONAL — `WIND_CODE = "USER TYPE"` 변형 (2026-08-07 공식 반영)
+### ADDITIONAL — `WIND_CODE = "USER TYPE"` 변형 (2026-08-07 공식 반영)<a id="additional-wind-code-user-type"></a>
 
 > KDS(41-12:2022) 계산식 대신 층별 풍압을 직접 입력하는 방식입니다. `WIND_CODE`를 `"USER TYPE"`으로
 > 지정하면 위 `PARAMETERS` 객체 대신 `STORY_WIND_PRESSURE` 배열을 사용합니다.
@@ -1982,7 +1982,7 @@ midas_api("DELETE", "/db/SWIND", {"Assign": {"1": {}}})
 }
 ```
 
-### ADDITIONAL — `WIND_CODE = "DPT.1311-50:2007"` 변형 (2026-11-30 공식 반영)
+### ADDITIONAL — `WIND_CODE = "DPT.1311-50:2007"` 변형 (2026-11-30 공식 반영)<a id="additional-wind-code-dpt-1311-50-2007"></a>
 
 > 태국 DPT.1311-50:2007 기준 정적 풍하중입니다. `PARAMETERS.INPUT_METHOD`로 Simplified Method(0)와
 > General Method(1)를 고르며, 조건 행(**When …**)은 공식 표 표기를 그대로 옮긴 것입니다.
@@ -2637,7 +2637,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `$comme
 
 ---
 
-## 21. /db/SSEIS — Static Seismic Load
+## 21. /db/SSEIS — Static Seismic Load<a id="db-sseis"></a>
 
 > KDS 41-17-00:2019 기반 등가정적 지진하중을 정의합니다. `SEIS_CODE`를 `"USER TYPE"`으로 지정하면 층별 지진력을 직접 입력하는 방식도 사용할 수 있습니다(아래 ADDITIONAL 참고).
 
@@ -2747,7 +2747,7 @@ all_sseis = midas_api("GET", "/db/SSEIS")
 midas_api("DELETE", "/db/SSEIS", {"Assign": {"2": {}}})
 ```
 
-### ADDITIONAL — `SEIS_CODE = "USER TYPE"` 변형 (2026-08-07 공식 반영)
+### ADDITIONAL — `SEIS_CODE = "USER TYPE"` 변형 (2026-08-07 공식 반영)<a id="additional-seis-code-user-type"></a>
 
 > KDS(41-17-00:2019) 계산식 대신 층별 지진력을 직접 입력하는 방식입니다. `SEIS_CODE`를
 > `"USER TYPE"`으로 지정하면 위 `PARAMETERS` 객체 대신 `SEISMIC_FORCE` 배열을 사용합니다.
@@ -2828,7 +2828,7 @@ midas_api("DELETE", "/db/SSEIS", {"Assign": {"2": {}}})
 }
 ```
 
-### ADDITIONAL — `SEIS_CODE = "DPT.1301/1302-61:2018"` 변형 (2026-11-30 공식 반영)
+### ADDITIONAL — `SEIS_CODE = "DPT.1301/1302-61:2018"` 변형 (2026-11-30 공식 반영)<a id="additional-seis-code-dpt-1301-1302-61-2018"></a>
 
 > 태국 DPT.1301/1302-61:2018 기준 정적 지진하중입니다. `PARAMETERS.REGION`으로 Bangkok(0)과
 > Region except Bangkok(1)을 고르며, 조건 행(**When …**)은 공식 표 표기를 그대로 옮긴 것입니다.
@@ -3439,7 +3439,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `$comme
 
 ---
 
-## 전체 워크플로우 예제
+## 전체 워크플로우 예제<a id="workflow-example"></a>
 
 아래는 전형적인 건축 구조물에 정적 하중 데이터를 일괄 입력하는 완성형 예제입니다.
 

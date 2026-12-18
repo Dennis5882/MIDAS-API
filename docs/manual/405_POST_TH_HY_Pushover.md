@@ -11,7 +11,7 @@
 
 이 파트는 **시간이력(Time History) · 수화열(Heat of Hydration) · 푸시오버(Pushover)** 해석 결과를 다루며, 총 **33개 엔드포인트**로 구성됩니다. 앞선 402~404장과 달리 이 파트의 엔드포인트는 **5개 그룹**에 속하므로, 그룹별로 요청 구조가 다릅니다.
 
-> 2026-12-17 정리: 공식 목차 분류에 맞춰 수화열 결과 **표시**(`view/RESULTGRAPHIC`)는 [302장 29~33절](./302_VIEW_ResultGraphic.md#수화열-결과-모드-공통-사항-2933절)로, 시간이력 스마트 그래프(`db/THR*`)와 수화열 결과 그래프(`db/HHND`)는 [114장 5~9절](./114_DB_Bridge.md#시간이력-스마트-그래프-공통-사항-58절)로 옮겼습니다. 남은 그룹은 C(시간이력 결과 테이블)·D(Fiber Section)·E(수화열 결과 테이블)로 다시 붙였습니다.
+> 2026-12-17 정리: 공식 목차 분류에 맞춰 수화열 결과 **표시**(`view/RESULTGRAPHIC`)는 [302장 29~33절](./302_VIEW_ResultGraphic.md#hydration-result-common)로, 시간이력 스마트 그래프(`db/THR*`)와 수화열 결과 그래프(`db/HHND`)는 [114장 5~9절](./114_DB_Bridge.md#th-smart-graph-common)로 옮겼습니다. 남은 그룹은 C(시간이력 결과 테이블)·D(Fiber Section)·E(수화열 결과 테이블)로 다시 붙였습니다.
 
 | 그룹 | 내용 | 공통 URI | 메서드 | 엔드포인트 수 |
 |------|------|----------|--------|:---:|
@@ -21,49 +21,49 @@
 | **D** | Fiber Section 시간이력 결과 테이블 | `POST {base url}/post/TABLE` | `POST` | 5 |
 | **E** | 수화열 결과 테이블 | `POST {base url}/post/TABLE` | `POST` | 5 |
 
-### 전체 엔드포인트 요약 (33개)
+### 전체 엔드포인트 요약 (33개)<a id="endpoints"></a>
 
 | # | 절 | 엔드포인트(제목) | 그룹 | URI | 메서드 |
 |---|-----|------------------|:---:|-----|--------|
-| 1 | [A-1](#a-1-time-history-text--node-results) | Time History Text – Node Results | A | `post/TEXT` | POST |
-| 2 | [A-2](#a-2-time-history-text--element-resulttruss-beam-plane-stressstrain-solid) | TH Text – Element (Truss/Beam/Plane/Solid) | A | `post/TEXT` | POST |
-| 3 | [A-3](#a-3-time-history-text--element-resultplate) | TH Text – Element (Plate) | A | `post/TEXT` | POST |
-| 4 | [A-4](#a-4-time-history-text--element-resultwall) | TH Text – Element (Wall) | A | `post/TEXT` | POST |
-| 5 | [A-5](#a-5-time-history-text--general-link-result) | TH Text – General Link | A | `post/TEXT` | POST |
-| 6 | [A-6](#a-6-pushover-text--displacement) | Pushover Text – Displacement | A | `post/TEXT` | POST |
-| 7 | [A-7](#a-7-pushover-text--element-resultbeam-truss) | Pushover Text – Element (Beam, Truss) | A | `post/TEXT` | POST |
-| 8 | [A-8](#a-8-pushover-text--element-resultwall) | Pushover Text – Element (Wall) | A | `post/TEXT` | POST |
-| 9 | [A-9](#a-9-pushover-text--general-link) | Pushover Text – General Link | A | `post/TEXT` | POST |
-| 10 | [A-10](#a-10-pushover-text--elastic-link) | Pushover Text – Elastic Link | A | `post/TEXT` | POST |
-| 11 | [B-1](#b-1-inelastic-hinge-event-time) | Inelastic Hinge Event Time | B | `post/TABLE` | POST |
-| 12 | [B-2](#b-2-inelastic-hinge-beam-summary) | Inelastic Hinge Beam Summary | B | `post/TABLE` | POST |
-| 13 | [B-3](#b-3-inelastic-hinge-truss-summary) | Inelastic Hinge Truss Summary | B | `post/TABLE` | POST |
-| 14 | [B-4](#b-4-inelastic-hinge-general-link-summary) | Inelastic Hinge General Link Summary | B | `post/TABLE` | POST |
-| 15 | [B-5](#b-5-inelastic-hinge-force) | Inelastic Hinge Force | B | `post/TABLE` | POST |
-| 16 | [B-6](#b-6-inelastic-hinge-deformation) | Inelastic Hinge Deformation | B | `post/TABLE` | POST |
-| 17 | [B-7](#b-7-inelastic-hinge-element-rotation) | Inelastic Hinge Element Rotation | B | `post/TABLE` | POST |
-| 18 | [B-8](#b-8-inelastic-hinge-ductility-factordd1) | Inelastic Hinge Ductility Factor (D/D1) | B | `post/TABLE` | POST |
-| 19 | [B-9](#b-9-inelastic-hinge-ductility-factordd2) | Inelastic Hinge Ductility Factor (D/D2) | B | `post/TABLE` | POST |
-| 20 | [C-1](#c-1-displacement--velocity--acceleration) | Displacement / Velocity / Acceleration | C | `post/TABLE` | POST |
-| 21 | [C-2](#c-2-beam-force-time-history) | Beam Force (Time History) | C | `post/TABLE` | POST |
-| 22 | [C-3](#c-3-truss-force-time-history) | Truss Force (Time History) | C | `post/TABLE` | POST |
-| 23 | [C-4](#c-4-general-link-time-history) | General Link (Time History) | C | `post/TABLE` | POST |
-| 24 | [D-1](#d-1-fiber-section-estimate-yield-strength) | Fiber Section Estimate Yield Strength | D | `post/TABLE` | POST |
-| 25 | [D-2](#d-2-fiber-section-elastic-modulus-retention-rate) | Fiber Section Elastic Modulus Retention Rate ᴶ⁾ | D | `post/TABLE` | POST |
-| 26 | [D-3](#d-3-fiber-section-maximum-strain-of-the-cell) | Fiber Section Maximum Strain of The Cell ᴶ⁾ | D | `post/TABLE` | POST |
-| 27 | [D-4](#d-4-fiber-section-event-step) | Fiber Section Event Step ᴶ⁾ | D | `post/TABLE` | POST |
-| 28 | [D-5](#d-5-fiber-section-average-compression-strain) | Fiber Section Average Compression Strain ᴶ⁾ | D | `post/TABLE` | POST |
-| 29 | [E-1](#e-1-stress-heat-of-hydration-table) | Stress (Heat of Hydration Table) | E | `post/TABLE` | POST |
-| 30 | [E-2](#e-2-temperature-heat-of-hydration-table) | Temperature (Heat of Hydration Table) | E | `post/TABLE` | POST |
-| 31 | [E-3](#e-3-displacement-heat-of-hydration-table) | Displacement (Heat of Hydration Table) | E | `post/TABLE` | POST |
-| 32 | [E-4](#e-4-tensile-stress-heat-of-hydration-table) | Tensile Stress (Heat of Hydration Table) | E | `post/TABLE` | POST |
-| 33 | [E-5](#e-5-pipe-cooling-nodal-temperature) | Pipe Cooling Nodal Temperature | E | `post/TABLE` | POST |
+| 1 | [A-1](#time-history-text-node-results) | Time History Text – Node Results | A | `post/TEXT` | POST |
+| 2 | [A-2](#time-history-text-element-result-truss-beam-plane-stress-strain-solid) | TH Text – Element (Truss/Beam/Plane/Solid) | A | `post/TEXT` | POST |
+| 3 | [A-3](#time-history-text-element-result-plate) | TH Text – Element (Plate) | A | `post/TEXT` | POST |
+| 4 | [A-4](#time-history-text-element-result-wall) | TH Text – Element (Wall) | A | `post/TEXT` | POST |
+| 5 | [A-5](#time-history-text-general-link-result) | TH Text – General Link | A | `post/TEXT` | POST |
+| 6 | [A-6](#pushover-text-displacement) | Pushover Text – Displacement | A | `post/TEXT` | POST |
+| 7 | [A-7](#pushover-text-element-result-beam-truss) | Pushover Text – Element (Beam, Truss) | A | `post/TEXT` | POST |
+| 8 | [A-8](#pushover-text-element-result-wall) | Pushover Text – Element (Wall) | A | `post/TEXT` | POST |
+| 9 | [A-9](#pushover-text-general-link) | Pushover Text – General Link | A | `post/TEXT` | POST |
+| 10 | [A-10](#pushover-text-elastic-link) | Pushover Text – Elastic Link | A | `post/TEXT` | POST |
+| 11 | [B-1](#inelastic-hinge-event-time) | Inelastic Hinge Event Time | B | `post/TABLE` | POST |
+| 12 | [B-2](#inelastic-hinge-beam-summary) | Inelastic Hinge Beam Summary | B | `post/TABLE` | POST |
+| 13 | [B-3](#inelastic-hinge-truss-summary) | Inelastic Hinge Truss Summary | B | `post/TABLE` | POST |
+| 14 | [B-4](#inelastic-hinge-general-link-summary) | Inelastic Hinge General Link Summary | B | `post/TABLE` | POST |
+| 15 | [B-5](#inelastic-hinge-force) | Inelastic Hinge Force | B | `post/TABLE` | POST |
+| 16 | [B-6](#inelastic-hinge-deformation) | Inelastic Hinge Deformation | B | `post/TABLE` | POST |
+| 17 | [B-7](#inelastic-hinge-element-rotation) | Inelastic Hinge Element Rotation | B | `post/TABLE` | POST |
+| 18 | [B-8](#inelastic-hinge-ductility-factor-d-d1) | Inelastic Hinge Ductility Factor (D/D1) | B | `post/TABLE` | POST |
+| 19 | [B-9](#inelastic-hinge-ductility-factor-d-d2) | Inelastic Hinge Ductility Factor (D/D2) | B | `post/TABLE` | POST |
+| 20 | [C-1](#displacement-velocity-acceleration) | Displacement / Velocity / Acceleration | C | `post/TABLE` | POST |
+| 21 | [C-2](#beam-force-time-history) | Beam Force (Time History) | C | `post/TABLE` | POST |
+| 22 | [C-3](#truss-force-time-history) | Truss Force (Time History) | C | `post/TABLE` | POST |
+| 23 | [C-4](#general-link-time-history) | General Link (Time History) | C | `post/TABLE` | POST |
+| 24 | [D-1](#fiber-section-estimate-yield-strength) | Fiber Section Estimate Yield Strength | D | `post/TABLE` | POST |
+| 25 | [D-2](#fiber-section-elastic-modulus-retention-rate) | Fiber Section Elastic Modulus Retention Rate ᴶ⁾ | D | `post/TABLE` | POST |
+| 26 | [D-3](#fiber-section-maximum-strain-of-the-cell) | Fiber Section Maximum Strain of The Cell ᴶ⁾ | D | `post/TABLE` | POST |
+| 27 | [D-4](#fiber-section-event-step) | Fiber Section Event Step ᴶ⁾ | D | `post/TABLE` | POST |
+| 28 | [D-5](#fiber-section-average-compression-strain) | Fiber Section Average Compression Strain ᴶ⁾ | D | `post/TABLE` | POST |
+| 29 | [E-1](#stress-heat-of-hydration-table) | Stress (Heat of Hydration Table) | E | `post/TABLE` | POST |
+| 30 | [E-2](#temperature-heat-of-hydration-table) | Temperature (Heat of Hydration Table) | E | `post/TABLE` | POST |
+| 31 | [E-3](#displacement-heat-of-hydration-table) | Displacement (Heat of Hydration Table) | E | `post/TABLE` | POST |
+| 32 | [E-4](#tensile-stress-heat-of-hydration-table) | Tensile Stress (Heat of Hydration Table) | E | `post/TABLE` | POST |
+| 33 | [E-5](#pipe-cooling-nodal-temperature) | Pipe Cooling Nodal Temperature | E | `post/TABLE` | POST |
 
 > ᴶ⁾ = MIDAS Civil NX JP 버전 전용 ([jp_only.json](./jp_only.json))
 
 ---
 
-## 그룹 A. Time History / Pushover Text 결과 (`post/TEXT`)
+## 그룹 A. Time History / Pushover Text 결과 (`post/TEXT`)<a id="group-a"></a>
 
 시간이력·푸시오버 해석의 상세 결과를 **텍스트(JSON) 테이블**로 추출합니다. 반력·변위 테이블(402장)이 `post/TABLE` + `TABLE_TYPE`을 사용하는 것과 달리, 이 그룹은 **`post/TEXT` + `TEXT_TYPE`** 을 사용합니다.
 
@@ -136,7 +136,7 @@
 
 ---
 
-### A-1. Time History Text – Node Results
+### A-1. Time History Text – Node Results<a id="time-history-text-node-results"></a>
 
 > **기능:** 시간이력 해석에서 절점(Node)의 **변위·속도·가속도**를 시간 스텝별로 추출합니다.
 
@@ -219,7 +219,7 @@ for row in table["DATA"]:
 
 ---
 
-### A-2. Time History Text – Element Result(Truss, Beam, Plane Stress/Strain, Solid)
+### A-2. Time History Text – Element Result(Truss, Beam, Plane Stress/Strain, Solid)<a id="time-history-text-element-result-truss-beam-plane-stress-strain-solid"></a>
 
 > **기능:** 시간이력 해석의 **트러스·보·평면응력·평면변형·솔리드** 요소 부재력/응력을 추출합니다. 10개의 `TEXT_TYPE`이 있으며, 각 타입마다 응답 `HEAD`가 다릅니다.
 
@@ -303,7 +303,7 @@ for row in res["TH_BEAMFORCE"]["DATA"]:
 
 ---
 
-### A-3. Time History Text – Element Result(Plate)
+### A-3. Time History Text – Element Result(Plate)<a id="time-history-text-element-result-plate"></a>
 
 > **기능:** 시간이력 해석의 **평판(Plate)** 요소 부재력·단위 부재력·응력을 추출합니다.
 
@@ -380,7 +380,7 @@ print("rows:", len(res["TH_PLATESTRESS"]["DATA"]))
 
 ---
 
-### A-4. Time History Text – Element Result(Wall)
+### A-4. Time History Text – Element Result(Wall)<a id="time-history-text-element-result-wall"></a>
 
 > **기능:** 시간이력 해석의 **벽체(Wall)** 요소 부재력을 추출합니다.
 
@@ -465,7 +465,7 @@ for row in res["TH_WALLFORCE"]["DATA"]:
 
 ---
 
-### A-5. Time History Text – General Link Result
+### A-5. Time History Text – General Link Result<a id="time-history-text-general-link-result"></a>
 
 > **기능:** 시간이력 해석의 **일반 링크(General Link)** 부재력과 변형을 추출합니다.
 
@@ -577,7 +577,7 @@ print("HEAD:", tbl["HEAD"])
 
 ---
 
-### A-6. Pushover Text – Displacement
+### A-6. Pushover Text – Displacement<a id="pushover-text-displacement"></a>
 
 > **기능:** 푸시오버(Pushover) 해석에서 절점의 변위를 스텝별로 추출합니다. 하중케이스는 `PO_CASE_NAME`으로 지정합니다.
 
@@ -655,7 +655,7 @@ for row in res["PO_DISP"]["DATA"]:
 
 ---
 
-### A-7. Pushover Text – Element Result(Beam, Truss)
+### A-7. Pushover Text – Element Result(Beam, Truss)<a id="pushover-text-element-result-beam-truss"></a>
 
 > **기능:** 푸시오버 해석의 **보·트러스** 요소 부재력/응력을 스텝별로 추출합니다.
 
@@ -769,7 +769,7 @@ print("rows:", len(res["PO_BEAMFORCE"]["DATA"]))
 
 ---
 
-### A-8. Pushover Text – Element Result(Wall)
+### A-8. Pushover Text – Element Result(Wall)<a id="pushover-text-element-result-wall"></a>
 
 > **기능:** 푸시오버 해석의 **벽체(Wall)** 요소 부재력을 스텝별로 추출합니다.
 
@@ -783,7 +783,7 @@ print("rows:", len(res["PO_BEAMFORCE"]["DATA"]))
 
 `["Index", "WallID", "Load", "Step", "Part", "Axial", "Shear-y", "Shear-z", "Torsion", "Moment-y", "Moment-z"]`
 
-> ⚠️ 2026-08-26 확인 (article id `36706217576217`): [A-4](#a-4-time-history-text--element-resultwall)와
+> ⚠️ 2026-08-26 확인 (article id `36706217576217`): [A-4](#time-history-text-element-result-wall)와
 > 동일한 유형의 공식 원문 자체모순 — 요청 예제는 `NODE_ELEMS.KEYS: [466]`·`STEP.TO: 5`이지만
 > 응답 `DATA`는 `WallID "12"` 값입니다. 이 저장소는 응답 값에 맞춰 요청을 내적으로 일관되게
 > 조정해 두었습니다.
@@ -852,7 +852,7 @@ print("HEAD:", res["PO_WALLFORCE"]["HEAD"])
 
 ---
 
-### A-9. Pushover Text – General Link
+### A-9. Pushover Text – General Link<a id="pushover-text-general-link"></a>
 
 > **기능:** 푸시오버 해석의 **일반 링크(General Link)** 부재력·변형을 스텝별로 추출합니다.
 
@@ -927,7 +927,7 @@ print("HEAD:", res["PO_GLINKFORCE"]["HEAD"])
 
 ---
 
-### A-10. Pushover Text – Elastic Link
+### A-10. Pushover Text – Elastic Link<a id="pushover-text-elastic-link"></a>
 
 > **기능:** 푸시오버 해석의 **탄성 링크(Elastic Link)** 부재력·변형을 스텝별로 추출합니다.
 
@@ -1001,7 +1001,7 @@ print("HEAD:", res["PO_ELINKDEFORM"]["HEAD"])
 
 ---
 
-## 그룹 B. Inelastic Hinge 시간이력 결과 테이블 (`post/TABLE`)
+## 그룹 B. Inelastic Hinge 시간이력 결과 테이블 (`post/TABLE`)<a id="group-b"></a>
 
 비탄성 힌지(Inelastic Hinge)의 시간이력 결과를 테이블로 추출합니다. 이 그룹은 **402장의 `post/TABLE` 공통 구조와 동일**하며, `"Argument"` 객체에서 `TABLE_TYPE`으로 테이블 종류를 선택합니다.
 
@@ -1057,7 +1057,7 @@ print("HEAD:", res["PO_ELINKDEFORM"]["HEAD"])
 
 ---
 
-### B-1. Inelastic Hinge Event Time
+### B-1. Inelastic Hinge Event Time<a id="inelastic-hinge-event-time"></a>
 
 > **기능:** 비탄성 힌지의 **1차/2차/3차 항복 발생 시각(Event Time)** 을 6개 성분(Dx~Rz)별로 추출합니다.
 
@@ -1142,7 +1142,7 @@ print("HEAD 개수:", len(tbl["HEAD"]), "/ DATA 행:", len(tbl["DATA"]))
 
 ---
 
-### B-2. Inelastic Hinge Beam Summary
+### B-2. Inelastic Hinge Beam Summary<a id="inelastic-hinge-beam-summary"></a>
 
 > **기능:** 비탄성 보(Beam) 힌지의 **성분별(Dx/Dy/Dz/Ry/Rz) 요약** 을 추출합니다. 변형·부재력·연성도·상태(Status)·성능(Performance)을 한 테이블에 제공합니다.
 
@@ -1222,7 +1222,7 @@ for row in res["Dx"]["DATA"]:
 
 ---
 
-### B-3. Inelastic Hinge Truss Summary
+### B-3. Inelastic Hinge Truss Summary<a id="inelastic-hinge-truss-summary"></a>
 
 > **기능:** 비탄성 트러스(Truss) 힌지의 요약(Dx)을 추출합니다.
 
@@ -1295,7 +1295,7 @@ print("rows:", len(res["Dx"]["DATA"]))
 
 ---
 
-### B-4. Inelastic Hinge General Link Summary
+### B-4. Inelastic Hinge General Link Summary<a id="inelastic-hinge-general-link-summary"></a>
 
 > **기능:** 비탄성 일반링크(General Link) 힌지의 성분별(Dx/Dy/Dz/Rx/Ry/Rz) 요약을 추출합니다.
 
@@ -1371,7 +1371,7 @@ print("HEAD:", res["Dx"]["HEAD"])
 
 ---
 
-### B-5. Inelastic Hinge Force
+### B-5. Inelastic Hinge Force<a id="inelastic-hinge-force"></a>
 
 > **기능:** 비탄성 힌지의 **최대 부재력(Force)과 발생 시각(Time)** 을 6개 성분(Fx~Mz)별로 추출합니다.
 
@@ -1453,7 +1453,7 @@ print("rows:", len(res["Lumped"]["DATA"]))
 
 ---
 
-### B-6. Inelastic Hinge Deformation
+### B-6. Inelastic Hinge Deformation<a id="inelastic-hinge-deformation"></a>
 
 > **기능:** 비탄성 힌지의 **최대 변형(Deform)과 발생 시각(Time)** 을 6개 성분(Dx~Rz)별로 추출합니다.
 
@@ -1469,7 +1469,7 @@ print("rows:", len(res["Lumped"]["DATA"]))
 
 #### Response HEAD (힌지 유형별)
 
-> ⚠️ 2026-08-26 확인 (article id `36020548520601`): [B-5](#b-5-inelastic-hinge-force)와
+> ⚠️ 2026-08-26 확인 (article id `36020548520601`): [B-5](#inelastic-hinge-force)와
 > 동일하게 Truss/Spring 라벨이 이전 버전에서 서로 바뀌어 있었습니다 — 정정.
 
 - **Lumped / Dist:** `["Index", "Elem", "HingeLocation", "InelasticHingeProp.", "Load", "Dx/Deform", "Dx/Time", "Dy/Deform", "Dy/Time", "Dz/Deform", "Dz/Time", "Rx/Deform", "Rx/Time", "Ry/Deform", "Ry/Time", "Rz/Deform", "Rz/Time"]`
@@ -1535,7 +1535,7 @@ print("table:", key, "/ rows:", len(res[key]["DATA"]))
 
 ---
 
-### B-7. Inelastic Hinge Element Rotation
+### B-7. Inelastic Hinge Element Rotation<a id="inelastic-hinge-element-rotation"></a>
 
 > **기능:** 비탄성 힌지 요소의 **회전(Rotation)과 발생 시각(Time)** 을 Ry·Rz 성분으로 추출합니다. 보와 벽체 두 유형이 있습니다.
 
@@ -1609,7 +1609,7 @@ for row in res["Beam"]["DATA"]:
 
 ---
 
-### B-8. Inelastic Hinge Ductility Factor(D/D1)
+### B-8. Inelastic Hinge Ductility Factor(D/D1)<a id="inelastic-hinge-ductility-factor-d-d1"></a>
 
 > **기능:** 비탄성 힌지의 **연성도 계수 D/D1**(1차 항복 대비)의 최댓값과 발생 시각을 6개 성분별로 추출합니다.
 
@@ -1625,7 +1625,7 @@ for row in res["Beam"]["DATA"]:
 
 #### Response HEAD (힌지 유형별)
 
-> ⚠️ 2026-08-26 확인 (article id `36020795064089`): [B-5](#b-5-inelastic-hinge-force)와
+> ⚠️ 2026-08-26 확인 (article id `36020795064089`): [B-5](#inelastic-hinge-force)와
 > 동일하게 Truss/Spring 라벨이 이전 버전에서 서로 바뀌어 있었습니다 — 정정.
 
 - **Lumped:** `["Index", "Elem", "HingeLocation", "InelasticHingeProp.", "Load", "Dx/max", "Dx/Time", "Dy/max", "Dy/Time", "Dz/max", "Dz/Time", "Rx/max", "Rx/Time", "Ry/max", "Ry/Time", "Rz/max", "Rz/Time"]`
@@ -1692,7 +1692,7 @@ print("HEAD:", res["Lumped"]["HEAD"])
 
 ---
 
-### B-9. Inelastic Hinge Ductility Factor(D/D2)
+### B-9. Inelastic Hinge Ductility Factor(D/D2)<a id="inelastic-hinge-ductility-factor-d-d2"></a>
 
 > **기능:** 비탄성 힌지의 **연성도 계수 D/D2**(2차 항복 대비)의 최댓값과 발생 시각을 6개 성분별로 추출합니다.
 
@@ -1708,7 +1708,7 @@ print("HEAD:", res["Lumped"]["HEAD"])
 
 #### Response HEAD (힌지 유형별)
 
-> ⚠️ 2026-08-26 확인 (article id `36020877017497`): [B-5](#b-5-inelastic-hinge-force)와
+> ⚠️ 2026-08-26 확인 (article id `36020877017497`): [B-5](#inelastic-hinge-force)와
 > 동일하게 Truss/Spring 라벨이 이전 버전에서 서로 바뀌어 있었습니다 — 정정.
 
 - **Lumped:** `["Index", "Elem", "HingeLocation", "InelasticHingeProp.", "Load", "Dx/max(D/D2)", "Dx/Time", "Dy/max(D/D2)", "Dy/Time", "Dz/max(D/D2)", "Dz/Time", "Rx/max(D/D2)", "Rx/Time", "Ry/max(D/D2)", "Ry/Time", "Rz/max(D/D2)", "Rz/Time"]`
@@ -1786,7 +1786,7 @@ print("table:", key, "/ rows:", len(res[key]["DATA"]))
 
 ---
 
-## 그룹 C. 시간이력 결과 테이블 (`post/TABLE`)
+## 그룹 C. 시간이력 결과 테이블 (`post/TABLE`)<a id="group-c"></a>
 
 ### 그룹 C 공통 파라미터
 
@@ -1809,7 +1809,7 @@ print("table:", key, "/ rows:", len(res[key]["DATA"]))
 
 ---
 
-### C-1. Displacement / Velocity / Acceleration
+### C-1. Displacement / Velocity / Acceleration<a id="displacement-velocity-acceleration"></a>
 
 > **기능:** 시간이력 해석의 절점 변위·속도·절대가속도·상대가속도를 추출합니다.
 >
@@ -2005,7 +2005,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-### C-2. Beam Force (Time History)
+### C-2. Beam Force (Time History)<a id="beam-force-time-history"></a>
 
 > **기능:** 시간이력 해석의 보 부재력을 추출합니다.
 >
@@ -2104,7 +2104,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-### C-3. Truss Force (Time History)
+### C-3. Truss Force (Time History)<a id="truss-force-time-history"></a>
 
 > **기능:** 시간이력 해석의 트러스 부재력을 추출합니다.
 >
@@ -2196,7 +2196,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-### C-4. General Link (Time History)
+### C-4. General Link (Time History)<a id="general-link-time-history"></a>
 
 > **기능:** 시간이력 해석의 일반 링크 부재력·변형을 추출합니다.
 >
@@ -2326,7 +2326,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-## 그룹 D. Fiber Section 시간이력 결과 테이블 (`post/TABLE`)
+## 그룹 D. Fiber Section 시간이력 결과 테이블 (`post/TABLE`)<a id="group-d"></a>
 
 ### 그룹 D 공통 파라미터
 
@@ -2349,7 +2349,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-### D-1. Fiber Section Estimate Yield Strength
+### D-1. Fiber Section Estimate Yield Strength<a id="fiber-section-estimate-yield-strength"></a>
 
 > **기능:** 화이버 단면의 항복강도 추정 결과를 추출합니다.
 >
@@ -2448,7 +2448,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-### D-2. Fiber Section Elastic Modulus Retention Rate
+### D-2. Fiber Section Elastic Modulus Retention Rate<a id="fiber-section-elastic-modulus-retention-rate"></a>
 
 > **기능:** 화이버 단면의 탄성계수 유지율 결과를 추출합니다.
 >
@@ -2541,7 +2541,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-### D-3. Fiber Section Maximum Strain of The Cell
+### D-3. Fiber Section Maximum Strain of The Cell<a id="fiber-section-maximum-strain-of-the-cell"></a>
 
 > **기능:** 화이버 셀의 최대·최소 변형률 결과를 추출합니다.
 >
@@ -2645,7 +2645,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-### D-4. Fiber Section Event Step
+### D-4. Fiber Section Event Step<a id="fiber-section-event-step"></a>
 
 > **기능:** 화이버 단면의 이벤트 발생 스텝 결과를 추출합니다.
 >
@@ -2745,7 +2745,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-### D-5. Fiber Section Average Compression Strain
+### D-5. Fiber Section Average Compression Strain<a id="fiber-section-average-compression-strain"></a>
 
 > **기능:** 화이버 단면의 평균 압축 변형률 결과를 추출합니다.
 >
@@ -2852,7 +2852,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-## 그룹 E. 수화열 결과 테이블 (`post/TABLE`)
+## 그룹 E. 수화열 결과 테이블 (`post/TABLE`)<a id="group-e"></a>
 
 ### 그룹 E 공통 파라미터
 
@@ -2875,7 +2875,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-### E-1. Stress (Heat of Hydration Table)
+### E-1. Stress (Heat of Hydration Table)<a id="stress-heat-of-hydration-table"></a>
 
 > **기능:** 수화열 해석의 응력(국부/전체 좌표계) 테이블을 추출합니다.
 >
@@ -3019,7 +3019,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-### E-2. Temperature (Heat of Hydration Table)
+### E-2. Temperature (Heat of Hydration Table)<a id="temperature-heat-of-hydration-table"></a>
 
 > **기능:** 수화열 해석의 절점 온도 테이블을 추출합니다.
 >
@@ -3108,7 +3108,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-### E-3. Displacement (Heat of Hydration Table)
+### E-3. Displacement (Heat of Hydration Table)<a id="displacement-heat-of-hydration-table"></a>
 
 > **기능:** 수화열 해석의 절점 변위 테이블을 추출합니다.
 >
@@ -3199,7 +3199,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-### E-4. Tensile Stress (Heat of Hydration Table)
+### E-4. Tensile Stress (Heat of Hydration Table)<a id="tensile-stress-heat-of-hydration-table"></a>
 
 > **기능:** 수화열 해석의 인장응력 테이블을 추출합니다.
 >
@@ -3288,7 +3288,7 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-### E-5. Pipe Cooling Nodal Temperature
+### E-5. Pipe Cooling Nodal Temperature<a id="pipe-cooling-nodal-temperature"></a>
 
 > **기능:** 파이프 쿨링 절점 온도 테이블을 추출합니다.
 >
@@ -3378,9 +3378,9 @@ print(len(table.get("DATA", [])), "rows")
 
 ---
 
-## End-to-End Workflow
+## End-to-End Workflow<a id="end-to-end-workflow"></a>
 
-시간이력 스마트 그래프 정의([114장 5절](./114_DB_Bridge.md#5-dbthre--element-force-smart-graph)) → 절점 변위 텍스트 결과 추출(그룹 A) → 비탄성 힌지 부재력 테이블 추출(그룹 B)의 전형적인 후처리 흐름을 하나의 스크립트로 보여줍니다.
+시간이력 스마트 그래프 정의([114장 5절](./114_DB_Bridge.md#db-thre)) → 절점 변위 텍스트 결과 추출(그룹 A) → 비탄성 힌지 부재력 테이블 추출(그룹 B)의 전형적인 후처리 흐름을 하나의 스크립트로 보여줍니다.
 
 ```python
 import requests

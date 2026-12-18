@@ -12,35 +12,35 @@
 
 ---
 
-## 목차
+## 목차<a id="contents"></a>
 
 | No. | Endpoint | 설명 | 비고 |
 |-----|----------|------|------|
-| 1 | [/db/ACTL](#1-dbactl--main-control-data) | Main Control Data | |
-| 2 | [/db/ACTL-M1](#2-dbactl-m1--main-control-data-hyper-s) | Main Control Data | Hyper-S |
-| 3 | [/db/PDEL](#3-dbpdel--p-delta-analysis-control) | P-Delta Analysis Control | |
-| 4 | [/db/BUCK](#4-dbbuck--buckling-analysis-control) | Buckling Analysis Control | |
-| 5 | [/db/EIGV](#5-dbeigv--eigenvalue-analysis-control) | Eigenvalue Analysis Control | |
-| 6 | [/db/EIGV-M1](#6-dbeigv-m1--eigenvalue-analysis-control-hyper-s) | Eigenvalue Analysis Control | Hyper-S |
-| 7 | [/db/HHCT](#7-dbhhct--heat-of-hydration-analysis-control) | Heat of Hydration Analysis Control | |
-| 8 | [/db/HHCT-M1](#8-dbhhct-m1--heat-of-hydration-analysis-control-hyper-s) | Heat of Hydration Analysis Control | Hyper-S |
-| 9 | [/db/MVCT](#9-dbmvct--moving-load-analysis-control) | Moving Load Analysis Control | |
-| 10 | [/db/MVCTch](#10-dbmvctch--moving-load-analysis-control--china) | Moving Load Analysis Control – China | |
-| 11 | [/db/MVCTid](#11-dbmvctid--moving-load-analysis-control--india) | Moving Load Analysis Control – India | |
-| 12 | [/db/MVCTbs](#12-dbmvctbs--moving-load-analysis-control--bs) | Moving Load Analysis Control – BS | |
-| 13 | [/db/MVCTtr](#13-dbmvcttr--moving-load-analysis-control--transverse) | Moving Load Analysis Control – Transverse | |
-| 14 | [/db/SMCT](#14-dbsmct--settlement-analysis-control-data) | Settlement Analysis Control Data | |
-| 15 | [/db/NLCT](#15-dbnlct--nonlinear-analysis-control-data) | Nonlinear Analysis Control Data | |
-| 16 | [/db/NLCT-M1](#16-dbnlct-m1--nonlinear-analysis-control-hyper-s) | Nonlinear Analysis Control | Hyper-S |
-| 17 | [/db/STCT](#17-dbstct--construction-stage-analysis-control-data) | Construction Stage Analysis Control Data | |
-| 18 | [/db/STCT-M1](#18-dbstct-m1--construction-stage-analysis-control-data-hyper-s) | Construction Stage Analysis Control Data | Hyper-S |
-| 19 | [/db/BCCT](#19-dbbcct--boundary-change-assignment) | Boundary Change Assignment | |
-| 20 | [/db/BCGD-M1](#20-dbbcgd-m1--define-boundary-combination-hyper-s) | Define Boundary Combination | Hyper-S |
-| 21 | [/db/BCGA-M1](#21-dbbcga-m1--assign-boundary-combination-hyper-s) | Assign Boundary Combination | Hyper-S |
+| 1 | [/db/ACTL](#db-actl) | Main Control Data | |
+| 2 | [/db/ACTL-M1](#db-actl-m1) | Main Control Data | Hyper-S |
+| 3 | [/db/PDEL](#db-pdel) | P-Delta Analysis Control | |
+| 4 | [/db/BUCK](#db-buck) | Buckling Analysis Control | |
+| 5 | [/db/EIGV](#db-eigv) | Eigenvalue Analysis Control | |
+| 6 | [/db/EIGV-M1](#db-eigv-m1) | Eigenvalue Analysis Control | Hyper-S |
+| 7 | [/db/HHCT](#db-hhct) | Heat of Hydration Analysis Control | |
+| 8 | [/db/HHCT-M1](#db-hhct-m1) | Heat of Hydration Analysis Control | Hyper-S |
+| 9 | [/db/MVCT](#db-mvct) | Moving Load Analysis Control | |
+| 10 | [/db/MVCTch](#db-mvctch) | Moving Load Analysis Control – China | |
+| 11 | [/db/MVCTid](#db-mvctid) | Moving Load Analysis Control – India | |
+| 12 | [/db/MVCTbs](#db-mvctbs) | Moving Load Analysis Control – BS | |
+| 13 | [/db/MVCTtr](#db-mvcttr) | Moving Load Analysis Control – Transverse | |
+| 14 | [/db/SMCT](#db-smct) | Settlement Analysis Control Data | |
+| 15 | [/db/NLCT](#db-nlct) | Nonlinear Analysis Control Data | |
+| 16 | [/db/NLCT-M1](#db-nlct-m1) | Nonlinear Analysis Control | Hyper-S |
+| 17 | [/db/STCT](#db-stct) | Construction Stage Analysis Control Data | |
+| 18 | [/db/STCT-M1](#db-stct-m1) | Construction Stage Analysis Control Data | Hyper-S |
+| 19 | [/db/BCCT](#db-bcct) | Boundary Change Assignment | |
+| 20 | [/db/BCGD-M1](#db-bcgd-m1) | Define Boundary Combination | Hyper-S |
+| 21 | [/db/BCGA-M1](#db-bcga-m1) | Assign Boundary Combination | Hyper-S |
 
 ---
 
-## 1. /db/ACTL — Main Control Data
+## 1. /db/ACTL — Main Control Data<a id="db-actl"></a>
 
 해석의 기본 제어 데이터를 정의합니다. 자동 구속, 반복 횟수, 수렴 허용오차 등을 설정합니다.
 
@@ -140,7 +140,7 @@ set_main_control()
 
 ---
 
-## 2. /db/ACTL-M1 — Main Control Data (Hyper-S)
+## 2. /db/ACTL-M1 — Main Control Data (Hyper-S)<a id="db-actl-m1"></a>
 
 Hyper-S(MEC) 솔버용 메인 제어 데이터입니다. 인장/압축 트러스 요소(Tension/Compression Truss)에 대한 고급 비선형 파라미터(`TCELEM`)를 중첩 객체로 포함합니다.
 
@@ -264,7 +264,7 @@ update_main_control_m1()
 
 ---
 
-## 3. /db/PDEL — P-Delta Analysis Control
+## 3. /db/PDEL — P-Delta Analysis Control<a id="db-pdel"></a>
 
 P-Delta(2차 효과) 해석 제어 데이터를 정의합니다. 반복 횟수, 수렴 허용오차, 대상 하중 케이스를 설정합니다.
 
@@ -337,7 +337,7 @@ set_pdelta_control()
 
 ---
 
-## 4. /db/BUCK — Buckling Analysis Control
+## 4. /db/BUCK — Buckling Analysis Control<a id="db-buck"></a>
 
 좌굴(Buckling) 해석 제어 데이터를 정의합니다. 모드 수, 하중계수 범위, Sturm Sequence 체크, 좌굴 조합을 설정합니다.
 
@@ -423,7 +423,7 @@ set_buckling_control()
 
 ---
 
-## 5. /db/EIGV — Eigenvalue Analysis Control
+## 5. /db/EIGV — Eigenvalue Analysis Control<a id="db-eigv"></a>
 
 고유치(Eigenvalue) 해석 제어 데이터를 정의합니다. 해석 타입(`TYPE`)에 따라 파라미터가 달라집니다: Subspace Iteration(`EIGEN`), Lanczos(`LANCZOS`), Ritz Vectors(`RITZ`).
 
@@ -593,7 +593,7 @@ set_eigenvalue_lanczos()
 
 ---
 
-## 6. /db/EIGV-M1 — Eigenvalue Analysis Control (Hyper-S)
+## 6. /db/EIGV-M1 — Eigenvalue Analysis Control (Hyper-S)<a id="db-eigv-m1"></a>
 
 Hyper-S(MEC) 솔버용 고유치 해석 제어입니다. UI의 Subspace Iteration이 MEC에서 Lanczos로 통합되었습니다. 해석 타입은 `LANCZOS` 또는 `RITZ`이며, 중첩 객체(`FREQ_RANGE`, `GLINK_VECTOR`, `RITZ_LOAD`)를 사용합니다.
 
@@ -716,7 +716,7 @@ update_eigenvalue_m1_ritz()
 
 ---
 
-## 7. /db/HHCT — Heat of Hydration Analysis Control
+## 7. /db/HHCT — Heat of Hydration Analysis Control<a id="db-hhct"></a>
 
 수화열(Heat of Hydration) 해석 제어 데이터를 정의합니다. 적분계수, 초기온도, 응력 평가 위치, 크리프·건조수축 옵션을 설정합니다.
 
@@ -855,7 +855,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `OPT_US
 
 ---
 
-## 8. /db/HHCT-M1 — Heat of Hydration Analysis Control (Hyper-S)
+## 8. /db/HHCT-M1 — Heat of Hydration Analysis Control (Hyper-S)<a id="db-hhct-m1"></a>
 
 Hyper-S(MEC) 솔버용 수화열 해석 제어입니다. 반복 횟수(`ITER`)와 수렴 기준(`CONVERGENCE`) 객체가 추가되었습니다.
 
@@ -971,7 +971,7 @@ update_hydration_control_m1()
 
 ---
 
-## 9. /db/MVCT — Moving Load Analysis Control
+## 9. /db/MVCT — Moving Load Analysis Control<a id="db-mvct"></a>
 
 이동하중(Moving Load) 해석 제어 데이터를 정의합니다. 해석 방법, 영향선 생성점, 판/프레임/링크별 결과 옵션, 계산 필터(반력/변위/부재력/링크)를 설정합니다.
 
@@ -1090,7 +1090,7 @@ set_moving_load_control()
 
 ---
 
-## 10. /db/MVCTch — Moving Load Analysis Control – China
+## 10. /db/MVCTch — Moving Load Analysis Control – China<a id="db-mvctch"></a>
 
 중국 코드(JTG 등) 전용 이동하중 해석 제어입니다. 충격계수(`bIF`), 코드 타입, 고유진동수 방법, 주파수 데이터(`FREQ`), 교량 데이터(`BRIDGE1`) 등을 포함합니다.
 
@@ -1284,7 +1284,7 @@ set_moving_load_china()
 
 ---
 
-## 11. /db/MVCTid — Moving Load Analysis Control – India
+## 11. /db/MVCTid — Moving Load Analysis Control – India<a id="db-mvctid"></a>
 
 인도 코드(IRC/IRS) 전용 이동하중 해석 제어입니다. 충격/CDA 계산용 교량 타입, 철도교 정보(트랙, 침목 폭, 성토 깊이) 등을 포함합니다. 계산 필터 그룹 키는 `*GP` 접미사를 사용합니다.
 
@@ -1394,7 +1394,7 @@ set_moving_load_india()
 
 ---
 
-## 12. /db/MVCTbs — Moving Load Analysis Control – BS
+## 12. /db/MVCTbs — Moving Load Analysis Control – BS<a id="db-mvctbs"></a>
 
 영국 코드(BS 5400 / BD 37/01 / CS 454) 전용 이동하중 해석 제어입니다. 표준 차로(Notional Lanes) 수를 추가로 지정합니다.
 
@@ -1503,7 +1503,7 @@ set_moving_load_bs()
 
 ---
 
-## 13. /db/MVCTtr — Moving Load Analysis Control – Transverse
+## 13. /db/MVCTtr — Moving Load Analysis Control – Transverse<a id="db-mvcttr"></a>
 
 횡방향(Transverse) 이동하중 해석 제어입니다. 단위 하중 수, 해석 결과 타입, 결과 옵션(조합응력/반력/변위/부재력)을 설정합니다.
 
@@ -1584,7 +1584,7 @@ set_moving_load_transverse()
 
 ---
 
-## 14. /db/SMCT — Settlement Analysis Control Data
+## 14. /db/SMCT — Settlement Analysis Control Data<a id="db-smct"></a>
 
 침하(Settlement) 해석 제어 데이터를 정의합니다. 판/링크 요소의 동시력(Concurrent Force) 계산 활성화 여부를 설정합니다.
 
@@ -1646,7 +1646,7 @@ set_settlement_control()
 
 ---
 
-## 15. /db/NLCT — Nonlinear Analysis Control Data
+## 15. /db/NLCT — Nonlinear Analysis Control Data<a id="db-nlct"></a>
 
 비선형(Nonlinear) 해석 제어 데이터를 정의합니다. 비선형 타입, 반복법(Newton-Raphson/Arc-Length/Displacement-Control)에 따라 하중케이스별 제어 항목(`NEWTON_ITEMS`/`ARCLEN_ITEMS`/`DISPCT_ITEMS`)을 사용합니다.
 
@@ -1882,7 +1882,7 @@ set_nonlinear_control_newton()
 
 ---
 
-## 16. /db/NLCT-M1 — Nonlinear Analysis Control (Hyper-S)
+## 16. /db/NLCT-M1 — Nonlinear Analysis Control (Hyper-S)<a id="db-nlct-m1"></a>
 
 Hyper-S(MEC) 솔버용 비선형 해석 제어입니다. `LC_SCOPE`로 적용 범위를 지정하고, `LOAD_STEPS`(스텝 모드/출력) 및 `CONV_CRITERIA`(수렴 기준)를 중첩 객체로 사용합니다. 반복법은 Force Control(`FORCE`), Arc Length(`ARC`), Displacement Control(`DISP`)을 지원합니다.
 
@@ -2070,7 +2070,7 @@ update_nonlinear_control_m1_arc()
 
 ---
 
-## 17. /db/STCT — Construction Stage Analysis Control Data
+## 17. /db/STCT — Construction Stage Analysis Control Data<a id="db-stct"></a>
 
 시공단계(Construction Stage) 해석 제어 데이터를 정의합니다. 해석 타입(`iINC_NLA`: 선형/비선형/재료비선형)과 단계 옵션(`iNLA_TYPE`: 독립/누가)에 따라 사용하는 파라미터가 달라집니다.
 
@@ -2335,7 +2335,7 @@ set_construction_stage_control()
 
 ---
 
-## 18. /db/STCT-M1 — Construction Stage Analysis Control Data (Hyper-S)
+## 18. /db/STCT-M1 — Construction Stage Analysis Control Data (Hyper-S)<a id="db-stct-m1"></a>
 
 Hyper-S(MEC) 솔버용 시공단계 해석 제어입니다. 기능별로 중첩 객체(`ANAL_TYPE`, `RESTART_CS_ANAL`, `ERECTION_LOAD`, `TIME_DEP_CONTROL`, `CABLE_CONTROL`, `INITIAL_CONTROL`, `INITIAL_DISP`, `STRESS_DECREASE`)로 재구성되었습니다.
 
@@ -2645,7 +2645,7 @@ update_construction_stage_control_m1()
 
 ---
 
-## 19. /db/BCCT — Boundary Change Assignment
+## 19. /db/BCCT — Boundary Change Assignment<a id="db-bcct"></a>
 
 > ⚠️ 공식 표와 영문·한국어 원문을 함께 대조해 다음 표기를 유지합니다.
 > - `vBG` 타입(문서 `Array [String]`, 공식 표 `String`) — 공식 글 35736960800281 요청 예제 「Boundary Change Assignment」의 `Assign.1.vBOUNDARY.vBG`가 `["BG1","BG2"]`(array)를 사용함.
@@ -2777,7 +2777,7 @@ set_boundary_change()
 
 ---
 
-## 20. /db/BCGD-M1 — Define Boundary Combination (Hyper-S)
+## 20. /db/BCGD-M1 — Define Boundary Combination (Hyper-S)<a id="db-bcgd-m1"></a>
 
 Hyper-S(MEC) 솔버용 경계 그룹 조합(Boundary Group Combination)을 정의합니다. 조합 이름과 포함할 경계 그룹 목록을 지정합니다.
 
@@ -2847,7 +2847,7 @@ define_boundary_combination()
 
 ---
 
-## 21. /db/BCGA-M1 — Assign Boundary Combination (Hyper-S)
+## 21. /db/BCGA-M1 — Assign Boundary Combination (Hyper-S)<a id="db-bcga-m1"></a>
 
 Hyper-S(MEC) 솔버용 경계 조합 할당 데이터입니다. 해석 타입·하중케이스에 경계 조합(BCGD)을 할당하고(`BC_ASSIGN`), 적용할 경계 변경 항목(`BC_SELECT`)을 지정합니다.
 
@@ -2952,7 +2952,7 @@ assign_boundary_combination()
 
 ---
 
-## End-to-End 워크플로우 예제
+## End-to-End 워크플로우 예제<a id="workflow-example"></a>
 
 해석 제어 데이터 설정 전체 흐름: **ACTL → EIGV → PDEL → BUCK → MVCT → NLCT → STCT → BCCT**
 

@@ -13,21 +13,21 @@
 
 ---
 
-## Endpoint 목록
+## Endpoint 목록<a id="endpoints"></a>
 
 | No. | Endpoint | 기능 | Active Methods |
 |-----|----------|------|----------------|
-| 1 | [`/view/SELECT`](#1-viewselect--select) | 선택된 노드/요소 ID 조회 | GET |
-| 2 | [`/view/CAPTURE`](#2-viewcapture--capture) | 모델 화면 캡처 (이미지 저장) | POST |
-| 3 | [`/view/PRECAPTURE`](#3-viewprecapture--dialog-capture) | 다이얼로그(사전처리) 캡처 | POST |
-| 4 | [`/view/ANGLE`](#4-viewangle--viewpoint) | 시점(Viewpoint) 각도 설정 | POST |
-| 5 | [`/view/ACTIVE`](#5-viewactive--active) | 활성화(Active) 대상 제어 | POST |
-| 6 | [`/view/DISPLAY`](#6-viewdisplay--display) | 표시(Display) 옵션 설정 | POST |
-| 7 | [`/view/RESULTGRAPHIC`](#7-viewresultgraphic--result-graphic) | 결과 그래픽 표시 설정 | POST |
+| 1 | [`/view/SELECT`](#view-select) | 선택된 노드/요소 ID 조회 | GET |
+| 2 | [`/view/CAPTURE`](#view-capture) | 모델 화면 캡처 (이미지 저장) | POST |
+| 3 | [`/view/PRECAPTURE`](#view-precapture) | 다이얼로그(사전처리) 캡처 | POST |
+| 4 | [`/view/ANGLE`](#view-angle) | 시점(Viewpoint) 각도 설정 | POST |
+| 5 | [`/view/ACTIVE`](#view-active) | 활성화(Active) 대상 제어 | POST |
+| 6 | [`/view/DISPLAY`](#view-display) | 표시(Display) 옵션 설정 | POST |
+| 7 | [`/view/RESULTGRAPHIC`](#view-resultgraphic) | 결과 그래픽 표시 설정 | POST |
 
 ---
 
-## 1. `/view/SELECT` — Select
+## 1. `/view/SELECT` — Select<a id="view-select"></a>
 
 > **기능:** 현재 모델 뷰에서 사용자가 선택한 노드(Node)와 요소(Element)의 ID 목록을 조회합니다. 응답 전용(GET) 엔드포인트입니다.
 
@@ -81,7 +81,7 @@ print(f"선택된 요소 {len(sel.get('ELEM_LIST', []))}개: {sel.get('ELEM_LIST
 
 ---
 
-## 2. `/view/CAPTURE` — Capture
+## 2. `/view/CAPTURE` — Capture<a id="view-capture"></a>
 
 > **기능:** 현재 모델 뷰를 이미지 파일로 캡처하여 저장합니다. 시점(`ANGLE`), 활성화(`ACTIVE`), 표시(`DISPLAY`), 결과 그래픽(`RESULT_GRAPHIC`) 옵션을 하나의 요청에 통합하여 지정할 수 있습니다. Smart(Dynamic) Report 모드와 User Setting 모드를 지원합니다.
 
@@ -252,7 +252,7 @@ print("POST:", resp.status_code, resp.json())
 
 ---
 
-## 3. `/view/PRECAPTURE` — Dialog Capture
+## 3. `/view/PRECAPTURE` — Dialog Capture<a id="view-precapture"></a>
 
 > **기능:** 특정 다이얼로그(사전처리 미리보기) 화면을 이미지 파일로 캡처합니다. 현재 섬유 단면(Fiber Division of Section) 미리보기를 지원합니다.
 
@@ -361,7 +361,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `Proper
 
 ---
 
-## 4. `/view/ANGLE` — Viewpoint
+## 4. `/view/ANGLE` — Viewpoint<a id="view-angle"></a>
 
 > **기능:** 모델 뷰의 시점(Viewpoint)을 수평/수직 각도로 설정합니다.
 
@@ -444,7 +444,7 @@ print("POST:", resp.status_code, resp.json())
 
 ---
 
-## 5. `/view/ACTIVE` — Active
+## 5. `/view/ACTIVE` — Active<a id="view-active"></a>
 
 > **기능:** 모델 뷰에서 활성화(Active)할 대상을 지정합니다. 전체(All), 노드/요소 지정(Active), 아이덴티티 그룹 지정(Identity)의 3가지 모드를 지원합니다.
 
@@ -628,7 +628,7 @@ print("POST (All):", resp.status_code, resp.json())
 
 ---
 
-## 6. `/view/DISPLAY` — Display
+## 6. `/view/DISPLAY` — Display<a id="view-display"></a>
 
 > **기능:** 모델 창에 표시되는 절점(Node)·요소(Element)·특성(Property)·경계조건(Boundary)·하중(Load)·기타(Misc)·뷰(View) 항목의 표시 여부와 표시 옵션(번호, 이름, 국부축, 하중값 포맷 등)을 일괄 제어합니다. 이 엔드포인트는 `POST` 전용이며, `"Argument"` 하위에 제어하려는 그룹 객체만 선택적으로 전달합니다.
 
@@ -1218,7 +1218,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `STATIC
 
 ---
 
-## 7. `/view/RESULTGRAPHIC` — Result Graphic
+## 7. `/view/RESULTGRAPHIC` — Result Graphic<a id="view-resultgraphic"></a>
 
 > **기능:** 반력/변위/보 다이어그램/평면·판 응력/솔리드 응력 등 해석 결과를 모델 창에 그래픽으로 표시하는 방식을 제어합니다. 현재 결과 모드(`CURRENT_MODE`), 하중 케이스/조합(`LOAD_CASE_COMB`), 성분(`COMPONENTS`)과 함께 `TYPE_OF_DISPLAY` 객체 아래에서 컨투어(Contour)·수치(Values)·범례(Legend)·변형(Deform)·표시옵션·대칭 미러·절단 다이어그램/평면·재하하중·등가면(IsoSurface) 등을 세부 설정합니다. 이 엔드포인트는 `POST` 전용입니다.
 
@@ -1873,7 +1873,7 @@ show_beam_contour_with_deform()
 
 ---
 
-## End-to-End Workflow
+## End-to-End Workflow<a id="end-to-end-workflow"></a>
 
 다음은 해석 결과를 시점·활성화·표시 옵션과 함께 이미지로 캡처하는 워크플로우입니다.
 

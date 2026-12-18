@@ -110,7 +110,9 @@ def render(rows, index_text, endpoints, chunks, benchmark=None):
         "`legacy_methods` and `legacy_keys` contain values exclusive to legacy articles. `methods_status` is "
         "`not_listed` when no method was extracted from the non-legacy articles. For an API request, "
         "use the selected article's `methods`, `keys`, `variants` and official `url`. `locations` identifies "
-        "chapter anchors and exact chunks, including generated blocks that share an anchor with the main text.",
+        "chapter anchors and exact chunks, including generated blocks that share an anchor with the main text. "
+        "Anchors are language-neutral section ids such as `105_DB_Static_Loads.md#db-bmld`, written in the "
+        "chapter as `<a id=\"db-bmld\"></a>` at the end of the heading.",
         "   A `legacy-reference` location points to the successor's documentation. Its `source_article_id` "
         "identifies the source to cite for those chunks.",
         "",

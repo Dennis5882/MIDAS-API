@@ -7,38 +7,38 @@
 
 ---
 
-## 목차
+## 목차<a id="contents"></a>
 
 | No. | Endpoint | 기능 |
 |-----|----------|------|
-| 1 | [`/db/CONS`](#1-dbcons--constraint-support) | Constraint Support (절점 지지조건) |
-| 2 | [`/db/NSPR`](#2-dbnspr--point-spring) | Point Spring (점 스프링) |
-| 3 | [`/db/GSTP`](#3-dbgstp--define-general-spring-type) | Define General Spring Type (일반 스프링 타입 정의) |
-| 4 | [`/db/GSPR`](#4-dbgspr--assign-general-spring-supports) | Assign General Spring Supports (일반 스프링 지지 배정) |
-| 5 | [`/db/SSPS`](#5-dbssps--surface-spring) | Surface Spring (면 스프링) |
-| 6 | [`/db/ELNK`](#6-dbelnk--elastic-link) | Elastic Link |
-| 7 | [`/db/RIGD`](#7-dbrigd--rigid-link) | Rigid Link |
-| 8 | [`/db/NLLP`](#8-dbnllp--general-link-properties) | General Link Properties (일반 링크 속성 정의) |
-| 9 | [`/db/NLNK`](#9-dbnlnk--general-link) | General Link (일반 링크 배정) |
-| 10 | [`/db/NLNK-M1`](#10-dbnlnk-m1--general-link-hyper-s) | General Link – Hyper-S |
-| 11 | [`/db/CGLP`](#11-dbcglp--change-general-link-property) | Change General Link Property |
-| 12 | [`/db/FRLS`](#12-dbfrls--beam-end-release) | Beam End Release (보 단부 해제) |
-| 13 | [`/db/OFFS`](#13-dboffs--beam-end-offsets) | Beam End Offsets (보 단부 오프셋) |
-| 14 | [`/db/PRLS`](#14-dbprls--plate-end-release) | Plate End Release (판 단부 해제) |
-| 15 | [`/db/MLFC`](#15-dbmlfc--force-deformation-function) | Force-Deformation Function (비선형 함수 정의) |
-| 16 | [`/db/SDVI`](#16-dbsdvi--seismic-device--viscousoil-damper) | Seismic Device – Viscous/Oil Damper |
-| 17 | [`/db/SDVE`](#17-dbsdve--seismic-device--viscoelastic-damper) | Seismic Device – Viscoelastic Damper |
-| 18 | [`/db/SDST`](#18-dbsdst--seismic-device--steel-damper) | Seismic Device – Steel Damper |
-| 19 | [`/db/SDHY`](#19-dbsdhy--seismic-device--hysteretic-isolator-mss) | Seismic Device – Hysteretic Isolator (MSS) |
-| 20 | [`/db/SDIS`](#20-dbsdis--seismic-device--isolator-mss) | Seismic Device – Isolator (MSS) |
-| 21 | [`/db/MCON`](#21-dbmcon--linear-constraints) | Linear Constraints (선형 구속조건) |
-| 22 | [`/db/PZEF`](#22-dbpzef--panel-zone-effects) | Panel Zone Effects |
-| 23 | [`/db/CLDR`](#23-dbcldr--define-constraints-label-direction) | Define Constraints Label Direction |
-| 24 | [`/db/DRLS`](#24-dbdrls--diaphragm-disconnect) | Diaphragm Disconnect (다이어프램 해제) |
+| 1 | [`/db/CONS`](#db-cons) | Constraint Support (절점 지지조건) |
+| 2 | [`/db/NSPR`](#db-nspr) | Point Spring (점 스프링) |
+| 3 | [`/db/GSTP`](#db-gstp) | Define General Spring Type (일반 스프링 타입 정의) |
+| 4 | [`/db/GSPR`](#db-gspr) | Assign General Spring Supports (일반 스프링 지지 배정) |
+| 5 | [`/db/SSPS`](#db-ssps) | Surface Spring (면 스프링) |
+| 6 | [`/db/ELNK`](#db-elnk) | Elastic Link |
+| 7 | [`/db/RIGD`](#db-rigd) | Rigid Link |
+| 8 | [`/db/NLLP`](#db-nllp) | General Link Properties (일반 링크 속성 정의) |
+| 9 | [`/db/NLNK`](#db-nlnk) | General Link (일반 링크 배정) |
+| 10 | [`/db/NLNK-M1`](#db-nlnk-m1) | General Link – Hyper-S |
+| 11 | [`/db/CGLP`](#db-cglp) | Change General Link Property |
+| 12 | [`/db/FRLS`](#db-frls) | Beam End Release (보 단부 해제) |
+| 13 | [`/db/OFFS`](#db-offs) | Beam End Offsets (보 단부 오프셋) |
+| 14 | [`/db/PRLS`](#db-prls) | Plate End Release (판 단부 해제) |
+| 15 | [`/db/MLFC`](#db-mlfc) | Force-Deformation Function (비선형 함수 정의) |
+| 16 | [`/db/SDVI`](#db-sdvi) | Seismic Device – Viscous/Oil Damper |
+| 17 | [`/db/SDVE`](#db-sdve) | Seismic Device – Viscoelastic Damper |
+| 18 | [`/db/SDST`](#db-sdst) | Seismic Device – Steel Damper |
+| 19 | [`/db/SDHY`](#db-sdhy) | Seismic Device – Hysteretic Isolator (MSS) |
+| 20 | [`/db/SDIS`](#db-sdis) | Seismic Device – Isolator (MSS) |
+| 21 | [`/db/MCON`](#db-mcon) | Linear Constraints (선형 구속조건) |
+| 22 | [`/db/PZEF`](#db-pzef) | Panel Zone Effects |
+| 23 | [`/db/CLDR`](#db-cldr) | Define Constraints Label Direction |
+| 24 | [`/db/DRLS`](#db-drls) | Diaphragm Disconnect (다이어프램 해제) |
 
 ---
 
-## 공통 Python 헬퍼
+## 공통 Python 헬퍼<a id="python-helpers"></a>
 
 ```python
 import requests
@@ -57,7 +57,7 @@ def midas_api(method: str, endpoint: str, body=None):
 
 ---
 
-## 1. `/db/CONS` — Constraint Support
+## 1. `/db/CONS` — Constraint Support<a id="db-cons"></a>
 
 절점에 지지조건(고정·핀·롤러 등)을 배정합니다.  
 `CONSTRAINT` 문자열 7자리는 `[DX, DY, DZ, RX, RY, RZ, RW]` 순서이며, `1`=구속, `0`=자유입니다.  
@@ -140,7 +140,7 @@ midas_api("DELETE", "/db/CONS", {"Assign": {"10": {}}})
 
 ---
 
-## 2. `/db/NSPR` — Point Spring
+## 2. `/db/NSPR` — Point Spring<a id="db-nspr"></a>
 
 절점에 점 스프링을 배정합니다. Linear / Compression-Only / Tension-Only / Multi-Linear 네 가지 타입을 지원합니다.
 
@@ -280,7 +280,7 @@ all_nspr = midas_api("GET", "/db/NSPR")
 
 ---
 
-## 3. `/db/GSTP` — Define General Spring Type
+## 3. `/db/GSTP` — Define General Spring Type<a id="db-gstp"></a>
 
 전체 6×6 강성·질량·감쇠 행렬을 사용자 정의하는 일반 스프링 타입을 정의합니다.  
 `SPRING`, `MASS`, `DAMPING` 배열은 **상삼각 행렬** 21개 항목으로 구성됩니다.
@@ -371,7 +371,7 @@ midas_api("POST", "/db/GSTP", gstp_data)
 
 ---
 
-## 4. `/db/GSPR` — Assign General Spring Supports
+## 4. `/db/GSPR` — Assign General Spring Supports<a id="db-gspr"></a>
 
 GSTP에서 정의한 일반 스프링 타입을 절점에 배정합니다.
 
@@ -420,7 +420,7 @@ midas_api("POST", "/db/GSPR", gspr_data)
 
 ---
 
-## 5. `/db/SSPS` — Surface Spring
+## 5. `/db/SSPS` — Surface Spring<a id="db-ssps"></a>
 
 요소(프레임·판·솔리드)의 면 또는 모서리에 지반반력계수 기반의 스프링을 배정합니다.
 
@@ -505,7 +505,7 @@ midas_api("POST", "/db/SSPS", ssps_data)
 
 ---
 
-## 6. `/db/ELNK` — Elastic Link
+## 6. `/db/ELNK` — Elastic Link<a id="db-elnk"></a>
 
 두 절점 사이에 탄성 링크를 배정합니다. 링크 타입은 `LINK` 키로 구분하며 7가지를 지원합니다.
 
@@ -611,7 +611,7 @@ midas_api("POST", "/db/ELNK", elnk_data)
 
 ---
 
-## 7. `/db/RIGD` — Rigid Link
+## 7. `/db/RIGD` — Rigid Link<a id="db-rigd"></a>
 
 마스터 절점과 다수의 슬레이브 절점 사이에 강체 링크를 배정합니다.  
 `DOF` 정수의 각 자릿수는 `1`=강체, `0`=자유이며 자릿수 순서는 DX↔6th, DY↔5th, DZ↔4th, RX↔3rd, RY↔2nd, RZ↔1st입니다.
@@ -673,7 +673,7 @@ midas_api("POST", "/db/RIGD", rigd_data)
 
 ---
 
-## 8. `/db/NLLP` — General Link Properties
+## 8. `/db/NLLP` — General Link Properties<a id="db-nllp"></a>
 
 일반 링크(General Link)에 사용할 비선형 속성을 정의합니다. `APPLICATION_TYPE` + `APPLICATION_TYPE_D` 조합으로 장치 유형을 지정합니다.
 
@@ -824,7 +824,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `AREA_P
 
 ---
 
-## 9. `/db/NLNK` — General Link
+## 9. `/db/NLNK` — General Link<a id="db-nlnk"></a>
 
 NLLP에서 정의한 일반 링크 속성을 두 절점 사이에 배정합니다. 좌표계(요소계/전역계)에 따른 방향 지정 방법이 세 가지입니다.
 
@@ -906,7 +906,7 @@ midas_api("POST", "/db/NLNK", nlnk_data)
 
 ---
 
-## 10. `/db/NLNK-M1` — General Link (Hyper-S)
+## 10. `/db/NLNK-M1` — General Link (Hyper-S)<a id="db-nlnk-m1"></a>
 
 Hyper-S 솔버 전용 일반 링크 배정 엔드포인트입니다.
 
@@ -988,7 +988,7 @@ midas_api("POST", "/db/NLNK-M1", nlnk_m1_data)
 
 ---
 
-## 11. `/db/CGLP` — Change General Link Property
+## 11. `/db/CGLP` — Change General Link Property<a id="db-cglp"></a>
 
 특정 일반 링크 요소의 속성을 다른 NLLP 속성으로 변경합니다.
 
@@ -1032,7 +1032,7 @@ midas_api("POST", "/db/CGLP", cglp_data)
 
 ---
 
-## 12. `/db/FRLS` — Beam End Release
+## 12. `/db/FRLS` — Beam End Release<a id="db-frls"></a>
 
 > ⚠️ 공식 표와 영문·한국어 원문을 함께 대조해 다음 표기를 유지합니다.
 > - `VALUE_I` 타입(문서 `Array[Number,7]`, 공식 표 `Number`) — 공식 글 35947184258585 요청 예제 「Beam End Release」의 `Assign.9.ITEMS.VALUE_I`가 `[0.1,0.2,0.3,0.4,0.5,0.6,0.7]`(array)를 사용함.
@@ -1115,7 +1115,7 @@ midas_api("POST", "/db/FRLS", frls_data)
 
 ---
 
-## 13. `/db/OFFS` — Beam End Offsets
+## 13. `/db/OFFS` — Beam End Offsets<a id="db-offs"></a>
 
 보 요소 단부에 편심(오프셋)을 적용합니다. 전역 좌표계(GLOBAL) 또는 요소 좌표계(ELEMENT) 기준으로 입력합니다.
 
@@ -1193,7 +1193,7 @@ midas_api("POST", "/db/OFFS", offs_data)
 
 ---
 
-## 14. `/db/PRLS` — Plate End Release
+## 14. `/db/PRLS` — Plate End Release<a id="db-prls"></a>
 
 판 요소 각 절점 위치의 자유도를 해제합니다. N1∼N4는 판의 각 꼭짓점 절점이며, 배열 값 `1`=해제, `0`=연결입니다.  
 배열 순서: `[Fx, Fy, Fz, Mx, My]`
@@ -1258,7 +1258,7 @@ midas_api("POST", "/db/PRLS", prls_data)
 
 ---
 
-## 15. `/db/MLFC` — Force-Deformation Function
+## 15. `/db/MLFC` — Force-Deformation Function<a id="db-mlfc"></a>
 
 Elastic Link (MULTILINEAR) 또는 General Link (FORCE 타입)에서 참조하는 비선형 힘-변위 함수를 정의합니다.
 
@@ -1336,7 +1336,7 @@ midas_api("POST", "/db/MLFC", mlfc_data)
 
 ---
 
-## 16. `/db/SDVI` — Seismic Device – Viscous/Oil Damper
+## 16. `/db/SDVI` — Seismic Device – Viscous/Oil Damper<a id="db-sdvi"></a>
 
 내진용 점성 댐퍼(Viscous Damper) 또는 오일 댐퍼(Oil Damper)의 물성을 정의합니다.  
 NLLP의 `APPLICATION_TYPE_D="VI"`에서 참조됩니다.
@@ -1456,7 +1456,7 @@ midas_api("POST", "/db/SDVI", sdvi_data)
 
 ---
 
-## 17. `/db/SDVE` — Seismic Device – Viscoelastic Damper
+## 17. `/db/SDVE` — Seismic Device – Viscoelastic Damper<a id="db-sdve"></a>
 
 점탄성 댐퍼(Viscoelastic Damper) 물성을 정의합니다.  
 NLLP의 `APPLICATION_TYPE_D="VE"`에서 참조됩니다.
@@ -1573,7 +1573,7 @@ midas_api("POST", "/db/SDVE", sdve_data)
 
 ---
 
-## 18. `/db/SDST` — Seismic Device – Steel Damper
+## 18. `/db/SDST` — Seismic Device – Steel Damper<a id="db-sdst"></a>
 
 강재 댐퍼(Steel Damper) 물성을 정의합니다.  
 NLLP의 `APPLICATION_TYPE_D="ST"`에서 참조됩니다.
@@ -1673,7 +1673,7 @@ midas_api("POST", "/db/SDST", sdst_data)
 
 ---
 
-## 19. `/db/SDHY` — Seismic Device – Hysteretic Isolator (MSS)
+## 19. `/db/SDHY` — Seismic Device – Hysteretic Isolator (MSS)<a id="db-sdhy"></a>
 
 이력형 지진격리장치(다중 전단 스프링 모델, MSS)의 물성을 정의합니다.  
 NLLP의 `APPLICATION_TYPE_D="HY"`에서 참조됩니다.
@@ -1773,7 +1773,7 @@ midas_api("POST", "/db/SDHY", sdhy_data)
 
 ---
 
-## 20. `/db/SDIS` — Seismic Device – Isolator (MSS)
+## 20. `/db/SDIS` — Seismic Device – Isolator (MSS)<a id="db-sdis"></a>
 
 MSS 기반 지진격리장치(납고무 LRB / 천연고무 NRB / 미끄럼 SB)의 물성을 정의합니다.  
 NLLP의 `APPLICATION_TYPE_D="IS"`에서 참조됩니다.
@@ -1942,7 +1942,7 @@ midas_api("POST", "/db/SDIS", sdis_lrb_data)
 
 ---
 
-## 21. `/db/MCON` — Linear Constraints
+## 21. `/db/MCON` — Linear Constraints<a id="db-mcon"></a>
 
 절점 간 선형 종속 구속조건(등변위, 가중 변위 등)을 설정합니다.  
 `SLAVE_TYPE` 6자리는 `[DX,DY,DZ,RX,RY,RZ]` 순서, `1`=구속 활성.
@@ -2043,7 +2043,7 @@ midas_api("POST", "/db/MCON", mcon_data)
 
 ---
 
-## 22. `/db/PZEF` — Panel Zone Effects
+## 22. `/db/PZEF` — Panel Zone Effects<a id="db-pzef"></a>
 
 보-기둥 접합부의 패널 존(Panel Zone) 변형 효과를 설정합니다.
 
@@ -2102,7 +2102,7 @@ midas_api("PUT", "/db/PZEF", pzef_data)
 
 ---
 
-## 23. `/db/CLDR` — Define Constraints Label Direction
+## 23. `/db/CLDR` — Define Constraints Label Direction<a id="db-cldr"></a>
 
 구속조건 레이블의 표시 방향을 절점별로 지정합니다.
 
@@ -2162,7 +2162,7 @@ midas_api("POST", "/db/CLDR", cldr_data)
 
 ---
 
-## 24. `/db/DRLS` — Diaphragm Disconnect
+## 24. `/db/DRLS` — Diaphragm Disconnect<a id="db-drls"></a>
 
 다이어프램에서 특정 절점을 제외(해제)합니다.  
 `Assign` 키는 **절점 ID**, 값은 빈 객체 `{}` 입니다.
@@ -2225,7 +2225,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `DUMMY`
 
 ---
 
-## 전체 Boundary 설정 예제 (워크플로)
+## 전체 Boundary 설정 예제 (워크플로)<a id="workflow-example"></a>
 
 아래는 일반적인 RC 건물 모델에서 Boundary 데이터를 순서대로 입력하는 실무 예제입니다.
 

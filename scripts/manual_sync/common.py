@@ -1,11 +1,29 @@
 """Shared helpers for MIDAS API manual sync scripts. No AI calls here — pure HTTP + diff logic."""
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
 
 _DOCS_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "docs")
+
+# Language-neutral section ids (docs/MULTILINGUAL_PLAN.md). The id is written once at the end of a
+# heading line with no space before it: `## 4. /db/BMLD — Beam Loads<a id="db-bmld"></a>`.
+# GitHub still derives its own anchor from the heading text, so old links keep working, and a
+# translated heading keeps the same id. assign_section_ids.py writes them; links use the id.
+HEADING_ID_RE = re.compile(r'<a id="([a-z0-9][a-z0-9_\-]*)"></a>\s*$')
+
+
+def heading_id(line):
+    """The explicit section id at the end of a heading line, or None."""
+    m = HEADING_ID_RE.search(line)
+    return m.group(1) if m else None
+
+
+def strip_heading_id(line):
+    """The heading line without its explicit id tag (what GitHub shows and slugs)."""
+    return HEADING_ID_RE.sub("", line)
 
 SYNC_LOCALE = "en-us"  # the locale whose bodies this repo mirrors
 BASE = f"https://support.midasuser.com/api/v2/help_center/{SYNC_LOCALE}"

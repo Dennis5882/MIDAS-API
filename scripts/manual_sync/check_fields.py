@@ -24,6 +24,7 @@ import os
 import re
 import sys
 
+from common import strip_heading_id
 from check_coverage import (
     ARTICLE_MAP_PATH,
     ARTICLE_URI_RE,
@@ -121,13 +122,14 @@ def load_sections(texts=None):
             for line in block:
                 if SECTION_LINE_RE.search(line):
                     endpoints |= {re.sub(r"(/\d+)+$", "", e.upper()) for e in ENDPOINT_RE.findall(line)}
-            text = "\n".join(block)
+            # section id tags are markup, not content (chunks, field search)
+            text = "\n".join(strip_heading_id(x) if x.startswith("#") else x for x in block)
             while ancestors and ancestors[-1]["level"] >= level:
                 ancestors.pop()
             source_ids = set(re.findall(r"/articles/(\d+)", text))
             section = {
                 "file": os.path.basename(path), "path": path, "start": n, "end": end,
-                "heading": lines[n], "level": level, "text": text,
+                "heading": strip_heading_id(lines[n]), "level": level, "text": text,
                 "endpoints": endpoints, "ids": source_ids,
                 "scope": (endpoints or (ancestors[-1]["scope"] if ancestors else set()) or
                           ({CHAPTER_SHARED_URI[os.path.basename(path)]}

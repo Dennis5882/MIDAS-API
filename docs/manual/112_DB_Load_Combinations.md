@@ -11,22 +11,22 @@
 
 ---
 
-## Endpoint 목록
+## Endpoint 목록<a id="endpoints"></a>
 
 | No. | Endpoint | 기능 | Active Methods |
 |-----|----------|------|----------------|
-| 1 | [`/db/LCOM-GEN`](#1-dblcom-gen--load-combinations--general) | 하중조합 – 일반 | POST, GET, PUT, DELETE |
-| 2 | [`/db/LCOM-CONC`](#2-dblcom-conc--load-combinations--concrete-design) | 하중조합 – 콘크리트 설계 | POST, GET, PUT, DELETE |
-| 3 | [`/db/LCOM-STEEL`](#3-dblcom-steel--load-combinations--steel-design) | 하중조합 – 강재 설계 | POST, GET, PUT, DELETE |
-| 4 | [`/db/LCOM-SRC`](#4-dblcom-src--load-combinations--src-design) | 하중조합 – SRC 설계 | POST, GET, PUT, DELETE |
-| 5 | [`/db/LCOM-STLCOMP`](#5-dblcom-stlcomp--load-combinations--composite-steel-girder-design) | 하중조합 – 강합성 거더 설계 | POST, GET, PUT, DELETE |
-| 6 | [`/db/LCOM-SEISMIC`](#6-dblcom-seismic--load-combinations--seismic-design) | 하중조합 – 내진 설계 | POST, GET, PUT, DELETE |
-| 7 | [`/db/CUTL`](#7-dbcutl--cutting-line) | 절단선 (Cutting Line) | POST, GET, PUT, DELETE |
-| 8 | [`/db/CLWP`](#8-dbclwp--plate-cutting-line-diagram) | 판 절단선 다이어그램 | POST, GET, PUT, DELETE |
+| 1 | [`/db/LCOM-GEN`](#db-lcom-gen) | 하중조합 – 일반 | POST, GET, PUT, DELETE |
+| 2 | [`/db/LCOM-CONC`](#db-lcom-conc) | 하중조합 – 콘크리트 설계 | POST, GET, PUT, DELETE |
+| 3 | [`/db/LCOM-STEEL`](#db-lcom-steel) | 하중조합 – 강재 설계 | POST, GET, PUT, DELETE |
+| 4 | [`/db/LCOM-SRC`](#db-lcom-src) | 하중조합 – SRC 설계 | POST, GET, PUT, DELETE |
+| 5 | [`/db/LCOM-STLCOMP`](#db-lcom-stlcomp) | 하중조합 – 강합성 거더 설계 | POST, GET, PUT, DELETE |
+| 6 | [`/db/LCOM-SEISMIC`](#db-lcom-seismic) | 하중조합 – 내진 설계 | POST, GET, PUT, DELETE |
+| 7 | [`/db/CUTL`](#db-cutl) | 절단선 (Cutting Line) | POST, GET, PUT, DELETE |
+| 8 | [`/db/CLWP`](#db-clwp) | 판 절단선 다이어그램 | POST, GET, PUT, DELETE |
 
 ---
 
-## 공통 개념
+## 공통 개념<a id="common-concepts"></a>
 
 ### `vCOMB` 배열 — ANAL 타입 값
 
@@ -53,7 +53,7 @@
 
 ---
 
-## 1. `/db/LCOM-GEN` — Load Combinations – General
+## 1. `/db/LCOM-GEN` — Load Combinations – General<a id="db-lcom-gen"></a>
 
 > **기능:** 일반 하중조합 정의. 정적·이동·응답스펙트럼·시간이력·시공단계·침하 케이스를 조합하여 구조해석 결과용 하중조합을 생성합니다.
 
@@ -216,7 +216,7 @@ print("DELETE:", resp.status_code)
 
 ---
 
-## 2. `/db/LCOM-CONC` — Load Combinations – Concrete Design
+## 2. `/db/LCOM-CONC` — Load Combinations – Concrete Design<a id="db-lcom-conc"></a>
 
 > **기능:** 콘크리트 설계용 하중조합 정의. 강도설계(Strength) / 사용성 설계(Service) 구분이 가능하며, 콘크리트 설계 전용 옵션(`bES`)이 추가됩니다.  
 > **적용 제품:** 엔드포인트 자체는 Civil NX·Gen NX 공용. `bES`(Concrete Design Option) 필드만 MIDAS Civil NX 전용 — 원문에서 "MIDAS CIVIL NX only" 아이콘이 이 필드에만 붙어 있고 다른 필드·엔드포인트 전체에는 붙지 않음(⚠️ 2026-08-26 확인, 이전엔 엔드포인트 전체가 Civil NX 전용인 것처럼 잘못 기재)
@@ -394,7 +394,7 @@ for key, val in resp.json().get("LCOM-CONC", {}).items():
 
 ---
 
-## 3. `/db/LCOM-STEEL` — Load Combinations – Steel Design
+## 3. `/db/LCOM-STEEL` — Load Combinations – Steel Design<a id="db-lcom-steel"></a>
 
 > **기능:** 강재 설계용 하중조합 정의. LCOM-GEN과 구조가 동일하나 ACTIVE 타입이 STRENGTH / SERVICE로 구분되며 ABS 합산 방식은 지원하지 않습니다.
 
@@ -556,7 +556,7 @@ print("POST:", resp.status_code, resp.json())
 
 ---
 
-## 4. `/db/LCOM-SRC` — Load Combinations – SRC Design
+## 4. `/db/LCOM-SRC` — Load Combinations – SRC Design<a id="db-lcom-src"></a>
 
 > **기능:** SRC(철골 콘크리트 합성) 설계용 하중조합. 구조는 LCOM-STEEL과 동일합니다.
 
@@ -723,7 +723,7 @@ print("PUT:", resp.status_code, resp.json())
 
 ---
 
-## 5. `/db/LCOM-STLCOMP` — Load Combinations – Composite Steel Girder Design
+## 5. `/db/LCOM-STLCOMP` — Load Combinations – Composite Steel Girder Design<a id="db-lcom-stlcomp"></a>
 
 > **기능:** 강합성 거더(Composite Steel Girder) 설계용 하중조합. 구조는 LCOM-STEEL과 동일합니다.  
 > **적용 제품:** MIDAS Civil NX 전용 (교량 설계) — ⚠️ 2026-08-26 확인: 원문 아티클엔 이 제품 제한을
@@ -893,7 +893,7 @@ for key, val in resp.json().get("LCOM-STLCOMP", {}).items():
 
 ---
 
-## 6. `/db/LCOM-SEISMIC` — Load Combinations – Seismic Design
+## 6. `/db/LCOM-SEISMIC` — Load Combinations – Seismic Design<a id="db-lcom-seismic"></a>
 
 > **기능:** 내진 설계용 하중조합 정의. ACTIVE 타입은 LCOM-GEN과 동일(INACTIVE/ACTIVE)하며, ABS 합산 방식은 지원하지 않습니다. 응답스펙트럼 케이스를 SRSS 또는 CQC 조합에 활용합니다.
 
@@ -1063,7 +1063,7 @@ print(f"내진 하중조합 수: {len(seismic_combos)}")
 
 ---
 
-## 7. `/db/CUTL` — Cutting Line
+## 7. `/db/CUTL` — Cutting Line<a id="db-cutl"></a>
 
 > **기능:** 구조 모델의 단면력(Sectional Force) 결과를 추출하기 위한 절단선(Cutting Line)을 정의합니다. 두 점(PT1, PT2)을 지정하여 절단 방향과 위치를 설정합니다.
 
@@ -1232,7 +1232,7 @@ print("DELETE:", resp.status_code)
 
 ---
 
-## 8. `/db/CLWP` — Plate Cutting Line Diagram
+## 8. `/db/CLWP` — Plate Cutting Line Diagram<a id="db-clwp"></a>
 
 > **기능:** 판(Plate) 요소에 대한 절단선 다이어그램을 정의합니다. CUTL(1D 절단선)과 달리 세 점(PT1, PT2, PT3)으로 면(Plane)을 정의하여 판 요소의 단면력을 추출합니다.
 
@@ -1425,7 +1425,7 @@ print("PUT:", resp.status_code, resp.json())
 
 ---
 
-## End-to-End Workflow
+## End-to-End Workflow<a id="end-to-end-workflow"></a>
 
 다음은 교량 구조물 설계를 위한 하중조합 전체 설정 워크플로우입니다. 각 설계 코드에 맞는 조합을 순차적으로 정의합니다.
 
@@ -1567,7 +1567,7 @@ for ep in endpoints:
 
 ---
 
-## LCOM 타입별 비교 요약
+## LCOM 타입별 비교 요약<a id="lcom-type-comparison"></a>
 
 | 엔드포인트 | ACTIVE 값 | iTYPE(ABS) | 추가 필드 | 용도 |
 |-----------|-----------|:-----------:|----------|------|

@@ -15,22 +15,22 @@
 
 | # | 엔드포인트 | URI | 메서드 | 요청 형식 |
 |---|-----------|-----|--------|-----------|
-| 1 | [P-M Interaction Diagram](#1-p-m-interaction-diagram) | `post/PM` | POST | 빈 `Argument` |
-| 2 | [Steel Code Check](#2-steel-code-check) | `post/STEELCODECHECK` | POST | 빈 `Argument` |
-| 3 | [Concrete Design – Beam Design Forces](#3-concrete-design--beam-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=BEAMDESIGNFORCES` |
-| 4 | [Concrete Design – Column Design Forces](#4-concrete-design--column-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=COLUMNDESIGNFORCES` |
-| 5 | [Concrete Design – Brace Design Forces](#5-concrete-design--brace-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=BRACEDESIGNFORCES` |
-| 6 | [Concrete Design – Wall Design Forces](#6-concrete-design--wall-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=WALLDESIGNFORCES` |
-| 7 | [Steel Design – Steel Member Design Forces](#7-steel-design--steel-member-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=STEELMEMBERDESIGNFORCES` |
-| 8 | [SRC Design – SRC Beam Design Forces](#8-src-design--src-beam-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=SRCBEAMDESIGNFORCES` |
-| 9 | [SRC Design – SRC Column Design Forces](#9-src-design--src-column-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=SRCCOLUMNDESIGNFORCES` |
-| 10 | [Cold Formed Design – Cold Formed Steel Member Design Forces](#10-cold-formed-design--cold-formed-steel-member-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=COLDFORMEDSTEELMEMBERDESIGNFORCES` |
+| 1 | [P-M Interaction Diagram](#p-m-interaction-diagram) | `post/PM` | POST | 빈 `Argument` |
+| 2 | [Steel Code Check](#steel-code-check) | `post/STEELCODECHECK` | POST | 빈 `Argument` |
+| 3 | [Concrete Design – Beam Design Forces](#concrete-design-beam-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=BEAMDESIGNFORCES` |
+| 4 | [Concrete Design – Column Design Forces](#concrete-design-column-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=COLUMNDESIGNFORCES` |
+| 5 | [Concrete Design – Brace Design Forces](#concrete-design-brace-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=BRACEDESIGNFORCES` |
+| 6 | [Concrete Design – Wall Design Forces](#concrete-design-wall-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=WALLDESIGNFORCES` |
+| 7 | [Steel Design – Steel Member Design Forces](#steel-design-steel-member-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=STEELMEMBERDESIGNFORCES` |
+| 8 | [SRC Design – SRC Beam Design Forces](#src-design-src-beam-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=SRCBEAMDESIGNFORCES` |
+| 9 | [SRC Design – SRC Column Design Forces](#src-design-src-column-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=SRCCOLUMNDESIGNFORCES` |
+| 10 | [Cold Formed Design – Cold Formed Steel Member Design Forces](#cold-formed-design-cold-formed-steel-member-design-forces) | `post/TABLE` | POST | `TABLE_TYPE=COLDFORMEDSTEELMEMBERDESIGNFORCES` |
 
 > **선행 조건:** 설계 결과를 조회하려면 먼저 해석(Analysis)과 **설계(Design)** 가 완료되어 있어야 합니다. 설계 코드·부재·철근 등의 설정은 **[115_DB_Design.md](./115_DB_Design.md)** 를 참고하세요.
 
 ---
 
-## 공통 사항 (Design Forces 테이블, #3~#10)
+## 공통 사항 (Design Forces 테이블, #3~#10)<a id="common"></a>
 
 `post/TABLE`을 사용하는 8개의 설계용 부재력 테이블(#3~#10)은 **402장(Analysis Result Tables)과 동일한 공통 요청 구조**를 사용합니다. 요청 바디의 `"Argument"` 객체에서 `TABLE_TYPE`으로 테이블을 선택하며, 아래 파라미터를 공통으로 지원합니다.
 
@@ -81,7 +81,7 @@
 
 ---
 
-## 1. P-M Interaction Diagram
+## 1. P-M Interaction Diagram<a id="p-m-interaction-diagram"></a>
 
 > **기능:** RC/SRC 기둥·부재의 **P-M 상관도(축력–모멘트 상관곡선)** 데이터를 추출합니다. 별도 인자 없이 현재 모델의 설계 결과 전체를 반환합니다.
 
@@ -149,7 +149,7 @@ print("P-M Interaction Diagram 응답 키:", list(pm_data.keys()))
 
 ---
 
-## 2. Steel Code Check
+## 2. Steel Code Check<a id="steel-code-check"></a>
 
 > **기능:** 강재 부재의 **설계 코드 체크 결과**(단면·요소별 조합강도비, 세장비, 처짐, 허용처짐)를 추출합니다.
 
@@ -274,7 +274,7 @@ if data.get("vELEM"):
 
 ---
 
-## 3. Concrete Design – Beam Design Forces
+## 3. Concrete Design – Beam Design Forces<a id="concrete-design-beam-design-forces"></a>
 
 > **기능:** RC 설계용 **보(Beam) 부재 설계력**을 추출합니다. 휨설계 기준의 축력·비틀림·정/부 모멘트를 제공합니다.
 
@@ -379,7 +379,7 @@ for row in beam["DATA"]:
 
 ---
 
-## 4. Concrete Design – Column Design Forces
+## 4. Concrete Design – Column Design Forces<a id="concrete-design-column-design-forces"></a>
 
 > **기능:** RC 설계용 **기둥(Column) 부재 설계력**(3축 힘·모멘트)을 추출합니다.
 
@@ -454,7 +454,7 @@ for row in column["DATA"]:
 
 ---
 
-## 5. Concrete Design – Brace Design Forces
+## 5. Concrete Design – Brace Design Forces<a id="concrete-design-brace-design-forces"></a>
 
 > **기능:** RC 설계용 **가새(Brace) 부재 설계력**(3축 힘·모멘트)을 추출합니다. 응답 구조는 기둥과 동일합니다.
 
@@ -520,7 +520,7 @@ for row in brace["DATA"]:
 
 ---
 
-## 6. Concrete Design – Wall Design Forces
+## 6. Concrete Design – Wall Design Forces<a id="concrete-design-wall-design-forces"></a>
 
 > **기능:** RC 설계용 **벽체(Wall) 부재 설계력**을 추출합니다. 벽체 ID(`WID`)와 층(`Story`) 정보가 추가됩니다.
 
@@ -614,7 +614,7 @@ for row in wall["DATA"]:
 
 ---
 
-## 7. Steel Design – Steel Member Design Forces
+## 7. Steel Design – Steel Member Design Forces<a id="steel-design-steel-member-design-forces"></a>
 
 > **기능:** 강재 설계용 **부재 설계력**(3축 힘·모멘트)을 추출합니다.
 
@@ -681,7 +681,7 @@ for row in steel["DATA"][:5]:
 
 ---
 
-## 8. SRC Design – SRC Beam Design Forces
+## 8. SRC Design – SRC Beam Design Forces<a id="src-design-src-beam-design-forces"></a>
 
 > **기능:** SRC(철골 철근콘크리트 합성) 설계용 **보 부재 설계력**을 추출합니다. 응답 열 구성은 RC 보와 유사하나 정/부 모멘트 열 순서(`My(+)`, `My(-)`)에 유의합니다.
 
@@ -747,7 +747,7 @@ for row in src_beam["DATA"]:
 
 ---
 
-## 9. SRC Design – SRC Column Design Forces
+## 9. SRC Design – SRC Column Design Forces<a id="src-design-src-column-design-forces"></a>
 
 > **기능:** SRC 설계용 **기둥 부재 설계력**(3축 힘·모멘트)을 추출합니다.
 
@@ -813,7 +813,7 @@ for row in src_col["DATA"]:
 
 ---
 
-## 10. Cold Formed Design – Cold Formed Steel Member Design Forces
+## 10. Cold Formed Design – Cold Formed Steel Member Design Forces<a id="cold-formed-design-cold-formed-steel-member-design-forces"></a>
 
 > **기능:** 냉간성형강(Cold Formed Steel) 설계용 **부재 설계력**(3축 힘·모멘트)을 추출합니다.
 
@@ -892,7 +892,7 @@ for row in cf["DATA"]:
 
 ---
 
-## End-to-End Workflow
+## End-to-End Workflow<a id="end-to-end-workflow"></a>
 
 해석·설계 완료 후 강재 코드 체크 결과와 RC 부재별 설계력을 한 번에 수집하는 예제입니다.
 

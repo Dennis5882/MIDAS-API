@@ -13,7 +13,7 @@
 
 ---
 
-## 공통 사항
+## 공통 사항<a id="common"></a>
 
 ### Input URI (전처리 테이블 공통)
 
@@ -62,24 +62,24 @@
 
 ---
 
-## Endpoint(테이블) 목록
+## Endpoint(테이블) 목록<a id="endpoints"></a>
 
 | No. | 테이블 | `TABLE_TYPE` | 대상 지정 |
 |-----|--------|--------------|-----------|
-| 1 | [Element Weight Table](#1-element-weight-table) | `ELEMENTWEIGHT` | `NODE_ELEMS` (3방식) |
-| 2 | [Nodal Body Force Table](#2-nodal-body-force-table) | `NODALBODYFORCE` | 전체 |
-| 3 | [Mass Summary Table](#3-mass-summary-table) | `MASS_SUMMARY_X/Y/Z` | 전체 |
-| 4 | [Load Summary Table](#4-load-summary-table) | `LOAD_SUMMARY_X/Y/Z` | 전체 |
-| 5 | [Material Table](#5-material-table) | `MATERIAL` | 전체 |
-| 6 | [Section Table](#6-section-table) | `SECTIONALL` 외 9종 | 전체 |
-| 7 | [Restraint Supports Table](#7-restraint-supports-table) | `SUPPORTS` | 전체 |
-| 8 | [Story Mass Summary Table](#8-story-mass-summary-table) | `STORY_MASS` / `_X/_Y/_Z` | `UNIT`·`STYLES`·`COMPONENTS` |
-| 9 | [Story Load Summary Table](#9-story-load-summary-table) | `STORY_LOAD_SUMMARY_X/Y/Z` | 전체 |
-| 10 | [Story Weight Table](#10-story-weight-table) | `STORYWEIGHT` | 전체 |
+| 1 | [Element Weight Table](#element-weight-table) | `ELEMENTWEIGHT` | `NODE_ELEMS` (3방식) |
+| 2 | [Nodal Body Force Table](#nodal-body-force-table) | `NODALBODYFORCE` | 전체 |
+| 3 | [Mass Summary Table](#mass-summary-table) | `MASS_SUMMARY_X/Y/Z` | 전체 |
+| 4 | [Load Summary Table](#load-summary-table) | `LOAD_SUMMARY_X/Y/Z` | 전체 |
+| 5 | [Material Table](#material-table) | `MATERIAL` | 전체 |
+| 6 | [Section Table](#section-table) | `SECTIONALL` 외 9종 | 전체 |
+| 7 | [Restraint Supports Table](#restraint-supports-table) | `SUPPORTS` | 전체 |
+| 8 | [Story Mass Summary Table](#story-mass-summary-table) | `STORY_MASS` / `_X/_Y/_Z` | `UNIT`·`STYLES`·`COMPONENTS` |
+| 9 | [Story Load Summary Table](#story-load-summary-table) | `STORY_LOAD_SUMMARY_X/Y/Z` | 전체 |
+| 10 | [Story Weight Table](#story-weight-table) | `STORYWEIGHT` | 전체 |
 
 ---
 
-## 1. Element Weight Table
+## 1. Element Weight Table<a id="element-weight-table"></a>
 
 > **기능:** 요소별 중량(단위중량·총중량 등)을 추출합니다. `NODE_ELEMS`로 대상 요소를 3가지 방식 중 하나로 지정할 수 있으며, 생략 시 전체 요소가 대상입니다.
 
@@ -196,7 +196,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 2. Nodal Body Force Table
+## 2. Nodal Body Force Table<a id="nodal-body-force-table"></a>
 
 > **기능:** 하중케이스별 절점 체적력(Nodal Body Force, FX/FY/FZ)을 추출합니다.
 
@@ -287,7 +287,7 @@ print(f"총 {len(table.get('DATA', []))}개 행")
 
 ---
 
-## 3. Mass Summary Table
+## 3. Mass Summary Table<a id="mass-summary-table"></a>
 
 > **기능:** 절점별 질량 요약(절점질량·하중질량·구조질량·합계)을 X/Y/Z 방향별로 추출합니다.
 
@@ -379,7 +379,7 @@ for direction in ["X", "Y", "Z"]:
 
 ---
 
-## 4. Load Summary Table
+## 4. Load Summary Table<a id="load-summary-table"></a>
 
 > **기능:** 하중케이스별 하중 요약(집중·보·바닥·압력·자중·합계)을 X/Y/Z 방향별로 추출합니다.
 
@@ -470,7 +470,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 5. Material Table
+## 5. Material Table<a id="material-table"></a>
 
 > **기능:** 재료 특성 테이블(탄성계수·포아송비·열팽창계수·밀도·질량밀도 등)을 추출합니다.
 
@@ -561,7 +561,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 6. Section Table
+## 6. Section Table<a id="section-table"></a>
 
 > **기능:** 단면 특성 테이블(면적·전단면적·관성모멘트·단면계수·둘레 등)을 추출합니다. `TABLE_TYPE`으로 단면 종류를 선택합니다.
 
@@ -667,7 +667,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 7. Restraint Supports Table
+## 7. Restraint Supports Table<a id="restraint-supports-table"></a>
 
 > **기능:** 지점 구속 조건 테이블(Dx/Dy/Dz/Rx/Ry/Rz/Rw 구속 여부, 경계 그룹)을 추출합니다.
 
@@ -761,7 +761,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 8. Story Mass Summary Table
+## 8. Story Mass Summary Table<a id="story-mass-summary-table"></a>
 
 > **기능:** 층별 질량 요약을 추출합니다. `STORY_MASS`(방향 합산) 또는 `STORY_MASS_X/Y/Z`(방향별)를 선택하며, `UNIT`·`STYLES`·`COMPONENTS`로 단위·형식·표시 열을 제어할 수 있습니다.
 
@@ -879,7 +879,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## 9. Story Load Summary Table
+## 9. Story Load Summary Table<a id="story-load-summary-table"></a>
 
 > **기능:** 층별 하중 요약(집중·보·바닥·압력·자중·합계)을 X/Y/Z 방향별로 추출합니다.
 >
@@ -979,7 +979,7 @@ for direction in ["X", "Y", "Z"]:
 
 ---
 
-## 10. Story Weight Table
+## 10. Story Weight Table<a id="story-weight-table"></a>
 
 > **기능:** 층별 중량을 요소 종류별(트러스·보·멤브레인·판·벽체·솔리드·합계)로 추출합니다.
 >
@@ -1091,7 +1091,7 @@ for row in table.get("DATA", []):
 
 ---
 
-## End-to-End Workflow
+## End-to-End Workflow<a id="end-to-end-workflow"></a>
 
 다음은 해석 실행 후 전처리 요약 테이블들을 일괄 추출하는 워크플로우입니다.
 

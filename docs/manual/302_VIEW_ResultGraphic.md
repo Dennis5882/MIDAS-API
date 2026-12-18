@@ -3,10 +3,10 @@
 > **Source**: [MIDAS API Online Manual](https://support.midasuser.com/hc/en-us/articles/33016922742937)
 > **작성일**: 2026-11-26 (공식 개별 글 33건 기준. 2026-12-17 수화열 결과 모드 5건을 405장에서 옮겨 옴)
 
-[301장 7절 `/view/RESULTGRAPHIC`](./301_VIEW.md#7-viewresultgraphic--result-graphic)의 결과 모드(`CURRENT_MODE`)별 파라미터와 요청 예제입니다.
-`TYPE_OF_DISPLAY` 하위 항목의 공통 상세는 301장 7절을 보세요. 수화열 결과 모드는 [29~33절](#수화열-결과-모드-공통-사항-2933절)에 있습니다.
+[301장 7절 `/view/RESULTGRAPHIC`](./301_VIEW.md#view-resultgraphic)의 결과 모드(`CURRENT_MODE`)별 파라미터와 요청 예제입니다.
+`TYPE_OF_DISPLAY` 하위 항목의 공통 상세는 301장 7절을 보세요. 수화열 결과 모드는 [29~33절](#hydration-result-common)에 있습니다.
 
-## 공통 사항
+## 공통 사항<a id="common"></a>
 
 - **Input URI**: `{base url}/view/RESULTGRAPHIC`
 - **Active Methods**: `POST`
@@ -26,43 +26,43 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `OPT_CU
 <!-- /om-fields -->
 
 
-## 결과 모드 목록 (33개)
+## 결과 모드 목록 (33개)<a id="result-modes"></a>
 
 | No. | 결과 | `CURRENT_MODE` | 예제 수 |
 | --- | --- | --- | --- |
-| 1 | [Reaction Forces/Moments (Result Display)](#1-reaction-forcesmoments-result-display) | `"ReactionForces/Moments"` | 1 |
-| 2 | [Soil Pressure (Result Display)](#2-soil-pressure-result-display) | `"SoilPressure"` | 1 |
-| 3 | [Deformed Shape (Result Display)](#3-deformed-shape-result-display) | `"DeformedShape"` | 1 |
-| 4 | [Displacement Contour (Result Display)](#4-displacement-contour-result-display) | `"DisplacementContour"` | 1 |
-| 5 | [Truss Forces (Result Display)](#5-truss-forces-result-display) | `"TrussForces"` | 1 |
-| 6 | [Beam Forces/Moments (Result Display)](#6-beam-forcesmoments-result-display) | `"BeamForces/Moments"` | 1 |
-| 7 | [Beam Diagrams (Result Display)](#7-beam-diagrams-result-display) | `"BeamDiagrams"` | 1 |
-| 8 | [Plate Forces/Moments (Result Display)](#8-plate-forcesmoments-result-display) | `"PlateForces/Moments"` | 4 |
-| 9 | [Plate Cutting Line Diagram (Result Display)](#9-plate-cutting-line-diagram-result-display) | `"PlateCuttingLineDiagram"` | 2 |
-| 10 | [Resultant Force Diagram (Result Display)](#10-resultant-force-diagram-result-display) | `"Resultant Force Diagram"` | 1 |
-| 11 | [Truss Stresses (Result Display)](#11-truss-stresses-result-display) | `"TrussStresses"` | 1 |
-| 12 | [Beam Stresses (Result Display)](#12-beam-stresses-result-display) | `"BeamStresses"` | 1 |
-| 13 | [Beam Stresses Diagram (Result Display)](#13-beam-stresses-diagram-result-display) | `"BeamStressesDiagram"` | 1 |
-| 14 | [Beam Stresses (Equivalent) (Result Display)](#14-beam-stresses-equivalent-result-display) | `"BeamStresses(Equivalent)"` | 1 |
-| 15 | [Beam Stresses Diagram (Equivalent) (Result Display)](#15-beam-stresses-diagram-equivalent-result-display) | `"BeamStressesDiagram(Equivalent)"` | 1 |
-| 16 | [Beam Stresses (PSC) (Result Display)](#16-beam-stresses-psc-result-display) | `"BeamStresses(PSC)"` | 1 |
-| 17 | [Plane-Stress/Plate Stresses (Result Display)](#17-plane-stressplate-stresses-result-display) | `"Plane-Stress/PlateStresses"` | 3 |
-| 18 | [Plane Strain Stresses (Result Display)](#18-plane-strain-stresses-result-display) | `"PlaneStrainStresses"` | 3 |
-| 19 | [Axisymmetric Stresses (Result Display)](#19-axisymmetric-stresses-result-display) | `"AxisymmetricStresses"` | 3 |
-| 20 | [Solid Stresses (Result Display)](#20-solid-stresses-result-display) | `"SolidStresses"` | 3 |
-| 21 | [Reactions (Moving Tracer Display)](#21-reactions-moving-tracer-display) | `"MVLTRC_Reactions"` | 1 |
-| 22 | [Displacements (Moving Tracer Display)](#22-displacements-moving-tracer-display) | `"MVLTRC_Displacements"` | 1 |
-| 23 | [Truss Forces (Moving Tracer Display)](#23-truss-forces-moving-tracer-display) | `"MVLTRC_TrussForces"` | 1 |
-| 24 | [Beam Forces/Moments (Moving Tracer Display)](#24-beam-forcesmoments-moving-tracer-display) | `"MVLTRC_BeamForces/Moments"` | 1 |
-| 25 | [Plate Forces/Moments (Moving Tracer Display)](#25-plate-forcesmoments-moving-tracer-display) | `"MVLTRC_PlateForces/Moments"` | 1 |
-| 26 | [Beam Stresses (Moving Tracer Display)](#26-beam-stresses-moving-tracer-display) | `"MVLTRC_BeamStresses"` | 1 |
-| 27 | [Vibration Mode Shapes (Mode Shapes Display)](#27-vibration-mode-shapes-mode-shapes-display) | `"VibrationModeShapes"` | 1 |
-| 28 | [Buckling Mode Shapes (Mode Shapes Display)](#28-buckling-mode-shapes-mode-shapes-display) | `"Buckling Mode Shapes"` | 1 |
-| 29 | [Stress (Heat of Hydration Display)](#29-stress-heat-of-hydration-display) | `"HY_STRESS"` | 2 |
-| 30 | [Temperature (Heat of Hydration Display)](#30-temperature-heat-of-hydration-display) | `"HY_TEMPERATURE"` | 1 |
-| 31 | [Displacements (Heat of Hydration Display)](#31-displacements-heat-of-hydration-display) | `"HY_DISPLACEMENTS"` | 1 |
-| 32 | [Allowable Tensile Stress (Heat of Hydration Display)](#32-allowable-tensile-stress-heat-of-hydration-display) | `"HY_ALLOWABLETENSILESTRESS"` | 1 |
-| 33 | [Crack Ratio (Heat of Hydration Display)](#33-crack-ratio-heat-of-hydration-display) | `"HY_CRACKRATIO"` | 1 |
+| 1 | [Reaction Forces/Moments (Result Display)](#reaction-forces-moments-result-display) | `"ReactionForces/Moments"` | 1 |
+| 2 | [Soil Pressure (Result Display)](#soil-pressure-result-display) | `"SoilPressure"` | 1 |
+| 3 | [Deformed Shape (Result Display)](#deformed-shape-result-display) | `"DeformedShape"` | 1 |
+| 4 | [Displacement Contour (Result Display)](#displacement-contour-result-display) | `"DisplacementContour"` | 1 |
+| 5 | [Truss Forces (Result Display)](#truss-forces-result-display) | `"TrussForces"` | 1 |
+| 6 | [Beam Forces/Moments (Result Display)](#beam-forces-moments-result-display) | `"BeamForces/Moments"` | 1 |
+| 7 | [Beam Diagrams (Result Display)](#beam-diagrams-result-display) | `"BeamDiagrams"` | 1 |
+| 8 | [Plate Forces/Moments (Result Display)](#plate-forces-moments-result-display) | `"PlateForces/Moments"` | 4 |
+| 9 | [Plate Cutting Line Diagram (Result Display)](#plate-cutting-line-diagram-result-display) | `"PlateCuttingLineDiagram"` | 2 |
+| 10 | [Resultant Force Diagram (Result Display)](#resultant-force-diagram-result-display) | `"Resultant Force Diagram"` | 1 |
+| 11 | [Truss Stresses (Result Display)](#truss-stresses-result-display) | `"TrussStresses"` | 1 |
+| 12 | [Beam Stresses (Result Display)](#beam-stresses-result-display) | `"BeamStresses"` | 1 |
+| 13 | [Beam Stresses Diagram (Result Display)](#beam-stresses-diagram-result-display) | `"BeamStressesDiagram"` | 1 |
+| 14 | [Beam Stresses (Equivalent) (Result Display)](#beam-stresses-equivalent-result-display) | `"BeamStresses(Equivalent)"` | 1 |
+| 15 | [Beam Stresses Diagram (Equivalent) (Result Display)](#beam-stresses-diagram-equivalent-result-display) | `"BeamStressesDiagram(Equivalent)"` | 1 |
+| 16 | [Beam Stresses (PSC) (Result Display)](#beam-stresses-psc-result-display) | `"BeamStresses(PSC)"` | 1 |
+| 17 | [Plane-Stress/Plate Stresses (Result Display)](#plane-stress-plate-stresses-result-display) | `"Plane-Stress/PlateStresses"` | 3 |
+| 18 | [Plane Strain Stresses (Result Display)](#plane-strain-stresses-result-display) | `"PlaneStrainStresses"` | 3 |
+| 19 | [Axisymmetric Stresses (Result Display)](#axisymmetric-stresses-result-display) | `"AxisymmetricStresses"` | 3 |
+| 20 | [Solid Stresses (Result Display)](#solid-stresses-result-display) | `"SolidStresses"` | 3 |
+| 21 | [Reactions (Moving Tracer Display)](#reactions-moving-tracer-display) | `"MVLTRC_Reactions"` | 1 |
+| 22 | [Displacements (Moving Tracer Display)](#displacements-moving-tracer-display) | `"MVLTRC_Displacements"` | 1 |
+| 23 | [Truss Forces (Moving Tracer Display)](#truss-forces-moving-tracer-display) | `"MVLTRC_TrussForces"` | 1 |
+| 24 | [Beam Forces/Moments (Moving Tracer Display)](#beam-forces-moments-moving-tracer-display) | `"MVLTRC_BeamForces/Moments"` | 1 |
+| 25 | [Plate Forces/Moments (Moving Tracer Display)](#plate-forces-moments-moving-tracer-display) | `"MVLTRC_PlateForces/Moments"` | 1 |
+| 26 | [Beam Stresses (Moving Tracer Display)](#beam-stresses-moving-tracer-display) | `"MVLTRC_BeamStresses"` | 1 |
+| 27 | [Vibration Mode Shapes (Mode Shapes Display)](#vibration-mode-shapes-mode-shapes-display) | `"VibrationModeShapes"` | 1 |
+| 28 | [Buckling Mode Shapes (Mode Shapes Display)](#buckling-mode-shapes-mode-shapes-display) | `"Buckling Mode Shapes"` | 1 |
+| 29 | [Stress (Heat of Hydration Display)](#stress-heat-of-hydration-display) | `"HY_STRESS"` | 2 |
+| 30 | [Temperature (Heat of Hydration Display)](#temperature-heat-of-hydration-display) | `"HY_TEMPERATURE"` | 1 |
+| 31 | [Displacements (Heat of Hydration Display)](#displacements-heat-of-hydration-display) | `"HY_DISPLACEMENTS"` | 1 |
+| 32 | [Allowable Tensile Stress (Heat of Hydration Display)](#allowable-tensile-stress-heat-of-hydration-display) | `"HY_ALLOWABLETENSILESTRESS"` | 1 |
+| 33 | [Crack Ratio (Heat of Hydration Display)](#crack-ratio-heat-of-hydration-display) | `"HY_CRACKRATIO"` | 1 |
 
 <!-- om-fields:35996812786841 -->
 **OM 원문 추가 필드 — Type of Display ([35996812786841](https://support.midasuser.com/hc/en-us/articles/35996812786841))**
@@ -178,7 +178,7 @@ Schema·요청 예제에만 있는 Key (원문 오탈자 포함 가능): `OPT_MA
 
 ---
 
-## 1. Reaction Forces/Moments (Result Display)
+## 1. Reaction Forces/Moments (Result Display)<a id="reaction-forces-moments-result-display"></a>
 
 > **Source**: [Reaction Forces/Moments - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/35997222326937)
 >
@@ -244,7 +244,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 2. Soil Pressure (Result Display)
+## 2. Soil Pressure (Result Display)<a id="soil-pressure-result-display"></a>
 
 > **Source**: [Soil Pressure - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/35997247818393)
 >
@@ -323,7 +323,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 3. Deformed Shape (Result Display)
+## 3. Deformed Shape (Result Display)<a id="deformed-shape-result-display"></a>
 
 > **Source**: [Deformed Shape - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/35997589496089)
 >
@@ -415,7 +415,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 4. Displacement Contour (Result Display)
+## 4. Displacement Contour (Result Display)<a id="displacement-contour-result-display"></a>
 
 > **Source**: [Displacement Contour - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/35997611572505)
 >
@@ -513,7 +513,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 5. Truss Forces (Result Display)
+## 5. Truss Forces (Result Display)<a id="truss-forces-result-display"></a>
 
 > **Source**: [Truss Forces - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/35997661413785)
 >
@@ -598,7 +598,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 6. Beam Forces/Moments (Result Display)
+## 6. Beam Forces/Moments (Result Display)<a id="beam-forces-moments-result-display"></a>
 
 > **Source**: [Beam Forces/Moments - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/35997711810969)
 >
@@ -694,7 +694,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 7. Beam Diagrams (Result Display)
+## 7. Beam Diagrams (Result Display)<a id="beam-diagrams-result-display"></a>
 
 > **Source**: [Beam Diagrams - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/35997754209817)
 >
@@ -819,7 +819,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 8. Plate Forces/Moments (Result Display)
+## 8. Plate Forces/Moments (Result Display)<a id="plate-forces-moments-result-display"></a>
 
 > **Source**: [Plate Forces/Moments - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/35997813329177)
 >
@@ -996,7 +996,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 9. Plate Cutting Line Diagram (Result Display)
+## 9. Plate Cutting Line Diagram (Result Display)<a id="plate-cutting-line-diagram-result-display"></a>
 
 > **Source**: [Plate Cutting Line Diagram - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/36000934415257)
 >
@@ -1112,7 +1112,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 10. Resultant Force Diagram (Result Display)
+## 10. Resultant Force Diagram (Result Display)<a id="resultant-force-diagram-result-display"></a>
 
 > **Source**: [Resultant Force Diagram - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/50694881913241)
 >
@@ -1185,7 +1185,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 11. Truss Stresses (Result Display)
+## 11. Truss Stresses (Result Display)<a id="truss-stresses-result-display"></a>
 
 > **Source**: [Truss Stresses - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/36001099992985)
 >
@@ -1254,7 +1254,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 12. Beam Stresses (Result Display)
+## 12. Beam Stresses (Result Display)<a id="beam-stresses-result-display"></a>
 
 > **Source**: [Beam Stresses - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/36001119330969)
 >
@@ -1333,7 +1333,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 13. Beam Stresses Diagram (Result Display)
+## 13. Beam Stresses Diagram (Result Display)<a id="beam-stresses-diagram-result-display"></a>
 
 > **Source**: [Beam Stresses Diagram - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/36001679829785)
 >
@@ -1418,7 +1418,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 14. Beam Stresses (Equivalent) (Result Display)
+## 14. Beam Stresses (Equivalent) (Result Display)<a id="beam-stresses-equivalent-result-display"></a>
 
 > **Source**: [Beam Stresses (Equivalent) - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/36002326176665)
 >
@@ -1494,7 +1494,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 15. Beam Stresses Diagram (Equivalent) (Result Display)
+## 15. Beam Stresses Diagram (Equivalent) (Result Display)<a id="beam-stresses-diagram-equivalent-result-display"></a>
 
 > **Source**: [Beam Stresses Diagram (Equivalent) - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/36002496760217)
 >
@@ -1572,7 +1572,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 16. Beam Stresses (PSC) (Result Display)
+## 16. Beam Stresses (PSC) (Result Display)<a id="beam-stresses-psc-result-display"></a>
 
 > **Source**: [Beam Stresses (PSC) - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/36002716977817)
 >
@@ -1650,7 +1650,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 17. Plane-Stress/Plate Stresses (Result Display)
+## 17. Plane-Stress/Plate Stresses (Result Display)<a id="plane-stress-plate-stresses-result-display"></a>
 
 > **Source**: [Plane-Stress/Plate Stresses - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/36002978639641)
 >
@@ -1780,7 +1780,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 18. Plane Strain Stresses (Result Display)
+## 18. Plane Strain Stresses (Result Display)<a id="plane-strain-stresses-result-display"></a>
 
 > **Source**: [Plane Strain Stresses - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/36003113196441)
 >
@@ -1931,7 +1931,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 19. Axisymmetric Stresses (Result Display)
+## 19. Axisymmetric Stresses (Result Display)<a id="axisymmetric-stresses-result-display"></a>
 
 > **Source**: [Axisymmetric Stresses - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/36003190685209)
 >
@@ -2081,7 +2081,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 20. Solid Stresses (Result Display)
+## 20. Solid Stresses (Result Display)<a id="solid-stresses-result-display"></a>
 
 > **Source**: [Solid Stresses - Result Display ↗](https://support.midasuser.com/hc/en-us/articles/36004183629209)
 >
@@ -2232,7 +2232,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 21. Reactions (Moving Tracer Display)
+## 21. Reactions (Moving Tracer Display)<a id="reactions-moving-tracer-display"></a>
 
 > **Source**: [Reactions - Moving Tracer Display ↗](https://support.midasuser.com/hc/en-us/articles/36004234384665)
 >
@@ -2317,7 +2317,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 22. Displacements (Moving Tracer Display)
+## 22. Displacements (Moving Tracer Display)<a id="displacements-moving-tracer-display"></a>
 
 > **Source**: [Displacements - Moving Tracer Display ↗](https://support.midasuser.com/hc/en-us/articles/36004334029593)
 >
@@ -2401,7 +2401,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 23. Truss Forces (Moving Tracer Display)
+## 23. Truss Forces (Moving Tracer Display)<a id="truss-forces-moving-tracer-display"></a>
 
 > **Source**: [Truss Forces - Moving Tracer Display ↗](https://support.midasuser.com/hc/en-us/articles/36004378825497)
 >
@@ -2481,7 +2481,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 24. Beam Forces/Moments (Moving Tracer Display)
+## 24. Beam Forces/Moments (Moving Tracer Display)<a id="beam-forces-moments-moving-tracer-display"></a>
 
 > **Source**: [Beam Forces/Moments - Moving Tracer Display ↗](https://support.midasuser.com/hc/en-us/articles/36004453575193)
 >
@@ -2566,7 +2566,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 25. Plate Forces/Moments (Moving Tracer Display)
+## 25. Plate Forces/Moments (Moving Tracer Display)<a id="plate-forces-moments-moving-tracer-display"></a>
 
 > **Source**: [Plate Forces/Moments - Moving Tracer Display ↗](https://support.midasuser.com/hc/en-us/articles/36004497508505)
 >
@@ -2651,7 +2651,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 26. Beam Stresses (Moving Tracer Display)
+## 26. Beam Stresses (Moving Tracer Display)<a id="beam-stresses-moving-tracer-display"></a>
 
 > **Source**: [Beam Stresses - Moving Tracer Display ↗](https://support.midasuser.com/hc/en-us/articles/36005757391385)
 >
@@ -2734,7 +2734,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 27. Vibration Mode Shapes (Mode Shapes Display)
+## 27. Vibration Mode Shapes (Mode Shapes Display)<a id="vibration-mode-shapes-mode-shapes-display"></a>
 
 > **Source**: [Vibration Mode Shapes - Mode Shapes Display ↗](https://support.midasuser.com/hc/en-us/articles/36005864558617)
 >
@@ -2796,7 +2796,7 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 28. Buckling Mode Shapes (Mode Shapes Display)
+## 28. Buckling Mode Shapes (Mode Shapes Display)<a id="buckling-mode-shapes-mode-shapes-display"></a>
 
 > **Source**: [Buckling Mode Shapes - Mode Shapes Display ↗](https://support.midasuser.com/hc/en-us/articles/36005908557465)
 >
@@ -2870,9 +2870,9 @@ print(resp.status_code, resp.json())
 
 ---
 
-## 수화열 결과 모드 공통 사항 (29~33절)
+## 수화열 결과 모드 공통 사항 (29~33절)<a id="hydration-result-common"></a>
 
-수화열(Heat of Hydration) 해석 결과는 테이블이 아니라 **모델 창의 그래픽(컨투어 등)** 으로 표시됩니다. 29~33절의 수화열 결과 모드는 다른 결과 모드와 같은 `view/RESULTGRAPHIC` 엔드포인트로 요청하며, 요청 구조는 **301장의 RESULTGRAPHIC 구조**를 그대로 재사용합니다. 수화열 결과 **테이블**(`post/TABLE`)은 [405장 그룹 E](./405_POST_TH_HY_Pushover.md#그룹-e-수화열-결과-테이블-posttable)에 있습니다.
+수화열(Heat of Hydration) 해석 결과는 테이블이 아니라 **모델 창의 그래픽(컨투어 등)** 으로 표시됩니다. 29~33절의 수화열 결과 모드는 다른 결과 모드와 같은 `view/RESULTGRAPHIC` 엔드포인트로 요청하며, 요청 구조는 **301장의 RESULTGRAPHIC 구조**를 그대로 재사용합니다. 수화열 결과 **테이블**(`post/TABLE`)은 [405장 그룹 E](./405_POST_TH_HY_Pushover.md#group-e)에 있습니다.
 
 ### Input URI
 
@@ -2914,7 +2914,7 @@ RESULTGRAPHIC은 그래픽 표시를 갱신하는 명령이므로, 응답은 결
 
 ---
 
-## 29. Stress (Heat of Hydration Display)
+## 29. Stress (Heat of Hydration Display)<a id="stress-heat-of-hydration-display"></a>
 
 > **기능:** 수화열 해석의 **응력(Stress)** 결과를 지정 스텝에서 컨투어/벡터로 표시합니다.
 
@@ -3013,7 +3013,7 @@ print(res.json())   # {"RESULTGRAPHIC": "Result graphic display updated."}
 
 ---
 
-## 30. Temperature (Heat of Hydration Display)
+## 30. Temperature (Heat of Hydration Display)<a id="temperature-heat-of-hydration-display"></a>
 
 > **기능:** 수화열 해석의 **온도(Temperature)** 분포를 지정 스텝에서 컨투어로 표시합니다.
 
@@ -3075,7 +3075,7 @@ for step in range(1, 6):
 
 ---
 
-## 31. Displacements (Heat of Hydration Display)
+## 31. Displacements (Heat of Hydration Display)<a id="displacements-heat-of-hydration-display"></a>
 
 > **기능:** 수화열 해석의 **변위(Displacements)** 를 성분별로 지정 스텝에서 표시합니다.
 
@@ -3138,7 +3138,7 @@ print(res.json())
 
 ---
 
-## 32. Allowable Tensile Stress (Heat of Hydration Display)
+## 32. Allowable Tensile Stress (Heat of Hydration Display)<a id="allowable-tensile-stress-heat-of-hydration-display"></a>
 
 > **기능:** 수화열 해석의 **허용 인장응력(Allowable Tensile Stress)** 을 지정 스텝에서 컨투어로 표시합니다.
 
@@ -3210,7 +3210,7 @@ print(res.json())
 
 ---
 
-## 33. Crack Ratio (Heat of Hydration Display)
+## 33. Crack Ratio (Heat of Hydration Display)<a id="crack-ratio-heat-of-hydration-display"></a>
 
 > **기능:** 수화열 해석의 **균열 지수(Crack Ratio)** 를 지정 스텝에서 컨투어로 표시합니다. 온도응력에 의한 균열 발생 위험을 평가할 때 사용합니다.
 
