@@ -283,7 +283,7 @@ const I18N = {
   "zh-TW": {
     "toc.group.OTHER": "其他",
     "toc.group.DOC": "DOC — 文件與分析執行", "toc.group.DB": "DB — 模型資料", "toc.group.OPE": "OPE — 操作指令", "toc.group.VIEW": "VIEW — 畫面顯示", "toc.group.POST": "POST — 結果表格", "toc.group.DESIGN": "設計與評估（含橋梁）",
-    "nav.toc": "目錄", "toc.title": "章節目錄", "toc.sub": "官方手冊依功能分為 {chapters} 個章節，點選章節會開啟 GitHub 上的對應文件。含各設計規範表格的詳細目錄請見 <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>。", "toc.count": "{n} 篇官方文章",
+    "nav.toc": "目錄", "toc.title": "章節目錄", "toc.sub": "官方手冊依功能分為 {chapters} 個章節，點選章節會開啟 GitHub 上的對應文件。含各設計規範表格的詳細目錄請見 <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>。DB 與 POST 章節會開啟繁體中文譯本；譯本與原文不一致時，以原文為準。", "toc.count": "{n} 篇官方文章",
     "nav.search": "端點搜尋", "nav.about": "簡介", "nav.ai": "搭配 AI 使用", "nav.sync": "同步",
     "hero.title": "MIDAS NX Open API JSON 手冊參考版",
     "hero.lead": "完整且忠於原文地整理 MIDAS Gen NX · Civil NX 官方線上手冊，方便開發者與 AI 工具閱讀。每個項目都能以官方文章編號追溯出處。",
@@ -314,7 +314,7 @@ const I18N = {
   "zh-CN": {
     "toc.group.OTHER": "其他",
     "toc.group.DOC": "DOC — 文档与分析执行", "toc.group.DB": "DB — 模型数据", "toc.group.OPE": "OPE — 操作命令", "toc.group.VIEW": "VIEW — 视图显示", "toc.group.POST": "POST — 结果表格", "toc.group.DESIGN": "设计与评估（含桥梁）",
-    "nav.toc": "目录", "toc.title": "章节目录", "toc.sub": "官方手册按功能分为 {chapters} 个章节，点击章节会打开 GitHub 上的对应文档。含各设计规范表格的详细目录见 <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>。", "toc.count": "{n} 篇官方文章",
+    "nav.toc": "目录", "toc.title": "章节目录", "toc.sub": "官方手册按功能分为 {chapters} 个章节，点击章节会打开 GitHub 上的对应文档。含各设计规范表格的详细目录见 <a href=\"https://github.com/Dennis5882/MIDAS-API/blob/main/docs/manual/INDEX.md\">INDEX.md</a>。DB 与 POST 章节会打开简体中文译本；译本与原文不一致时，以原文为准。", "toc.count": "{n} 篇官方文章",
     "nav.search": "端点搜索", "nav.about": "简介", "nav.ai": "配合 AI 使用", "nav.sync": "同步",
     "hero.title": "MIDAS NX Open API JSON 手册参考版",
     "hero.lead": "完整、忠实地整理 MIDAS Gen NX · Civil NX 官方在线手册，便于开发者和 AI 工具阅读。每个条目都可通过官方文章编号追溯出处。",
@@ -377,6 +377,7 @@ function applyLang(lang) {
   });
   renderStats();
   renderChapters();
+  search();
 }
 
 function renderStats() {
@@ -445,7 +446,7 @@ function articleHtml(a, terms) {
   const more = a.k.length > shown.length ? `<span class="more">+${a.k.length - shown.length} keys</span>` : "";
   const docs = a.d.map((ref) => {
     const [file, anchor] = ref.split("#");
-    return `<a href="${REPO}${encodeURI(file)}${anchor ? "#" + encodeURIComponent(anchor) : ""}">${esc(file.replace(/\.md$/, ""))}</a>`;
+    return `<a href="${docUrl(file, anchor)}">${esc(file.replace(/\.md$/, ""))}</a>`;
   }).join(" · ");
   const variants = a.v ? Object.entries(a.v).map(([k, vals]) =>
     `<span class="key${vals.some((v) => terms.includes(String(v).toUpperCase())) ? " hit" : ""}">${esc(k)} = ${vals.map(esc).join(" | ")}</span>`).join("") : "";
@@ -482,6 +483,12 @@ function search() {
   }).join("") : `<div class="empty">No endpoint matches. Try a URI segment (e.g. <code>NODE</code>) or a key.</div>`;
 }
 
+// Section ids are language-neutral, so the same anchor works in a translated copy.
+function docUrl(file, anchor) {
+  const translated = DATA && DATA.translations && (DATA.translations[LANG] || []).includes(file);
+  return REPO + (translated ? LANG + "/" : "") + encodeURI(file) + (anchor ? "#" + encodeURIComponent(anchor) : "");
+}
+
 function renderChapters() {
   $("toc-sub").innerHTML = fill(I18N[LANG]["toc.sub"], { chapters: DATA ? DATA.stats.chapters : null });
   if (!DATA) return;
@@ -497,7 +504,7 @@ function renderChapters() {
   // The first digit of a chapter file is its API area: 0 DOC, 1 DB, 2 OPE, 3 VIEW, 4 POST, 5 design, 6 other.
   const groups = [["DOC", /^0/], ["DB", /^1/], ["OPE", /^2/], ["VIEW", /^3/], ["POST", /^4/], ["DESIGN", /^5/], ["OTHER", /^6/]];
   const item = (c) => `<li><span class="f">${esc(c.file.slice(0, 3))}</span>` +
-    `<a href="${REPO}${encodeURI(c.file)}">${esc(c.name)}</a>` +
+    `<a href="${docUrl(c.file)}">${esc(c.name)}</a>` +
     (counts[c.file] ? `<span class="n">${esc(fill(label, { n: counts[c.file] }))}</span>` : "") + `</li>`;
   const used = new Set();
   $("chapters").innerHTML = groups.map(([key, re]) => {

@@ -15,6 +15,8 @@ import build_llms
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 PLUGIN_INDEX = ROOT / "docs" / "plugin" / "INDEX.md"
+MANUAL = ROOT / "docs" / "manual"
+TRANSLATION_LANGS = ("en", "zh-CN", "zh-TW")
 OUT_NAME = "site.json"
 ARTICLE_URL = re.compile(r"^https://support\.midasuser\.com/hc/(en-us|ko)/articles/(\d+)")
 
@@ -26,6 +28,16 @@ def plugin_counts():
         return None
     total, written = (int(x.replace(",", "")) for x in match.groups())
     return {"total": total, "written": written}
+
+
+def translations(chapter_files):
+    """Chapters with a generated translation under docs/manual/<lang>/, so the page opens them."""
+    out = {}
+    for lang in TRANSLATION_LANGS:
+        files = [f for f in chapter_files if (MANUAL / lang / f).is_file()]
+        if files:
+            out[lang] = files
+    return out
 
 
 def article_record(article):
@@ -65,6 +77,7 @@ def build(index_dir):
             "chunks": chunk_count, "plugin": plugin_counts(),
         },
         "chapters": [{"file": file, "name": name} for file, name, _ in rows],
+        "translations": translations([file for file, _, _ in rows]),
         "endpoints": [
             {"e": e["endpoint"], "m": e.get("methods", []), "jp": e.get("jp_only", False),
              "doc": e.get("documented", False),
