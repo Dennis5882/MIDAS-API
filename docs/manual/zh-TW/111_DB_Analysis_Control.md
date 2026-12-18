@@ -1154,11 +1154,11 @@ set_moving_load_control()
 | Key | 說明 | 值類型 |
 | --- | --- | --- |
 | `"RC_C1L1"`/`"RC_C1F1"`/`"RC_C1L2"`/`"RC_C1F2"` | RC — Case 1 L1/F1/L2/F2 | Number |
-| `"RC_bCASE2"` | RC — 是否使用 Case 2 | Boolean (기본 false) |
+| `"RC_bCASE2"` | RC — 是否使用 Case 2 | Boolean (預設 false) |
 | `"RC_C2L1"`/`"RC_C2F1"`/`"RC_C2L2"`/`"RC_C2F2"` | RC — Case 2 L1/F1/L2/F2（`RC_bCASE2`=true 時） | Number |
 | `"RC_GROUP"` | RC — 結構群組名稱 | String |
 | `"STL_C1V1"`/`"STL_C1V2"` | Steel — Case 1 V1/V2 | Number |
-| `"STL_bCASE2"` | Steel — 是否使用 Case 2 | Boolean (기본 false) |
+| `"STL_bCASE2"` | Steel — 是否使用 Case 2 | Boolean (預設 false) |
 | `"STL_C2V1"`/`"STL_C2V2"` | Steel — Case 2 V1/V2（`STL_bCASE2`=true 時） | Number |
 | `"STL_GROUP"` | Steel — 結構群組名稱 | String |
 | `"MBRG_RL1"`/`"MBRG_RF1"`/`"MBRG_RL2"`/`"MBRG_RF2"`/`"MBRG_RF3"`/`"MBRG_RF4"` | Old Urban Bridge — 車道載重衝擊係數 L1/F1/L2/F2/F3/F4 | Number |
@@ -1180,13 +1180,13 @@ set_moving_load_control()
 | `"COMPO_U"`/`"COMPO_L"` | RAILWAY（`METHOD="COMPOSITE"`）— Value 1/2 | Number |
 | `"CONC_U"`/`"CONC_L"`/`"CONC_H"` | RAILWAY（`METHOD="RCCONC"`）— Value 1/2，Surcharge Thickness | Number |
 | `"ARCH_U"`/`"ARCH_L"`/`"ARCH_LAMBDA"`/`"ARCH_F"` | RAILWAY（`METHOD="RCARCH"`）— Value 1/2，Lambda，f | Number |
-| `"bCHECK"` | RAILWAY（`RCCONC`/`RCARCH`）— 是否 Apply Loaded Span Length | Boolean (기본 false) |
+| `"bCHECK"` | RAILWAY（`RCCONC`/`RCARCH`）— 是否 Apply Loaded Span Length | Boolean (預設 false) |
 | `"GROUP"` | RAILWAY（`RCCONC`/`RCARCH`）— 結構群組名稱 | String |
 | `"MU1"`/`"MU2"`/`"MU3"` | RAILBRG·RAILCUL 通用 — 用于計算 mu 的 Value 1/2/3 | Number |
-| `"bLFAI"` | RAILBRG·RAILCUL 通用 — 是否 Apply Loaded Span Length | Boolean (기본 false) |
+| `"bLFAI"` | RAILBRG·RAILCUL 通用 — 是否 Apply Loaded Span Length | Boolean (預設 false) |
 | `"LFAI"` | RAILBRG·RAILCUL 通用 — Lfai（`bLFAI`=false 時） | Number |
-| `"bCHECK"` | 僅限 RAILBRG — Apply Loaded Span Length（`bLFAI`=true 時） | Boolean (기본 false) |
-| `"bLENGTH"` | 僅限 RAILCUL — Apply Loaded Span Length（`bLFAI`=true 時） | Boolean (기본 false) |
+| `"bCHECK"` | 僅限 RAILBRG — Apply Loaded Span Length（`bLFAI`=true 時） | Boolean (預設 false) |
+| `"bLENGTH"` | 僅限 RAILCUL — Apply Loaded Span Length（`bLFAI`=true 時） | Boolean (預設 false) |
 | `"MUR1"`/`"MUR2"`/`"MUR3"` | 僅限 RAILCUL — 用于計算 mu Reduction 的 Value 1/2/3 | Number |
 | `"HC"` | 僅限 RAILCUL — Surcharge Thickness | Number |
 | `"GROUP"` | RAILBRG·RAILCUL 通用 — 結構群組名稱 | String |
