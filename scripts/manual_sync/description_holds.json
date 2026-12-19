@@ -187,6 +187,182 @@
       "om_desc": "Structure Group Name · When the \"bDP\" is true",
       "om_required": "Required",
       "reason": "OM 설명의 bDP 언급이 기존 om-fields 블록을 재생성할 때 제거하게 함"
+    },
+    {
+      "file": "103_DB_Properties.md",
+      "no": "(3)",
+      "keys": [
+        "SPACING"
+      ],
+      "om_desc": "Spacing (S) Range: >= 1.1 × opening width (w or D) Range: < 2 × w for Castellated, <= 2 × D for Cellular",
+      "om_required": "Required",
+      "reason": "문서는 <, >를 \\<, \\>로 이스케이프함(GitHub가 <first> 등을 HTML 태그로 읽어 지우는 것을 막기 위함). 내용은 원문과 같음",
+      "article_id": "64860337835417"
+    },
+    {
+      "file": "109_DB_Construction_Stage.md",
+      "no": "(2)",
+      "keys": [
+        "RATIO"
+      ],
+      "om_desc": "Ratio Range: > 0",
+      "om_required": "Required",
+      "reason": "문서는 <, >를 \\<, \\>로 이스케이프함(GitHub가 <first> 등을 HTML 태그로 읽어 지우는 것을 막기 위함). 내용은 원문과 같음",
+      "article_id": "64860357625113"
+    },
+    {
+      "file": "201_OPE.md",
+      "no": "(3)",
+      "keys": [
+        "WIND_SPEED"
+      ],
+      "om_desc": "Basic Wind Speed Range: > 0 Unit: m/sec",
+      "om_required": "Required",
+      "reason": "문서는 <, >를 \\<, \\>로 이스케이프함(GitHub가 <first> 등을 HTML 태그로 읽어 지우는 것을 막기 위함). 내용은 원문과 같음",
+      "article_id": "64860450729113"
+    },
+    {
+      "file": "201_OPE.md",
+      "no": "(5)",
+      "keys": [
+        "ROOF_HEIGHT"
+      ],
+      "om_desc": "Roof Height above Ground Range: > 0 Unit: m",
+      "om_required": "Required",
+      "reason": "문서는 <, >를 \\<, \\>로 이스케이프함(GitHub가 <first> 등을 HTML 태그로 읽어 지우는 것을 막기 위함). 내용은 원문과 같음",
+      "article_id": "64860450729113"
+    },
+    {
+      "file": "201_OPE.md",
+      "no": "d",
+      "keys": [
+        "HILL_HEIGHT"
+      ],
+      "om_desc": "Hill Height Range: >= 0 Unit: m",
+      "om_required": "Conditional",
+      "reason": "공식 설명 앞의 [When OPT_USE = true] 조건을 문서는 바로 위 구분 행 'When OPT_USE = true'로 묶어 표기함",
+      "article_id": "64860450729113"
+    },
+    {
+      "file": "201_OPE.md",
+      "no": "e",
+      "keys": [
+        "HILL_LENGTH"
+      ],
+      "om_desc": "Hill Length Range: > 0 Unit: m",
+      "om_required": "Conditional",
+      "reason": "공식 설명 앞의 [When OPT_USE = true] 조건을 문서는 바로 위 구분 행 'When OPT_USE = true'로 묶어 표기함",
+      "article_id": "64860450729113"
+    },
+    {
+      "file": "201_OPE.md",
+      "no": "f",
+      "keys": [
+        "BUILDING_DISTANCE"
+      ],
+      "om_desc": "Crest-Building Distance Range: >= 0 Unit: m",
+      "om_required": "Conditional",
+      "reason": "공식 설명 앞의 [When OPT_USE = true] 조건을 문서는 바로 위 구분 행 'When OPT_USE = true'로 묶어 표기함",
+      "article_id": "64860450729113"
+    },
+    {
+      "file": "201_OPE.md",
+      "no": "(1)",
+      "keys": [
+        "BREADTH_NORMAL_TO_Y_DIR"
+      ],
+      "om_desc": "Breadth normal to Y-Dir Range: > 0 Unit: m",
+      "om_required": "Required",
+      "reason": "문서는 <, >를 \\<, \\>로 이스케이프함(GitHub가 <first> 등을 HTML 태그로 읽어 지우는 것을 막기 위함). 내용은 원문과 같음",
+      "article_id": "64860450729113"
+    },
+    {
+      "file": "201_OPE.md",
+      "no": "(2)",
+      "keys": [
+        "BREADTH_NORMAL_TO_X_DIR"
+      ],
+      "om_desc": "Breadth normal to X-Dir Range: > 0 Unit: m",
+      "om_required": "Required",
+      "reason": "문서는 <, >를 \\<, \\>로 이스케이프함(GitHub가 <first> 등을 HTML 태그로 읽어 지우는 것을 막기 위함). 내용은 원문과 같음",
+      "article_id": "64860450729113"
+    },
+    {
+      "file": "201_OPE.md",
+      "no": "(3)",
+      "keys": [
+        "NATURAL_FREQUENCY_X"
+      ],
+      "om_desc": "Natural Frequency - X-Direction Range: > 0 Unit: Hz",
+      "om_required": "Required",
+      "reason": "문서는 <, >를 \\<, \\>로 이스케이프함(GitHub가 <first> 등을 HTML 태그로 읽어 지우는 것을 막기 위함). 내용은 원문과 같음",
+      "article_id": "64860450729113"
+    },
+    {
+      "file": "201_OPE.md",
+      "no": "(4)",
+      "keys": [
+        "NATURAL_FREQUENCY_Y"
+      ],
+      "om_desc": "Natural Frequency - Y-Direction Range: > 0 Unit: Hz",
+      "om_required": "Required",
+      "reason": "문서는 <, >를 \\<, \\>로 이스케이프함(GitHub가 <first> 등을 HTML 태그로 읽어 지우는 것을 막기 위함). 내용은 원문과 같음",
+      "article_id": "64860450729113"
+    },
+    {
+      "file": "201_OPE.md",
+      "no": "(5)",
+      "keys": [
+        "DAMPING_RATIO_X"
+      ],
+      "om_desc": "Damping Ratio - X-Direction Range: > 0",
+      "om_required": "Required",
+      "reason": "문서는 <, >를 \\<, \\>로 이스케이프함(GitHub가 <first> 등을 HTML 태그로 읽어 지우는 것을 막기 위함). 내용은 원문과 같음",
+      "article_id": "64860450729113"
+    },
+    {
+      "file": "201_OPE.md",
+      "no": "(6)",
+      "keys": [
+        "DAMPING_RATIO_Y"
+      ],
+      "om_desc": "Damping Ratio - Y-Direction Range: > 0",
+      "om_required": "Required",
+      "reason": "문서는 <, >를 \\<, \\>로 이스케이프함(GitHub가 <first> 등을 HTML 태그로 읽어 지우는 것을 막기 위함). 내용은 원문과 같음",
+      "article_id": "64860450729113"
+    },
+    {
+      "file": "402_POST_AnalysisResult_1.md",
+      "no": "(2)",
+      "keys": [
+        "TO"
+      ],
+      "om_desc": "Specify ID Range Pattern: <first>to<last> (e.g. \"1to5\") WHEN KEYS and STRUCTURE_GROUP_NAME are not sent",
+      "om_required": "Optional",
+      "reason": "문서는 <, >를 \\<, \\>로 이스케이프함(GitHub가 <first> 등을 HTML 태그로 읽어 지우는 것을 막기 위함). 내용은 원문과 같음",
+      "article_id": "64860454342425"
+    },
+    {
+      "file": "402_POST_AnalysisResult_1.md",
+      "no": "8",
+      "keys": [
+        "LOAD_CASE_NAMES"
+      ],
+      "om_desc": "Load Name & Type Match: case-insensitive, spaces ignored · Static Load Case: \"<Name>(ST)\" WHEN OPT_CS is not true · Construction Stage Load Case: \"<Name>(CS)\" WHEN OPT_CS = true · Response Spectrum Load Case: \"<Name>(RS)\" · Time History Load Case (All): \"<Name>(TH:all)\" · Time History Load Case (Max): \"<Name>(TH:max)\" · Time History Load Case (Min): \"<Name>(TH:min)\" · Moving Load Case (All): \"<Name>(MV:all)\" · Moving Load Case (Max): \"<Name>(MV:max)\" · Moving Load Case (Min): \"<Name>(MV:min)\" · Settlement Load Case (All): \"<Name>(SM:all)\" · Settlement Load Case (Max): \"<Name>(SM:max)\" · Settlement Load Case (Min): \"<Name>(SM:min)\" · Load Combination: \"<Name>(CB)\" WHEN OPT_CS is not true · Load Combination (All): \"<Name>(CB:all)\" WHEN OPT_CS is not true · Load Combination (Max): \"<Name>(CB:max)\" WHEN OPT_CS is not true · Load Combination (Min): \"<Name>(CB:min)\" WHEN OPT_CS is not true · Envelope (All): \"<Name>(EN:all)\" WHEN OPT_CS is not true · Envelope (Max): \"<Name>(EN:max)\" WHEN OPT_CS is not true · Envelope (Min): \"<Name>(EN:min)\" WHEN OPT_CS is not true · \"<Name>(CBS)\" WHEN OPT_CS is not true · \"<Name>(CBC)\" WHEN OPT_CS is not true · \"<Name>(CBR)\" WHEN OPT_CS is not true · \"<Name>(CBF)\" WHEN OPT_CS is not true · \"<Name>(CBA)\" WHEN OPT_CS is not true · \"<Name>(CBSC)\" WHEN OPT_CS is not true · \"<Name>(CBCFS)\" WHEN OPT_CS is not true · \"<Name>(CBSM)\" WHEN OPT_CS is not true · \"<Name>(CBLN)\" WHEN OPT_CS is not true · \"<Name>(BF)\" · \"<Name>(ES)\" WHEN OPT_CS is not true · \"<Name>(NES)\" WHEN OPT_CS is not true · \"<Name>(GI)\" · \"<Name>(GI:all)\" · \"<Name>(GI:max)\" · \"<Name>(GI:min)\"",
+      "om_required": "Optional",
+      "reason": "문서는 <, >를 \\<, \\>로 이스케이프함(GitHub가 <first> 등을 HTML 태그로 읽어 지우는 것을 막기 위함). 내용은 원문과 같음",
+      "article_id": "64860454342425"
+    },
+    {
+      "file": "402_POST_AnalysisResult_1.md",
+      "no": "11",
+      "keys": [
+        "STAGE_STEP"
+      ],
+      "om_desc": "Stage Step Name Pattern: <Stage Name>:<Step Name> (e.g. \"CS3:001(first)\", \"Min/Max:max\") Match: case-insensitive, spaces ignored WHEN OPT_CS = true",
+      "om_required": "Optional",
+      "reason": "문서는 <, >를 \\<, \\>로 이스케이프함(GitHub가 <first> 등을 HTML 태그로 읽어 지우는 것을 막기 위함). 내용은 원문과 같음",
+      "article_id": "64860454342425"
     }
   ]
 }
