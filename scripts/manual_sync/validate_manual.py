@@ -12,7 +12,7 @@ import subprocess
 import sys
 from urllib.parse import unquote
 
-from common import heading_id, section_id_files, strip_heading_id
+from common import fence_mask, heading_id, section_id_files, strip_heading_id
 
 REPO_ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 TARGET_DIRS = [
@@ -140,13 +140,11 @@ def missing_section_ids():
     (run assign_section_ids.py), and index links that use a heading's text anchor instead."""
     missing = []
     for path in section_id_files(os.path.join(REPO_ROOT, "docs", "manual")):
-        fenced = False
         with open(path, encoding="utf-8") as f:
-            for n, line in enumerate(f, 1):
-                if line.startswith("```"):
-                    fenced = not fenced
-                elif not fenced and line.startswith("## ") and not heading_id(line):
-                    missing.append(f"{os.path.basename(path)}:{n}")
+            lines = f.read().splitlines()
+        for n, (line, code) in enumerate(zip(lines, fence_mask(lines)), 1):
+            if not code and line.startswith("## ") and not heading_id(line):
+                missing.append(f"{os.path.basename(path)}:{n}")
     text_refs = []
     site = os.path.join(REPO_ROOT, "docs", "index", "site.json")
     if os.path.exists(site):
@@ -200,6 +198,11 @@ def main():
     for ref in text_refs[:10]:
         print(f"   index link uses a text anchor: {ref}")
     print("TOTAL index links without section id:", len(text_refs))
+    if text_refs:
+        # docs/index/site.json is generated: after removing or merging a section it still holds
+        # the old links until build_index.py runs
+        print("   (docs/index/site.json is generated; if you just removed or merged a section, "
+              "run build_index.py and validate again)")
     links = broken_links()
     for source, target, why in links:
         print(f"   broken link ({why}): {source} -> {target}")

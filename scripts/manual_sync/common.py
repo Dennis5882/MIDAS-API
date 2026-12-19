@@ -34,6 +34,33 @@ def strip_heading_id(line):
     """The heading line without its explicit id tag (what GitHub shows and slugs)."""
     return HEADING_ID_RE.sub("", line)
 
+
+# A fence line: ``` or ~~~, indented (inside a list item) or inside a blockquote (> ```).
+FENCE_RE = re.compile(r"^(?:\s*>)*\s*(`{3,}|~{3,})")
+
+
+def fence_marker(line):
+    """"```" or "~~~" when the line opens or closes a fenced code block, else None."""
+    m = FENCE_RE.match(line)
+    return m.group(1)[0] * 3 if m else None
+
+
+def fence_mask(lines):
+    """[bool] per line: True for fence lines and the lines inside a fenced code block. A block opened
+    with ``` closes only with ```, one opened with ~~~ only with ~~~. Shared by every tool that skips
+    code blocks (section ids, validation, translation), so they agree on what is code."""
+    mask, open_mark = [], None
+    for line in lines:
+        mark = fence_marker(line)
+        if open_mark is None:
+            mask.append(bool(mark))
+            open_mark = mark
+        else:
+            mask.append(True)
+            if mark == open_mark:
+                open_mark = None
+    return mask
+
 SYNC_LOCALE = "en-us"  # the locale whose bodies this repo mirrors
 BASE = f"https://support.midasuser.com/api/v2/help_center/{SYNC_LOCALE}"
 USER_AGENT = (

@@ -22,7 +22,7 @@ import build_site
 import check_fields as cf
 import index_articles as ia
 from check_coverage import fetch_bodies, fetch_top_toc_ko, shared_uri
-from common import heading_id, load_manifest, strip_heading_id
+from common import fence_mask, heading_id, load_manifest, strip_heading_id
 from spec_source import load_json
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
@@ -50,16 +50,14 @@ def anchor(section):
     one, else GitHub's anchor with the -1, -2 suffix of repeated headings."""
     path = section.get("path", "")
     if path not in _ANCHORS:
-        out, seen, fenced = {}, {}, False
+        out, seen = {}, {}
         try:
             with open(path, encoding="utf-8") as f:
                 lines = f.read().splitlines()
         except OSError:
             lines = []
-        for n, line in enumerate(lines):
-            if line.startswith("```"):
-                fenced = not fenced
-            elif not fenced and re.match(r"#{1,6} ", line):
+        for n, (line, code) in enumerate(zip(lines, fence_mask(lines))):
+            if not code and re.match(r"#{1,6} ", line):
                 base = slug(line)
                 seen[base] = seen.get(base, -1) + 1
                 out[n] = heading_id(line) or (f"{base}-{seen[base]}" if seen[base] else base)

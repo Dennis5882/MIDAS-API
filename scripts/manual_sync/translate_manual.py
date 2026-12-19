@@ -29,6 +29,9 @@ import os
 import re
 import sys
 from collections import Counter
+from functools import lru_cache
+
+from common import fence_mask, fence_marker
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MANUAL = os.path.join(ROOT, "docs", "manual")
@@ -83,8 +86,11 @@ def split_row(line):
     return PIPE.split(body)
 
 
-QUOTE = re.compile(r"^(?:\s*>)+\s?")
-MARKER = re.compile(r"^\s*(?:#{1,6} |>|[-*+] |\d+\. |\||<!--|```|~~~)")
+# Lines that start a new block, so they are never joined to the paragraph above: headings, quotes,
+# list items, tables, comments, fences, block-level HTML tags, and --- / === / *** lines (a setext
+# heading underline or a thematic break).
+BLOCK_HTML = r"</?(?:details|summary|div|p|table|thead|tbody|tr|td|th|ul|ol|li|h[1-6]|blockquote|pre|hr|section|figure|br)\b"
+MARKER = re.compile(r"^\s*(?:#{1,6} |>|[-*+] |\d+\. |\||<!--|```|~~~|" + BLOCK_HTML + r"|(?:-{3,}|={3,}|\*{3,})\s*$)", re.I)
 
 
 def segments(lines):
@@ -92,8 +98,10 @@ def segments(lines):
 
     Prose lines wrapped inside one paragraph or list item are one segment: the continuation lines
     (no Markdown marker, previous line not ending in a hard break) are joined to the first line
-    with a space and dropped from the translated copy."""
-    fenced = generated = False
+    with a space and dropped from the translated copy. The paragraph keeps the trailing spaces of
+    its last line (a Markdown hard break before the next line)."""
+    generated = False
+    code = fence_mask(lines)
     header = None
     para = None  # [line index, prefix, parts, suffix, continuation lines] of the open paragraph
 
@@ -107,19 +115,16 @@ def segments(lines):
 
     for n, line in enumerate(lines):
         stripped = line.strip()
-        unquoted = QUOTE.sub("", line).strip()  # fences may sit inside a blockquote: > ```
-        if para and stripped and not unquoted.startswith(("```", "~~~")) and not re.search(r"(  |\\)$", lines[n - 1]):
+        if para and stripped and not fence_marker(line) and not re.search(r"(  |\\)$", lines[n - 1]):
             quote = re.match(r"\s*>\s?", line)
             inner = line[quote.end():] if quote and para[1].lstrip().startswith(">") else line
             if (quote is None or para[1].lstrip().startswith(">")) and inner.strip() and not MARKER.match(inner):
                 para[2].append(inner.strip())
+                para[3] = re.search(r"\s*$", inner).group(0)  # hard break of the last joined line
                 para[4].append(n)
                 continue
         yield from close()
-        if unquoted.startswith("```") or unquoted.startswith("~~~"):
-            fenced = not fenced
-            continue
-        if fenced:
+        if code[n]:
             continue
         if stripped.startswith("<!-- om-fields"):
             generated = True
@@ -191,10 +196,16 @@ def entry_problems(src, dst):
 TERMS_PATH = os.path.join(os.path.dirname(__file__), "i18n_terms.json")
 
 
+@lru_cache(maxsize=None)
+def load_terms():
+    """i18n_terms.json, read once per run (term_problems runs for every memory entry)."""
+    with open(TERMS_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def term_problems(lang, text):
     """Terms of the other Chinese variant inside a zh-CN / zh-TW translation (i18n_terms.json)."""
-    with open(TERMS_PATH, encoding="utf-8") as f:
-        terms = json.load(f)
+    terms = load_terms()
     bare = INLINE_CODE.sub(" ", text)
     if lang == "en":
         return ["Hangul left"] if HANGUL.search(bare) else []
@@ -272,6 +283,16 @@ def relink(target, lang, translated):
 def render(name, lang, tm, translated):
     """(text, missing source segments) for one translated chapter."""
     lines, crlf = read_lines(os.path.join(MANUAL, name))
+    out, missing = render_lines(lines, lang, tm, translated)
+    h1 = next((i for i, l in enumerate(out) if l.startswith("# ")), -1)
+    out[h1 + 1:h1 + 1] = ["", NOTICE[lang].format(name=name)]
+    text = "\n".join(out)
+    return (text.replace("\n", "\r\n") if crlf else text), missing
+
+
+def render_lines(lines, lang, tm, translated):
+    """(translated lines, missing source segments): segments replaced from the memory, joined
+    continuation lines dropped, links re-pointed for the language folder."""
     out = list(lines)
     missing = []
     cells = {}
@@ -294,17 +315,10 @@ def render(name, lang, tm, translated):
         start = lines[n][: len(lines[n]) - len(lines[n].lstrip())]
         out[n] = start + "|" + "|".join(row) + ("|" if lines[n].rstrip().endswith("|") else "")
     # links: chapters translated in this language stay siblings, everything else goes up one level
-    fenced = False
-    for n, line in enumerate(out):
-        if QUOTE.sub("", line).strip().startswith(("```", "~~~")):
-            fenced = not fenced
-        elif not fenced:
+    for n, (line, in_code) in enumerate(zip(out, fence_mask(lines))):
+        if not in_code:
             out[n] = LINK_TARGET.sub(lambda m: f"]({relink(m.group(1), lang, translated)})", line)
-    out = [l for i, l in enumerate(out) if i not in dropped]
-    h1 = next((i for i, l in enumerate(out) if l.startswith("# ")), -1)
-    out[h1 + 1:h1 + 1] = ["", NOTICE[lang].format(name=name)]
-    text = "\n".join(out)
-    return (text.replace("\n", "\r\n") if crlf else text), missing
+    return [l for i, l in enumerate(out) if i not in dropped], missing
 
 
 def cmd_missing(args):
@@ -360,8 +374,7 @@ def cmd_merge(args):
 
 def cmd_derive(args):
     """Fill the zh-TW memory from zh-CN (to_taiwan). Existing zh-TW entries are kept unless --refresh."""
-    with open(TERMS_PATH, encoding="utf-8") as f:
-        terms = json.load(f)
+    terms = load_terms()
     source, target = load_tm("zh-CN"), load_tm("zh-TW")
     added = 0
     for src, dst in source.items():
@@ -370,7 +383,7 @@ def cmd_derive(args):
         target[src] = to_taiwan(dst, terms)
         added += 1
     save_tm("zh-TW", target)
-    flagged = {s: term_problems("zh-TW", d) for s, d in target.items() if term_problems("zh-TW", d)}
+    flagged = {s: p for s, d in target.items() if (p := term_problems("zh-TW", d))}
     print(f"zh-TW: derived {added} entr{'y' if added == 1 else 'ies'} from zh-CN; {len(flagged)} still use mainland terms")
     for src, problems in list(flagged.items())[:20]:
         print(f"   {', '.join(problems)}: {target[src][:70]!r}")
@@ -379,6 +392,7 @@ def cmd_derive(args):
 
 def cmd_build(args):
     langs = [args.lang] if args.lang else [l for l in LANGS if os.path.exists(tm_path(l))]
+    failed = False
     for lang in langs:
         tm = load_tm(lang)
         files = [args.file] if args.file else chapter_files()
@@ -389,8 +403,12 @@ def cmd_build(args):
             with open(os.path.join(MANUAL, lang, name), "wb") as f:
                 f.write(text.encode("utf-8"))
         skipped = [n for n in files if n not in ready]
-        print(f"{lang}: wrote {len(ready)} chapter(s)" + (f"; {len(skipped)} incomplete, not written" if args.file else ""))
-    return 0
+        print(f"{lang}: wrote {len(ready)} chapter(s)" + (f"; {len(skipped)} incomplete, not written" if skipped else ""))
+        for name in skipped:
+            # the old copy stays and the landing page keeps opening it: translate, then build again
+            print(f"   not written (segments without translation, run `missing`): {lang}/{name}")
+        failed = failed or bool(skipped)
+    return 1 if failed else 0
 
 
 def cmd_check(_args):
@@ -399,7 +417,7 @@ def cmd_check(_args):
         if not os.path.exists(tm_path(lang)):
             continue
         tm = load_tm(lang)
-        bad_entries = {s: entry_problems(s, d) for s, d in tm.items() if entry_problems(s, d)}
+        bad_entries = {s: p for s, d in tm.items() if (p := entry_problems(s, d))}
         existing = [n for n in chapter_files() if os.path.exists(os.path.join(MANUAL, lang, n))]
         used = set()
         for name in existing:
@@ -418,7 +436,7 @@ def cmd_check(_args):
             print(f"{lang}/{name}: {status}")
         for src, problems in list(bad_entries.items())[:20]:
             print(f"   {lang} entry keeps different {', '.join(problems)}: {src[:80]!r}")
-        wrong_terms = {s: term_problems(lang, d) for s, d in tm.items() if term_problems(lang, d)}
+        wrong_terms = {s: p for s, d in tm.items() if (p := term_problems(lang, d))}
         for src, problems in list(wrong_terms.items())[:20]:
             print(f"   {lang} entry uses the other variant's term ({', '.join(problems)}): {src[:70]!r}")
         failures += bool(wrong_terms)

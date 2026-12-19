@@ -20,9 +20,13 @@ How an id is made, from the heading text without its number label:
   4. otherwise the ASCII words of the heading (parentheses holding non-ASCII text dropped), unless
      a WORDS phrase below is the heading or starts it ("전체 워크플로우 예제 — ..."); a mostly
      Korean heading with no WORDS phrase is reported
-  5. "이전 한국어 원문" takes its parent's id + -previous-ko
+  5. "이전 한국어 원문" takes its parent's final id + -previous-ko
 When two headings in a file would share an id, the URI/code ids get the ASCII words of the rest of
-the heading appended, then -2, -3. An id never equals another heading's GitHub anchor in the file.
+the heading appended, then -2, -3. An id never equals another heading's GitHub anchor in the file
+(including the -1, -2 anchors of repeated headings).
+
+Links are matched to the file they point at by path, so a link inside docs/plugin/INDEX.md is never
+rewritten with the ids of docs/manual/INDEX.md.
 
 Existing ids are never changed. Re-run after adding sections:
 
@@ -39,7 +43,7 @@ import sys
 from collections import Counter, defaultdict
 from urllib.parse import unquote
 
-from common import heading_id, section_id_files, strip_heading_id
+from common import fence_mask, heading_id, section_id_files, strip_heading_id
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MANUAL = os.path.join(ROOT, "docs", "manual")
@@ -100,14 +104,12 @@ def ascii_words(text):
 
 
 def headings(path):
-    """[(line index, level, line)] outside ``` fences."""
-    out, fenced = [], False
+    """[(line index, level, line)] outside fenced code blocks (common.fence_mask)."""
+    out = []
     with open(path, encoding="utf-8") as f:
         lines = f.read().splitlines()
-    for n, line in enumerate(lines):
-        if line.startswith("```"):
-            fenced = not fenced
-        elif not fenced:
+    for n, (line, code) in enumerate(zip(lines, fence_mask(lines))):
+        if not code:
             m = re.match(r"(#{1,6}) ", line)
             if m:
                 out.append((n, len(m.group(1)), line))
@@ -124,8 +126,26 @@ def slug_map(heads):
     return out
 
 
+def repo_key(path):
+    """A file's repo-relative path with forward slashes: how links and ids name a file
+    (the absolute path for a file outside the repo, e.g. on another drive)."""
+    path = os.path.normpath(os.path.abspath(path))
+    try:
+        rel = os.path.relpath(path, ROOT)
+    except ValueError:  # another Windows drive
+        rel = path
+    return rel.replace(os.sep, "/")
+
+
+def link_key(source, file):
+    """The repo key of the file a link in `source` points at ('' = the source file itself)."""
+    if not file:
+        return repo_key(source)
+    return repo_key(os.path.join(os.path.dirname(source), unquote(file)))
+
+
 def link_targets():
-    """{(file name, anchor)} that site.json or any tracked Markdown link points at."""
+    """{(repo key, anchor)} that site.json or any tracked Markdown link points at."""
     targets = set()
     if os.path.exists(SITE):
         with open(SITE, encoding="utf-8") as f:
@@ -133,11 +153,11 @@ def link_targets():
                 for a in ep["a"]:
                     for ref in a["d"]:
                         file, _, anchor = ref.partition("#")
-                        targets.add((file, anchor))
+                        targets.add((repo_key(os.path.join(MANUAL, file)), anchor))
     for path, text in markdown_files():
         for target in re.findall(r"\]\(([^)\s]*#[^)\s]+)\)", text):
             file, _, anchor = target.partition("#")
-            targets.add((os.path.basename(unquote(file)) or os.path.basename(path), unquote(anchor)))
+            targets.add((link_key(path, file), unquote(anchor)))
     return targets
 
 
@@ -183,7 +203,7 @@ def base_id(text):
 
 def plan_file(path, targets):
     """{line index: new id} for headings in one chapter that need an id."""
-    name = os.path.basename(path)
+    name, key = os.path.basename(path), repo_key(path)
     _, heads = headings(path)
     slugs = slug_map(heads)
     taken = {heading_id(line) for _, _, line in heads if heading_id(line)}
@@ -194,43 +214,52 @@ def plan_file(path, targets):
             continue
         text = re.sub(r"^#+\s*", "", line)
         intro = level == 3 and (first_l2 is None or n < first_l2)
-        if level == 2 or intro or SUBSECTION.match(text) or (name, slugs[n]) in targets:
+        if level == 2 or intro or SUBSECTION.match(text) or (key, slugs[n]) in targets:
             picked.append((n, level, text))
-    proposals, problems = {}, []
-    parent, current = {}, None
-    for n, level, line in heads:
-        if level == 2:
-            current = heading_id(line)
-        parent[n] = current if level > 2 else None
-    raw = {}
+    problems, raw = [], {}
     for n, level, text in picked:
         ident, kind, rest = base_id(text)
-        if kind == "child":
-            host = parent.get(n) or proposals.get(max((m for m, lv, _ in heads if lv == 2 and m < n), default=-1))
-            ident = f"{host}-{ident}" if host else None
         if not ident:
             problems.append(f"{name}:{n + 1} no id for heading: {text}")
             continue
-        raw[n] = (ident, kind, rest)
-        if level == 2:
-            proposals[n] = ident  # provisional, for -previous-ko children
-    counts = Counter(i for i, _, _ in raw.values())
+        raw[n] = (ident, kind, rest, text)
+    counts = Counter(i for i, k, _, _ in raw.values() if k != "child")
     other_slugs = defaultdict(set)
     for n, s in slugs.items():
         other_slugs[s].add(n)
     used = set(taken)
     proposals = {}
-    for n, (ident, kind, rest) in sorted(raw.items()):
-        if counts[ident] > 1 and kind in ("uri", "code") and ascii_words(rest):
-            ident = f"{ident}-{ascii_words(rest)}"
+
+    def settle(n, ident):
+        """Final id for line n: unique in the file and never another heading's GitHub anchor."""
+        clash = lambda i: i in used or other_slugs.get(i, set()) - {n}
         if other_slugs.get(ident, set()) - {n}:
             ident = f"{ident}-section"
         final, k = ident, 1
-        while final in used:
+        while clash(final):
             k += 1
             final = f"{ident}-{k}"
         used.add(final)
         proposals[n] = final
+
+    for n, (ident, kind, rest, _) in sorted(raw.items()):
+        if kind == "child":
+            continue
+        if counts[ident] > 1 and kind in ("uri", "code") and ascii_words(rest):
+            ident = f"{ident}-{ascii_words(rest)}"
+        settle(n, ident)
+    # children after every parent id is final, so a parent renamed by -2 / -section is followed
+    for n, (ident, kind, _, text) in sorted(raw.items()):
+        if kind != "child":
+            continue
+        host_line = max((m for m, lv, _ in heads if lv == 2 and m < n), default=None)
+        host = None
+        if host_line is not None:
+            host = heading_id(next(l for m, _, l in heads if m == host_line)) or proposals.get(host_line)
+        if not host:
+            problems.append(f"{name}:{n + 1} no parent id for heading: {text}")
+            continue
+        settle(n, f"{host}-{ident}")
     return proposals, slugs, problems
 
 
@@ -250,13 +279,11 @@ def rewrite_links(anchor_to_id):
     """Point [..](file.md#old-anchor) and [..](#old-anchor) at the section id. Returns count."""
     changed = 0
     for path, text in list(markdown_files()):
-        own = os.path.basename(path)
 
         def fix(m):
             nonlocal changed
             file, anchor = m.group(2), m.group(3)
-            target = os.path.basename(unquote(file)) if file else own
-            new = anchor_to_id.get((target, unquote(anchor)))
+            new = anchor_to_id.get((link_key(path, file), unquote(anchor)))
             if not new or new == unquote(anchor):
                 return m.group(0)
             changed += 1
@@ -295,7 +322,7 @@ def main():
         slugs = slug_map(heads)
         for n, _, line in heads:
             if heading_id(line):
-                anchor_to_id[(os.path.basename(path), slugs[n])] = heading_id(line)
+                anchor_to_id[(repo_key(path), slugs[n])] = heading_id(line)
     links = 0 if args.dry_run else rewrite_links(anchor_to_id)
     verb = "would add" if args.dry_run else "added"
     print(f"{verb} {total} section id(s); rewrote {links} link(s); {len(anchor_to_id)} ids in total")

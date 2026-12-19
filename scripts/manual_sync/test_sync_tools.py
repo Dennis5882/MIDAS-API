@@ -21,6 +21,7 @@ import eval_retrieval
 import fill_fields
 import lookup
 import translate_manual as tm
+import common
 from spec_source import load_json
 
 BODY = ('<h3>Specifications</h3><table><tr><td>1</td><td>Name</td><td>"NAME"</td>'
@@ -215,7 +216,7 @@ class SectionIdTests(unittest.TestCase):
             path = os.path.join(folder, "999_test.md")
             with open(path, "w", encoding="utf-8") as f:
                 f.write(text)
-            proposals, _, problems = asi.plan_file(path, {("999_test.md", "이전-한국어-원문")})
+            proposals, _, problems = asi.plan_file(path, {(asi.repo_key(path), "이전-한국어-원문")})
         ids = list(proposals.values())
         self.assertIn("design-rc-x-table-column-forces", ids)
         self.assertIn("design-rc-x-table-beam-forces", ids)
@@ -223,8 +224,53 @@ class SectionIdTests(unittest.TestCase):
         self.assertIn("overview-section", ids)       # "## 개요" would collide with "## Overview"
         # an unknown Korean heading is reported, and so is its "이전 한국어 원문" child (no parent id)
         self.assertEqual(problems, ["999_test.md:15 no id for heading: 이전",
-                                    "999_test.md:17 no id for heading: 이전 한국어 원문"])
+                                    "999_test.md:17 no parent id for heading: 이전 한국어 원문"])
         self.assertEqual(len(ids), len(set(ids)))
+
+    def plan(self, text):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "999_test.md")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+            key = asi.repo_key(path)
+            proposals, slugs, problems = asi.plan_file(path, {(key, "이전-한국어-원문"), (key, "이전-한국어-원문-1")})
+        self.assertEqual(problems, [])
+        return proposals, slugs
+
+    def test_child_follows_final_parent_id(self):
+        proposals, _ = self.plan("# T\n\n## /db/X\n\n### 이전 한국어 원문\n\n## /db/X\n\n### 이전 한국어 원문\n")
+        self.assertEqual(proposals, {2: "db-x", 4: "db-x-previous-ko", 6: "db-x-2", 8: "db-x-2-previous-ko"})
+
+    def test_numbered_id_never_takes_a_github_anchor(self):
+        # `Z` is taken by an existing id, and z-2 is the GitHub anchor of "### Z 2"
+        proposals, slugs = self.plan("# T\n\n## Other<a id=\"z\"></a>\n\n### Z 2\n\n## `Z`\n")
+        self.assertEqual(slugs[4], "z-2")
+        self.assertEqual(proposals, {6: "z-3"})
+
+    def test_links_are_matched_by_path(self):
+        root = asi.ROOT
+        plugin_index = os.path.join(root, "docs", "plugin", "INDEX.md")
+        self.assertEqual(asi.link_key(plugin_index, ""), "docs/plugin/INDEX.md")
+        self.assertEqual(asi.link_key(plugin_index, "INDEX.md"), "docs/plugin/INDEX.md")
+        self.assertEqual(asi.link_key(plugin_index, "../manual/INDEX.md"), "docs/manual/INDEX.md")
+        self.assertEqual(asi.link_key(os.path.join(root, "README.md"), "docs/manual/INDEX.md"),
+                         "docs/manual/INDEX.md")
+
+
+class FenceTests(unittest.TestCase):
+    def test_fence_mask(self):
+        lines = ["## a", "- item", "    ```python", "    ## comment", "    ```", "> ```", "> ## quoted", "> ```",
+                 "~~~", "```", "## in tilde", "~~~", "## after"]
+        self.assertEqual(common.fence_mask(lines),
+                         [False, False, True, True, True, True, True, True, True, True, True, True, False])
+
+    def test_headings_skip_indented_fences(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "999_test.md")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("# T\n\n1. step\n\n   ```python\n   ## comment\n   ```\n\n## Real\n")
+            _, heads = asi.headings(path)
+        self.assertEqual([line for _, _, line in heads], ["# T", "## Real"])
 
 
 class TranslateTests(unittest.TestCase):
@@ -275,6 +321,15 @@ class TranslateTests(unittest.TestCase):
         self.assertIn("> 译첫 줄이 이어집니다.", text)
         self.assertNotIn("이어집니다.\n> 이어", text)
         self.assertIn("非官方参考译文", text)
+
+    def test_paragraph_joining_stops_at_blocks_and_keeps_hard_breaks(self):
+        lines = ["가 첫 줄", "나 둘째 줄  ", "다 셋째 줄", "", "라 문단", "<details>", "", "마 제목", "---"]
+        segs = [(s[0], s[3], s[4]) for s in tm.segments(lines)]
+        self.assertEqual(segs, [(0, "가 첫 줄 나 둘째 줄", "  "), (2, "다 셋째 줄", ""), (4, "라 문단", ""),
+                                (7, "마 제목", "")])
+        out, _ = tm.render_lines(lines, "zh-CN", {"가 첫 줄 나 둘째 줄": "A B", "다 셋째 줄": "C",
+                                                  "라 문단": "D", "마 제목": "E"}, set())
+        self.assertEqual(out, ["A B  ", "C", "", "D", "<details>", "", "E", "---"])
 
     def test_entry_problems(self):
         self.assertEqual(tm.entry_problems("Use `A` 2 **x**", "使用 `A` 2 **x**"), [])
