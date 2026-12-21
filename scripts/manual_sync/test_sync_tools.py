@@ -257,6 +257,35 @@ class SectionIdTests(unittest.TestCase):
                          "docs/manual/INDEX.md")
 
 
+class FetchByIdsTests(unittest.TestCase):
+    def test_deleted_article_is_left_out_and_reported_removed(self):
+        import urllib.error
+
+        def fake_get(url):
+            if "/111.json" in url:
+                return {"article": {"id": 111, "title": "Kept", "updated_at": "t1", "html_url": "u"}}
+            raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
+
+        with patch.object(common, "_get_json", side_effect=fake_get), \
+                contextlib.redirect_stderr(io.StringIO()) as err:
+            got = common.fetch_articles_by_ids(["111", "222"])
+        self.assertEqual(list(got), ["111"])
+        self.assertIn("222", err.getvalue())
+        old = {"111": {"title": "Kept", "updated_at": "t1", "html_url": "u"},
+               "222": {"title": "Gone", "updated_at": "t0", "html_url": "v"}}
+        self.assertEqual([a["id"] for a in common.diff_articles(old, got)["removed"]], ["222"])
+
+    def test_other_http_errors_still_stop(self):
+        import urllib.error
+
+        def fake_get(url):
+            raise urllib.error.HTTPError(url, 500, "Server Error", None, None)
+
+        with patch.object(common, "_get_json", side_effect=fake_get):
+            with self.assertRaises(urllib.error.HTTPError):
+                common.fetch_articles_by_ids(["111"])
+
+
 class FenceTests(unittest.TestCase):
     def test_fence_mask(self):
         lines = ["## a", "- item", "    ```python", "    ## comment", "    ```", "> ```", "> ## quoted", "> ```",

@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -245,6 +246,9 @@ def fetch_articles_by_ids(ids):
     articles/{id}.json endpoint (no /en-us/ prefix — some Plug-in articles, e.g. the Python
     coding guide, only exist under the ko locale and 404 under /en-us/). Used for sections
     (like "plugin") whose member articles aren't listable through the section API.
+
+    An article that is 404 under every locale has been deleted (or unpublished): it is left out
+    with a warning on stderr, so check_diff reports it as "removed" instead of stopping.
     """
     articles = {}
     for aid in ids:
@@ -258,8 +262,11 @@ def fetch_articles_by_ids(ids):
                 )
                 break
             except urllib.error.HTTPError as e:
-                if e.code != 404 or prefix == "ko/":
+                if e.code != 404:
                     raise
+        if data is None:
+            print(f"warning: article {aid} is 404 under every locale; treated as removed", file=sys.stderr)
+            continue
         a = data["article"]
         articles[str(a["id"])] = {
             "title": a["title"],
