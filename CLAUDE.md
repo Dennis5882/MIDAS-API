@@ -19,6 +19,12 @@
   문서. `docs/manual/`과 별개 폴더인 이유와 문서 성격 차이는 `docs/plugin/INDEX.md` 상단 참고.
   `INDEX.md`가 카탈로그이자 진행 상태(작성/미작성) 트래커 — 개별 툴 문서는 점진적으로 채워나가는
   중이니 상태를 먼저 확인할 것.
+- `docs/civil-designer/` — **midas Civil Designer**(별도 제품) API JSON 매뉴얼. 간체
+  중국어 원문 그대로이며 `docs/manual`과 섞지 않는다. 챕터·`INDEX.md`·`site.json`·`images/` 모두
+  `scripts/civil_designer/convert.py`가 제공받은 HTML 내보내기로 만드는 생성물이므로 손으로 고치지
+  않는다. Zendesk 동기화·점검(`scripts/manual_sync/`)과 `docs/index/` 색인의 대상이 아니다. 개정판을
+  받으면 `convert.py <내보내기 폴더>`를 다시 돌리고 `check.py <내보내기 폴더>`로 원문과 대조한다. 새
+  그림은 `images.json`에 가릴 부분이나 제외 사유를 등록해야 변환된다.
 - `docs/AUTHENTICATION.md` — 인증, GET/PUT 워크플로, 방화벽 가이드 등 Quick Tips.
 - `examples/` — Python/VBA/JavaScript/curl/기타 언어 예제.
 - `llms.txt` — 이 저장소를 가져다 쓰는 AI용 진입점(찾는 순서, 인용 가능한 출처, 챕터 지도).
@@ -157,6 +163,8 @@ python eval_retrieval.py                  # 색인 검색 시험 (BM25)
 - **공식 온라인 매뉴얼에 공개된 내용은 가능한 한 빠짐없이** `docs/manual`에 반영합니다.
 - **공식 온라인 매뉴얼에 없는 내용은 올리지 않습니다.** 로컬에만 두는 파일은 `.git/info/exclude`로
   제외합니다. 세부 기준은 로컬 전용 `CLAUDE.local.md`를 따릅니다.
+- **예외:** `docs/civil-designer/`는 공식 온라인 매뉴얼에 없지만 제공자의 허락을 받아 공개합니다. 원문의
+  오류로 보이는 부분도 고치거나 주석을 달지 않습니다.
 
 ## `docs/manual/*.md` 문서 관례
 

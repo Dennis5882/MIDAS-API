@@ -41,6 +41,7 @@
 - **파라미터 설명**은 원문 언어 그대로 옮깁니다. 기존 표도 공식 Specifications 행과 짝이 확인된 설명을 복원했습니다. 보류 사유는 [description_holds.json](./scripts/manual_sync/description_holds.json)에서 확인할 수 있습니다. 108·109·503장의 별도 표에는 기존 번역이 남아 있습니다.
 - **⚠️ 표시**는 원문의 오탈자·모순, 또는 원문과 다르게 적은 이유입니다.
 - **`ᴶ⁾` 표시**는 MIDAS Civil NX JP 버전 전용입니다. 목록은 [jp_only.json](./docs/manual/jp_only.json)에 있습니다.
+- **midas Civil Designer**(별도 제품)의 API 매뉴얼은 [docs/civil-designer/INDEX.md](./docs/civil-designer/INDEX.md)에 따로 있습니다. 간체 중국어 원문입니다.
 - **예제의 출처:** JSON 예제는 원문을 옮긴 것이며 일부는 발췌·재구성했습니다. 매뉴얼 챕터의 **Python 예제는 원문에 없는 것으로, 원문 스키마를 바탕으로 이 저장소에서 작성**했습니다.
 
 ---

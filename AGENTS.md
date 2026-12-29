@@ -13,13 +13,15 @@
 
 - MIDAS NX Open API 공식 온라인 매뉴얼(JSON Manual)을 원문에 충실하게 옮긴 **공개 문서 저장소**입니다. 코드 라이브러리가 아닙니다.
 - 문서: `docs/manual/` (엔드포인트 챕터, 목차는 `INDEX.md`. 파일 번호는 영역 코드: `001` DOC · `1xx` DB · `2xx` OPE · `3xx` VIEW · `4xx` POST · `5xx` 설계·평가. 옛 2자리 이름은 `chapter_renames.json`), `docs/plugin/` (Plug-in 툴), `docs/AUTHENTICATION.md`.
+- 별도 제품 문서: `docs/civil-designer/` (midas Civil Designer API, 간체 중국어 원문). `scripts/civil_designer/convert.py`로 만들고 `check.py`로 원문과 대조합니다. Zendesk 동기화 대상이 아닙니다.
 - 도구: `scripts/manual_sync/` (공식 사이트 동기화와 점검).
-- 자동 생성물: `docs/index/`, `llms.txt`, 문서 안의 `<!-- om-fields -->` 블록, 번역본 `docs/manual/<lang>/*.md`(en·zh-CN·zh-TW). **손으로 고치지 않습니다.** 번역은 `docs/manual/<lang>/translation_memory.json`을 고친 뒤 `translate_manual.py build`로 다시 만듭니다.
+- 자동 생성물: `docs/index/`, `llms.txt`, 문서 안의 `<!-- om-fields -->` 블록, 번역본 `docs/manual/<lang>/*.md`(en·zh-CN·zh-TW), `docs/civil-designer/`. **손으로 고치지 않습니다.** 번역은 `docs/manual/<lang>/translation_memory.json`을 고친 뒤 `translate_manual.py build`로 다시 만듭니다.
 
 ## 꼭 지킬 것
 
 - **원문 그대로.** 파라미터 표의 설명은 공식 원문 언어 그대로 옮기고 번역하지 않습니다. 저장소가 덧붙이는 `기능` 요약과 ⚠️ 주석만 한글로 씁니다.
 - **공식 매뉴얼에 없는 내용은 올리지 않습니다.** 공개 저장소입니다. 실측 결과, 사내 정보, 티켓 내용 등을 문서·주석·커밋 메시지에 쓰지 않습니다.
+  예외: `docs/civil-designer/`는 제공자의 허락을 받아 공개하며, 원문 그대로 두고 고치지 않습니다.
 - 공식 문서의 오타·모순은 CLAUDE.md의 "공식 문서의 오타·자기모순 처리 원칙"을 따르고, 원문과 다르게 적은 곳에는 ⚠️ 주석으로 근거를 남깁니다.
 - 새 표는 spaced separator(`| --- |`)를 씁니다. 기존 compact 표는 건드리지 않습니다.
 - 새 섹션을 추가하면 챕터 상단 목록 표에도 행을 추가합니다.
