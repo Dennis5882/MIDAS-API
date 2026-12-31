@@ -3,9 +3,13 @@
   python -X utf8 check.py <export folder> [output folder]
 
 Reads both sides as one ordered flow per page (text, tables, code blocks with their captions,
-images, links) and compares it after normalisation (whitespace and Markdown markup removed). Also
+images, links) and compares it after normalisation (whitespace and Markdown markup removed). The
+provider-confirmed corrections in corrections.json are undone in the output first, so any difference
+that is not listed there counts as a problem, and so does a listed one that is not in the output. Also
 compares the published pictures with the originals outside the covered regions, and the methods and
-parameter keys in site.json with the source, and resolves every link. Exit 1 on any difference.
+parameter keys in site.json with the sections, and resolves every link. The URL and the methods a
+section shows must also be those in its heading, the list table and site.json, and every image file
+must be shown somewhere. Exit 1 on any difference.
 """
 import hashlib
 import html
@@ -21,6 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "manual_sync"))
 from common import HEADING_ID_RE, fence_mask  # noqa: E402  the id and fence rules of the main manual
 
 RULES = json.loads((Path(__file__).resolve().parent / "images.json").read_text(encoding="utf-8"))
+CORRECTIONS = json.loads((Path(__file__).resolve().parent / "corrections.json").read_text(encoding="utf-8"))["corrections"]
 MARK = re.compile("\ue000(\\d+)\ue001")
 # Link to the authoring site whose text is not the beginning of the title of the page it means.
 LINK_EXCEPTIONS = {"MAPI-Key": "BaseURLandAPI-Key"}
@@ -80,10 +85,8 @@ def source_page(path):
         at = m.end()
     flow = [f for f in flow + [("text", text[at:])] if f != ("text", "")]
     uri = re.fullmatch(r"\{baseurl\}\+(/[A-Z]+/[A-Z]+)", boxes[0])[1] if boxes else ""
-    keys = {row[0] for f in flow if f[0] == "table" and f[1][0][1:2] == ["数据类型"] for row in f[1][1:]}
-    keys |= {k for f in flow if f[0] == "code" for k in re.findall(r'"([^"]+)":', f[1])}
     return {"title": title, "path": path.resolve(), "uri": uri, "flow": flow, "links": links,
-            "keys": sorted(keys), "pictures": pictures, "boxes": len(boxes),
+            "pictures": pictures, "boxes": len(boxes),
             "methods": re.split("[、,]", boxes[1].upper()) if boxes else []}
 
 
@@ -99,12 +102,39 @@ def md_text(s):
     return squash(html.unescape(re.sub(r"\\([\\*`~|<_\[#>+.)-])", r"\1", s)))
 
 
-def markdown_sections(path):
+def flow_keys(flow):
+    keys = {row[0] for f in flow if f[0] == "table" and f[1][0][1:2] == ["数据类型"] for row in f[1][1:]}
+    return sorted(keys | {k for f in flow if f[0] == "code" for k in re.findall(r'"([^"]+)":', f[1])})
+
+
+def undo_corrections(anchor, lines, problems):
+    """The section as it was before the corrections. Last one first; each must be there exactly as
+    often as listed, otherwise undoing it would also touch text that was not corrected."""
+    text = "\n".join(lines)
+    for c in reversed(CORRECTIONS):
+        if anchor in c["sections"]:
+            find, replace = ("\n".join([v] if isinstance(v, str) else v) for v in (c["find"], c["replace"]))
+            if not replace:
+                problems.append(f"correction {c['ids']} in {anchor}: empty replace cannot be undone; "
+                                "keep some of the text around it in find and replace")
+                continue
+            if text.count(replace) != c["count"]:
+                problems.append(f"correction {c['ids']} in {anchor}: {text.count(replace)} times in the output, "
+                                f"listed {c['count']}: {replace[:60]!r}")
+            text = text.replace(replace, find)
+    return text.split("\n")
+
+
+def markdown_sections(path, problems):
+    """Each section with its corrections undone, plus what the published text itself has to say."""
     lines = path.read_text(encoding="utf-8").split("\n")
     code = fence_mask(lines)
     heads = [i for i, (line, c) in enumerate(zip(lines, code)) if not c and HEADING_ID_RE.search(line)]
     for at, end in zip(heads, heads[1:] + [len(lines)]):
-        yield markdown_section(path.name, lines[at], lines[at + 1:end], code[at + 1:end])
+        published = markdown_section(path.name, lines[at], lines[at + 1:end], code[at + 1:end])
+        source = undo_corrections(published["anchor"], lines[at + 1:end], problems)
+        section = markdown_section(path.name, lines[at], source, fence_mask(source))
+        yield section | {"keys": flow_keys(published["flow"]), "published": published}
 
 
 def markdown_section(file, heading, lines, code):
@@ -150,8 +180,9 @@ def markdown_section(file, heading, lines, code):
         elif f != ("text", ""):
             merged.append(f)
     methods = texts[texts.index("支持的方法") + 1].upper() if uri else ""
+    url = squash(texts[texts.index("接口 URL") + 1]) if uri else ""
     return {"file": file, "anchor": HEADING_ID_RE.search(heading).group(1), "title": md_text(title),
-            "uri": uri, "flow": merged, "links": links,
+            "uri": uri, "url": url.strip("`").removeprefix("{baseurl}+"), "flow": merged, "links": links,
             "methods": [m.strip() for m in re.split("[、,]", methods)] if uri else []}
 
 
@@ -186,9 +217,20 @@ def compare(source_dir, docs):
     every = [source_page(f) for f in sorted(source_dir.rglob("*.html"))]
     pages = [p for p in every if "index" not in p]
     titles = {p["title"] for p in every}
-    sections = [s for f in sorted(docs.glob("[0-9]*.md")) for s in markdown_sections(f)]
+    sections = [s for f in sorted(docs.glob("[0-9]*.md")) for s in markdown_sections(f, problems)]
     by_key = {(s["uri"], s["title"]): s for s in sections}
     by_ref = {(s["file"], s["anchor"]): s for s in sections}
+    problems += [f"corrections.json: no section {a}" for a in sorted(
+        {a for c in CORRECTIONS for a in c["sections"]} - {s["anchor"] for s in sections})]
+    for s in sections:
+        if s["published"]["url"] != s["uri"]:
+            problems.append(f"{s['title']}: shows the URL {s['published']['url']}, its heading {s['uri']}")
+        for _, target in s["published"]["links"]:
+            file, _, anchor = target.removeprefix("./").partition("#")
+            if (file or s["file"], anchor) not in by_ref:
+                problems.append(f"{s['title']}: link to nothing at {target}")
+        if any(len(row) != len(f[1][0]) for f in s["published"]["flow"] if f[0] == "table" for row in f[1]):
+            problems.append(f"{s['title']}: table rows of different length")
     matched = 0
     for p in pages:
         s = by_key.get((p["uri"], p["title"]))
@@ -196,7 +238,6 @@ def compare(source_dir, docs):
             problems.append(f"no section for {p['title']} {p['uri']}")
             continue
         matched += 1
-        s["source"] = p
         if p["methods"] != s["methods"]:
             problems.append(f"{p['title']}: methods {p['methods']} != {s['methods']}")
         if p["flow"] != s["flow"]:
@@ -228,16 +269,18 @@ def compare(source_dir, docs):
         print(f"{name:28}{a:>8}{b:>8}")
         if a != b:
             problems.append(f"{name}: {a} != {b}")
+    print(f"corrections undone before comparing: {len(CORRECTIONS)}")
     print(f"one-cell boxes (URL, methods) written as lines: {sum(p['boxes'] for p in pages)}")
     return problems, sections, {name: (file, mask) for p in pages for name, file, mask in p["pictures"]}
 
 
-def check_pictures(pictures, docs):
+def check_pictures(pictures, sections, docs):
     """Same picture as the original outside the covered regions, and nothing of it inside them."""
     from PIL import Image, ImageChops
     problems = []
     stored = {p.name for p in (docs / "images").iterdir()}
-    problems += [f"image {n}: not used by any page" for n in stored - pictures.keys()]
+    shown = {f[1] for s in sections for f in s["published"]["flow"] if f[0] == "image"}
+    problems += [f"image {n}: not used by any page" for n in sorted(stored - shown)]
     for name, (file, mask) in sorted(pictures.items()):
         if name not in stored:
             problems.append(f"image {name}: missing")
@@ -279,7 +322,7 @@ def check_references(sections, docs):
             s = by_ref.get((f.name, anchor))
             if s and (md_text(label), md_text(title)) != ((s["uri"], s["title"]) if s["uri"] else (s["title"], "")):
                 problems.append(f"{f.name}: list row {label} leads to {s['title']}")
-            if s and methods and methods.split(", ") != s["methods"]:
+            if s and methods and methods.split(", ") != s["published"]["methods"]:
                 problems.append(f"{f.name}: methods in list row {label}")
     index = re.findall(r"^\| \[(.*?)\]\(\./(.*?)\) \| (.*?) \| (\d+) \|$", (docs / "INDEX.md").read_text(encoding="utf-8"), re.M)
     links += len(index)
@@ -297,9 +340,9 @@ def check_references(sections, docs):
         if s is None or s["uri"] != "/" + e["e"] or squash(a["t"]) != s["title"]:
             problems.append(f"site.json: {ref} does not match its section")
             continue
-        if sorted(s["methods"]) != a["m"]:
+        if sorted(s["published"]["methods"]) != a["m"]:
             problems.append(f"site.json: methods of {ref}")
-        keys = s.get("source", {}).get("keys", [])
+        keys = s["keys"]
         if keys != a["k"]:
             problems.append(f"site.json: keys of {ref}: missing {sorted(set(keys) - set(a['k']))}, "
                             f"extra {sorted(set(a['k']) - set(keys))}")
@@ -314,7 +357,7 @@ def check_references(sections, docs):
 
 def main(source, docs=ROOT / "docs" / "civil-designer"):
     problems, sections, pictures = compare(source, docs)
-    problems += check_pictures(pictures, docs) + check_references(sections, docs)
+    problems += check_pictures(pictures, sections, docs) + check_references(sections, docs)
     print(f"problems: {len(problems)}")
     print("\n".join("  " + p for p in problems))
     return 1 if problems else 0

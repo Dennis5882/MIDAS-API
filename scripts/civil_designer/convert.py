@@ -4,8 +4,10 @@
 
 The export folder is the one that holds the manual's top page; the output folder defaults to
 docs/civil-designer/. Everything in it is generated: chapters, INDEX.md, site.json (same shape as
-docs/index/site.json) and images/. The text is carried over as is, in Simplified Chinese. To take in
-a new revision, run this again and then check.py; do not edit the output by hand.
+docs/index/site.json) and images/. The text is carried over as is, in Simplified Chinese, except for
+the provider-confirmed corrections in corrections.json. To take in a new revision, run this again and
+then check.py; do not edit the output by hand. A correction whose text the source no longer has as
+often as listed stops the run, so that someone looks at it again.
 
 Images are published only when images.json lists them by content hash, with the regions to cover or
 the reason to leave them out. An image it does not list stops the run, so that a new screenshot is
@@ -461,6 +463,50 @@ def cover(image, region, tile=6):
                         (x, y, min(x + tile, right), min(y + tile, bottom)))
 
 
+# ---------------------------------------------------------------- corrections
+
+class Corrections:
+    def __init__(self):
+        self.items = json.loads((HERE / "corrections.json").read_text(encoding="utf-8"))["corrections"]
+        self.problems, self.sections = [], set()
+
+    def apply(self, section, text):
+        """The Markdown of a section with its corrections, in the order they are listed."""
+        self.sections.add(section)
+        for c in self.items:
+            if section in c["sections"]:
+                find, replace = (v if isinstance(v, str) else "\n".join(v) for v in (c["find"], c["replace"]))
+                if text.count(find) != c["count"]:
+                    self.problems.append(f"{c['ids']} {section}: found {text.count(find)} times, "
+                                         f"expected {c['count']}: {find[:60]!r}")
+                text = text.replace(find, replace)
+        return text
+
+    def finish(self):
+        unknown = {s for c in self.items for s in c["sections"]} - self.sections
+        self.problems += [f"no section {s}" for s in sorted(unknown)]
+        if self.problems:
+            raise SystemExit("corrections.json does not fit the source. Look at each one, then change or "
+                             "remove it:\n  " + "\n  ".join(self.problems))
+
+
+def section_keys(text):
+    """Keys in the Markdown of a section: parameter tables and JSON examples."""
+    keys = set()
+
+    def collect(value):
+        if isinstance(value, dict):
+            keys.update(value)
+        for v in value.values() if isinstance(value, dict) else value if isinstance(value, list) else ():
+            collect(v)
+
+    for rows in re.findall(rf"^\| [^|\n]+ \| {TYPE_HEADER} \|.*\n\|.*\n((?:\|.*(?:\n|$))*)", text, re.M):
+        keys.update(re.sub(r"\\(.)", r"\1", row.split(" | ")[0].removeprefix("| ")) for row in rows.splitlines())
+    for example in re.findall(r"^```json\n(.*?)\n```$", text, re.M | re.S):
+        collect(json.loads(example))
+    return keys
+
+
 # ---------------------------------------------------------------- output
 
 def build(source):
@@ -481,7 +527,7 @@ def build(source):
             p.file = CHAPTERS[chapter.title]
             by_path[p.path.resolve()] = by_title[p.title] = p
 
-    images, files = Images(), {}
+    images, corrections, files = Images(), Corrections(), {}
     for chapter in root.children:
         file = CHAPTERS[chapter.title]
         rows = sections[chapter.title]
@@ -508,12 +554,15 @@ def build(source):
             name = f"{page.uri} — {page.title}" if page.uri else page.title
             content = [b for b in page.blocks if b[0] != "page"]
             top = min([b[1] for b in walk(content) if b[0] == "h"], default=1)
-            text = Renderer(link, image).render(content, level + 1, top)
+            text = corrections.apply(page.anchor, Renderer(link, image).render(content, level + 1, top))
+            page.keys = section_keys(text)
             body.append(f"{'#' * level} {label}{esc(name)}<a id=\"{page.anchor}\"></a>" + (f"\n\n{text}" if text else ""))
         files[file] = f"# {chapter.title}\n\n" + "\n".join(toc) + "\n\n" + "\n\n".join(body) + "\n"
     if images.unknown:
         raise SystemExit("images.json does not list these images. Look at each one, then add its "
                          "regions to cover or a reason to skip it:\n  " + "\n  ".join(images.unknown))
+
+    corrections.finish()
 
     index = [f"# {root.title}", "", f"> {NOTICE}", "", "| 文件 | 章节 | 页数 |", "| --- | --- | --- |"]
     index += [f"| [{CHAPTERS[c.title]}](./{CHAPTERS[c.title]}) | {c.title} | {len(sections[c.title])} |"

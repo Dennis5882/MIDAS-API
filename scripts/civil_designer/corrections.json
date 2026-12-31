@@ -1,0 +1,662 @@
+{
+"_note": "Provider-confirmed corrections to the source text. convert.py replaces find with replace in the Markdown of the sections; count is how often it occurs in each. check.py undoes them and compares the rest with the source. ids are internal reference numbers; kind is a label for readers, not used by the scripts.",
+"corrections": [
+  {
+    "ids": [14], "kind": "fix", "sections": ["doc-exit"], "count": 1,
+    "find": "**打开文件**",
+    "replace": "**退出程序**"
+  },
+  {
+    "ids": [35], "kind": "supplement", "sections": ["doc-unit"], "count": 1,
+    "find": "### Put 请求参数",
+    "replace": "### Get 返回值 / Put 请求参数"
+  },
+  {
+    "ids": [56], "kind": "image", "sections": ["doc-outflow"], "count": 1,
+    "find": [
+      "![更新文件至Civil NX](images/doc-import.png)",
+      "",
+      "### 接口 URL"
+    ],
+    "replace": "### 接口 URL"
+  },
+  {
+    "ids": [13, 47], "kind": "fix", "sections": ["db-module"], "count": 1,
+    "find": "| 1-JTG/T D64-01-15<br>2-JTG/T D65-06-2015<br>3-JTG 3362-2018<br>4-JTG D62-04<br>5-JTG 023-85<br>6-CJJ 11-2011<br>7-CJJ 11-2019<br>8-TB 10092-2017<br>9-JTG/TB02-01-2008<br>10-JTG/T 2231-01-2020<br>11-CJJ 166-2011<br>12-JTG 3363-2019<br>JTG D64-15<br>JTG/T D64-01-15<br>JTG/T D65-06-2015<br>JTG 3362-2018<br>JTG D62-04<br>JTG 023-85<br>CJJ 11-2011<br>CJJ 11-2019<br>TB 10092-2017<br>JTG/TB02-01-2008<br>JTG/T 2231-01-2020<br>CJJ 166-2011<br>JTG 3363-2019 |",
+    "replace": "| JTG D64-15<br>JTG/T D64-01-15<br>JTG/T D65-06-2015<br>JTG 3362-2018<br>JTG D62-04<br>JTJ 023-85<br>CJJ 11-2011<br>CJJ 11-2019<br>TB 10092-2017<br>JTG/T B02-01-2008<br>JTG/T 2231-01-2020<br>CJJ 166-2011<br>JTG 3363-2019 |"
+  },
+  {
+    "ids": [47], "kind": "fix", "sections": ["db-module"], "count": 1,
+    "find": "(11 评定)JTG 023-85",
+    "replace": "(11 评定)JTJ 023-85"
+  },
+  {
+    "ids": [9], "kind": "supplement", "sections": ["db-module"], "count": 1,
+    "find": "| DgnCode | integer | 是 | 设计规范 |",
+    "replace": [
+      "| DgnCode | integer | 是 | 设计规范 |",
+      "",
+      "注：/DB/DCOD、/VIEW/DISPLAY、/POST/TABLE 按当前选择的模块和规范执行。"
+    ]
+  },
+  {
+    "ids": [9, 22], "kind": "supplement", "sections": ["db-dcod"], "count": 1,
+    "find": [
+      "<details>",
+      "<summary>规范设置-（设计 JTG 3362-2018）</summary>"
+    ],
+    "replace": [
+      "注：各规范的参数不同，按 /DB/MODULE 当前选择的模块和规范执行。CrackWidth 的数值个数由规范确定，只有一个值时也使用数组。",
+      "",
+      "<details>",
+      "<summary>规范设置-（设计 JTG 3362-2018）</summary>"
+    ]
+  },
+  {
+    "ids": [47], "kind": "fix", "sections": ["db-dcod"], "count": 4,
+    "find": "JTG D64-04",
+    "replace": "JTG D62-04"
+  },
+  {
+    "ids": [7], "kind": "fix", "sections": ["db-dcod"], "count": 1,
+    "find": [
+      "**Put规范设置-（设计 JTG/T D64-01-15）**",
+      "",
+      "```json",
+      "{",
+      "  \"DimType\": 0,",
+      "  \"SafeType\": 0,",
+      "  \"Deflect\": false,",
+      "  \"DeflectLimit\": 500,",
+      "  \"DeflectLimitEnd\": 300,",
+      "  \"FatigueLoadFactor\": 1,",
+      "  \"Option1\": [",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true",
+      "  ]",
+      "}",
+      "```"
+    ],
+    "replace": [
+      "**Put规范设置-（设计 JTG/T D64-01-15）**",
+      "",
+      "```json",
+      "{",
+      "  \"DimType\": 2,",
+      "  \"SafeType\": 0,",
+      "  \"BrgType\": 0,",
+      "  \"CastType\": 1,",
+      "  \"CrackWidth\": [",
+      "    0",
+      "  ],",
+      "  \"WeldSkeleton\": false,",
+      "  \"WeldSkeletoFactor\": 1.3,",
+      "  \"Deflect\": false,",
+      "  \"DeflectLimit\": 500,",
+      "  \"DeflectLimitEnd\": 300,",
+      "  \"FatigueLoadFactor\": 1,",
+      "  \"CrackingRange\": 0.15,",
+      "  \"Option1\": [",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true,",
+      "    true",
+      "  ]",
+      "}",
+      "```"
+    ]
+  },
+  {
+    "ids": [26], "kind": "supplement", "sections": ["db-dcod"], "count": 1,
+    "find": "**Put规范设置-（试验 JTG/T J21-01-2015）**",
+    "replace": [
+      "注：上例（评定 JTG D64-15）中 CheckingFac 的 7 为测试值。",
+      "",
+      "**Put规范设置-（试验 JTG/T J21-01-2015）**"
+    ]
+  },
+  {
+    "ids": [19], "kind": "supplement", "sections": ["db-dcod"], "count": 6,
+    "find": "| Consider | number | 否 | 预应力弯起钢筋考虑 |",
+    "replace": "| Consider | number | 否 | 预应力弯起钢筋考虑<br>\\*0\\~1 之间的数值<br>0-不考虑预应力弯起钢筋<br>1-考虑全部梁高范围内的预应力弯起钢筋<br>中间值 A-考虑 A×h 范围内的预应力弯起钢筋 |"
+  },
+  {
+    "ids": [24], "kind": "supplement", "sections": ["db-dcod"], "count": 3,
+    "find": "| Deflect | boolean | 否 | 挠度限值 |",
+    "replace": "| Deflect | boolean | 否 | 是否调整挠度限值 |"
+  },
+  {
+    "ids": [6], "kind": "fix", "sections": ["db-dcod"], "count": 2,
+    "find": "\\*\"SpecialLoad\"为“true”时，<br>0-I 类-一般环境",
+    "replace": "\\*\"SpecialLoad\"为“false”时，<br>0-I 类-一般环境"
+  },
+  {
+    "ids": [6], "kind": "fix", "sections": ["db-dcod"], "count": 2,
+    "find": "\\*\"SpecialLoad\"为“false”时，<br>0-I,II 类<br>1-III,IV 类",
+    "replace": "\\*\"SpecialLoad\"为“true”时，<br>0-I,II 类<br>1-III,IV 类"
+  },
+  {
+    "ids": [21], "kind": "supplement", "sections": ["db-dcod"], "count": 1,
+    "find": "| TB17DeflectLimit | array | 否 | 挠度允许值 |",
+    "replace": "| TB17DeflectLimit | array | 否 | 挠度允许值<br>\\*数组为不同跨径位置的值 |"
+  },
+  {
+    "ids": [21], "kind": "supplement", "sections": ["db-dcod"], "count": 1,
+    "find": "| TB17DeflectRatio | number | 否 | 系数 |",
+    "replace": "| TB17DeflectRatio | number | 否 | 系数<br>\\*TB17DeflectLimit 为 1600、TB17DeflectRatio 为 1.1 时，挠度限值为 L（跨径）/1600×1.1 |"
+  },
+  {
+    "ids": [25], "kind": "fix", "sections": ["db-dcod"], "count": 3,
+    "find": "2-E3 地震作用（弹塑性）",
+    "replace": "2-E2 地震作用（弹塑性）"
+  },
+  {
+    "ids": [49], "kind": "fix", "sections": ["db-dcod"], "count": 1,
+    "find": [
+      "| CheckingFac | number | 否 | 检算系数 Z1 |",
+      "| Option1 | array | 否 | 验算选项<br>"
+    ],
+    "replace": [
+      "| CheckingFac | number | 否 | 检算系数 Z1 |",
+      "| Option1 | array | 否 | 评定选项<br>"
+    ]
+  },
+  {
+    "ids": [23], "kind": "fix", "sections": ["db-dcod"], "count": 1,
+    "find": "| CompressionType | number |",
+    "replace": "| CompressionType | integer |"
+  },
+  {
+    "ids": [31], "kind": "supplement", "sections": ["db-span"], "count": 1,
+    "find": "| 跨度 Key<br>\\*需要先 Get 跨度Key，查看跨度Key对应内容（表格号不为跨度号） |",
+    "replace": "| 跨度 Key（含义同跨度号）<br>\\*程序内部值，需要先 Get 跨度Key，查看跨度Key对应内容<br>表格号为界面跨度信息的序号，不为跨度号 |"
+  },
+  {
+    "ids": [31], "kind": "supplement", "sections": ["db-span"], "count": 1,
+    "find": "| KeyList | array | 否 | 跨度号<br>",
+    "replace": "| KeyList | array | 否 | 跨度 Key<br>"
+  },
+  {
+    "ids": [32], "kind": "supplement", "sections": ["db-span"], "count": 1,
+    "find": "单元长度<br>\\*此长度修改无效，程序默认",
+    "replace": "单元长度<br>\\*Get 返回值，此长度修改无效，程序默认"
+  },
+  {
+    "ids": [1], "kind": "supplement", "sections": ["db-span"], "count": 1,
+    "find": [
+      "### Delete 请求参数",
+      "",
+      ""
+    ],
+    "replace": [
+      "### Delete 请求参数",
+      "",
+      "> ⚠️ **警告：** 不传 Type 时，将删除全部跨度。Type=1 时 NameList 为空或未设置、Type=2 时 KeyList 为空或未设置，也将删除全部跨度。",
+      "",
+      ""
+    ]
+  },
+  {
+    "ids": [8], "kind": "supplement", "sections": ["db-memb"], "count": 1,
+    "find": [
+      "### Delete 请求参数",
+      "",
+      ""
+    ],
+    "replace": [
+      "### Delete 请求参数",
+      "",
+      "> ⚠️ **警告：** Type=1 时 NameList 为空或未设置、Type=2 时 KeyList 为空或未设置，将删除全部构件。",
+      "",
+      ""
+    ]
+  },
+  {
+    "ids": [8], "kind": "fix", "sections": ["db-memb"], "count": 2,
+    "find": "空或未设置时输出全部",
+    "replace": "空或未设置时删除全部"
+  },
+  {
+    "ids": [33], "kind": "supplement", "sections": ["db-memb"], "count": 1,
+    "find": "<br>5-用户输入 |",
+    "replace": "<br>5-用户输入<br>\\*无法通过 Get 查询 |"
+  },
+  {
+    "ids": [33], "kind": "supplement", "sections": ["db-memb"], "count": 1,
+    "find": "<br>仅 CheckPos=5 时有效 |",
+    "replace": "<br>仅 CheckPos=5 时有效<br>\\*无法通过 Get 查询 |"
+  },
+  {
+    "ids": [34], "kind": "fix", "sections": ["db-memb"], "count": 1,
+    "find": [
+      "",
+      "支持通过附加 URL 查询指定 Key 列表，如 /DB/MEMB/1,2,3",
+      ""
+    ],
+    "replace": [
+      "",
+      "Delete 不支持通过附加 URL 指定 Key 列表，如 /DB/MEMB/1,2,3",
+      ""
+    ]
+  },
+  {
+    "ids": [44], "kind": "fix", "sections": ["db-lcom"], "count": 1,
+    "find": "MAIN-主力 MAINADDITION-",
+    "replace": "MAIN-主力<br>MAINADDITION-"
+  },
+  {
+    "ids": [11], "kind": "fix", "sections": ["db-lcom"], "count": 1,
+    "find": [
+      "| ANAL | string | 荷载工况<br>\\*Static Load Case-\"ST\"<br>Construction Stage Case-\"CS\"<br>Moving Load Case-\"MV\"<br>Settlement Case-\"SM\"<br>Response Spectrum Case-\"RS\"<br>Time History Cases-\"TH\"<br>General Comb-\"CB\" |",
+      "| FACTOR | string | 系数 |",
+      "| LCNAME | string | 荷载工况名称 |"
+    ],
+    "replace": [
+      "",
+      "#### vCOMB(荷载组合列表)",
+      "",
+      "| 参数名 | 数据类型 | 说明 |",
+      "| --- | --- | --- |",
+      "| ANAL | string | 荷载工况<br>\\*Static Load Case-\"ST\"<br>Construction Stage Case-\"CS\"<br>Moving Load Case-\"MV\"<br>Settlement Case-\"SM\"<br>Response Spectrum Case-\"RS\"<br>Time History Cases-\"TH\"<br>General Comb-\"CB\" |",
+      "| FACTOR | number | 系数 |",
+      "| LCNAME | string | 荷载工况名称 |",
+      "",
+      "**返回示例**",
+      "",
+      "```json",
+      "{",
+      "  \"Key\": 160,",
+      "  \"NO\": 1,",
+      "  \"NAME\": \"基本1\",",
+      "  \"iTYPE\": 0,",
+      "  \"DESC\": \"基本组合 (永久荷载):0.5SM[1]+1.2(cD)+1.2(cTS)+1.0(cCR)+1.0(cSH)\",",
+      "  \"ACTIVE\": \"STRENGTH\",",
+      "  \"vCOMB\": [",
+      "    {",
+      "      \"ANAL\": \"SM\",",
+      "      \"FACTOR\": 0.5,",
+      "      \"LCNAME\": \"支座沉降\"",
+      "    },",
+      "    {",
+      "      \"ANAL\": \"CS\",",
+      "      \"FACTOR\": 1.2,",
+      "      \"LCNAME\": \"恒荷载\"",
+      "    },",
+      "    {",
+      "      \"ANAL\": \"CS\",",
+      "      \"FACTOR\": 1.2,",
+      "      \"LCNAME\": \"钢束二次\"",
+      "    },",
+      "    {",
+      "      \"ANAL\": \"CS\",",
+      "      \"FACTOR\": 1,",
+      "      \"LCNAME\": \"徐变二次\"",
+      "    },",
+      "    {",
+      "      \"ANAL\": \"CS\",",
+      "      \"FACTOR\": 1,",
+      "      \"LCNAME\": \"收缩二次\"",
+      "    }",
+      "  ],",
+      "  \"CombMethodType\": 0,",
+      "  \"bACTIVE\": true",
+      "}",
+      "```"
+    ]
+  },
+  {
+    "ids": [40], "kind": "fix", "sections": ["db-leng", "db-leng-ky", "db-btcp"], "count": 1,
+    "find": "| 数名 | 数据类型 |",
+    "replace": "| 参数名 | 数据类型 |"
+  },
+  {
+    "ids": [2], "kind": "fix", "sections": ["db-leng-ky"], "count": 1,
+    "find": "/DB/KFAC/1,2,3",
+    "replace": "/DB/LENG/1,2,3"
+  },
+  {
+    "ids": [2], "kind": "fix", "sections": ["db-cwrc"], "count": 1,
+    "find": "/DB/KFAC/1,2,3",
+    "replace": "/DB/CWRC/1,2,3"
+  },
+  {
+    "ids": [41], "kind": "fix", "sections": ["db-btcp"], "count": 1,
+    "find": "按钢架计算",
+    "replace": "按刚架计算"
+  },
+  {
+    "ids": [39], "kind": "fix", "sections": ["db-capsize"], "count": 1,
+    "find": "右倾斜角 αl",
+    "replace": "右倾斜角 αr"
+  },
+  {
+    "ids": [36], "kind": "supplement", "sections": ["db-capsize"], "count": 1,
+    "find": "| li | number | 否 | li |",
+    "replace": "| li | number | 否 | 失效支座到有效支座的距离 |"
+  },
+  {
+    "ids": [42], "kind": "fix", "sections": ["db-trpt"], "count": 1,
+    "find": "构建类型",
+    "replace": "构件类型"
+  },
+  {
+    "ids": [4], "kind": "supplement", "sections": ["db-trpt"], "count": 1,
+    "find": "| MembName | array | 否 | 构件名称<br>\\*Type=3 时有效<br>不支持添加默认构件名称 |",
+    "replace": [
+      "| MembName | array | 否 | 构件名称<br>\\*Type=3 时有效<br>不支持添加默认构件名称 |",
+      "",
+      "注：taMembs 的 Type 中 1 为单元号、2 为构件号，与 /POST/TABLE 的 Type 相反。"
+    ]
+  },
+  {
+    "ids": [44], "kind": "fix", "sections": ["oprt-design", "oprt-detailreport"], "count": 1,
+    "find": "1-单元 Key 对应构件 2-构件名称",
+    "replace": "1-单元 Key 对应构件<br>2-构件名称"
+  },
+  {
+    "ids": [10], "kind": "supplement", "sections": ["oprt-lcom"], "count": 1,
+    "find": "| TB100922017 | object | 否 | TB10092-2017规范 |",
+    "replace": [
+      "| TB100922017 | object | 否 | TB10092-2017规范 |",
+      "",
+      "注：使用 JTG/T 2231-01-2020 时仅需输入 Option 和 CSLoad；使用其他规范时，必须输入对应的规范对象。"
+    ]
+  },
+  {
+    "ids": [45], "kind": "fix", "sections": ["oprt-lcom"], "count": 1,
+    "find": [
+      "| CZNLBase | boolean | 承载能力极限状态设计-基本组合<br>否 | 承载能力极限状态设计-基本组合 |",
+      "| CZNLAcdn |"
+    ],
+    "replace": [
+      "| CZNLBase | boolean | 否 | 承载能力极限状态设计-基本组合 |",
+      "| CZNLAcdn |"
+    ]
+  },
+  {
+    "ids": [45], "kind": "fix", "sections": ["oprt-lcom"], "count": 1,
+    "find": [
+      "| GamaL | number | 否 | 设计使用年限荷载调整系数<br>设计使用年限荷载调整系数<br>\\*\"LifeFactor\"为 true 时，\"GamaL\"值生效 |",
+      "| CZNLBase | boolean | 否 | 承载能力极限状态设计-基本组合<br>承载能力极限状态设计-基本组合 |",
+      "| CZNLAcdnFreq | boolean | 否 | 承载能力极限状态设计-偶然-频遇组合<br>承载能力极限状态设计-偶然-频遇组合 |"
+    ],
+    "replace": [
+      "| GamaL | number | 否 | 设计使用年限荷载调整系数<br>\\*\"LifeFactor\"为 true 时，\"GamaL\"值生效 |",
+      "| CZNLBase | boolean | 否 | 承载能力极限状态设计-基本组合 |",
+      "| CZNLAcdnFreq | boolean | 否 | 承载能力极限状态设计-偶然-频遇组合 |"
+    ]
+  },
+  {
+    "ids": [45], "kind": "fix", "sections": ["oprt-lcom"], "count": 1,
+    "find": "| 基础稳定性验算-频遇组合<br>基础稳定性验算-频遇组合 |",
+    "replace": "| 基础稳定性验算-频遇组合 |"
+  },
+  {
+    "ids": [16, 45], "kind": "fix", "sections": ["oprt-lcom"], "count": 1,
+    "find": "| 基础沉降验算-频遇组合<br>基础沉降验算-频遇组合 |",
+    "replace": "| 基础沉降验算-准永久组合 |"
+  },
+  {
+    "ids": [15], "kind": "fix", "sections": ["oprt-lcom"], "count": 1,
+    "find": "JTG 3362-2019",
+    "replace": "JTG 3363-2019"
+  },
+  {
+    "ids": [47], "kind": "fix", "sections": ["oprt-lcom"], "count": 2,
+    "find": "JTG023-1985规范",
+    "replace": "JTJ 023-85规范"
+  },
+  {
+    "ids": [47], "kind": "fix", "sections": ["oprt-lcom"], "count": 1,
+    "find": "JTGD62-04",
+    "replace": "JTG D62-04"
+  },
+  {
+    "ids": [47], "kind": "fix", "sections": ["oprt-lcom"], "count": 1,
+    "find": "JTG/TB02-01-2008",
+    "replace": "JTG/T B02-01-2008"
+  },
+  {
+    "ids": [18], "kind": "supplement", "sections": ["oprt-effsection"], "count": 1,
+    "find": "| 加劲肋类型 |",
+    "replace": "| 加劲肋类型<br>\\*0-刚性<br>1-柔性 |"
+  },
+  {
+    "ids": [18], "kind": "supplement", "sections": ["oprt-effsection"], "count": 1,
+    "find": "| 单箱多室加强版类型 |",
+    "replace": "| 单箱多室加强版类型<br>\\*0-刚性<br>1-柔性 |"
+  },
+  {
+    "ids": [45], "kind": "fix", "sections": ["oprt-totalreport"], "count": 1,
+    "find": "| Type | integer | 生成或更新计算书<br>0：生成计算书<br>1：更新计算书<br>是 |",
+    "replace": "| Type | integer | 是 |"
+  },
+  {
+    "ids": [5], "kind": "fix", "sections": ["view-active"], "count": 1,
+    "find": "设计的目标构件<br>\\*0-全部构件 ；1-选择目标<br>激活方式<br>",
+    "replace": "激活方式<br>"
+  },
+  {
+    "ids": [55], "kind": "fix", "sections": ["view-active"], "count": 1,
+    "find": "激活全部单元",
+    "replace": "激活全部构件"
+  },
+  {
+    "ids": [29], "kind": "supplement", "sections": ["view-display"], "count": 1,
+    "find": "| Envelop | object | 否 | 是否显示包络图 |",
+    "replace": "| Envelop | object | 否 | 是否显示包络图<br>\\*不传 Envelop 时不显示 |"
+  },
+  {
+    "ids": [9], "kind": "supplement", "sections": ["view-display", "post-table"], "count": 1,
+    "find": [
+      "<details>",
+      "<summary>设计-JTG 3362-2018/CJJ11-2019</summary>"
+    ],
+    "replace": [
+      "注：各规范的序号不同，按 /DB/MODULE 当前选择的模块和规范执行。",
+      "",
+      "<details>",
+      "<summary>设计-JTG 3362-2018/CJJ11-2019</summary>"
+    ]
+  },
+  {
+    "ids": [50], "kind": "fix", "sections": ["view-display", "post-table"], "count": 2,
+    "find": "| 2 | RC 持久状况斜截面抗压验算（RC 梁） |",
+    "replace": "| 2 | RC 持久状况正截面抗压验算（RC 梁） |"
+  },
+  {
+    "ids": [53], "kind": "fix", "sections": ["view-display", "post-table"], "count": 1,
+    "find": "| PSC 普通钢筋量估算) |",
+    "replace": "| PSC 普通钢筋量估算 |"
+  },
+  {
+    "ids": [52], "kind": "fix", "sections": ["view-display", "post-table"], "count": 1,
+    "find": "| 31 | PSCB 正截面抗弯强度验算 |",
+    "replace": "| 31 | PSCB 正截面抗弯强度验算(主力 + 附加) |"
+  },
+  {
+    "ids": [51], "kind": "fix", "sections": ["view-display", "post-table"], "count": 1,
+    "find": [
+      "| 67 | PSCC 运营阶段预应力钢筋应力验算 |",
+      "| 68 | PSCC 运营阶段预应力钢筋应力验算 |"
+    ],
+    "replace": [
+      "| 67 | PSCC 运营阶段预应力钢筋应力验算(主力) |",
+      "| 68 | PSCC 运营阶段预应力钢筋应力验算(主力 + 附加) |"
+    ]
+  },
+  {
+    "ids": [47], "kind": "fix", "sections": ["view-display", "post-table"], "count": 1,
+    "find": "| 序号 | JTGT64-01-2015 |",
+    "replace": "| 序号 | JTG/T D64-01-2015 |"
+  },
+  {
+    "ids": [47], "kind": "fix", "sections": ["view-display", "post-table"], "count": 1,
+    "find": "| 序号 | JTGT65-06-2015 |",
+    "replace": "| 序号 | JTG/T D65-06-2015 |"
+  },
+  {
+    "ids": [47], "kind": "fix", "sections": ["view-display", "post-table"], "count": 1,
+    "find": "设计-JTG/TB 02-01-2008/",
+    "replace": "设计-JTG/T B02-01-2008/"
+  },
+  {
+    "ids": [47], "kind": "fix", "sections": ["view-display", "post-table"], "count": 1,
+    "find": "| 序号 | JTGTB 02-01-2008/",
+    "replace": "| 序号 | JTG/T B02-01-2008/"
+  },
+  {
+    "ids": [47], "kind": "fix", "sections": ["view-display", "post-table"], "count": 1,
+    "find": "试验-JTG/T J021-01-2015",
+    "replace": "试验-JTG/T J21-01-2015"
+  },
+  {
+    "ids": [47], "kind": "fix", "sections": ["view-display", "post-table"], "count": 1,
+    "find": "| 序号 | JTGTJ021-01-2015 |",
+    "replace": "| 序号 | JTG/T J21-01-2015 |"
+  },
+  {
+    "ids": [3], "kind": "fix", "sections": ["post-table"], "count": 1,
+    "find": [
+      "**提取表格-指定单元号对应的构件**",
+      "",
+      "```json",
+      "{",
+      "  \"Type\": 1,"
+    ],
+    "replace": [
+      "**提取表格-指定单元号对应的构件**",
+      "",
+      "```json",
+      "{",
+      "  \"Type\": 2,"
+    ]
+  },
+  {
+    "ids": [3], "kind": "fix", "sections": ["post-table"], "count": 1,
+    "find": [
+      "**提取表格-指定构件名称**",
+      "",
+      "```json",
+      "{",
+      "  \"Type\": 2,"
+    ],
+    "replace": [
+      "**提取表格-指定构件名称**",
+      "",
+      "```json",
+      "{",
+      "  \"Type\": 3,"
+    ]
+  },
+  {
+    "ids": [4], "kind": "supplement", "sections": ["post-table"], "count": 1,
+    "find": "| FilePath | string | 否 | JSON 文件保存路径<br>\\*未设置时不输出JSON文件；设置时输出JSON文件到指定路径 |",
+    "replace": [
+      "| FilePath | string | 否 | JSON 文件保存路径<br>\\*未设置时不输出JSON文件；设置时输出JSON文件到指定路径 |",
+      "",
+      "注：Type 中 1 为构件号、2 为单元号，与 /DB/TRPT 中 taMembs 的 Type 相反。"
+    ]
+  },
+  {
+    "ids": [54], "kind": "fix", "sections": ["post-table"], "count": 1,
+    "find": "#### Option（",
+    "replace": "#### OptionList（"
+  },
+  {
+    "ids": [12], "kind": "remove", "sections": ["post-table"], "count": 1,
+    "find": [
+      "| 47 | PSC-粘贴纤维材料法-倾覆验算 |",
+      "| 48 | PSC-体外预应力法-正截面抗弯承载力验算 |",
+      "| 49 | PSC-体外预应力法-斜截面抗剪承载力验算 |",
+      "| 50 | PSC-体外预应力法-正截面抗裂验算 |",
+      "| 51 | PSC-体外预应力法-斜截面抗裂验算 |",
+      "| 52 | PSC-体外预应力法-裂缝宽度验算 |",
+      "| 53 | PSC-体外预应力法-挠度验算 |",
+      "| 54 | PSC-体外预应力法-抗倾覆验算-支座反力 |",
+      "| 55 | PSC-体外预应力法-抗倾覆验算-稳定系数 |",
+      "| 56 | PSC-体外预应力法-使用阶段正截面压应力验算 |",
+      "| 57 | PSC-体外预应力法-使用阶段斜截面主压应力验算 |",
+      "| 58 | PSC-体外预应力法-预应力钢筋拉应力验算 |"
+    ],
+    "replace": [
+      "| 47 | PSC-体外预应力法-正截面抗弯承载力验算 |",
+      "| 48 | PSC-体外预应力法-斜截面抗剪承载力验算 |",
+      "| 49 | PSC-体外预应力法-正截面抗裂验算 |",
+      "| 50 | PSC-体外预应力法-斜截面抗裂验算 |",
+      "| 51 | PSC-体外预应力法-裂缝宽度验算 |",
+      "| 52 | PSC-体外预应力法-挠度验算 |",
+      "| 53 | PSC-体外预应力法-抗倾覆验算-支座反力 |",
+      "| 54 | PSC-体外预应力法-抗倾覆验算-稳定系数 |",
+      "| 55 | PSC-体外预应力法-使用阶段正截面压应力验算 |",
+      "| 56 | PSC-体外预应力法-使用阶段斜截面主压应力验算 |",
+      "| 57 | PSC-体外预应力法-预应力钢筋拉应力验算 |"
+    ]
+  },
+  {
+    "ids": [64], "kind": "fix", "sections": ["overview"], "count": 1,
+    "find": "大多数编是程语言中",
+    "replace": "大多数编程语言中"
+  },
+  {
+    "ids": [60], "kind": "fix", "sections": ["how-midas-api-works"], "count": 1,
+    "find": "(C，C，C #，VB，VBA，",
+    "replace": "(C，C++，C#，VB，VBA，"
+  },
+  {
+    "ids": [61], "kind": "supplement", "sections": ["how-midas-api-works"], "count": 1,
+    "find": "URL：\"/db/node\"",
+    "replace": "URL：\"/db/node\"（不区分大小写）"
+  },
+  {
+    "ids": [62], "kind": "fix", "sections": ["base-url-and-api-key"], "count": 1,
+    "find": "\"/users\"、\"/products\" 和 \"/orders\"",
+    "replace": "\"/users\"、\"/posts\" 和 \"/comments\""
+  },
+  {
+    "ids": [63], "kind": "fix", "sections": ["base-url-and-api-key"], "count": 1,
+    "find": "我们的盟友提供的是",
+    "replace": "MIDAS 提供的是"
+  },
+  {
+    "ids": [59], "kind": "fix", "sections": ["json"], "count": 1,
+    "find": "- 数组：有序的键值对集合。",
+    "replace": "- 数组：有序的值集合。"
+  },
+  {
+    "ids": [57], "kind": "fix", "sections": ["json"], "count": 1,
+    "find": "字符串只能用单引号括起来，双引号不合法",
+    "replace": "字符串只能用双引号括起来，单引号不合法"
+  },
+  {
+    "ids": [58], "kind": "fix", "sections": ["json"], "count": 1,
+    "find": [
+      "- \\\\n 回车",
+      "- \\\\r 换行"
+    ],
+    "replace": [
+      "- \\\\n 换行",
+      "- \\\\r 回车"
+    ]
+  }
+]
+}

@@ -15,7 +15,7 @@
 ## 1. 总体概况<a id="overview"></a>
 
 1. **平台语言多样性**：MIDAS [API](#api)适用于任何使用 HTTP 请求的应用程序，包括 C、C++、C#、VB、VBA、Java、JavaScript、Typescript、Python 等。这使得它能够形成具有各种应用程序特征的应用程序。
-2. **通用的数据格式**：MIDAS CIVIL Designer Open API 只使用[JSON](#json)格式的数据，每个应用程序都解析和利用 JSON。大多数应用程序都提供基本库或用户库来处理 JSON，这大大简化了数据处理和交互的整个流程，因为在大多数编是程语言中，如 Python、Java 或 C#，都有相应的库可以处理 JSON 数据。这使得 JSON 成为跨平台和跨语言通信的理想格式。
+2. **通用的数据格式**：MIDAS CIVIL Designer Open API 只使用[JSON](#json)格式的数据，每个应用程序都解析和利用 JSON。大多数应用程序都提供基本库或用户库来处理 JSON，这大大简化了数据处理和交互的整个流程，因为在大多数编程语言中，如 Python、Java 或 C#，都有相应的库可以处理 JSON 数据。这使得 JSON 成为跨平台和跨语言通信的理想格式。
 3. **基于 WEB 服务器的交互**：MIDAS CIVIL Designer 不直接与应用程序交互，而是利用[REST API](#rest-api)技术通过 Web 与服务器通信，然后使用[WebSocket](#websocket-api)技术与连接的 MIDAS CIVIL Designer 进行交互。服务器（如 AWS）充当 MIDAS 产品和应用程序之间的中介。**真正意义上实现了 MIDAS CIVIL Designer 程序与应用端的分离，也正是基于此，API 技术全方位拓展了 MIDAS CIVIL Designer 程序的应用场景。**
 4. **多客户端处理与协作**：服务器可以同时处理多个 WebSocket 客户端（MIDAS 产品）。这些不同的产品通过“[MAPI-Key](#base-url-and-api-key)”进行标识，客户端在请求 REST API 指定产品时，必须在标头上包含“MAPI 密钥”。
 
@@ -63,7 +63,7 @@ MIDAS CIVIL Designer不直接与应用程序进行交互。
 1. 客户端通过 HTTP 协议从服务器获取 REST API 请求。
 
    1. HTTP 方法："GET"
-   2. URL："/db/node"
+   2. URL："/db/node"（不区分大小写）
    3. Headers："MAPI-Key"："######"
 
 2. 服务器检索到请求并请求节点信息。
@@ -82,7 +82,7 @@ MIDAS API 是一个 web API，具有多种功能。
 
 1. 平台/语言独立性：
 
-   1. 它可用于使用 HTTP 请求的任何应用程序 (C，C，C #，VB，VBA，Java，JavaScript，Typescript，Python 等)。
+   1. 它可用于使用 HTTP 请求的任何应用程序 (C，C++，C#，VB，VBA，Java，JavaScript，Typescript，Python 等)。
    2. 它允许形成具有各种应用特性的应用程序。
 
 2. 数据格式限制：
@@ -136,7 +136,7 @@ Endpoints:
 - /comments
 ```
 
-> 在这种情况下，baseURL 是 `https://api.example.com`，而端点 "/users"、"/products" 和 "/orders" 是相对于这个 baseURL 而言的。
+> 在这种情况下，baseURL 是 `https://api.example.com`，而端点 "/users"、"/posts" 和 "/comments" 是相对于这个 baseURL 而言的。
 >
 > - 获取用户信息的端点： `https://api.example.com/users`；
 > - 获取帖子信息的端点： `https://api.example.com/posts`；
@@ -146,7 +146,7 @@ Endpoints:
 
 ### API Key
 
-API Key 是一种安全字符串，授予访问权限使用 Web API。我们的盟友提供的是一个字符串。它识别并验证了需要调用 API 的客户端。 其主要作用包括:
+API Key 是一种安全字符串，授予访问权限使用 Web API。MIDAS 提供的是一个字符串。它识别并验证了需要调用 API 的客户端。 其主要作用包括:
 
 1. **身份验证和访问控制：** API Key 识别和验证向服务器发送 API 请求的客户端，服务器只接受和处理具有正确 API 密钥的请求。
 2. **用户识别：** 通过 API Key 可以识别和验证使用 API 的用户或应用程序。这有助于日志记录、分析和跟踪使用情况。
@@ -331,7 +331,7 @@ JSON 有以下基本数据格式：
 
 - 键值对（属性值对）。
 - 对象：一组无序的键值对集合。
-- 数组：有序的键值对集合。
+- 数组：有序的值集合。
 
 **(2.1）键值对（属性值对）**
 
@@ -444,7 +444,7 @@ JSON 数据类型包括：
 
 **(3.1) 字符串**
 
-字符串用双引号括起来，可以是空的或包含多个 Unicode 文本。注意，字符串只能用单引号括起来，双引号不合法。
+字符串用双引号括起来，可以是空的或包含多个 Unicode 文本。注意，字符串只能用双引号括起来，单引号不合法。
 
 还有一些转义字符可以使用：
 
@@ -453,8 +453,8 @@ JSON 数据类型包括：
 - \\/ 斜杠
 - \\b 退格
 - \\f 换页符
-- \\n 回车
-- \\r 换行
+- \\n 换行
+- \\r 回车
 - \\t 制表符
 - \\u 后跟一个 4 位十六进制数（Unicode 字符）
 

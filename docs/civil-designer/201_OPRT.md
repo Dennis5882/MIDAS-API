@@ -79,7 +79,7 @@ Post
 | 参数名 | 数据类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | Type | integer | 是 | 设计的目标构件<br>\*0-全部构件<br>1-选择目标 |
-| SubType | integer | 否 | 目标构件类型<br>\*Type==1 时有效；<br>\*0-构件 Key<br>1-单元 Key 对应构件 2-构件名称 |
+| SubType | integer | 否 | 目标构件类型<br>\*Type==1 时有效；<br>\*0-构件 Key<br>1-单元 Key 对应构件<br>2-构件名称 |
 | NameList | array | 否 | 构件名称<br>\*Type==1 且 SubType==2 时有效 |
 | KeyList | array | 否 | 构件/单元 Key<br>\*Type==1 且 SubType==0,1 时有效 |
 | MultiCore | boolean | 否 | 是否多核计算 |
@@ -206,14 +206,16 @@ Post
 | JTGD602004 | object | 否 | JTGD60-2004规范 |
 | JTGD602015 | object | 否 | JTGD60-2015规范 |
 | JTGD602015Foundation | object | 否 | JTGD60-2015 基础规范 |
-| JTJ02385 | object | 否 | JTG023-1985规范 |
+| JTJ02385 | object | 否 | JTJ 023-85规范 |
 | TB100922017 | object | 否 | TB10092-2017规范 |
+
+注：使用 JTG/T 2231-01-2020 时仅需输入 Option 和 CSLoad；使用其他规范时，必须输入对应的规范对象。
 
 #### JTGD602004(JTGD60-2004 规范)
 
 | 参数名 | 数据类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| CZNLBase | boolean | 承载能力极限状态设计-基本组合<br>否 | 承载能力极限状态设计-基本组合 |
+| CZNLBase | boolean | 否 | 承载能力极限状态设计-基本组合 |
 | CZNLAcdn | boolean | 否 | 承载能力极限状态设计-偶然组合 |
 | ServiceStage | boolean | 否 | 正常使用极限状态设计 |
 | ElasticStage | boolean | 否 | 弹性阶段应力计算 |
@@ -223,9 +225,9 @@ Post
 | 参数名 | 数据类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | LifeFactor | boolean | 否 | 设计使用年限荷载调整选项 |
-| GamaL | number | 否 | 设计使用年限荷载调整系数<br>设计使用年限荷载调整系数<br>\*"LifeFactor"为 true 时，"GamaL"值生效 |
-| CZNLBase | boolean | 否 | 承载能力极限状态设计-基本组合<br>承载能力极限状态设计-基本组合 |
-| CZNLAcdnFreq | boolean | 否 | 承载能力极限状态设计-偶然-频遇组合<br>承载能力极限状态设计-偶然-频遇组合 |
+| GamaL | number | 否 | 设计使用年限荷载调整系数<br>\*"LifeFactor"为 true 时，"GamaL"值生效 |
+| CZNLBase | boolean | 否 | 承载能力极限状态设计-基本组合 |
+| CZNLAcdnFreq | boolean | 否 | 承载能力极限状态设计-偶然-频遇组合 |
 | CZNLAcdnPer | boolean | 否 | 承载能力极限状态设计-偶然-准永久组合 |
 | CZNLSeis | boolean | 否 | 承载能力极限状态设计-地震组合 |
 | ZCSYFreq | boolean | 否 | 正常使用极限状态设计-频遇组合 |
@@ -247,10 +249,10 @@ Post
 | CZNLAcdnFreq | boolean | 否 | 基础验算-频遇组合 |
 | CZNLAcdnPer | boolean | 否 | 基础验算-准永久组合 |
 | JDPXFreq | boolean | 否 | 基础偏心距验算-频遇组合 |
-| JCWDXFreq | boolean | 否 | 基础稳定性验算-频遇组合<br>基础稳定性验算-频遇组合 |
-| JCCJPer | boolean | 否 | 基础沉降验算-频遇组合<br>基础沉降验算-频遇组合 |
+| JCWDXFreq | boolean | 否 | 基础稳定性验算-频遇组合 |
+| JCCJPer | boolean | 否 | 基础沉降验算-准永久组合 |
 
-#### JTJ02385(JTG023-1985规范)
+#### JTJ02385(JTJ 023-85规范)
 
 | 参数名 | 数据类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -273,11 +275,11 @@ Post
 
 "JTGD602004":{} 参数名对应的设计规范：
 
-JTGD62-04
+JTG D62-04
 
 CJJ 11-2011
 
-JTG/TB02-01-2008
+JTG/T B02-01-2008
 
 CJJ 166-2011
 
@@ -299,7 +301,7 @@ JTG/T 5431-2025
 
 "JTGD602015Foundation":{}参数名对应的设计规范：
 
-JTG 3362-2019
+JTG 3363-2019
 
 "JTJ02385":{}参数名对应的设计规范：
 
@@ -365,13 +367,13 @@ Post
 
 | 参数名 | 数据类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| StiffenerType | integer | 否 | 加劲肋类型 |
+| StiffenerType | integer | 否 | 加劲肋类型<br>\*0-刚性<br>1-柔性 |
 | BucklFactor | number | 否 | 弹性屈曲系数 |
 | ScaleFactor | number | 否 | 比例系数（公用） |
 | QMBScaleFactor | number | 否 | 比例系数（仅组合梁桥面板） |
 | ShearConnectorDist | number | 否 | 剪力连接件的距离 |
 | Centroid | boolean | 否 | 考虑截面偏心 |
-| MCFType | integer | 否 | 单箱多室加强版类型 |
+| MCFType | integer | 否 | 单箱多室加强版类型<br>\*0-刚性<br>1-柔性 |
 
 ## 4. /OPRT/CAPSIZE — 自动生成倾覆参数<a id="oprt-capsize"></a>
 
@@ -539,7 +541,7 @@ Post
 | 参数名 | 数据类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | Type | integer | 是 | 详细计算书的目标构件<br>\*0-全部构件<br>1-选择目标 |
-| SubType | integer | 否 | 目标构件类型<br>\*Type==1 时有效；<br>\*0-构件 Key<br>1-单元 Key 对应构件 2-构件名称 |
+| SubType | integer | 否 | 目标构件类型<br>\*Type==1 时有效；<br>\*0-构件 Key<br>1-单元 Key 对应构件<br>2-构件名称 |
 | NameList | array | 否 | 构件名称<br>\*Type==1 且 SubType==2 时有效 |
 | KeyList | array | 否 | 构件/单元 Key<br>\*Type==1 且 SubType==0,1 时有效 |
 | ProjectName | string | 否 | 项目名称 |
@@ -594,7 +596,7 @@ Post
 
 | 参数名 | 数据类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| Type | integer | 生成或更新计算书<br>0：生成计算书<br>1：更新计算书<br>是 | 生成或更新计算书<br>\*0-生成计算书<br>1-更新计算书 |
+| Type | integer | 是 | 生成或更新计算书<br>\*0-生成计算书<br>1-更新计算书 |
 | OutFilePath | string | 否 | 生成计算书路径及文件名<br>\*未设置时用默认路径 |
 | RefFilePath | string | 否 | 模板路径<br>\*Type=1 时必填 |
 | Open | boolean | 否 | 是否打开报告 |

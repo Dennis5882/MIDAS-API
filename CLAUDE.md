@@ -20,7 +20,8 @@
   `INDEX.md`가 카탈로그이자 진행 상태(작성/미작성) 트래커 — 개별 툴 문서는 점진적으로 채워나가는
   중이니 상태를 먼저 확인할 것.
 - `docs/civil-designer/` — **midas Civil Designer**(별도 제품) API JSON 매뉴얼. 간체
-  중국어 원문 그대로이며 `docs/manual`과 섞지 않는다. 챕터·`INDEX.md`·`site.json`·`images/` 모두
+  중국어 원문에 제공자가 확인해 준 정정(`scripts/civil_designer/corrections.json`)만 반영하며
+  `docs/manual`과 섞지 않는다. 챕터·`INDEX.md`·`site.json`·`images/` 모두
   `scripts/civil_designer/convert.py`가 제공받은 HTML 내보내기로 만드는 생성물이므로 손으로 고치지
   않는다. Zendesk 동기화·점검(`scripts/manual_sync/`)과 `docs/index/` 색인의 대상이 아니다. 개정판을
   받으면 `convert.py <내보내기 폴더>`를 다시 돌리고 `check.py <내보내기 폴더>`로 원문과 대조한다. 새
@@ -164,7 +165,8 @@ python eval_retrieval.py                  # 색인 검색 시험 (BM25)
 - **공식 온라인 매뉴얼에 없는 내용은 올리지 않습니다.** 로컬에만 두는 파일은 `.git/info/exclude`로
   제외합니다. 세부 기준은 로컬 전용 `CLAUDE.local.md`를 따릅니다.
 - **예외:** `docs/civil-designer/`는 공식 온라인 매뉴얼에 없지만 제공자의 허락을 받아 공개합니다. 원문의
-  오류로 보이는 부분도 고치거나 주석을 달지 않습니다.
+  오류로 보이는 부분은 제공자가 확인해 준 정정만 `scripts/civil_designer/corrections.json`에 적어 반영하고,
+  확인되지 않은 것은 고치거나 주석을 달지 않고 원문 그대로 둡니다.
 
 ## `docs/manual/*.md` 문서 관례
 
